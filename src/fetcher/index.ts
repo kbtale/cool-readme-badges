@@ -59,11 +59,12 @@ export const USER_DATA_QUERY = gql`
       }
       repositoriesContributedTo(first: 50, contributionTypes: [COMMIT, PULL_REQUEST, REPOSITORY, PULL_REQUEST_REVIEW]) {
         nodes {
+          nameWithOwner
           isFork
           owner {
             login
           }
-          collaborators {
+          mentionableUsers {
             totalCount
           }
         }
@@ -75,8 +76,22 @@ export const USER_DATA_QUERY = gql`
           stargazerCount
           forkCount
           diskUsage
+          createdAt
+          isArchived
           primaryLanguage {
             name
+          }
+          mentionableUsers {
+            totalCount
+          }
+          defaultBranchRef {
+            target {
+              ... on Commit {
+                history(first: 0) {
+                  totalCount
+                }
+              }
+            }
           }
           languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
             edges {
@@ -100,11 +115,6 @@ export const fetchUserData = async (token: string, username: string): Promise<Ra
     },
   });
 
-  try {
-    const data = await client.request<RawGithubResponse>(USER_DATA_QUERY, { login: username });
-    return data;
-  } catch (error) {
-    console.error('Error fetching user data from GitHub API:', error);
-    throw error;
-  }
+  const data = await client.request<RawGithubResponse>(USER_DATA_QUERY, { login: username });
+  return data;
 };

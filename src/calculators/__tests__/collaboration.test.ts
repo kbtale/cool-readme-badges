@@ -58,4 +58,43 @@ describe('Collaboration Badges', () => {
     const result = calculateCollaborationBadges(explorerProfile);
     expect(result.explorer).toBe(true);
   });
+
+  it('should count multiple distinct repos from the same external owner using nameWithOwner', () => {
+    const sameOrgProfile = {
+      ...emptyProfile,
+      username: 'DevUser',
+      contributedRepos: Array.from({ length: 10 }, (_, i) => ({
+        nameWithOwner: `acme-org/repo-${i}`,
+        isFork: false,
+        owner: 'acme-org',
+        collaboratorCount: 2,
+      })),
+    };
+    const result = calculateCollaborationBadges(sameOrgProfile);
+    expect(result.explorer).toBe(true);
+  });
+
+  it('should exclude own non-fork repos case-insensitively when counting Explorer', () => {
+    const ownReposProfile = {
+      ...emptyProfile,
+      username: 'DevUser',
+      contributedRepos: Array.from({ length: 10 }, (_, i) => ({
+        nameWithOwner: `devuser/repo-${i}`,
+        isFork: false,
+        owner: 'devuser',
+        collaboratorCount: 1,
+      })),
+    };
+    const result = calculateCollaborationBadges(ownReposProfile);
+    expect(result.explorer).toBe(false);
+  });
+
+  it('should ignore invalid issue dates in Necromancer', () => {
+    const invalidIssueProfile = {
+      ...emptyProfile,
+      latestIssues: [{ createdAt: 'invalid', closedAt: 'also-invalid' }],
+    };
+    const result = calculateCollaborationBadges(invalidIssueProfile);
+    expect(result.necromancer).toBe(false);
+  });
 });

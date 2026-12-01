@@ -28,6 +28,13 @@ export interface DailyContribution {
   weekday: number;
 }
 
+export interface ContributedRepoStats {
+  nameWithOwner?: string;
+  isFork: boolean;
+  owner: string;
+  collaboratorCount: number;
+}
+
 export interface DeveloperProfile {
   username: string;
   totalCommits: number;
@@ -46,7 +53,7 @@ export interface DeveloperProfile {
   commitTimes: string[];
   dailyContributions: DailyContribution[];
   latestIssues: { createdAt: string; closedAt: string | null }[];
-  contributedRepos: { isFork: boolean; owner: string; collaboratorCount: number }[];
+  contributedRepos: ContributedRepoStats[];
   languages: Record<string, { size: number; color: string }>;
   repositories: RepositoryStats[];
 }
@@ -75,9 +82,9 @@ export interface RawGithubResponse {
         contributions: {
           nodes: Array<{
             occurredAt: string;
-          }>;
+          } | null>;
         };
-      }>;
+      } | null>;
     };
     pullRequests: {
       totalCount: number;
@@ -95,18 +102,19 @@ export interface RawGithubResponse {
       nodes: Array<{
         createdAt: string;
         closedAt: string | null;
-      }>;
+      } | null>;
     };
     repositoriesContributedTo: {
       nodes: Array<{
+        nameWithOwner: string;
         isFork: boolean;
         owner: {
           login: string;
-        };
-        collaborators: {
+        } | null;
+        mentionableUsers: {
           totalCount: number;
-        };
-      }>;
+        } | null;
+      } | null>;
     };
     repositories: {
       totalCount: number;
@@ -120,23 +128,23 @@ export interface RawGithubResponse {
         } | null;
         createdAt: string;
         isArchived: boolean;
-        collaborators: {
+        mentionableUsers: {
           totalCount: number;
-        };
+        } | null;
         defaultBranchRef: {
           target: {
             history?: {
               totalCount: number;
             };
-          };
+          } | null;
         } | null;
         languages: {
           edges: Array<{
             size: number;
             node: GithubLanguage;
-          }>;
-        };
-      }>;
+          } | null>;
+        } | null;
+      } | null>;
     };
-  };
+  } | null;
 }
