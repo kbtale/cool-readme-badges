@@ -1,45 +1,28 @@
-import { calculateTemporalBadges } from './temporal.js';
-import { calculateLanguageBadges } from './language.js';
-import { calculateCollaborationBadges } from './collaboration.js';
-import { calculateMilestoneBadges } from './milestones.js';
+import { evaluateTemporalBadges } from './temporal.js';
+import { evaluateLanguageBadges } from './language.js';
+import { evaluateCollaborationBadges } from './collaboration.js';
+import { evaluateMilestoneBadges } from './milestones.js';
 import type { DeveloperProfile } from '../fetcher/types.js';
+import type { BadgeEvaluation } from './types.js';
 
+export * from './types.js';
+export * from './tiers.js';
 export * from './temporal.js';
 export * from './language.js';
 export * from './collaboration.js';
 export * from './milestones.js';
 
+export function evaluateAllBadges(profile: DeveloperProfile): BadgeEvaluation[] {
+  return [
+    ...evaluateTemporalBadges(profile),
+    ...evaluateLanguageBadges(profile),
+    ...evaluateCollaborationBadges(profile),
+    ...evaluateMilestoneBadges(profile),
+  ];
+}
+
 export function calculateAllBadges(profile: DeveloperProfile): string[] {
-  const temporal = calculateTemporalBadges(profile);
-  const language = calculateLanguageBadges(profile);
-  const collaboration = calculateCollaborationBadges(profile);
-  const milestones = calculateMilestoneBadges(profile);
-
-  const unlocked: string[] = [];
-
-  if (temporal.nightOwl) unlocked.push('nightOwl');
-  if (temporal.earlyBird) unlocked.push('earlyBird');
-  if (temporal.weekendWarrior) unlocked.push('weekendWarrior');
-  if (temporal.marathoner) unlocked.push('marathoner');
-  if (temporal.sprinter) unlocked.push('sprinter');
-
-  if (language.polyglot) unlocked.push('polyglot');
-  if (language.omniglot) unlocked.push('omniglot');
-  if (language.wordsmith) unlocked.push('wordsmith');
-  if (language.codeDiet) unlocked.push('codeDiet');
-
-  if (collaboration.mergeMaster) unlocked.push('mergeMaster');
-  if (collaboration.hawkEye) unlocked.push('hawkEye');
-  if (collaboration.bugHunter) unlocked.push('bugHunter');
-  if (collaboration.necromancer) unlocked.push('necromancer');
-  if (collaboration.teamPlayer) unlocked.push('teamPlayer');
-  if (collaboration.explorer) unlocked.push('explorer');
-
-  if (milestones.starMagnet) unlocked.push('starMagnet');
-  if (milestones.trendSetter) unlocked.push('trendSetter');
-  if (milestones.socialButterfly) unlocked.push('socialButterfly');
-  if (milestones.soloArtist) unlocked.push('soloArtist');
-  if (milestones.archivist) unlocked.push('archivist');
-
-  return unlocked;
+  return evaluateAllBadges(profile)
+    .filter((badge) => badge.unlocked)
+    .map((badge) => badge.id);
 }
