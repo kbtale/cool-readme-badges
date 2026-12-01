@@ -1,45 +1,66 @@
-import type { RawGithubResponse, DeveloperProfile, RepositoryStats, LanguageStats, DailyContribution } from './types.js';
+import type {
+  RawGithubResponse,
+  DeveloperProfile,
+  RepositoryStats,
+  LanguageStats,
+  DailyContribution,
+} from './types.js';
+
+function isDefined<T>(value: T | null | undefined): value is T {
+  return value !== null && value !== undefined;
+}
 
 export function parseGithubData(username: string, rawData: RawGithubResponse): DeveloperProfile {
-  const { user } = rawData;
+  const user = rawData?.user;
+  if (!user) {
+    throw new Error(`User "${username}" not found on GitHub`);
+  }
+
   const { location, followers, following, contributionsCollection, pullRequests, issues, repositories } = user;
 
-  const commitTimes: string[] = (contributionsCollection.commitContributionsByRepository || []).flatMap(
-    (repo) => (repo.contributions.nodes || []).map((node) => node.occurredAt)
-  );
+  const commitTimes: string[] = (contributionsCollection.commitContributionsByRepository || [])
+    .filter(isDefined)
+    .flatMap((repo) =>
+      (repo.contributions?.nodes || []).filter(isDefined).map((node) => node.occurredAt)
+    );
 
-  const dailyContributions: DailyContribution[] = (contributionsCollection.contributionCalendar.weeks || []).flatMap(
-    (week) => (week.contributionDays || []).map((day) => ({
+  const dailyContributions: DailyContribution[] = (
+    contributionsCollection.contributionCalendar.weeks || []
+  ).flatMap((week) =>
+    (week.contributionDays || []).map((day) => ({
       date: day.date,
       count: day.contributionCount,
       weekday: day.weekday,
     }))
   );
 
-  const normalizedRepos: RepositoryStats[] = (repositories.nodes || []).map((repo) => {
-    const langs: LanguageStats[] = (repo.languages?.edges || []).map((edge) => ({
-      name: edge.node.name,
-      color: edge.node.color,
-      size: edge.size,
-    }));
+  const normalizedRepos: RepositoryStats[] = (repositories.nodes || [])
+    .filter(isDefined)
+    .map((repo) => {
+      const langs: LanguageStats[] = (repo.languages?.edges || [])
+        .filter(isDefined)
+        .map((edge) => ({
+          name: edge.node.name,
+          color: edge.node.color,
+          size: edge.size,
+        }));
 
-    const totalCommits = repo.defaultBranchRef?.target?.history?.totalCount || 0;
+      const totalCommits = repo.defaultBranchRef?.target?.history?.totalCount || 0;
 
-    return {
-      name: repo.name,
-      stars: repo.stargazerCount,
-      forks: repo.forkCount,
-      diskUsage: repo.diskUsage,
-      primaryLanguage: repo.primaryLanguage?.name || null,
-      createdAt: repo.createdAt,
-      isArchived: repo.isArchived,
-      totalCommits,
-      collaboratorCount: repo.collaborators?.totalCount || 0,
-      languages: langs,
-    };
-  });
+      return {
+        name: repo.name,
+        stars: repo.stargazerCount,
+        forks: repo.forkCount,
+        diskUsage: repo.diskUsage,
+        primaryLanguage: repo.primaryLanguage?.name || null,
+        createdAt: repo.createdAt,
+        isArchived: repo.isArchived,
+        totalCommits,
+        collaboratorCount: repo.mentionableUsers?.totalCount || 0,
+        languages: langs,
+      };
+    });
 
-  // Aggregate languages across all repositories
   const languageMap: Record<string, { size: number; color: string }> = {};
   let totalStars = 0;
   let totalForks = 0;
@@ -76,15 +97,20 @@ export function parseGithubData(username: string, rawData: RawGithubResponse): D
     location: location || null,
     commitTimes,
     dailyContributions,
-    latestIssues: (user.latestIssues?.nodes || []).map((node) => ({
-      createdAt: node.createdAt,
-      closedAt: node.closedAt,
-    })),
-    contributedRepos: (user.repositoriesContributedTo?.nodes || []).map((node) => ({
-      isFork: node.isFork,
-      owner: node.owner?.login || '',
-      collaboratorCount: node.collaborators?.totalCount || 0,
-    })),
+    latestIssues: (user.latestIssues?.nodes || [])
+      .filter(isDefined)
+      .map((node) => ({
+        createdAt: node.createdAt,
+        closedAt: node.closedAt,
+      })),
+    contributedRepos: (user.repositoriesContributedTo?.nodes || [])
+      .filter(isDefined)
+      .map((node) => ({
+        nameWithOwner: node.nameWithOwner,
+        isFork: node.isFork,
+        owner: node.owner?.login || '',
+        collaboratorCount: node.mentionableUsers?.totalCount || 0,
+      })),
     languages: languageMap,
     repositories: normalizedRepos,
   };

@@ -64,4 +64,20 @@ describe('Language Badges', () => {
     const result = calculateLanguageBadges(codeDietProfile);
     expect(result.codeDiet).toBe(true);
   });
+
+  it('should not award Polyglot when all language byte sizes are zero', () => {
+    const zeroSizeProfile = {
+      ...emptyProfile,
+      languages: {
+        TypeScript: { size: 0, color: '#3178c6' },
+        JavaScript: { size: 0, color: '#f1e05a' },
+        HTML: { size: 0, color: '#e34c26' },
+        CSS: { size: 0, color: '#563d7c' },
+        Python: { size: 0, color: '#3572A5' },
+      },
+    };
+    const result = calculateLanguageBadges(zeroSizeProfile);
+    expect(result.polyglot).toBe(false);
+    expect(result.omniglot).toBe(false);
+  });
 });

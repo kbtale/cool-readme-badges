@@ -6,17 +6,55 @@ export interface ThemeConfig {
   bgColor?: string;
   textColor?: string;
   accentColor?: string;
+  borderColor?: string;
+  mutedColor?: string;
 }
 
-const DEFAULT_COLORS: Record<string, ThemeConfig> = {
+export const HEX_COLOR_REGEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+
+const DEFAULT_COLORS: Record<string, Required<Pick<ThemeConfig, 'bgColor' | 'textColor' | 'accentColor'>>> = {
   dark: { bgColor: '#0d1117', textColor: '#c9d1d9', accentColor: '#58a6ff' },
   light: { bgColor: '#ffffff', textColor: '#24292f', accentColor: '#0969da' },
 };
 
-/**
- * Main application renderer. Translates the array of earned badge IDs
- * into an SVG string using a folder-based theme system.
- */
+export function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function isValidHexColor(value: unknown): value is string {
+  return typeof value === 'string' && HEX_COLOR_REGEX.test(value.trim());
+}
+
+export function sanitizeThemeConfig(customTheme?: ThemeConfig): ThemeConfig {
+  if (!customTheme || typeof customTheme !== 'object') {
+    return {};
+  }
+
+  const sanitized: ThemeConfig = {};
+  if (isValidHexColor(customTheme.bgColor)) {
+    sanitized.bgColor = customTheme.bgColor.trim();
+  }
+  if (isValidHexColor(customTheme.textColor)) {
+    sanitized.textColor = customTheme.textColor.trim();
+  }
+  if (isValidHexColor(customTheme.accentColor)) {
+    sanitized.accentColor = customTheme.accentColor.trim();
+  }
+  if (isValidHexColor(customTheme.borderColor)) {
+    sanitized.borderColor = customTheme.borderColor.trim();
+  }
+  if (isValidHexColor(customTheme.mutedColor)) {
+    sanitized.mutedColor = customTheme.mutedColor.trim();
+  }
+
+  return sanitized;
+}
+
 export function generateSVG(
   earnedBadgeKeys: string[],
   themeName: string = 'basic',
@@ -26,7 +64,9 @@ export function generateSVG(
 ): string {
   const matrix = calculateGrid(earnedBadgeKeys, gridConfig);
   const theme = themeRegistry[themeName] || themeRegistry['basic']!;
-  const colors = { ...(DEFAULT_COLORS[colorMode] || DEFAULT_COLORS.dark), ...customTheme };
+  const baseColors = DEFAULT_COLORS[colorMode] || DEFAULT_COLORS.dark!;
+  const safeCustom = sanitizeThemeConfig(customTheme);
+  const colors = { ...baseColors, ...safeCustom };
 
   const styleBlock = `
   <style>
@@ -53,9 +93,8 @@ export function generateSVG(
 
     if (!meta || !visual) return '';
 
-    // Escape quotes for accessibility tags
-    const safeTitle = meta.title.replace(/"/g, '&quot;');
-    const safeDesc = meta.description.replace(/"/g, '&quot;');
+    const safeTitle = escapeXml(meta.title);
+    const safeDesc = escapeXml(meta.description);
     const ariaLabels = `title-${meta.id} desc-${meta.id}`;
 
     return `

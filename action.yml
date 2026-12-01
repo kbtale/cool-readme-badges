@@ -14,12 +14,28 @@ inputs:
     required: false
     default: 'badges.svg'
   theme:
-    description: 'The visual theme for the badges (e.g., dark, light, high-contrast, etc.)'
+    description: 'The visual theme for the badges (basic, minimal, retro-pixel, high-contrast)'
+    required: false
+    default: 'basic'
+  color_mode:
+    description: 'The color mode for the badges (dark, light, auto)'
     required: false
     default: 'dark'
-  theme_config:
-    description: 'Optional JSON string for custom hex colors (e.g. {"bgColor": "#000000"})'
+  columns:
+    description: 'Number of badge columns in the SVG grid'
     required: false
+    default: '4'
+  theme_config:
+    description: 'Optional JSON string for custom hex colors (e.g. {"bgColor": "#0d1117"})'
+    required: false
+  commit_changes:
+    description: 'Whether to commit and push generated badge files back to the repository'
+    required: false
+    default: 'true'
+  commit_message:
+    description: 'Commit message used when pushing updated badge files'
+    required: false
+    default: 'chore(badges): update badges'
 outputs:
   svg_path:
     description: 'The final path of the generated SVG file'

@@ -10,7 +10,6 @@ export interface LanguageBadgeResult {
 export function calculateLanguageBadges(profile: DeveloperProfile): LanguageBadgeResult {
   const { languages, repositories } = profile;
 
-  // Polyglot & Omniglot
   let totalByteSize = 0;
   for (const lang of Object.values(languages)) {
     totalByteSize += lang.size;
@@ -18,11 +17,10 @@ export function calculateLanguageBadges(profile: DeveloperProfile): LanguageBadg
 
   const onePercentThreshold = totalByteSize * 0.01;
   let significantLanguagesCount = 0;
-  
   let markdownSize = 0;
 
   for (const [name, lang] of Object.entries(languages)) {
-    if (lang.size >= onePercentThreshold) {
+    if (totalByteSize > 0 && lang.size >= onePercentThreshold) {
       significantLanguagesCount++;
     }
     if (name.toLowerCase() === 'markdown') {
@@ -30,12 +28,8 @@ export function calculateLanguageBadges(profile: DeveloperProfile): LanguageBadg
     }
   }
 
-  // Wordsmith
-  // If markdown takes up more than 25% of their written code
-  const isWordsmith = totalByteSize > 0 && (markdownSize / totalByteSize) > 0.25;
+  const isWordsmith = totalByteSize > 0 && markdownSize / totalByteSize > 0.25;
 
-  // Code Diet
-  // At least one repository must have > 128 stars, be < 50 KB disk size, and NOT have Markdown as its primary language.
   let isCodeDiet = false;
 
   for (const repo of repositories) {

@@ -18,24 +18,20 @@ export function calculateCollaborationBadges(profile: DeveloperProfile): Collabo
     contributedRepos,
   } = profile;
 
-  // Merge Master: 50+ total merged PRs
   const isMergeMaster = totalMergedPRs >= 50;
-
-  // Hawk Eye: 50+ total PR reviews
   const isHawkEye = totalReviews >= 50;
-
-  // Bug Hunter: 50+ total closed issues
   const isBugHunter = totalClosedIssues >= 50;
 
-  // Necromancer: Among the latest 10 issues, was any closed 365+ days after creation?
   let isNecromancer = false;
-  
+
   for (const issue of latestIssues) {
     if (issue.closedAt) {
       const createdMs = new Date(issue.createdAt).getTime();
       const closedMs = new Date(issue.closedAt).getTime();
+      if (Number.isNaN(createdMs) || Number.isNaN(closedMs)) {
+        continue;
+      }
       const diffDays = (closedMs - createdMs) / (1000 * 60 * 60 * 24);
-      
       if (diffDays >= 365) {
         isNecromancer = true;
         break;
@@ -43,17 +39,21 @@ export function calculateCollaborationBadges(profile: DeveloperProfile): Collabo
     }
   }
 
-  // Team Player & Explorer
   let isTeamPlayer = false;
   const uniqueExternalRepos = new Set<string>();
+  const normalizedUsername = profile.username.toLowerCase();
 
   for (const repo of contributedRepos) {
     if (repo.collaboratorCount >= 10) {
       isTeamPlayer = true;
     }
-    
-    if (repo.isFork || repo.owner !== profile.username) {
-      uniqueExternalRepos.add(`${repo.owner}`);
+
+    const isExternal = repo.isFork || repo.owner.toLowerCase() !== normalizedUsername;
+    if (isExternal) {
+      const repoKey = (repo.nameWithOwner || repo.owner).toLowerCase();
+      if (repoKey) {
+        uniqueExternalRepos.add(repoKey);
+      }
     }
   }
 

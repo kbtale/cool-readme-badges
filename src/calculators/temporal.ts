@@ -11,20 +11,31 @@ export interface TemporalBadgeResult {
   timezone: string;
 }
 
-/**
- * Attempts to resolve a timezone string from a GitHub location string.
- * Defaults to 'UTC' if no match is found.
- */
+function isValidTimezone(tz: string): boolean {
+  try {
+    formatInTimeZone(new Date(0), tz, 'HH');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function resolveTimezone(location: string | null): string {
   if (!location) return 'UTC';
 
-  const parts = location.split(/[,/|]/).map(p => p.trim());
-  
+  const parts = location
+    .split(/[,/|]/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+
   for (const part of parts) {
     const matches = findFromCityStateProvince(part);
     if (matches && matches.length > 0) {
-      // Pick the first match
-      return matches[0]!.timezone;
+      const sorted = [...matches].sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0));
+      const candidate = sorted[0]?.timezone;
+      if (candidate && isValidTimezone(candidate)) {
+        return candidate;
+      }
     }
   }
 
@@ -42,45 +53,41 @@ export function calculateTemporalBadges(profile: DeveloperProfile): TemporalBadg
       weekendWarrior: false,
       marathoner: false,
       sprinter: false,
-      timezone
+      timezone,
     };
   }
 
+  let validCommitCount = 0;
   let nightOwlCount = 0;
   let earlyBirdCount = 0;
+  let weekendCount = 0;
 
   for (const timeStr of commitTimes) {
     const date = new Date(timeStr);
-    // Format to 'HH' (24-hour) in the user's localized timezone
-    const hour = parseInt(formatInTimeZone(date, timezone, 'HH'), 10);
+    if (Number.isNaN(date.getTime())) {
+      continue;
+    }
 
-    // Night Owl: Commits between 00:00 and 05:00
+    validCommitCount++;
+    const hour = parseInt(formatInTimeZone(date, timezone, 'HH'), 10);
+    const isoDay = formatInTimeZone(date, timezone, 'i');
+
     if (hour >= 0 && hour < 5) {
       nightOwlCount++;
     }
 
-    // Early Bird: Commits between 04:00 and 08:00
-    if (hour >= 4 && hour < 8) {
+    if (hour >= 5 && hour < 8) {
       earlyBirdCount++;
     }
-  }
 
-  const threshold = 0.20;
-  const total = commitTimes.length;
-
-  // Weekend Warrior: Ratio of weekend commits > 0.50
-  let weekendCount = 0;
-  for (const timeStr of commitTimes) {
-    const date = new Date(timeStr);
-    const day = date.getUTCDay();
-    if (day === 0 || day === 6) {
+    if (isoDay === '6' || isoDay === '7') {
       weekendCount++;
     }
   }
-  const isWeekendWarrior = total > 0 && (weekendCount / total) > 0.50;
 
-  // Marathoner: Longest streak >= 30 days
-  // Sprinter: Max contribution count in a single day > 50
+  const threshold = 0.2;
+  const isWeekendWarrior = validCommitCount > 0 && weekendCount / validCommitCount > 0.5;
+
   let currentStreak = 0;
   let maxStreak = 0;
   let maxDailyCount = 0;
@@ -101,11 +108,11 @@ export function calculateTemporalBadges(profile: DeveloperProfile): TemporalBadg
   }
 
   return {
-    nightOwl: total > 0 && nightOwlCount / total >= threshold,
-    earlyBird: total > 0 && earlyBirdCount / total >= threshold,
+    nightOwl: validCommitCount > 0 && nightOwlCount / validCommitCount >= threshold,
+    earlyBird: validCommitCount > 0 && earlyBirdCount / validCommitCount >= threshold,
     weekendWarrior: isWeekendWarrior,
     marathoner: maxStreak >= 30,
-    sprinter: maxDailyCount > 50,
+    sprinter: maxDailyCount >= 50,
     timezone,
   };
 }

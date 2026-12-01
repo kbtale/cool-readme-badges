@@ -1,4 +1,4 @@
-import { badgeRegistry, type BadgeMetadata } from './badgeInfo.js';
+import { badgeRegistry } from './badgeInfo.js';
 
 export interface GridConfig {
   badgeWidth: number;
@@ -7,7 +7,7 @@ export interface GridConfig {
   columns: number;
 }
 
-const DEFAULT_CONFIG: GridConfig = {
+export const DEFAULT_GRID_CONFIG: GridConfig = {
   badgeWidth: 200,
   badgeHeight: 100,
   gap: 20,
@@ -26,17 +26,24 @@ export interface GridCalculationResult {
   badges: PositionedBadge[];
 }
 
-/**
- * Calculates a grid matrix with a centered last row for the earned badges.
- */
 export function calculateGrid(
   earnedBadgeKeys: string[],
-  config: GridConfig = DEFAULT_CONFIG
+  config: GridConfig = DEFAULT_GRID_CONFIG
 ): GridCalculationResult {
-  const { badgeWidth, badgeHeight, gap, columns } = config;
+  const badgeWidth = Math.max(1, config.badgeWidth);
+  const badgeHeight = Math.max(1, config.badgeHeight);
+  const gap = Math.max(0, config.gap);
+  const columns = Math.max(1, Math.floor(config.columns));
 
-  // Filter out invalid keys
-  const validBadgeIds = earnedBadgeKeys.filter(key => badgeRegistry[key] !== undefined);
+  const seen = new Set<string>();
+  const validBadgeIds: string[] = [];
+
+  for (const key of earnedBadgeKeys) {
+    if (badgeRegistry[key] !== undefined && !seen.has(key)) {
+      seen.add(key);
+      validBadgeIds.push(key);
+    }
+  }
 
   if (validBadgeIds.length === 0) {
     return { width: 0, height: 0, badges: [] };
@@ -46,15 +53,13 @@ export function calculateGrid(
   const numRows = Math.ceil(totalCount / columns);
   const maxColsInAnyRow = Math.min(totalCount, columns);
 
-  // Calculate full container width based on max columns used
-  const totalWidth = (maxColsInAnyRow * badgeWidth) + (Math.max(0, maxColsInAnyRow - 1) * gap);
-  const totalHeight = (numRows * badgeHeight) + (Math.max(0, numRows - 1) * gap);
+  const totalWidth = maxColsInAnyRow * badgeWidth + Math.max(0, maxColsInAnyRow - 1) * gap;
+  const totalHeight = numRows * badgeHeight + Math.max(0, numRows - 1) * gap;
 
   const positionedBadges: PositionedBadge[] = validBadgeIds.map((id, index) => {
     const rowIndex = Math.floor(index / columns);
     const colIndex = index % columns;
-    
-    // Check if we are in the last row and if it's incomplete
+
     const isLastRow = rowIndex === numRows - 1;
     const itemsInLastRow = totalCount % columns || columns;
     const isIncompleteLastRow = isLastRow && itemsInLastRow < columns;
@@ -62,9 +67,8 @@ export function calculateGrid(
     let x = colIndex * (badgeWidth + gap);
     const y = rowIndex * (badgeHeight + gap);
 
-    // If it's an incomplete last row, apply offset to center the items
     if (isIncompleteLastRow) {
-      const rowWidth = (itemsInLastRow * badgeWidth) + (Math.max(0, itemsInLastRow - 1) * gap);
+      const rowWidth = itemsInLastRow * badgeWidth + Math.max(0, itemsInLastRow - 1) * gap;
       const offset = (totalWidth - rowWidth) / 2;
       x += offset;
     }
