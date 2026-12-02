@@ -10,6 +10,7 @@
     "build": "tsup",
     "build:web": "npm --prefix web run build",
     "dev:web": "npm --prefix web run dev",
+    "generate:previews": "node scripts/generate-previews.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run"
