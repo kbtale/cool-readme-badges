@@ -1,6 +1,7 @@
-import { calculateGrid, type GridConfig } from './calculateGrid.js';
+import { calculateGrid, DEFAULT_GRID_CONFIG, type GridConfig } from './calculateGrid.js';
 import { badgeRegistry } from './badgeInfo.js';
 import { themeRegistry } from './themes/index.js';
+import type { BadgeEvaluation } from '../calculators/types.js';
 
 export interface ThemeConfig {
   bgColor?: string;
@@ -9,6 +10,8 @@ export interface ThemeConfig {
   borderColor?: string;
   mutedColor?: string;
 }
+
+export type BadgeInput = string | BadgeEvaluation;
 
 export const HEX_COLOR_REGEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
@@ -55,14 +58,34 @@ export function sanitizeThemeConfig(customTheme?: ThemeConfig): ThemeConfig {
   return sanitized;
 }
 
+function normalizeBadgeInputs(inputs: BadgeInput[]): {
+  ids: string[];
+  evaluationsById: Map<string, BadgeEvaluation>;
+} {
+  const ids: string[] = [];
+  const evaluationsById = new Map<string, BadgeEvaluation>();
+
+  for (const item of inputs) {
+    if (typeof item === 'string') {
+      ids.push(item);
+    } else {
+      ids.push(item.id);
+      evaluationsById.set(item.id, item);
+    }
+  }
+
+  return { ids, evaluationsById };
+}
+
 export function generateSVG(
-  earnedBadgeKeys: string[],
+  earnedBadges: BadgeInput[],
   themeName: string = 'basic',
   colorMode: string = 'dark',
   customTheme?: ThemeConfig,
   gridConfig?: GridConfig
 ): string {
-  const matrix = calculateGrid(earnedBadgeKeys, gridConfig);
+  const { ids, evaluationsById } = normalizeBadgeInputs(earnedBadges);
+  const matrix = calculateGrid(ids, gridConfig);
   const theme = themeRegistry[themeName] || themeRegistry['basic']!;
   const baseColors = DEFAULT_COLORS[colorMode] || DEFAULT_COLORS.dark!;
   const safeCustom = sanitizeThemeConfig(customTheme);
@@ -93,8 +116,11 @@ export function generateSVG(
 
     if (!meta || !visual) return '';
 
-    const safeTitle = escapeXml(meta.title);
-    const safeDesc = escapeXml(meta.description);
+    const evaluation = evaluationsById.get(b.id);
+    const tierSuffix = evaluation?.tier ? ` (${evaluation.tier})` : '';
+    const descSuffix = evaluation?.statLabel ? ` - ${evaluation.statLabel}` : '';
+    const safeTitle = escapeXml(`${meta.title}${tierSuffix}`);
+    const safeDesc = escapeXml(`${meta.description}${descSuffix}`);
     const ariaLabels = `title-${meta.id} desc-${meta.id}`;
 
     return `
@@ -109,4 +135,53 @@ export function generateSVG(
   ${styleBlock}
   ${groupStrings.join('')}
 </svg>`;
+}
+
+export function generateIndividualSVGs(
+  badges: BadgeInput[],
+  themeName: string = 'basic',
+  colorMode: string = 'dark',
+  customTheme?: ThemeConfig,
+  gridConfig: GridConfig = DEFAULT_GRID_CONFIG
+): Record<string, string> {
+  const result: Record<string, string> = {};
+  const seen = new Set<string>();
+
+  for (const badge of badges) {
+    const id = typeof badge === 'string' ? badge : badge.id;
+    if (badgeRegistry[id] === undefined || seen.has(id)) {
+      continue;
+    }
+    seen.add(id);
+    result[`${id}.svg`] = generateSVG([badge], themeName, colorMode, customTheme, {
+      ...gridConfig,
+      columns: 1,
+    });
+  }
+
+  return result;
+}
+
+export function buildBadgesMarkdown(
+  outputMode: 'grid' | 'individual',
+  relativeOutputPath: string,
+  badgeIds: string[]
+): string {
+  const normalizedPath = relativeOutputPath.replace(/\\/g, '/').replace(/^\.\//, '');
+
+  if (outputMode === 'grid') {
+    return `![GitHub Achievement Badges](./${normalizedPath})`;
+  }
+
+  const cleanDir = normalizedPath.replace(/\/+$/, '');
+  if (badgeIds.length === 0) {
+    return `![GitHub Achievement Badges](./${cleanDir}/empty.svg)`;
+  }
+
+  return badgeIds
+    .map((id) => {
+      const title = badgeRegistry[id]?.title ?? id;
+      return `<img src="./${cleanDir}/${id}.svg" alt="${escapeXml(title)}" />`;
+    })
+    .join(' ');
 }

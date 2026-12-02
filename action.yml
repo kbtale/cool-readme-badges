@@ -1,5 +1,5 @@
 name: 'Cool Readme Badges'
-description: 'Generate automated achievement badges for your GitHub profile README.'
+description: 'Generate automated tiered developer achievement SVG badges for your GitHub profile README.'
 author: 'kbtale'
 inputs:
   github_token:
@@ -10,9 +10,13 @@ inputs:
     required: false
     default: ${{ github.repository_owner }}
   output_path:
-    description: 'The path where the generated badges.svg will be saved'
+    description: 'The path where the generated badges.svg (or directory for individual mode) will be saved'
     required: false
     default: 'badges.svg'
+  output_mode:
+    description: 'Output layout mode: grid (single SVG) or individual (one SVG per badge)'
+    required: false
+    default: 'grid'
   theme:
     description: 'The visual theme for the badges (basic, minimal, retro-pixel, high-contrast)'
     required: false
@@ -25,8 +29,28 @@ inputs:
     description: 'Number of badge columns in the SVG grid'
     required: false
     default: '4'
+  include_badges:
+    description: 'Optional comma-separated list of badge IDs to include'
+    required: false
+  exclude_badges:
+    description: 'Optional comma-separated list of badge IDs to exclude'
+    required: false
+  max_badges:
+    description: 'Optional maximum number of badges to render'
+    required: false
+  sort_by:
+    description: 'Badge sort order: default, tier, or category'
+    required: false
+    default: 'default'
+  show_locked:
+    description: 'Include locked badges with progress indicators (true or false)'
+    required: false
+    default: 'false'
   theme_config:
     description: 'Optional JSON string for custom hex colors (e.g. {"bgColor": "#0d1117"})'
+    required: false
+  readme_path:
+    description: 'Optional README file path for automatic marker injection between COOL-BADGES comments'
     required: false
   commit_changes:
     description: 'Whether to commit and push generated badge files back to the repository'
@@ -38,7 +62,9 @@ inputs:
     default: 'chore(badges): update badges'
 outputs:
   svg_path:
-    description: 'The final path of the generated SVG file'
+    description: 'The final path of the generated SVG file or directory'
+  badge_count:
+    description: 'Total number of badges rendered'
 runs:
   using: 'node20'
   main: 'dist/index.js'
