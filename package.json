@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build": "tsup",
+    "build:web": "npm --prefix web run build",
+    "dev:web": "npm --prefix web run dev",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run"
