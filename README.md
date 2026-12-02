@@ -4,9 +4,9 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-basic-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/preview-basic-light.svg" />
-    <img alt="Cool Readme Badges preview" src="./assets/preview-basic-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-sticker-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/preview-sticker-light.svg" />
+    <img alt="Cool Readme Badges preview" src="./assets/preview-sticker-dark.svg" />
   </picture>
 </p>
 
@@ -52,7 +52,7 @@ jobs:
       - uses: kbtale/cool-readme-badges@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          theme: 'basic'
+          theme: 'sticker'
           color_mode: 'auto'
           sort_by: 'tier'
 ```
@@ -157,7 +157,7 @@ Common flags:
 | `username` | `github.repository_owner` | GitHub username to evaluate. |
 | `output_path` | `badges.svg` | Output SVG file path (`grid` mode) or folder (`individual` mode). |
 | `output_mode` | `grid` | `grid` (single SVG) or `individual` (one SVG file per badge). |
-| `theme` | `basic` | Visual theme: `basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, `blueprint`, or `sticker`. |
+| `theme` | `sticker` | Visual theme: `sticker`, `basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, or `blueprint`. |
 | `color_mode` | `dark` | Color mode: `dark`, `light`, or `auto` (`prefers-color-scheme`). |
 | `columns` | `4` | Grid column count. |
 | `include_badges` | *(all)* | Optional comma-separated list of badge IDs to include. |
