@@ -13,6 +13,10 @@ const previews = [
   { file: 'preview-minimal-dark.svg', theme: 'minimal', mode: 'dark', max: '8' },
   { file: 'preview-retro-pixel-dark.svg', theme: 'retro-pixel', mode: 'dark', max: '8' },
   { file: 'preview-high-contrast-dark.svg', theme: 'high-contrast', mode: 'dark', max: '8' },
+  { file: 'preview-clay-dark.svg', theme: 'clay', mode: 'dark', max: '8' },
+  { file: 'preview-characters-dark.svg', theme: 'characters', mode: 'dark', max: '8' },
+  { file: 'preview-blueprint-dark.svg', theme: 'blueprint', mode: 'dark', max: '8' },
+  { file: 'preview-sticker-dark.svg', theme: 'sticker', mode: 'dark', max: '8' },
 ];
 
 for (const item of previews) {

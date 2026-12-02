@@ -66,10 +66,14 @@ import {
 } from './utils/snippets.ts';
 
 const THEME_CARDS = [
-  { id: 'basic', name: 'Basic', detail: 'GitHub native medal cards' },
+  { id: 'basic', name: 'Basic', detail: 'GitHub native square tiles' },
   { id: 'minimal', name: 'Minimal', detail: 'Editorial Swiss flat tiles' },
   { id: 'retro-pixel', name: 'Retro Pixel', detail: '8-bit sprites and plaques' },
   { id: 'high-contrast', name: 'High Contrast', detail: 'WCAG AAA 7:1 clarity' },
+  { id: 'clay', name: 'Clay', detail: 'Soft tactile 3D clay tiles' },
+  { id: 'characters', name: 'Characters', detail: 'Custom mascot illustrations' },
+  { id: 'blueprint', name: 'Blueprint', detail: 'Technical drafting grid' },
+  { id: 'sticker', name: 'Sticker', detail: 'Die-cut vinyl badge look' },
 ] as const;
 
 const COLOR_MODE_ITEMS = [

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-1fckrca" viewBox="0 0 608 296" width="608" height="296">
+  
+  <style>
+    .crb-1fckrca {
+      --badge-bg: #18181b;
+      --badge-surface: #27272a;
+      --badge-border: #f8fafc;
+      --badge-text: #fafafa;
+      --badge-muted: #a1a1aa;
+      --badge-accent: #38bdf8;
+      --tier-bronze: #d98c4a;
+      --tier-silver: #cbd5e1;
+      --tier-gold: #facc15;
+      --tier-obsidian: #2dd4bf;
+      --badge-locked-bg: #18181b;
+      --badge-locked-text: #71717a;
+      --badge-locked-border: #3f3f46;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .crb-1fckrca .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-1fckrca .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .sticker-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+  
+  </style>
+  
+    <g transform="translate(0, 0)" role="img" aria-labelledby="title-codeDiet desc-codeDiet">
+      <title id="title-codeDiet">Code Diet</title>
+      <desc id="desc-codeDiet">Popular repo under 50KB</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#16a34a" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><path d="M20 4c-6.5 0-12 3.5-13.5 10.5L5 20l5.5-1.5C17.5 17 20 11 20 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 20l8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Code Diet</text>
+    </g>
+    <g transform="translate(156, 0)" role="img" aria-labelledby="title-explorer desc-explorer">
+      <title id="title-explorer">Explorer</title>
+      <desc id="desc-explorer">Contributed to 10+ unique external repos</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#15803d" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><polygon points="12 3 15 12 12 21 9 12 12 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12h4M17 12h4M12 10.5l1.5 1.5-1.5 1.5-1.5-1.5 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Explorer</text>
+    </g>
+    <g transform="translate(312, 0)" role="img" aria-labelledby="title-marathoner desc-marathoner">
+      <title id="title-marathoner">Marathoner</title>
+      <desc id="desc-marathoner">30+ day contribution streak</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#d97706" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><path d="M12.5 3c.5 3.5-2.5 5.2-2.5 8.2 0 1.4 1 2.5 2.4 2.5 1.7 0 2.8-1.5 2.4-3.7 2.4 1.6 3.7 4 3.7 6.5A6.5 6.5 0 0 1 5.5 16.5C5.5 12 8.8 8.3 12.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Marathoner</text>
+    </g>
+    <g transform="translate(468, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
+      <title id="title-mergeMaster">Merge Master</title>
+      <desc id="desc-mergeMaster">50+ merged PRs</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#0369a1" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><rect x="5" y="4" width="4" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="16" width="4" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="14" width="4" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 8v8M7 9c0 3 2.5 7 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Merge Master</text>
+    </g>
+    <g transform="translate(0, 156)" role="img" aria-labelledby="title-polyglot desc-polyglot">
+      <title id="title-polyglot">Polyglot</title>
+      <desc id="desc-polyglot">Used 5+ languages &gt;1%</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#0891b2" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Polyglot</text>
+    </g>
+    <g transform="translate(156, 156)" role="img" aria-labelledby="title-soloArtist desc-soloArtist">
+      <title id="title-soloArtist">Solo Artist</title>
+      <desc id="desc-soloArtist">500+ commits in solo repos</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#334155" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><path d="M3.5 18.5L9.5 7l4.5 7 2.5-3.5 4 8H3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 7l2 3.5 1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Solo Artist</text>
+    </g>
+    <g transform="translate(312, 156)" role="img" aria-labelledby="title-sprinter desc-sprinter">
+      <title id="title-sprinter">Sprinter</title>
+      <desc id="desc-sprinter">50+ contributions in a single day</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#ca8a04" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><polygon points="13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Sprinter</text>
+    </g>
+    <g transform="translate(468, 156)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
+      <title id="title-starMagnet">Star Magnet</title>
+      <desc id="desc-starMagnet">Over 100 total stars</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#d97706" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Star Magnet</text>
+    </g>
+</svg>

@@ -24,8 +24,17 @@ describe('SVG Theme Renderer', () => {
     expect(svg).toContain('viewBox="0 0 240 100"');
   });
 
-  it('renders square cards across all 4 themes without tier labels or placeholder circles', () => {
-    expect(THEME_NAMES).toEqual(['basic', 'minimal', 'retro-pixel', 'high-contrast']);
+  it('renders square cards across all 8 themes without tier labels or placeholder circles', () => {
+    expect(THEME_NAMES).toEqual([
+      'basic',
+      'minimal',
+      'retro-pixel',
+      'high-contrast',
+      'clay',
+      'characters',
+      'blueprint',
+      'sticker',
+    ]);
     expect(ALL_BADGE_IDS).toHaveLength(20);
 
     for (const themeName of THEME_NAMES) {
