@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-4j90sc" viewBox="0 0 860 220" width="860" height="220">
+  
+  <style>
+    .crb-4j90sc {
+      --badge-bg: #111315;
+      --badge-surface: #181b1f;
+      --badge-border: #2c3138;
+      --badge-text: #f3f4f6;
+      --badge-muted: #9ca3af;
+      --badge-accent: #e5e7eb;
+      --tier-bronze: #d48a4c;
+      --tier-silver: #cbd5e1;
+      --tier-gold: #eab308;
+      --tier-obsidian: #14b8a6;
+      --badge-locked-bg: #111315;
+      --badge-locked-text: #6b7280;
+      --badge-locked-border: #272b30;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .crb-4j90sc .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-4j90sc .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .minimal-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; letter-spacing: -0.015em; }
+    .minimal-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .minimal-tier { font-family: var(--font-family); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; }
+  
+  </style>
+  
+    <g transform="translate(0, 0)" role="img" aria-labelledby="title-codeDiet desc-codeDiet">
+      <title id="title-codeDiet">Code Diet (obsidian)</title>
+      <desc id="desc-codeDiet">Popular repo under 50KB - 5.4k stars in 24KB</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><path d="M20 4c-6.5 0-12 3.5-13.5 10.5L5 20l5.5-1.5C17.5 17 20 11 20 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 20l8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <text x="54" y="32" class="minimal-title">Code Diet</text>
+    <text x="54" y="50" class="minimal-stat">5.4k stars in 24KB</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(220, 0)" role="img" aria-labelledby="title-explorer desc-explorer">
+      <title id="title-explorer">Explorer (obsidian)</title>
+      <desc id="desc-explorer">Contributed to 10+ unique external repos - 52 external repos</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><polygon points="12 3 15 12 12 21 9 12 12 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12h4M17 12h4M12 10.5l1.5 1.5-1.5 1.5-1.5-1.5 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="54" y="32" class="minimal-title">Explorer</text>
+    <text x="54" y="50" class="minimal-stat">52 external repos</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(440, 0)" role="img" aria-labelledby="title-marathoner desc-marathoner">
+      <title id="title-marathoner">Marathoner (obsidian)</title>
+      <desc id="desc-marathoner">30+ day contribution streak - 370d streak</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><path d="M12.5 3c.5 3.5-2.5 5.2-2.5 8.2 0 1.4 1 2.5 2.4 2.5 1.7 0 2.8-1.5 2.4-3.7 2.4 1.6 3.7 4 3.7 6.5A6.5 6.5 0 0 1 5.5 16.5C5.5 12 8.8 8.3 12.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="54" y="32" class="minimal-title">Marathoner</text>
+    <text x="54" y="50" class="minimal-stat">370d streak</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(660, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
+      <title id="title-mergeMaster">Merge Master (obsidian)</title>
+      <desc id="desc-mergeMaster">50+ merged PRs - 1.1k merged PRs</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><rect x="5" y="4" width="4" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="16" width="4" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="14" width="4" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 8v8M7 9c0 3 2.5 7 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <text x="54" y="32" class="minimal-title">Merge Master</text>
+    <text x="54" y="50" class="minimal-stat">1.1k merged PRs</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(0, 120)" role="img" aria-labelledby="title-polyglot desc-polyglot">
+      <title id="title-polyglot">Polyglot (obsidian)</title>
+      <desc id="desc-polyglot">Used 5+ languages &gt;1% - 15 languages</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="54" y="32" class="minimal-title">Polyglot</text>
+    <text x="54" y="50" class="minimal-stat">15 languages</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(220, 120)" role="img" aria-labelledby="title-soloArtist desc-soloArtist">
+      <title id="title-soloArtist">Solo Artist (obsidian)</title>
+      <desc id="desc-soloArtist">500+ commits in solo repos - 11.6k solo commits</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><path d="M3.5 18.5L9.5 7l4.5 7 2.5-3.5 4 8H3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 7l2 3.5 1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="54" y="32" class="minimal-title">Solo Artist</text>
+    <text x="54" y="50" class="minimal-stat">11.6k solo commits</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(440, 120)" role="img" aria-labelledby="title-sprinter desc-sprinter">
+      <title id="title-sprinter">Sprinter (obsidian)</title>
+      <desc id="desc-sprinter">50+ contributions in a single day - 420/day peak</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><polygon points="13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g>
+    <text x="54" y="32" class="minimal-title">Sprinter</text>
+    <text x="54" y="50" class="minimal-stat">420/day peak</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+    <g transform="translate(660, 120)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
+      <title id="title-starMagnet">Star Magnet (obsidian)</title>
+      <desc id="desc-starMagnet">Over 100 total stars - 14.2k total stars</desc>
+      
+    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="3" height="99" fill="var(--tier-obsidian)" />
+    <g transform="translate(18, 24)" style="color: var(--tier-obsidian);"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g>
+    <text x="54" y="32" class="minimal-title">Star Magnet</text>
+    <text x="54" y="50" class="minimal-stat">14.2k total stars</text>
+    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="54" y="73" width="6" height="6" fill="var(--tier-obsidian)" />
+    <text x="66" y="79" class="minimal-tier" fill="var(--tier-obsidian)">OBSIDIAN TIER</text>
+    </g>
+</svg>
