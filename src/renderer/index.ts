@@ -17,3 +17,10 @@ export {
   type GridCalculationResult,
 } from './calculateGrid.js';
 export { badgeRegistry, type BadgeMetadata } from './badgeInfo.js';
+export {
+  themeRegistry,
+  THEME_NAMES,
+  type BadgeTheme,
+  type BadgeRenderContext,
+  type ThemePalette,
+} from './themes/index.js';
