@@ -18,9 +18,9 @@ inputs:
     required: false
     default: 'grid'
   theme:
-    description: 'The visual theme for the badges (basic, minimal, retro-pixel, high-contrast, clay, characters, blueprint, sticker)'
+    description: 'The visual theme for the badges (sticker, basic, minimal, retro-pixel, high-contrast, clay, characters, blueprint)'
     required: false
-    default: 'basic'
+    default: 'sticker'
   color_mode:
     description: 'The color mode for the badges (dark, light, auto)'
     required: false

@@ -8,6 +8,8 @@ if (!fs.existsSync(assetsDir)) {
 }
 
 const previews = [
+  { file: 'preview-sticker-dark.svg', theme: 'sticker', mode: 'dark', max: '8' },
+  { file: 'preview-sticker-light.svg', theme: 'sticker', mode: 'light', max: '8' },
   { file: 'preview-basic-dark.svg', theme: 'basic', mode: 'dark', max: '8' },
   { file: 'preview-basic-light.svg', theme: 'basic', mode: 'light', max: '8' },
   { file: 'preview-minimal-dark.svg', theme: 'minimal', mode: 'dark', max: '8' },
@@ -16,7 +18,6 @@ const previews = [
   { file: 'preview-clay-dark.svg', theme: 'clay', mode: 'dark', max: '8' },
   { file: 'preview-characters-dark.svg', theme: 'characters', mode: 'dark', max: '8' },
   { file: 'preview-blueprint-dark.svg', theme: 'blueprint', mode: 'dark', max: '8' },
-  { file: 'preview-sticker-dark.svg', theme: 'sticker', mode: 'dark', max: '8' },
 ];
 
 for (const item of previews) {

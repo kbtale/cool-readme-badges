@@ -66,6 +66,7 @@ import {
 } from './utils/snippets.ts';
 
 const THEME_CARDS = [
+  { id: 'sticker', name: 'Sticker', detail: 'Die-cut vinyl badge look' },
   { id: 'basic', name: 'Basic', detail: 'GitHub native square tiles' },
   { id: 'minimal', name: 'Minimal', detail: 'Editorial Swiss flat tiles' },
   { id: 'retro-pixel', name: 'Retro Pixel', detail: '8-bit sprites and plaques' },
@@ -73,7 +74,6 @@ const THEME_CARDS = [
   { id: 'clay', name: 'Clay', detail: 'Soft tactile 3D clay tiles' },
   { id: 'characters', name: 'Characters', detail: 'Custom mascot illustrations' },
   { id: 'blueprint', name: 'Blueprint', detail: 'Technical drafting grid' },
-  { id: 'sticker', name: 'Sticker', detail: 'Die-cut vinyl badge look' },
 ] as const;
 
 const COLOR_MODE_ITEMS = [
@@ -118,7 +118,7 @@ export function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<string>('basic');
+  const [theme, setTheme] = useState<string>('sticker');
   const [colorMode, setColorMode] = useState<'dark' | 'light' | 'auto'>('dark');
   const [canvasBackdrop, setCanvasBackdrop] = useState<'dark' | 'light'>('dark');
   const [columns, setColumns] = useState<number>(4);
