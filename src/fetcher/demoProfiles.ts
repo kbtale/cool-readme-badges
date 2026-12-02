@@ -1,0 +1,326 @@
+import type { DailyContribution, DeveloperProfile } from './types.js';
+
+export type DemoProfileKey = 'indie' | 'maintainer' | 'polyglot' | 'all';
+
+export interface DemoProfileEntry {
+  key: DemoProfileKey;
+  label: string;
+  tagline: string;
+  profile: DeveloperProfile;
+}
+
+function makeStreak(days: number, peakCount: number): DailyContribution[] {
+  return Array.from({ length: days }, (_, idx) => {
+    const month = Math.floor(idx / 28) + 1;
+    const day = (idx % 28) + 1;
+    return {
+      date: `2025-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+      count: idx === 0 ? peakCount : 4,
+      weekday: (idx % 7) + 1,
+    };
+  });
+}
+
+const indieProfile: DeveloperProfile = {
+  username: 'indie-builder',
+  totalCommits: 940,
+  totalPRs: 74,
+  totalMergedPRs: 62,
+  totalIssues: 48,
+  totalClosedIssues: 40,
+  totalReviews: 28,
+  totalContributions: 1120,
+  repositoryCount: 22,
+  totalStars: 820,
+  totalForks: 95,
+  followers: 140,
+  following: 65,
+  location: 'San Francisco, USA',
+  commitTimes: [
+    '2025-02-01T08:30:00Z',
+    '2025-02-01T09:15:00Z',
+    '2025-02-01T10:00:00Z',
+    '2025-02-02T09:45:00Z',
+    '2025-02-02T10:30:00Z',
+    '2025-02-02T18:00:00Z',
+    '2025-02-03T20:00:00Z',
+    '2025-02-04T21:00:00Z',
+    '2025-02-08T19:00:00Z',
+    '2025-02-09T20:00:00Z',
+  ],
+  dailyContributions: makeStreak(68, 86),
+  latestIssues: [
+    { createdAt: '2024-06-01T00:00:00Z', closedAt: '2024-06-15T00:00:00Z' },
+  ],
+  contributedRepos: [
+    { nameWithOwner: 'vercel/next.js', isFork: false, owner: 'vercel', collaboratorCount: 45 },
+    { nameWithOwner: 'vitejs/vite', isFork: false, owner: 'vitejs', collaboratorCount: 32 },
+  ],
+  languages: {
+    TypeScript: { size: 420000, color: '#3178c6' },
+    CSS: { size: 120000, color: '#563d7c' },
+    HTML: { size: 65000, color: '#e34c26' },
+    Rust: { size: 48000, color: '#dea584' },
+    Shell: { size: 22000, color: '#89e051' },
+  },
+  repositories: [
+    {
+      name: 'tiny-state',
+      stars: 460,
+      forks: 42,
+      diskUsage: 32,
+      primaryLanguage: 'TypeScript',
+      createdAt: '2025-01-10T00:00:00Z',
+      isArchived: false,
+      totalCommits: 840,
+      collaboratorCount: 1,
+      languages: [{ name: 'TypeScript', color: '#3178c6', size: 420000 }],
+    },
+    {
+      name: 'ship-cli',
+      stars: 360,
+      forks: 53,
+      diskUsage: 210,
+      primaryLanguage: 'Rust',
+      createdAt: '2024-04-01T00:00:00Z',
+      isArchived: false,
+      totalCommits: 780,
+      collaboratorCount: 1,
+      languages: [{ name: 'Rust', color: '#dea584', size: 48000 }],
+    },
+  ],
+};
+
+const maintainerProfile: DeveloperProfile = {
+  username: 'oss-maintainer',
+  totalCommits: 2450,
+  totalPRs: 620,
+  totalMergedPRs: 540,
+  totalIssues: 710,
+  totalClosedIssues: 615,
+  totalReviews: 480,
+  totalContributions: 3820,
+  repositoryCount: 48,
+  totalStars: 4850,
+  totalForks: 690,
+  followers: 620,
+  following: 210,
+  location: 'London, UK',
+  commitTimes: [
+    '2025-02-01T06:00:00Z',
+    '2025-02-01T06:45:00Z',
+    '2025-02-01T07:20:00Z',
+    '2025-02-01T07:45:00Z',
+    '2025-02-02T11:00:00Z',
+    '2025-02-03T13:00:00Z',
+    '2025-02-04T14:00:00Z',
+    '2025-02-05T15:00:00Z',
+    '2025-02-06T16:00:00Z',
+    '2025-02-07T17:00:00Z',
+  ],
+  dailyContributions: makeStreak(145, 165),
+  latestIssues: [
+    { createdAt: '2023-01-01T00:00:00Z', closedAt: '2025-02-15T00:00:00Z' },
+  ],
+  contributedRepos: Array.from({ length: 24 }, (_, idx) => ({
+    nameWithOwner: `oss-org-${idx}/pkg-${idx}`,
+    isFork: false,
+    owner: `oss-org-${idx}`,
+    collaboratorCount: idx === 0 ? 64 : 14,
+  })),
+  languages: {
+    TypeScript: { size: 510000, color: '#3178c6' },
+    Markdown: { size: 340000, color: '#083fa1' },
+    JavaScript: { size: 120000, color: '#f1e05a' },
+    Go: { size: 95000, color: '#00ADD8' },
+    Python: { size: 80000, color: '#3572A5' },
+  },
+  repositories: Array.from({ length: 12 }, (_, idx) => ({
+    name: `archived-v${idx}`,
+    stars: idx === 0 ? 3200 : 150,
+    forks: 40,
+    diskUsage: 180,
+    primaryLanguage: 'TypeScript',
+    createdAt: idx === 0 ? '2025-01-01T00:00:00Z' : '2021-01-01T00:00:00Z',
+    isArchived: idx >= 2,
+    totalCommits: 420,
+    collaboratorCount: idx === 0 ? 18 : 1,
+    languages: [{ name: 'TypeScript', color: '#3178c6', size: 100000 }],
+  })),
+};
+
+const polyglotProfile: DeveloperProfile = {
+  username: 'polyglot-dev',
+  totalCommits: 1620,
+  totalPRs: 210,
+  totalMergedPRs: 175,
+  totalIssues: 120,
+  totalClosedIssues: 95,
+  totalReviews: 160,
+  totalContributions: 2100,
+  repositoryCount: 36,
+  totalStars: 1450,
+  totalForks: 185,
+  followers: 240,
+  following: 180,
+  location: 'Tokyo, Japan',
+  commitTimes: [
+    '2025-02-01T15:30:00Z',
+    '2025-02-01T16:15:00Z',
+    '2025-02-01T17:00:00Z',
+    '2025-02-02T16:30:00Z',
+    '2025-02-02T17:45:00Z',
+    '2025-02-03T04:00:00Z',
+    '2025-02-04T05:00:00Z',
+    '2025-02-05T06:00:00Z',
+    '2025-02-06T07:00:00Z',
+    '2025-02-07T08:00:00Z',
+  ],
+  dailyContributions: makeStreak(45, 72),
+  latestIssues: [],
+  contributedRepos: Array.from({ length: 14 }, (_, idx) => ({
+    nameWithOwner: `lang-community/lib-${idx}`,
+    isFork: false,
+    owner: 'lang-community',
+    collaboratorCount: 16,
+  })),
+  languages: {
+    TypeScript: { size: 120000, color: '#3178c6' },
+    Rust: { size: 115000, color: '#dea584' },
+    Go: { size: 110000, color: '#00ADD8' },
+    Python: { size: 105000, color: '#3572A5' },
+    C: { size: 95000, color: '#555555' },
+    'C++': { size: 90000, color: '#f34b7d' },
+    Zig: { size: 85000, color: '#ec915c' },
+    Elixir: { size: 80000, color: '#6e4a7e' },
+    Ruby: { size: 75000, color: '#701516' },
+    Swift: { size: 70000, color: '#F05138' },
+    Kotlin: { size: 65000, color: '#A97BFF' },
+    OCaml: { size: 60000, color: '#3be133' },
+  },
+  repositories: [
+    {
+      name: 'micro-lexer',
+      stars: 520,
+      forks: 44,
+      diskUsage: 28,
+      primaryLanguage: 'Zig',
+      createdAt: '2024-02-01T00:00:00Z',
+      isArchived: false,
+      totalCommits: 620,
+      collaboratorCount: 1,
+      languages: [{ name: 'Zig', color: '#ec915c', size: 85000 }],
+    },
+  ],
+};
+
+const allBadgesProfile: DeveloperProfile = {
+  username: 'legendary-dev',
+  totalCommits: 4800,
+  totalPRs: 1320,
+  totalMergedPRs: 1120,
+  totalIssues: 980,
+  totalClosedIssues: 840,
+  totalReviews: 620,
+  totalContributions: 7400,
+  repositoryCount: 84,
+  totalStars: 14200,
+  totalForks: 2150,
+  followers: 1240,
+  following: 540,
+  location: null,
+  commitTimes: [
+    '2025-02-01T01:30:00Z',
+    '2025-02-01T02:15:00Z',
+    '2025-02-01T03:00:00Z',
+    '2025-02-01T05:30:00Z',
+    '2025-02-01T06:15:00Z',
+    '2025-02-01T07:00:00Z',
+    '2025-02-02T01:45:00Z',
+    '2025-02-02T06:45:00Z',
+    '2025-02-03T14:00:00Z',
+    '2025-02-04T15:00:00Z',
+  ],
+  dailyContributions: makeStreak(370, 420),
+  latestIssues: [
+    { createdAt: '2021-01-01T00:00:00Z', closedAt: '2025-02-01T00:00:00Z' },
+  ],
+  contributedRepos: Array.from({ length: 52 }, (_, idx) => ({
+    nameWithOwner: `ecosystem-${idx}/core-${idx}`,
+    isFork: false,
+    owner: `ecosystem-${idx}`,
+    collaboratorCount: idx === 0 ? 120 : 18,
+  })),
+  languages: {
+    Markdown: { size: 420000, color: '#083fa1' },
+    TypeScript: { size: 120000, color: '#3178c6' },
+    Rust: { size: 110000, color: '#dea584' },
+    Go: { size: 100000, color: '#00ADD8' },
+    Python: { size: 95000, color: '#3572A5' },
+    JavaScript: { size: 90000, color: '#f1e05a' },
+    C: { size: 80000, color: '#555555' },
+    'C++': { size: 75000, color: '#f34b7d' },
+    Zig: { size: 70000, color: '#ec915c' },
+    Ruby: { size: 65000, color: '#701516' },
+    Swift: { size: 60000, color: '#F05138' },
+    Kotlin: { size: 55000, color: '#A97BFF' },
+    Elixir: { size: 50000, color: '#6e4a7e' },
+    Shell: { size: 45000, color: '#89e051' },
+    SQL: { size: 40000, color: '#e38c00' },
+  },
+  repositories: [
+    {
+      name: 'nano-router',
+      stars: 5400,
+      forks: 410,
+      diskUsage: 24,
+      primaryLanguage: 'TypeScript',
+      createdAt: '2025-01-01T00:00:00Z',
+      isArchived: false,
+      totalCommits: 4600,
+      collaboratorCount: 1,
+      languages: [{ name: 'TypeScript', color: '#3178c6', size: 120000 }],
+    },
+    ...Array.from({ length: 22 }, (_, idx) => ({
+      name: `legacy-archive-${idx}`,
+      stars: 400,
+      forks: 25,
+      diskUsage: 140,
+      primaryLanguage: 'Go',
+      createdAt: '2020-01-01T00:00:00Z',
+      isArchived: true,
+      totalCommits: 320,
+      collaboratorCount: 1,
+      languages: [{ name: 'Go', color: '#00ADD8', size: 50000 }],
+    })),
+  ],
+};
+
+export const DEMO_PROFILES: Record<DemoProfileKey, DemoProfileEntry> = {
+  indie: {
+    key: 'indie',
+    label: 'Indie Hacker',
+    tagline: 'Solo builder shipping lean libraries on nights and weekends',
+    profile: indieProfile,
+  },
+  maintainer: {
+    key: 'maintainer',
+    label: 'OSS Maintainer',
+    tagline: 'High-volume PR reviewer, issue closer, and ecosystem steward',
+    profile: maintainerProfile,
+  },
+  polyglot: {
+    key: 'polyglot',
+    label: 'Polyglot Engineer',
+    tagline: '12 languages across systems, web, and compiler tooling',
+    profile: polyglotProfile,
+  },
+  all: {
+    key: 'all',
+    label: 'Full Showcase',
+    tagline: 'All 20 achievements unlocked across Bronze through Obsidian tiers',
+    profile: allBadgesProfile,
+  },
+};
+
+export const DEMO_PROFILE_KEYS: DemoProfileKey[] = ['indie', 'maintainer', 'polyglot', 'all'];
