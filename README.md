@@ -15,7 +15,7 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
   &nbsp;|&nbsp;
   <a href="#quickstart-github-action">GitHub Action Quickstart</a>
   &nbsp;|&nbsp;
-  <a href="#theme-gallery">4 Themes</a>
+  <a href="#theme-gallery">8 Themes</a>
   &nbsp;|&nbsp;
   <a href="#local-cli">Local CLI</a>
   &nbsp;|&nbsp;
@@ -26,7 +26,7 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
 
 - **Zero external servers:** Runs directly inside GitHub Actions on a schedule and commits static, self-contained SVG files to your profile repository.
 - **Real personal stat receipts:** Every unlocked badge displays your actual metric (such as `40% after midnight`, `1.1k merged PRs`, `370d streak`, or `15 languages`) across Bronze, Silver, Gold, and Obsidian tiers.
-- **4 GitHub-Camo-safe themes:** Handcrafted pure SVG themes (`basic`, `minimal`, `retro-pixel`, `high-contrast`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
+- **8 GitHub-Camo-safe themes:** Handcrafted square SVG themes (`basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, `blueprint`, `sticker`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
 - **Interactive Web Badge Studio:** Preview any GitHub profile or demo preset live in your browser, test custom hex palettes with WCAG contrast checks, curate badges, download SVGs, and copy your ready-to-paste workflow YAML at [kbtale.github.io/cool-readme-badges](https://kbtale.github.io/cool-readme-badges/).
 
 ## Quickstart (GitHub Action)
@@ -94,9 +94,33 @@ Editorial Swiss flat tiles with crisp architectural borders and understated tier
 
 ### High Contrast (`theme: 'high-contrast'`)
 
-WCAG AAA (`>= 7:1` contrast) accessibility-first badge cards with bold borders and clear tier labels.
+WCAG AAA (`>= 7:1` contrast) accessibility-first square badge tiles with bold borders.
 
 ![High Contrast theme dark preview](./assets/preview-high-contrast-dark.svg)
+
+### Clay (`theme: 'clay'`)
+
+Soft tactile 3D claymorphism square tiles with raised highlights and plush rounded geometry.
+
+![Clay theme dark preview](./assets/preview-clay-dark.svg)
+
+### Characters (`theme: 'characters'`)
+
+Custom illustrated mascot characters for all 20 achievements.
+
+![Characters theme dark preview](./assets/preview-characters-dark.svg)
+
+### Blueprint (`theme: 'blueprint'`)
+
+Technical CAD drafting grid with corner registration marks and monospace labels.
+
+![Blueprint theme dark preview](./assets/preview-blueprint-dark.svg)
+
+### Sticker (`theme: 'sticker'`)
+
+Die-cut vinyl laptop sticker look with thick crisp outlines and bold offset shadows.
+
+![Sticker theme dark preview](./assets/preview-sticker-dark.svg)
 
 ## Local CLI
 
@@ -115,7 +139,7 @@ GITHUB_TOKEN=ghp_your_token npx cool-readme-badges --user octocat --theme minima
 Common flags:
 - `--demo <indie|maintainer|polyglot|all>`: Use a built-in deterministic demo profile.
 - `--user <username>` and `--token <pat>`: Fetch live GitHub GraphQL data.
-- `--theme <basic|minimal|retro-pixel|high-contrast>`: Visual theme.
+- `--theme <basic|minimal|retro-pixel|high-contrast|clay|characters|blueprint|sticker>`: Visual theme.
 - `--mode <dark|light|auto>`: Color mode.
 - `--columns <n>`: Number of grid columns (default: `4`).
 - `--show-locked`: Include locked badges with progress bars.
@@ -133,7 +157,7 @@ Common flags:
 | `username` | `github.repository_owner` | GitHub username to evaluate. |
 | `output_path` | `badges.svg` | Output SVG file path (`grid` mode) or folder (`individual` mode). |
 | `output_mode` | `grid` | `grid` (single SVG) or `individual` (one SVG file per badge). |
-| `theme` | `basic` | Visual theme: `basic`, `minimal`, `retro-pixel`, or `high-contrast`. |
+| `theme` | `basic` | Visual theme: `basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, `blueprint`, or `sticker`. |
 | `color_mode` | `dark` | Color mode: `dark`, `light`, or `auto` (`prefers-color-scheme`). |
 | `columns` | `4` | Grid column count. |
 | `include_badges` | *(all)* | Optional comma-separated list of badge IDs to include. |

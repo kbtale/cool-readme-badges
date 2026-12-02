@@ -38,7 +38,7 @@ Options:
   --demo <profile>        Use built-in demo profile (indie | maintainer | polyglot | all)
   --user <username>       GitHub username to fetch via GraphQL
   --token <pat>           GitHub token (defaults to GITHUB_TOKEN env var)
-  --theme <name>          SVG theme (basic | minimal | retro-pixel | high-contrast)
+  --theme <name>          SVG theme (basic | minimal | retro-pixel | high-contrast | clay | characters | blueprint | sticker)
   --mode <mode>           Color mode (dark | light | auto)
   --columns <n>           Grid column count (default: 4)
   --show-locked           Include locked badges with progress bars
