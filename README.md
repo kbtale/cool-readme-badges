@@ -19,14 +19,14 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
   &nbsp;|&nbsp;
   <a href="#local-cli">Local CLI</a>
   &nbsp;|&nbsp;
-  <a href="#badge-catalog-and-tiers">20 Tiered Badges</a>
+  <a href="#badge-glossary">Badge Glossary (20 Badges)</a>
 </p>
 
 ## Why Cool Readme Badges?
 
 - **Zero external servers:** Runs directly inside GitHub Actions on a schedule and commits static, self-contained SVG files to your profile repository.
-- **Real personal stat receipts:** Every unlocked badge displays your actual metric (such as `40% after midnight`, `1.1k merged PRs`, `370d streak`, or `15 languages`) across Bronze, Silver, Gold, and Obsidian tiers.
-- **8 GitHub-Camo-safe themes:** Handcrafted square SVG themes (`basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, `blueprint`, `sticker`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
+- **20 developer achievements:** Recognizes commit habits, language range, open-source collaboration, and repository milestones from real GitHub activity.
+- **8 GitHub-Camo-safe square themes:** Handcrafted pure SVG themes (`sticker`, `basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, `blueprint`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
 - **Interactive Web Badge Studio:** Preview any GitHub profile or demo preset live in your browser, test custom hex palettes with WCAG contrast checks, curate badges, download SVGs, and copy your ready-to-paste workflow YAML at [kbtale.github.io/cool-readme-badges](https://kbtale.github.io/cool-readme-badges/).
 
 ## Quickstart (GitHub Action)
@@ -54,7 +54,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           theme: 'sticker'
           color_mode: 'auto'
-          sort_by: 'tier'
 ```
 
 Then embed the generated SVG in your `README.md`:
@@ -72,17 +71,67 @@ Set `readme_path: 'README.md'` in your workflow and place these two comment mark
 <!-- COOL-BADGES:END -->
 ```
 
+## Badge Glossary
+
+All 20 achievements evaluated from your GitHub profile, grouped by category:
+
+### Temporal
+
+| Badge | Name | ID | How to Unlock |
+| :---: | --- | --- | --- |
+| <img src="./assets/badges/nightOwl.svg" width="76" alt="Night Owl" /> | **Night Owl** | `nightOwl` | 20%+ of commits between 00:00 and 05:00 in your local timezone |
+| <img src="./assets/badges/earlyBird.svg" width="76" alt="Early Bird" /> | **Early Bird** | `earlyBird` | 20%+ of commits between 05:00 and 08:00 in your local timezone |
+| <img src="./assets/badges/weekendWarrior.svg" width="76" alt="Weekend Warrior" /> | **Weekend Warrior** | `weekendWarrior` | Over 50% of commits made on Saturdays and Sundays in your local timezone |
+| <img src="./assets/badges/marathoner.svg" width="76" alt="Marathoner" /> | **Marathoner** | `marathoner` | Longest consecutive daily contribution streak of 30+ days |
+| <img src="./assets/badges/sprinter.svg" width="76" alt="Sprinter" /> | **Sprinter** | `sprinter` | 50+ contributions recorded in a single day |
+
+### Language
+
+| Badge | Name | ID | How to Unlock |
+| :---: | --- | --- | --- |
+| <img src="./assets/badges/polyglot.svg" width="76" alt="Polyglot" /> | **Polyglot** | `polyglot` | 5+ programming languages each representing at least 1% of your codebase |
+| <img src="./assets/badges/omniglot.svg" width="76" alt="Omniglot" /> | **Omniglot** | `omniglot` | 10+ programming languages each representing at least 1% of your codebase |
+| <img src="./assets/badges/wordsmith.svg" width="76" alt="Wordsmith" /> | **Wordsmith** | `wordsmith` | Over 25% of your total written code is Markdown |
+| <img src="./assets/badges/codeDiet.svg" width="76" alt="Code Diet" /> | **Code Diet** | `codeDiet` | Own a non-Markdown repository with >128 stars and under 50 KB disk usage |
+
+### Collaboration
+
+| Badge | Name | ID | How to Unlock |
+| :---: | --- | --- | --- |
+| <img src="./assets/badges/mergeMaster.svg" width="76" alt="Merge Master" /> | **Merge Master** | `mergeMaster` | 50+ merged pull requests |
+| <img src="./assets/badges/hawkEye.svg" width="76" alt="Hawk Eye" /> | **Hawk Eye** | `hawkEye` | 50+ pull request reviews |
+| <img src="./assets/badges/bugHunter.svg" width="76" alt="Bug Hunter" /> | **Bug Hunter** | `bugHunter` | 50+ closed issues |
+| <img src="./assets/badges/necromancer.svg" width="76" alt="Necromancer" /> | **Necromancer** | `necromancer` | Resolved an issue that had been open for 365+ days |
+| <img src="./assets/badges/teamPlayer.svg" width="76" alt="Team Player" /> | **Team Player** | `teamPlayer` | Contributed to a repository with 10+ active members |
+| <img src="./assets/badges/explorer.svg" width="76" alt="Explorer" /> | **Explorer** | `explorer` | Contributed to 10+ unique external repositories |
+
+### Milestones
+
+| Badge | Name | ID | How to Unlock |
+| :---: | --- | --- | --- |
+| <img src="./assets/badges/starMagnet.svg" width="76" alt="Star Magnet" /> | **Star Magnet** | `starMagnet` | Over 100 total stars across your owned repositories |
+| <img src="./assets/badges/trendSetter.svg" width="76" alt="Trend Setter" /> | **Trend Setter** | `trendSetter` | Own a repository with 128+ stars growing at 128+ stars/month |
+| <img src="./assets/badges/socialButterfly.svg" width="76" alt="Social Butterfly" /> | **Social Butterfly** | `socialButterfly` | 50+ followers and 50+ following |
+| <img src="./assets/badges/soloArtist.svg" width="76" alt="Solo Artist" /> | **Solo Artist** | `soloArtist` | 500+ commits across solo repositories |
+| <img src="./assets/badges/archivist.svg" width="76" alt="Archivist" /> | **Archivist** | `archivist` | Maintain 5+ archived repositories |
+
 ## Theme Gallery
+
+### Sticker (`theme: 'sticker'`, default)
+
+Die-cut vinyl laptop sticker look with thick crisp outlines and bold offset shadows.
+
+![Sticker theme dark preview](./assets/preview-sticker-dark.svg)
 
 ### Basic (`theme: 'basic'`)
 
-Refined GitHub-native medal cards with tier-accented top highlights and icon medallions.
+Refined GitHub-native square tiles with colored vector icons.
 
 ![Basic theme dark preview](./assets/preview-basic-dark.svg)
 
 ### Minimal (`theme: 'minimal'`)
 
-Editorial Swiss flat tiles with crisp architectural borders and understated tier labels.
+Editorial Swiss flat tiles with crisp architectural borders.
 
 ![Minimal theme dark preview](./assets/preview-minimal-dark.svg)
 
@@ -116,33 +165,27 @@ Technical CAD drafting grid with corner registration marks and monospace labels.
 
 ![Blueprint theme dark preview](./assets/preview-blueprint-dark.svg)
 
-### Sticker (`theme: 'sticker'`)
-
-Die-cut vinyl laptop sticker look with thick crisp outlines and bold offset shadows.
-
-![Sticker theme dark preview](./assets/preview-sticker-dark.svg)
-
 ## Local CLI
 
 Generate SVGs locally in seconds with zero setup using built-in demo profiles (`indie`, `maintainer`, `polyglot`, `all`) or a live GitHub token:
 
 ```bash
-npx cool-readme-badges --demo all --theme retro-pixel --mode dark --out badges.svg
+npx cool-readme-badges --demo all --theme sticker --mode dark --out badges.svg
 ```
 
 Generate badges for a live GitHub profile:
 
 ```bash
-GITHUB_TOKEN=ghp_your_token npx cool-readme-badges --user octocat --theme minimal --mode auto --sort tier --out badges.svg
+GITHUB_TOKEN=ghp_your_token npx cool-readme-badges --user octocat --theme clay --mode auto --out badges.svg
 ```
 
 Common flags:
 - `--demo <indie|maintainer|polyglot|all>`: Use a built-in deterministic demo profile.
 - `--user <username>` and `--token <pat>`: Fetch live GitHub GraphQL data.
-- `--theme <basic|minimal|retro-pixel|high-contrast|clay|characters|blueprint|sticker>`: Visual theme.
+- `--theme <sticker|basic|minimal|retro-pixel|high-contrast|clay|characters|blueprint>`: Visual theme.
 - `--mode <dark|light|auto>`: Color mode.
 - `--columns <n>`: Number of grid columns (default: `4`).
-- `--show-locked`: Include locked badges with progress bars.
+- `--show-locked`: Include muted locked badges.
 - `--output-mode <grid|individual>`: Single grid SVG or one SVG per badge.
 - `--include <ids>`, `--exclude <ids>`, `--max <n>`, `--sort <default|tier|category>`: Curate and order badges.
 - `--out <path>`: Output file path (grid) or directory (individual).
@@ -164,7 +207,7 @@ Common flags:
 | `exclude_badges` | *(none)* | Optional comma-separated list of badge IDs to exclude. |
 | `max_badges` | *(unlimited)* | Optional maximum number of badges to render. |
 | `sort_by` | `default` | Sort order: `default`, `tier`, or `category`. |
-| `show_locked` | `false` | Render locked badges with progress bars (`true` or `false`). |
+| `show_locked` | `false` | Render locked badges with progress indicators (`true` or `false`). |
 | `theme_config` | *(none)* | Optional JSON string of hex overrides (`bgColor`, `textColor`, `accentColor`, `borderColor`, `mutedColor`). |
 | `readme_path` | *(none)* | Optional README path for automatic marker injection. |
 | `commit_changes` | `true` | Commit and push generated files back to the repository. |
@@ -184,50 +227,6 @@ All hex values are strictly validated before rendering:
 ```yaml
 theme_config: '{"bgColor": "#0d1117", "textColor": "#f0f6fc", "accentColor": "#2dd4bf"}'
 ```
-
-## Badge Catalog and Tiers
-
-Every badge progresses through **Bronze**, **Silver**, **Gold**, and **Obsidian** tiers.
-
-### Temporal
-
-| Badge ID | Title | Metric | Bronze | Silver | Gold | Obsidian |
-| --- | --- | --- | --- | --- | --- | --- |
-| `nightOwl` | Night Owl | Commits between 00:00 and 05:00 local time | 20% | 35% | 50% | 70% |
-| `earlyBird` | Early Bird | Commits between 05:00 and 08:00 local time | 20% | 35% | 50% | 70% |
-| `weekendWarrior` | Weekend Warrior | Weekend commits in local timezone | >50% | 65% | 80% | 90% |
-| `marathoner` | Marathoner | Longest consecutive contribution streak | 30d | 60d | 120d | 365d |
-| `sprinter` | Sprinter | Peak contributions in a single day | 50 | 100 | 200 | 400 |
-
-### Language
-
-| Badge ID | Title | Metric | Bronze | Silver | Gold | Obsidian |
-| --- | --- | --- | --- | --- | --- | --- |
-| `polyglot` | Polyglot | Languages representing >= 1% of code | 5 | 7 | 10 | 15 |
-| `omniglot` | Omniglot | Languages representing >= 1% of code | 10 | 12 | 16 | 20 |
-| `wordsmith` | Wordsmith | Share of code written in Markdown | >25% | 40% | 60% | 80% |
-| `codeDiet` | Code Diet | Stars on a non-Markdown repo under 50 KB | >128 | 300 | 1,000 | 5,000 |
-
-### Collaboration
-
-| Badge ID | Title | Metric | Bronze | Silver | Gold | Obsidian |
-| --- | --- | --- | --- | --- | --- | --- |
-| `mergeMaster` | Merge Master | Total merged pull requests | 50 | 150 | 400 | 1,000 |
-| `hawkEye` | Hawk Eye | Total pull request reviews | 50 | 150 | 400 | 1,000 |
-| `bugHunter` | Bug Hunter | Total closed issues | 50 | 150 | 400 | 1,000 |
-| `necromancer` | Necromancer | Age of oldest resolved recent issue | 365d | 730d | 1,095d | 1,825d |
-| `teamPlayer` | Team Player | Largest team size on a contributed repo | 10 | 25 | 50 | 100 |
-| `explorer` | Explorer | Unique external repositories contributed to | 10 | 20 | 35 | 50 |
-
-### Milestones
-
-| Badge ID | Title | Metric | Bronze | Silver | Gold | Obsidian |
-| --- | --- | --- | --- | --- | --- | --- |
-| `starMagnet` | Star Magnet | Total stars across owned repositories | >100 | 500 | 2,000 | 10,000 |
-| `trendSetter` | Trend Setter | Highest star velocity on a 128+ star repo | 128/mo | 300/mo | 750/mo | 2,000/mo |
-| `socialButterfly` | Social Butterfly | Minimum of followers and following | 50 | 150 | 500 | 1,000 |
-| `soloArtist` | Solo Artist | Commits across solo repositories | 500 | 1,500 | 4,000 | 10,000 |
-| `archivist` | Archivist | Maintained archived repositories | 5 | 10 | 20 | 40 |
 
 ## License
 

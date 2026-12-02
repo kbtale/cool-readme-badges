@@ -44,3 +44,22 @@ for (const item of previews) {
     { stdio: 'inherit' }
   );
 }
+
+const badgesDir = path.join(assetsDir, 'badges');
+execFileSync(
+  process.execPath,
+  [
+    path.resolve('dist/cli.js'),
+    '--demo',
+    'all',
+    '--theme',
+    'sticker',
+    '--mode',
+    'auto',
+    '--output-mode',
+    'individual',
+    '--out',
+    badgesDir,
+  ],
+  { stdio: 'inherit' }
+);

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-w724g1" viewBox="0 0 140 140" width="140" height="140">
+  
+  <style>
+    .crb-w724g1 {
+      --badge-bg: #ffffff;
+      --badge-surface: #f8fafc;
+      --badge-border: #0f172a;
+      --badge-text: #0f172a;
+      --badge-muted: #475569;
+      --badge-accent: #0284c7;
+      --tier-bronze: #9a5216;
+      --tier-silver: #475569;
+      --tier-gold: #a16207;
+      --tier-obsidian: #0f766e;
+      --badge-locked-bg: #f4f4f5;
+      --badge-locked-text: #71717a;
+      --badge-locked-border: #a1a1aa;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      .crb-w724g1 {
+      --badge-bg: #18181b;
+      --badge-surface: #27272a;
+      --badge-border: #f8fafc;
+      --badge-text: #fafafa;
+      --badge-muted: #a1a1aa;
+      --badge-accent: #38bdf8;
+      --tier-bronze: #d98c4a;
+      --tier-silver: #cbd5e1;
+      --tier-gold: #facc15;
+      --tier-obsidian: #2dd4bf;
+      --badge-locked-bg: #18181b;
+      --badge-locked-text: #71717a;
+      --badge-locked-border: #3f3f46;
+      }
+    }
+    .crb-w724g1 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-w724g1 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .sticker-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+  
+  </style>
+  
+    <g transform="translate(0, 0)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
+      <title id="title-starMagnet">Star Magnet</title>
+      <desc id="desc-starMagnet">Over 100 total stars</desc>
+      
+    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
+    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
+    <circle cx="67" cy="52" r="34" fill="#d97706" />
+    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></g>
+    <text x="67" y="114" text-anchor="middle" class="sticker-title">Star Magnet</text>
+    </g>
+</svg>
