@@ -29,7 +29,7 @@ function isValidTimezone(tz: string): boolean {
 }
 
 function resolveTimezone(location: string | null): string {
-  if (!location) return 'UTC';
+  if (!location || location.trim().toUpperCase() === 'UTC') return 'UTC';
 
   const parts = location
     .split(/[,/|]/)
