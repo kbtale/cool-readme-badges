@@ -9,7 +9,7 @@ function makeEvaluation(id: string, unlocked: boolean): BadgeEvaluation {
     id,
     category: 'temporal',
     unlocked,
-    tier: unlocked ? 'gold' : null,
+    tier: unlocked ? 'obsidian' : null,
     statLabel: unlocked ? '42% peak' : '12 / 50',
     progress: { current: unlocked ? 50 : 12, target: 50 },
     score: unlocked ? 3500 : 240,
@@ -24,7 +24,7 @@ describe('SVG Theme Renderer', () => {
     expect(svg).toContain('viewBox="0 0 240 100"');
   });
 
-  it('renders all 4 themes across all 20 badges without placeholder circles', () => {
+  it('renders square cards across all 4 themes without tier labels or placeholder circles', () => {
     expect(THEME_NAMES).toEqual(['basic', 'minimal', 'retro-pixel', 'high-contrast']);
     expect(ALL_BADGE_IDS).toHaveLength(20);
 
@@ -35,7 +35,10 @@ describe('SVG Theme Renderer', () => {
       expect(svg).toContain('<svg');
       expect(svg).not.toContain('<circle cx="50" cy="50" r="40"');
       expect(svg).not.toContain('<script');
-      expect(svg).toContain('42% peak');
+      expect(svg).not.toContain('OBSIDIAN');
+      expect(svg).not.toContain('GOLD');
+      expect(svg).not.toContain('SILVER');
+      expect(svg).not.toContain('BRONZE');
 
       for (const id of ALL_BADGE_IDS) {
         expect(svg).toContain(`id="title-${id}"`);
@@ -58,18 +61,18 @@ describe('SVG Theme Renderer', () => {
     expect(autoSvg).toContain('--badge-bg: #0d1117');
   });
 
-  it('renders locked progress cards across all 4 themes', () => {
+  it('renders muted square locked cards across all 4 themes', () => {
     for (const themeName of THEME_NAMES) {
       const svg = generateSVG([makeEvaluation('sprinter', false)], themeName, 'dark');
-      expect(svg).toContain('LOCKED');
-      expect(svg).toContain('12/50');
+      expect(svg).toContain('var(--badge-locked-text)');
+      expect(svg).not.toContain('OBSIDIAN');
     }
   });
 
   it('uses crispEdges pixel rendering in retro-pixel and pure black/white in high-contrast', () => {
     const pixelSvg = generateSVG([makeEvaluation('nightOwl', true)], 'retro-pixel', 'dark');
     expect(pixelSvg).toContain('shape-rendering="crispEdges"');
-    expect(pixelSvg).toContain('[GOLD]');
+    expect(pixelSvg).toContain('NIGHT OWL');
 
     const hcDark = generateSVG([makeEvaluation('nightOwl', true)], 'high-contrast', 'dark');
     expect(hcDark).toContain('--badge-bg: #000000');
@@ -108,10 +111,10 @@ describe('SVG Theme Renderer', () => {
     expect(svg).toContain('--badge-accent: #58a6ff');
   });
 
-  it('calculates the root viewBox dynamically from the 4-column grid engine', () => {
+  it('calculates the root viewBox dynamically for a square 4-column grid', () => {
     const keys = ['nightOwl', 'earlyBird', 'weekendWarrior', 'marathoner', 'sprinter', 'polyglot'];
     const svg = generateSVG(keys);
 
-    expect(svg).toContain('viewBox="0 0 860 220"');
+    expect(svg).toContain('viewBox="0 0 608 296"');
   });
 });

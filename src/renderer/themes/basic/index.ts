@@ -1,45 +1,53 @@
 import { vectorIcons } from '../../icons/vectorIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import {
-  escapeSvgText,
-  formatTierLabel,
-  getProgressRatio,
-  getTierColorVar,
-  truncateText,
-} from '../utils.js';
+import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+
+const BADGE_ACCENTS: Record<string, string> = {
+  nightOwl: '#58a6ff',
+  earlyBird: '#f0883e',
+  weekendWarrior: '#f78166',
+  marathoner: '#fb8500',
+  sprinter: '#e3b341',
+  polyglot: '#39c5cf',
+  omniglot: '#2dd4bf',
+  wordsmith: '#79c0ff',
+  codeDiet: '#3fb950',
+  mergeMaster: '#38bdf8',
+  hawkEye: '#2dd4bf',
+  bugHunter: '#f85149',
+  necromancer: '#d29922',
+  teamPlayer: '#58a6ff',
+  explorer: '#56d364',
+  starMagnet: '#e3b341',
+  trendSetter: '#f778ba',
+  socialButterfly: '#fb7185',
+  soloArtist: '#a5d6ff',
+  archivist: '#d4a373',
+};
 
 function renderBasicCard(ctx: BadgeRenderContext): string {
   const iconMarkup = vectorIcons[ctx.id] ?? vectorIcons.starMagnet!;
-  const safeTitle = escapeSvgText(truncateText(ctx.title, 17));
-  const safeStat = escapeSvgText(truncateText(ctx.statLabel, 21));
-  const tierColor = getTierColorVar(ctx.tier);
-  const tierText = formatTierLabel(ctx.tier);
+  const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
+  const iconColor = BADGE_ACCENTS[ctx.id] ?? 'var(--badge-accent)';
 
   if (!ctx.unlocked) {
     const ratio = getProgressRatio(ctx.progress);
-    const barFillWidth = Math.max(4, Math.round(ratio * 84));
-    const progressText = escapeSvgText(`${ctx.progress.current}/${ctx.progress.target}`);
+    const barWidth = Math.max(6, Math.round(ratio * 84));
 
     return `
-      <rect x="0.5" y="0.5" width="199" height="99" rx="10" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" stroke-dasharray="4 3" />
-      <rect x="14" y="28" width="44" height="44" rx="10" fill="var(--badge-surface)" stroke="var(--badge-locked-border)" stroke-width="1" />
-      <g transform="translate(24, 38)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
-      <text x="68" y="34" class="badge-title" fill="var(--badge-locked-text)">${safeTitle}</text>
-      <text x="68" y="51" class="badge-stat" fill="var(--badge-locked-text)">${safeStat}</text>
-      <rect x="68" y="64" width="84" height="5" rx="2.5" fill="var(--badge-locked-border)" />
-      <rect x="68" y="64" width="${barFillWidth}" height="5" rx="2.5" fill="var(--badge-locked-text)" />
-      <text x="68" y="83" class="badge-tier" fill="var(--badge-locked-text)">LOCKED · ${progressText}</text>`;
+      <rect x="0.5" y="0.5" width="139" height="139" rx="14" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" stroke-dasharray="4 3" />
+      <rect x="34" y="20" width="72" height="72" rx="16" fill="var(--badge-surface)" stroke="var(--badge-locked-border)" stroke-width="1" />
+      <g transform="translate(46, 32) scale(2)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
+      <rect x="28" y="100" width="84" height="3" rx="1.5" fill="var(--badge-locked-border)" />
+      <rect x="28" y="100" width="${barWidth}" height="3" rx="1.5" fill="var(--badge-locked-text)" />
+      <text x="70" y="122" text-anchor="middle" class="badge-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   return `
-    <rect x="0.5" y="0.5" width="199" height="99" rx="10" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="14" y="0.5" width="172" height="2.5" rx="1.25" fill="${tierColor}" />
-    <rect x="14" y="28" width="44" height="44" rx="10" fill="var(--badge-surface)" stroke="${tierColor}" stroke-width="1.25" />
-    <g transform="translate(24, 38)" style="color: ${tierColor};">${iconMarkup}</g>
-    <text x="68" y="34" class="badge-title">${safeTitle}</text>
-    <text x="68" y="52" class="badge-stat">${safeStat}</text>
-    <rect x="68" y="64" width="66" height="19" rx="9.5" fill="var(--badge-surface)" stroke="${tierColor}" stroke-width="1" />
-    <text x="101" y="77" text-anchor="middle" class="badge-tier" fill="${tierColor}">${tierText}</text>`;
+    <rect x="0.5" y="0.5" width="139" height="139" rx="14" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="32" y="20" width="76" height="76" rx="18" fill="var(--badge-surface)" stroke="var(--badge-border)" stroke-width="1" />
+    <g transform="translate(46, 34) scale(2)" style="color: ${iconColor};">${iconMarkup}</g>
+    <text x="70" y="120" text-anchor="middle" class="badge-title">${safeTitle}</text>`;
 }
 
 export const basicTheme: BadgeTheme = {
@@ -77,9 +85,7 @@ export const basicTheme: BadgeTheme = {
     },
   },
   extraStyles: `
-    .badge-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
-    .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 500; }
-    .badge-tier { font-family: var(--font-family); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; }
+    .badge-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
   `,
   renderCard: renderBasicCard,
 };

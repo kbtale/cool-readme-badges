@@ -8,9 +8,9 @@ export interface GridConfig {
 }
 
 export const DEFAULT_GRID_CONFIG: GridConfig = {
-  badgeWidth: 200,
-  badgeHeight: 100,
-  gap: 20,
+  badgeWidth: 140,
+  badgeHeight: 140,
+  gap: 16,
   columns: 4,
 };
 

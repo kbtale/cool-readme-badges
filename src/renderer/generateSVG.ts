@@ -181,10 +181,8 @@ export function generateSVG(
       progress: evaluation ? evaluation.progress : { current: 1, target: 1 },
     };
 
-    const tierSuffix = evaluation?.tier ? ` (${evaluation.tier})` : '';
-    const descSuffix = evaluation?.statLabel ? ` - ${evaluation.statLabel}` : '';
-    const safeTitle = escapeXml(`${meta.title}${tierSuffix}`);
-    const safeDesc = escapeXml(`${meta.description}${descSuffix}`);
+    const safeTitle = escapeXml(meta.title);
+    const safeDesc = escapeXml(meta.description);
     const ariaLabels = `title-${meta.id} desc-${meta.id}`;
 
     return `
