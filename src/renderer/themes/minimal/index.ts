@@ -1,45 +1,28 @@
 import { vectorIcons } from '../../icons/vectorIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import {
-  escapeSvgText,
-  formatTierLabel,
-  getProgressRatio,
-  getTierColorVar,
-  truncateText,
-} from '../utils.js';
+import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderMinimalCard(ctx: BadgeRenderContext): string {
   const iconMarkup = vectorIcons[ctx.id] ?? vectorIcons.starMagnet!;
-  const safeTitle = escapeSvgText(truncateText(ctx.title, 18));
-  const safeStat = escapeSvgText(truncateText(ctx.statLabel, 22));
-  const tierColor = getTierColorVar(ctx.tier);
-  const tierText = formatTierLabel(ctx.tier);
+  const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
 
   if (!ctx.unlocked) {
     const ratio = getProgressRatio(ctx.progress);
-    const barFillWidth = Math.max(4, Math.round(ratio * 116));
-    const progressText = escapeSvgText(`${ctx.progress.current}/${ctx.progress.target}`);
+    const barWidth = Math.max(6, Math.round(ratio * 84));
 
     return `
-      <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" />
-      <rect x="0.5" y="0.5" width="3" height="99" fill="var(--badge-locked-border)" />
-      <g transform="translate(18, 24)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
-      <text x="54" y="32" class="minimal-title" fill="var(--badge-locked-text)">${safeTitle}</text>
-      <text x="54" y="49" class="minimal-stat" fill="var(--badge-locked-text)">${safeStat}</text>
-      <rect x="54" y="65" width="116" height="3" fill="var(--badge-locked-border)" />
-      <rect x="54" y="65" width="${barFillWidth}" height="3" fill="var(--badge-locked-text)" />
-      <text x="54" y="83" class="minimal-tier" fill="var(--badge-locked-text)">LOCKED ${progressText}</text>`;
+      <rect x="0.5" y="0.5" width="139" height="139" rx="4" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" />
+      <g transform="translate(46, 30) scale(2)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
+      <rect x="28" y="98" width="84" height="2" fill="var(--badge-locked-border)" />
+      <rect x="28" y="98" width="${barWidth}" height="2" fill="var(--badge-locked-text)" />
+      <text x="70" y="121" text-anchor="middle" class="minimal-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   return `
-    <rect x="0.5" y="0.5" width="199" height="99" rx="2" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="0.5" y="0.5" width="3" height="99" fill="${tierColor}" />
-    <g transform="translate(18, 24)" style="color: ${tierColor};">${iconMarkup}</g>
-    <text x="54" y="32" class="minimal-title">${safeTitle}</text>
-    <text x="54" y="50" class="minimal-stat">${safeStat}</text>
-    <line x1="54" y1="63" x2="184" y2="63" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="54" y="73" width="6" height="6" fill="${tierColor}" />
-    <text x="66" y="79" class="minimal-tier" fill="${tierColor}">${tierText} TIER</text>`;
+    <rect x="0.5" y="0.5" width="139" height="139" rx="4" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <g transform="translate(46, 28) scale(2)" style="color: var(--badge-text);">${iconMarkup}</g>
+    <line x1="28" y1="96" x2="112" y2="96" stroke="var(--badge-border)" stroke-width="1" />
+    <text x="70" y="119" text-anchor="middle" class="minimal-title">${safeTitle}</text>`;
 }
 
 export const minimalTheme: BadgeTheme = {
@@ -77,9 +60,7 @@ export const minimalTheme: BadgeTheme = {
     },
   },
   extraStyles: `
-    .minimal-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; letter-spacing: -0.015em; }
-    .minimal-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .minimal-tier { font-family: var(--font-family); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; }
+    .minimal-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
   `,
   renderCard: renderMinimalCard,
 };

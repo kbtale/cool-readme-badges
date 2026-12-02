@@ -9,17 +9,17 @@ describe('Grid Calculation Engine', () => {
     expect(result.badges.length).toBe(0);
   });
 
-  it('calculates layout for exactly 4 badges (1 full row)', () => {
+  it('calculates square layout for exactly 4 badges (1 full row)', () => {
     const keys = ['nightOwl', 'earlyBird', 'weekendWarrior', 'marathoner'];
     const result = calculateGrid(keys);
 
     expect(result.badges.length).toBe(4);
     expect(result.badges[0]!.x).toBe(0);
     expect(result.badges[0]!.y).toBe(0);
-    expect(result.badges[3]!.x).toBe(660);
+    expect(result.badges[3]!.x).toBe(468);
     expect(result.badges[3]!.y).toBe(0);
-    expect(result.width).toBe(860);
-    expect(result.height).toBe(100);
+    expect(result.width).toBe(608);
+    expect(result.height).toBe(140);
   });
 
   it('centers the second row if it is incomplete (e.g., 6 items total)', () => {
@@ -27,10 +27,10 @@ describe('Grid Calculation Engine', () => {
     const result = calculateGrid(keys);
 
     expect(result.badges.length).toBe(6);
-    expect(result.badges[4]!.x).toBe(220);
-    expect(result.badges[4]!.y).toBe(120);
-    expect(result.width).toBe(860);
-    expect(result.height).toBe(220);
+    expect(result.badges[4]!.x).toBe(156);
+    expect(result.badges[4]!.y).toBe(156);
+    expect(result.width).toBe(608);
+    expect(result.height).toBe(296);
   });
 
   it('filters out invalid registry keys', () => {
@@ -43,14 +43,14 @@ describe('Grid Calculation Engine', () => {
 
   it('clamps non-positive columns to 1 and deduplicates badge IDs', () => {
     const result = calculateGrid(['nightOwl', 'nightOwl', 'earlyBird'], {
-      badgeWidth: 200,
-      badgeHeight: 100,
-      gap: 20,
+      badgeWidth: 140,
+      badgeHeight: 140,
+      gap: 16,
       columns: 0,
     });
 
     expect(result.badges).toHaveLength(2);
-    expect(result.width).toBe(200);
-    expect(result.height).toBe(220);
+    expect(result.width).toBe(140);
+    expect(result.height).toBe(296);
   });
 });
