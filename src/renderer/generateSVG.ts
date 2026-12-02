@@ -1,6 +1,6 @@
 import { calculateGrid, DEFAULT_GRID_CONFIG, type GridConfig } from './calculateGrid.js';
 import { badgeRegistry } from './badgeInfo.js';
-import { themeRegistry } from './themes/index.js';
+import { themeRegistry, type BadgeRenderContext, type ThemePalette } from './themes/index.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
 
 export interface ThemeConfig {
@@ -14,11 +14,6 @@ export interface ThemeConfig {
 export type BadgeInput = string | BadgeEvaluation;
 
 export const HEX_COLOR_REGEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
-
-const DEFAULT_COLORS: Record<string, Required<Pick<ThemeConfig, 'bgColor' | 'textColor' | 'accentColor'>>> = {
-  dark: { bgColor: '#0d1117', textColor: '#c9d1d9', accentColor: '#58a6ff' },
-  light: { bgColor: '#ffffff', textColor: '#24292f', accentColor: '#0969da' },
-};
 
 export function escapeXml(value: string): string {
   return value
@@ -58,6 +53,34 @@ export function sanitizeThemeConfig(customTheme?: ThemeConfig): ThemeConfig {
   return sanitized;
 }
 
+function applyOverrides(palette: ThemePalette, overrides: ThemeConfig): ThemePalette {
+  return {
+    ...palette,
+    bg: overrides.bgColor ?? palette.bg,
+    text: overrides.textColor ?? palette.text,
+    accent: overrides.accentColor ?? palette.accent,
+    border: overrides.borderColor ?? palette.border,
+    muted: overrides.mutedColor ?? palette.muted,
+  };
+}
+
+function buildPaletteVars(palette: ThemePalette): string {
+  return `
+      --badge-bg: ${palette.bg};
+      --badge-surface: ${palette.surface};
+      --badge-border: ${palette.border};
+      --badge-text: ${palette.text};
+      --badge-muted: ${palette.muted};
+      --badge-accent: ${palette.accent};
+      --tier-bronze: ${palette.bronze};
+      --tier-silver: ${palette.silver};
+      --tier-gold: ${palette.gold};
+      --tier-obsidian: ${palette.obsidian};
+      --badge-locked-bg: ${palette.lockedBg};
+      --badge-locked-text: ${palette.lockedText};
+      --badge-locked-border: ${palette.lockedBorder};`;
+}
+
 function normalizeBadgeInputs(inputs: BadgeInput[]): {
   ids: string[];
   evaluationsById: Map<string, BadgeEvaluation>;
@@ -77,6 +100,19 @@ function normalizeBadgeInputs(inputs: BadgeInput[]): {
   return { ids, evaluationsById };
 }
 
+function computeScopeId(
+  themeName: string,
+  colorMode: string,
+  overrides: ThemeConfig
+): string {
+  const raw = `${themeName}-${colorMode}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
+  let hash = 5381;
+  for (let i = 0; i < raw.length; i++) {
+    hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
+  }
+  return `crb-${hash.toString(36)}`;
+}
+
 export function generateSVG(
   earnedBadges: BadgeInput[],
   themeName: string = 'basic',
@@ -87,36 +123,64 @@ export function generateSVG(
   const { ids, evaluationsById } = normalizeBadgeInputs(earnedBadges);
   const matrix = calculateGrid(ids, gridConfig);
   const theme = themeRegistry[themeName] || themeRegistry['basic']!;
-  const baseColors = DEFAULT_COLORS[colorMode] || DEFAULT_COLORS.dark!;
   const safeCustom = sanitizeThemeConfig(customTheme);
-  const colors = { ...baseColors, ...safeCustom };
+  const scopeClass = computeScopeId(theme.name, colorMode, safeCustom);
+
+  const lightPalette = applyOverrides(theme.palettes.light, safeCustom);
+  const darkPalette = applyOverrides(theme.palettes.dark, safeCustom);
+
+  let cssVariablesBlock: string;
+  if (colorMode === 'auto') {
+    cssVariablesBlock = `
+    .${scopeClass} {${buildPaletteVars(lightPalette)}
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      .${scopeClass} {${buildPaletteVars(darkPalette)}
+      }
+    }`;
+  } else {
+    const activePalette = colorMode === 'light' ? lightPalette : darkPalette;
+    cssVariablesBlock = `
+    .${scopeClass} {${buildPaletteVars(activePalette)}
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }`;
+  }
 
   const styleBlock = `
-  <style>
-    :root {
-      --badge-bg: ${colors.bgColor};
-      --badge-text: ${colors.textColor};
-      --badge-accent: ${colors.accentColor};
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-    }
-    .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 14px; font-weight: 600; }
+  <style>${cssVariablesBlock}
+    .${scopeClass} .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .${scopeClass} .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }${theme.extraStyles ?? ''}
   </style>`;
 
   if (matrix.badges.length === 0) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">
+    const emptyContent =
+      theme.renderEmptyState?.() ??
+      `<rect x="0.5" y="0.5" width="239" height="99" rx="10" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+  <text x="120" y="45" text-anchor="middle" class="badge-label">No badges unlocked yet</text>
+  <text x="120" y="65" text-anchor="middle" class="badge-empty-sub">Push commits or enable show_locked</text>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 240 100" width="240" height="100" role="img" aria-label="No badges unlocked yet">
   ${styleBlock}
-  <rect width="200" height="100" rx="4" fill="var(--badge-bg)" />
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="badge-label">No badges yet</text>
+  ${emptyContent}
 </svg>`;
   }
 
   const groupStrings = matrix.badges.map((b) => {
     const meta = badgeRegistry[b.id];
-    const visual = theme.badges[b.id];
-
-    if (!meta || !visual) return '';
+    if (!meta) return '';
 
     const evaluation = evaluationsById.get(b.id);
+    const ctx: BadgeRenderContext = {
+      id: meta.id,
+      title: meta.title,
+      description: meta.description,
+      tier: evaluation ? evaluation.tier : 'bronze',
+      unlocked: evaluation ? evaluation.unlocked : true,
+      statLabel: evaluation ? evaluation.statLabel : meta.description,
+      progress: evaluation ? evaluation.progress : { current: 1, target: 1 },
+    };
+
     const tierSuffix = evaluation?.tier ? ` (${evaluation.tier})` : '';
     const descSuffix = evaluation?.statLabel ? ` - ${evaluation.statLabel}` : '';
     const safeTitle = escapeXml(`${meta.title}${tierSuffix}`);
@@ -127,11 +191,11 @@ export function generateSVG(
     <g transform="translate(${b.x}, ${b.y})" role="img" aria-labelledby="${ariaLabels}">
       <title id="title-${meta.id}">${safeTitle}</title>
       <desc id="desc-${meta.id}">${safeDesc}</desc>
-      ${visual.graphic}
+      ${theme.renderCard(ctx)}
     </g>`;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${matrix.width} ${matrix.height}" width="${matrix.width}" height="${matrix.height}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 ${matrix.width} ${matrix.height}" width="${matrix.width}" height="${matrix.height}">
   ${styleBlock}
   ${groupStrings.join('')}
 </svg>`;
