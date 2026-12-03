@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import {
   injectReadmeBadges,
+  updateReadmeFile,
   BADGES_START_MARKER,
   BADGES_END_MARKER,
 } from '../readme.js';
@@ -15,6 +18,7 @@ describe('README Marker Injection & Individual SVG Output', () => {
     const result = injectReadmeBadges(readme, snippet);
 
     expect(result.foundMarkers).toBe(true);
+    expect(result.appended).toBe(false);
     expect(result.updated).toBe(true);
     expect(result.content).toBe(
       `# Profile\n\n${BADGES_START_MARKER}\n![GitHub Achievement Badges](./badges.svg)\n${BADGES_END_MARKER}\n\nFooter`
@@ -24,13 +28,45 @@ describe('README Marker Injection & Individual SVG Output', () => {
     expect(secondPass.updated).toBe(false);
   });
 
-  it('leaves README untouched when markers are missing', () => {
+  it('auto-appends markers and badge snippet when markers are missing', () => {
     const readme = '# Profile without markers\n';
-    const result = injectReadmeBadges(readme, '![Badges](./badges.svg)');
+    const snippet = '![GitHub Achievement Badges](./badges.svg)';
+    const result = injectReadmeBadges(readme, snippet);
 
     expect(result.foundMarkers).toBe(false);
-    expect(result.updated).toBe(false);
-    expect(result.content).toBe(readme);
+    expect(result.appended).toBe(true);
+    expect(result.updated).toBe(true);
+    expect(result.content).toBe(
+      `# Profile without markers\n\n${BADGES_START_MARKER}\n${snippet}\n${BADGES_END_MARKER}\n`
+    );
+
+    const secondPass = injectReadmeBadges(result.content, snippet);
+    expect(secondPass.foundMarkers).toBe(true);
+    expect(secondPass.appended).toBe(false);
+    expect(secondPass.updated).toBe(false);
+  });
+
+  it('auto-creates README file with markers when file does not exist yet', () => {
+    const tempReadme = path.resolve(process.cwd(), '.tmp-auto-created-readme.md');
+    if (fs.existsSync(tempReadme)) {
+      fs.unlinkSync(tempReadme);
+    }
+
+    try {
+      const snippet = '![GitHub Achievement Badges](./badges.svg)';
+      const result = updateReadmeFile(tempReadme, snippet);
+
+      expect(result.updated).toBe(true);
+      expect(result.appended).toBe(true);
+      expect(fs.existsSync(tempReadme)).toBe(true);
+      expect(fs.readFileSync(tempReadme, 'utf-8')).toBe(
+        `${BADGES_START_MARKER}\n${snippet}\n${BADGES_END_MARKER}\n`
+      );
+    } finally {
+      if (fs.existsSync(tempReadme)) {
+        fs.unlinkSync(tempReadme);
+      }
+    }
   });
 
   it('generates individual SVG files and matching inline markdown', () => {

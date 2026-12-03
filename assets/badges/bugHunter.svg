@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-1ooifxe" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-quj0qe" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-1ooifxe {
-      --badge-bg: #ffffff;
-      --badge-surface: #f8fafc;
-      --badge-border: #0f172a;
-      --badge-text: #0f172a;
-      --badge-muted: #475569;
+    .crb-quj0qe {
+      --badge-bg: #f2ede4;
+      --badge-surface: #ffffff;
+      --badge-border: #e5dfd2;
+      --badge-text: #1e293b;
+      --badge-muted: #64748b;
       --badge-accent: #0284c7;
       --tier-bronze: #9a5216;
       --tier-silver: #475569;
       --tier-gold: #a16207;
       --tier-obsidian: #0f766e;
-      --badge-locked-bg: #f4f4f5;
-      --badge-locked-text: #71717a;
-      --badge-locked-border: #a1a1aa;
+      --badge-locked-bg: #ddd6c7;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      .crb-1ooifxe {
-      --badge-bg: #18181b;
-      --badge-surface: #27272a;
-      --badge-border: #f8fafc;
-      --badge-text: #fafafa;
-      --badge-muted: #a1a1aa;
+      .crb-quj0qe {
+      --badge-bg: #252d3e;
+      --badge-surface: #364159;
+      --badge-border: #3e4a61;
+      --badge-text: #f8fafc;
+      --badge-muted: #94a3b8;
       --badge-accent: #38bdf8;
       --tier-bronze: #d98c4a;
       --tier-silver: #cbd5e1;
       --tier-gold: #facc15;
       --tier-obsidian: #2dd4bf;
-      --badge-locked-bg: #18181b;
-      --badge-locked-text: #71717a;
-      --badge-locked-border: #3f3f46;
+      --badge-locked-bg: #161b26;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #2f374a;
       }
     }
-    .crb-1ooifxe .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-1ooifxe .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .sticker-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .crb-quj0qe .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-quj0qe .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
   
@@ -44,10 +44,48 @@
       <title id="title-bugHunter">Bug Hunter</title>
       <desc id="desc-bugHunter">50+ closed issues</desc>
       
-    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
-    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
-    <circle cx="67" cy="52" r="34" fill="#e11d48" />
-    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><rect x="8" y="8" width="8" height="10" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8M4 11h4M16 11h4M4.5 16l3.5-1.5M19.5 16L16 14.5M8 13h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
-    <text x="67" y="114" text-anchor="middle" class="sticker-title">Bug Hunter</text>
+    <defs>
+      <radialGradient id="crb-quj0qe-bugHunter-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-quj0qe-bugHunter-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#fda4af" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#f43f5e" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#be123c" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-quj0qe-bugHunter-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-quj0qe-bugHunter-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <radialGradient id="crb-quj0qe-bugHunter-shell" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fda4af" />
+    <stop offset="55%" stop-color="#ef4444" />
+    <stop offset="100%" stop-color="#991b1b" />
+  </radialGradient><radialGradient id="crb-quj0qe-bugHunter-head" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#64748b" />
+    <stop offset="55%" stop-color="#1e293b" />
+    <stop offset="100%" stop-color="#090d16" />
+  </radialGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-quj0qe-bugHunter-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-quj0qe-bugHunter-glow)" />
+    <g clip-path="url(#crb-quj0qe-bugHunter-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-quj0qe-bugHunter-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><ellipse cx="40" cy="45" rx="21" ry="22" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="22" r="11" fill="url(#crb-quj0qe-bugHunter-head)"/><path d="M34 14l-5-5M46 14l5-5" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="8.5" r="2.6" fill="#94a3b8"/><circle cx="52" cy="8.5" r="2.6" fill="#94a3b8"/><ellipse cx="40" cy="45" rx="21" ry="22" fill="url(#crb-quj0qe-bugHunter-shell)"/><path d="M40 24v43" stroke="#0f172a" stroke-width="2.8" opacity="0.65"/><circle cx="30" cy="39" r="3.8" fill="#1e293b"/><circle cx="50" cy="39" r="3.8" fill="#1e293b"/><circle cx="32" cy="52" r="3.4" fill="#1e293b"/><circle cx="48" cy="52" r="3.4" fill="#1e293b"/><ellipse cx="29" cy="32" rx="4.5" ry="2.4" transform="rotate(-35 29 32)" fill="#ffffff" opacity="0.62"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Bug Hunter</text>
     </g>
 </svg>

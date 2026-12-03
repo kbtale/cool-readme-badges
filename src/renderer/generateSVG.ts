@@ -116,14 +116,14 @@ function computeScopeId(
 
 export function generateSVG(
   earnedBadges: BadgeInput[],
-  themeName: string = 'sticker',
+  themeName: string = 'clay',
   colorMode: string = 'dark',
   customTheme?: ThemeConfig,
   gridConfig?: GridConfig
 ): string {
   const { ids, evaluationsById } = normalizeBadgeInputs(earnedBadges);
   const matrix = calculateGrid(ids, gridConfig);
-  const theme = themeRegistry[themeName] || themeRegistry['sticker']!;
+  const theme = themeRegistry[themeName] || themeRegistry['clay']!;
   const safeCustom = sanitizeThemeConfig(customTheme);
   const scopeClass = computeScopeId(theme.name, colorMode, safeCustom, ids.join(','));
 
@@ -203,7 +203,7 @@ export function generateSVG(
 
 export function generateIndividualSVGs(
   badges: BadgeInput[],
-  themeName: string = 'sticker',
+  themeName: string = 'clay',
   colorMode: string = 'dark',
   customTheme?: ThemeConfig,
   gridConfig: GridConfig = DEFAULT_GRID_CONFIG

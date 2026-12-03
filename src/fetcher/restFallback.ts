@@ -20,6 +20,7 @@ export interface RestRepoPayload {
   language: string | null;
   created_at: string;
   archived: boolean;
+  default_branch?: string;
   owner?: { login: string };
 }
 
@@ -38,6 +39,8 @@ export interface RestFetchResult {
   profile: DeveloperProfile;
   source: 'rest' | 'graphql';
   limitedDataNote?: string;
+  hasProfileRepo?: boolean;
+  profileRepoBranch?: string;
 }
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -332,10 +335,15 @@ export async function fetchPublicGithubProfile(
 
   const reposPayload = reposRes.ok ? ((await reposRes.json()) as RestRepoPayload[]) : [];
   const eventsPayload = eventsRes.ok ? ((await eventsRes.json()) as RestEventPayload[]) : [];
+  const profileRepo = reposPayload.find(
+    (repo) => repo.name.toLowerCase() === userPayload.login.toLowerCase()
+  );
 
   return {
     profile: mapRestDataToProfile(userPayload, reposPayload, eventsPayload),
     source: 'rest',
+    hasProfileRepo: Boolean(profileRepo),
+    profileRepoBranch: profileRepo?.default_branch || 'main',
     limitedDataNote:
       'Public REST preview uses recent public events and owned repos. Add an optional in-memory GraphQL token for full 365-day streaks, PR reviews, and commit-hour accuracy.',
   };

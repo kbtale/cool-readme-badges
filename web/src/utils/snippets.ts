@@ -51,6 +51,9 @@ export function generateWorkflowYaml(config: StudioExportConfig): string {
   return `name: Update README Badges
 
 on:
+  push:
+    paths:
+      - '.github/workflows/badges.yml'
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
@@ -71,13 +74,29 @@ jobs:
 ${withLines.join('\n')}`;
 }
 
-export function buildGithubNewWorkflowUrl(username: string, workflowYaml: string): string {
+export function buildGithubNewWorkflowUrl(
+  username: string,
+  workflowYaml: string,
+  branch = 'main'
+): string {
   const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
+  const cleanBranch = branch.trim() || 'main';
   const params = new URLSearchParams({
     filename: '.github/workflows/badges.yml',
     value: workflowYaml,
+    message: 'Add Cool Readme Badges',
   });
-  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/new/main?${params.toString()}`;
+  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/new/${encodeURIComponent(cleanBranch)}?${params.toString()}`;
+}
+
+export function buildGithubCreateProfileRepoUrl(username: string): string {
+  const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
+  const params = new URLSearchParams({
+    name: cleanUser,
+    visibility: 'public',
+    readme: '1',
+  });
+  return `https://github.com/new?${params.toString()}`;
 }
 
 export function buildGithubEditReadmeUrl(username: string): string {

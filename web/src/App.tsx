@@ -76,18 +76,16 @@ import {
 
 import { getContrastRating, getContrastRatio } from './utils/contrast.ts';
 import {
-  buildGithubActionsUrl,
-  buildGithubEditReadmeUrl,
+  buildGithubCreateProfileRepoUrl,
   buildGithubNewWorkflowUrl,
   generateCliCommand,
-  generateReadmeSnippet,
   generateWorkflowYaml,
 } from './utils/snippets.ts';
 
 const THEME_GALLERY = [
+  { id: 'clay', name: 'Clay', sampleBadge: 'marathoner' },
   { id: 'sticker', name: 'Sticker', sampleBadge: 'starMagnet' },
   { id: 'characters', name: 'Characters', sampleBadge: 'nightOwl' },
-  { id: 'clay', name: 'Clay', sampleBadge: 'marathoner' },
   { id: 'retro-pixel', name: 'Retro Pixel', sampleBadge: 'sprinter' },
   { id: 'blueprint', name: 'Blueprint', sampleBadge: 'explorer' },
   { id: 'basic', name: 'Basic', sampleBadge: 'polyglot' },
@@ -111,6 +109,8 @@ export function App() {
 
   const [usernameInput, setUsernameInput] = useState('');
   const [installUsername, setInstallUsername] = useState('');
+  const [hasProfileRepo, setHasProfileRepo] = useState<boolean | null>(null);
+  const [profileRepoBranch, setProfileRepoBranch] = useState<string>('main');
   const [tokenInput, setTokenInput] = useState('');
   const [inMemoryToken, setInMemoryToken] = useState('');
   const [installDialogOpen, setInstallDialogOpen] = useState(false);
@@ -118,7 +118,7 @@ export function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<string>('sticker');
+  const [theme, setTheme] = useState<string>('clay');
   const [colorMode, setColorMode] = useState<'dark' | 'light' | 'auto'>('dark');
   const [canvasBackdrop, setCanvasBackdrop] = useState<'dark' | 'light'>('dark');
   const [columns, setColumns] = useState<number>(4);
@@ -182,7 +182,7 @@ export function App() {
   }, [colorMode, canvasBackdrop]);
 
   const effectivePalette = useMemo(() => {
-    const themeDef = themeRegistry[theme] ?? themeRegistry.sticker!;
+    const themeDef = themeRegistry[theme] ?? themeRegistry.clay!;
     const modeKey =
       colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light')
         ? 'light'
@@ -203,9 +203,10 @@ export function App() {
 
   const activeGithubUsername = useMemo(() => {
     if (installUsername.trim()) return installUsername.trim().replace(/^@/, '');
+    if (usernameInput.trim()) return usernameInput.trim().replace(/^@/, '');
     if (dataSource !== 'demo') return profile.username;
     return '';
-  }, [installUsername, dataSource, profile.username]);
+  }, [installUsername, usernameInput, dataSource, profile.username]);
 
   const exportConfig = useMemo(
     () => ({
@@ -237,19 +238,14 @@ export function App() {
   );
 
   const workflowYaml = useMemo(() => generateWorkflowYaml(exportConfig), [exportConfig]);
-  const readmeSnippet = useMemo(() => generateReadmeSnippet(exportConfig), [exportConfig]);
   const cliCommand = useMemo(() => generateCliCommand(exportConfig), [exportConfig]);
 
   const newWorkflowUrl = useMemo(
-    () => buildGithubNewWorkflowUrl(activeGithubUsername, workflowYaml),
-    [activeGithubUsername, workflowYaml]
+    () => buildGithubNewWorkflowUrl(activeGithubUsername, workflowYaml, profileRepoBranch),
+    [activeGithubUsername, workflowYaml, profileRepoBranch]
   );
-  const editReadmeUrl = useMemo(
-    () => buildGithubEditReadmeUrl(activeGithubUsername),
-    [activeGithubUsername]
-  );
-  const actionsUrl = useMemo(
-    () => buildGithubActionsUrl(activeGithubUsername),
+  const createProfileRepoUrl = useMemo(
+    () => buildGithubCreateProfileRepoUrl(activeGithubUsername),
     [activeGithubUsername]
   );
 
@@ -285,6 +281,8 @@ export function App() {
       setActiveDemo(null);
       setProfile(result.profile);
       setInstallUsername(result.profile.username);
+      setHasProfileRepo(result.hasProfileRepo ?? null);
+      setProfileRepoBranch(result.profileRepoBranch ?? 'main');
       setDataSource(result.source);
       setLimitedNote(result.limitedDataNote ?? null);
       toast(`Loaded badges for @${result.profile.username}`);
@@ -398,11 +396,11 @@ export function App() {
       <main className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
         <section className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-[-0.035em] text-[#111110] sm:text-5xl sm:leading-[1.06]">
-            GitHub badges for your README, in 3 clicks.
+            GitHub badges for your README, installed automatically.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#5c5b57] sm:text-base">
-            Enter your username, pick a style, and commit one workflow file. Zero hosting,
-            auto-updated daily straight in your profile repo.
+            Pick a style and commit one pre-filled workflow file. GitHub Actions immediately
+            generates your SVG badges, adds them to your README, and updates them daily.
           </p>
 
           <form
@@ -415,7 +413,11 @@ export function App() {
             <Input
               aria-label="GitHub username"
               value={usernameInput}
-              onChange={(e) => setUsernameInput(e.target.value)}
+              onChange={(e) => {
+                setUsernameInput(e.target.value);
+                setInstallUsername(e.target.value);
+                setHasProfileRepo(null);
+              }}
               placeholder="your-github-username"
               className="h-9 min-w-0 flex-1 bg-transparent text-sm text-[#111110] placeholder:text-[#9c9a92] focus:outline-none"
             />
@@ -868,11 +870,11 @@ export function App() {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <DialogTitle className="text-lg font-bold tracking-[-0.025em] text-[#111110]">
-                        Add to your GitHub README in 3 clicks
+                        Install automatically in 1 commit
                       </DialogTitle>
                       <DialogDescription className="mt-1 text-xs leading-relaxed text-[#5c5b57]">
-                        GitHub Actions runs daily inside your profile repo and commits fresh SVG
-                        badges automatically.
+                        Commit one pre-filled workflow file. Everything else runs automatically in
+                        your profile repo.
                       </DialogDescription>
                     </div>
                     <DialogClose
@@ -893,19 +895,19 @@ export function App() {
                         value="github"
                         className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
                       >
-                        GitHub Action (3 clicks)
-                      </TabsTab>
-                      <TabsTab
-                        value="cli"
-                        className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
-                      >
-                        Local CLI
+                        Auto-Install
                       </TabsTab>
                       <TabsTab
                         value="yaml"
                         className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
                       >
                         Raw YAML
+                      </TabsTab>
+                      <TabsTab
+                        value="cli"
+                        className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
+                      >
+                        Local CLI
                       </TabsTab>
                     </TabsList>
 
@@ -918,116 +920,109 @@ export function App() {
                           <span className="text-xs font-medium text-[#8a8880]">github.com/</span>
                           <Input
                             value={installUsername}
-                            onChange={(e) => setInstallUsername(e.target.value)}
-                            placeholder={
-                              dataSource !== 'demo' ? profile.username : 'your-username'
-                            }
-                            className="h-9 min-w-0 flex-1 bg-transparent px-1 text-sm font-medium text-[#111110] placeholder:text-[#9c9a92] focus:outline-none"
+                            onChange={(e) => {
+                              setInstallUsername(e.target.value);
+                              setHasProfileRepo(null);
+                            }}
+                            placeholder="your-username"
+                            className="h-10 min-w-0 flex-1 bg-transparent px-1 text-sm font-medium text-[#111110] placeholder:text-[#9c9a92] focus:outline-none"
                           />
                         </div>
                       </Field>
 
-                      <div className="space-y-3">
-                        <div className="rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-2.5">
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111110] text-xs font-bold text-white">
-                                1
-                              </span>
-                              <div>
-                                <div className="text-xs font-semibold text-[#111110]">
-                                  Create the workflow file
-                                </div>
-                                <div className="text-[11px] text-[#5c5b57]">
-                                  Opens GitHub with .github/workflows/badges.yml pre-filled
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="mt-3 flex flex-wrap items-center gap-2">
-                            <a
-                              href={newWorkflowUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28]"
-                            >
-                              Open pre-filled workflow on GitHub
-                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                            </a>
-                            <Button
-                              onClick={() => handleCopyText(workflowYaml, 'Workflow YAML')}
-                              className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
-                            >
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                              Copy YAML
-                            </Button>
-                          </div>
-                        </div>
-
-                        <div className="rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
-                          <div className="flex items-center gap-2.5">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111110] text-xs font-bold text-white">
-                              2
-                            </span>
-                            <div>
-                              <div className="text-xs font-semibold text-[#111110]">
-                                Paste this into your README.md
-                              </div>
-                              <div className="text-[11px] text-[#5c5b57]">
-                                {injectReadme
-                                  ? 'The Action will fill everything between these two markers'
-                                  : 'Displays your generated SVG badge grid'}
-                              </div>
-                            </div>
-                          </div>
-                          <pre className="mt-3 overflow-x-auto rounded-xl bg-[#111110] px-3.5 py-2.5 font-mono text-xs text-slate-100">
-                            <code>{readmeSnippet}</code>
-                          </pre>
-                          <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                            <Button
-                              onClick={() => handleCopyText(readmeSnippet, 'README snippet')}
-                              className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#dcdad2] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
-                            >
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                              Copy Markdown
-                            </Button>
-                            <a
-                              href={editReadmeUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#0e7c66] hover:bg-emerald-50"
-                            >
-                              Edit README.md on GitHub
-                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                            </a>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
-                          <div className="flex items-center gap-2.5">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0e7c66] text-xs font-bold text-white">
-                              3
-                            </span>
-                            <div>
-                              <div className="text-xs font-semibold text-[#111110]">
-                                Run it now in Actions
-                              </div>
-                              <div className="text-[11px] text-[#5c5b57]">
-                                Click Run workflow once, or let it auto-run at midnight UTC
-                              </div>
-                            </div>
-                          </div>
+                      {hasProfileRepo === false && activeGithubUsername && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-950">
+                          <span>
+                            No{' '}
+                            <strong className="font-mono">
+                              {activeGithubUsername}/{activeGithubUsername}
+                            </strong>{' '}
+                            profile repo found yet.
+                          </span>
                           <a
-                            href={actionsUrl}
+                            href={createProfileRepoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="pressable inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-[#dcdad2] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
+                            className="inline-flex items-center gap-1 font-semibold text-amber-900 underline underline-offset-2"
                           >
-                            Actions
+                            Create it first
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
                           </a>
                         </div>
+                      )}
+
+                      <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
+                        {activeGithubUsername ? (
+                          <a
+                            href={newWorkflowUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+                          >
+                            Install in {activeGithubUsername}/{activeGithubUsername}
+                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <Button
+                            disabled
+                            className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl bg-[#d6d4cc] px-4 text-sm font-semibold text-[#5c5b57]"
+                          >
+                            Enter your GitHub username above
+                          </Button>
+                        )}
+
+                        <p className="text-center text-[11px] text-[#5c5b57]">
+                          Opens GitHub with{' '}
+                          <code className="rounded bg-[#eceae3] px-1 py-0.5 font-mono text-[10px] text-[#111110]">
+                            .github/workflows/badges.yml
+                          </code>{' '}
+                          and commit message pre-filled. Just click{' '}
+                          <strong className="text-[#111110]">Commit changes</strong>.
+                        </p>
+
+                        <ul className="space-y-2 border-t border-[#e4e2dc] pt-3 text-xs text-[#454440]">
+                          <li className="flex items-start gap-2">
+                            <Check
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
+                              aria-hidden="true"
+                            />
+                            <span>Runs automatically the instant you commit (no Actions tab)</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <Check
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              Generates your SVG badges and adds them to{' '}
+                              <code className="font-mono text-[11px]">README.md</code> automatically
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <Check
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
+                              aria-hidden="true"
+                            />
+                            <span>Refreshes your profile automatically every day at midnight UTC</span>
+                          </li>
+                        </ul>
                       </div>
+
+                      {hasProfileRepo !== false && (
+                        <div className="flex items-center justify-between text-[11px] text-[#6e6c65]">
+                          <span>Need a GitHub profile repo first?</span>
+                          <a
+                            href={createProfileRepoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-[#111110] hover:underline"
+                          >
+                            Create {activeGithubUsername || 'username'}/
+                            {activeGithubUsername || 'username'}
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
                     </TabsPanel>
 
                     <TabsPanel value="cli" className="mt-5 space-y-3">
