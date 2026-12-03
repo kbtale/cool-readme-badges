@@ -2,6 +2,7 @@ import type { BadgeProgress, BadgeTier } from '../../calculators/types.js';
 
 export interface BadgeRenderContext {
   id: string;
+  scopeId: string;
   title: string;
   description: string;
   tier: BadgeTier | null;

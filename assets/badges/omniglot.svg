@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-w724g1" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-1utwrg7" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-w724g1 {
+    .crb-1utwrg7 {
       --badge-bg: #ffffff;
       --badge-surface: #f8fafc;
       --badge-border: #0f172a;
@@ -18,7 +18,7 @@
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      .crb-w724g1 {
+      .crb-1utwrg7 {
       --badge-bg: #18181b;
       --badge-surface: #27272a;
       --badge-border: #f8fafc;
@@ -34,8 +34,8 @@
       --badge-locked-border: #3f3f46;
       }
     }
-    .crb-w724g1 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-w724g1 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-1utwrg7 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-1utwrg7 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
     .sticker-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
   
   </style>

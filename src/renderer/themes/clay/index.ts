@@ -1,67 +1,73 @@
-import { vectorIcons } from '../../icons/vectorIcons.js';
+import { claySculptures } from '../../icons/clayIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
-const CLAY_TINTS: Record<string, string> = {
-  nightOwl: '#60a5fa',
-  earlyBird: '#fb923c',
-  weekendWarrior: '#f87171',
-  marathoner: '#f59e0b',
-  sprinter: '#eab308',
-  polyglot: '#2dd4bf',
-  omniglot: '#38bdf8',
-  wordsmith: '#60a5fa',
-  codeDiet: '#4ade80',
-  mergeMaster: '#38bdf8',
-  hawkEye: '#14b8a6',
-  bugHunter: '#fb7185',
-  necromancer: '#f59e0b',
-  teamPlayer: '#60a5fa',
-  explorer: '#34d399',
-  starMagnet: '#facc15',
-  trendSetter: '#f472b6',
-  socialButterfly: '#fb7185',
-  soloArtist: '#94a3b8',
-  archivist: '#d97706',
-};
-
 function renderClayCard(ctx: BadgeRenderContext): string {
-  const iconMarkup = vectorIcons[ctx.id] ?? vectorIcons.starMagnet!;
+  const sculpture = claySculptures[ctx.id] ?? claySculptures.starMagnet!;
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
-  const tint = CLAY_TINTS[ctx.id] ?? 'var(--badge-accent)';
+  const p = `${ctx.scopeId}-${ctx.id}`;
 
   if (!ctx.unlocked) {
     const ratio = getProgressRatio(ctx.progress);
     const barWidth = Math.max(8, Math.round(ratio * 80));
 
     return `
-      <rect x="2" y="4" width="136" height="134" rx="28" fill="var(--badge-locked-border)" />
-      <rect x="2" y="1" width="136" height="133" rx="28" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1.5" />
-      <rect x="34" y="20" width="72" height="72" rx="22" fill="var(--badge-surface)" stroke="var(--badge-locked-border)" stroke-width="1.5" />
-      <g transform="translate(46, 32) scale(2)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
-      <rect x="30" y="99" width="80" height="4" rx="2" fill="var(--badge-locked-border)" />
-      <rect x="30" y="99" width="${barWidth}" height="4" rx="2" fill="var(--badge-locked-text)" />
-      <text x="70" y="120" text-anchor="middle" class="clay-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
+      <defs>
+        ${sculpture.defs(p)}
+      </defs>
+      <rect x="3" y="6" width="134" height="132" rx="30" fill="#090d16" opacity="0.18" />
+      <rect x="2" y="2" width="136" height="134" rx="30" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1.5" />
+      <g transform="translate(30, 12)" opacity="0.28">${sculpture.markup(p)}</g>
+      <rect x="30" y="99" width="80" height="5" rx="2.5" fill="var(--badge-locked-border)" />
+      <rect x="30" y="99" width="${barWidth}" height="5" rx="2.5" fill="var(--badge-locked-text)" />
+      <text x="70" y="121" text-anchor="middle" class="clay-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   return `
-    <rect x="2" y="5" width="136" height="134" rx="28" fill="#0f172a" opacity="0.22" />
-    <rect x="2" y="1" width="136" height="133" rx="28" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1.5" />
-    <path d="M26 7 H114" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.38" />
-    <rect x="32" y="21" width="76" height="74" rx="24" fill="#0f172a" opacity="0.16" />
-    <rect x="32" y="18" width="76" height="74" rx="24" fill="var(--badge-surface)" stroke="${tint}" stroke-width="2" />
-    <path d="M46 23 H94" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.42" />
-    <g transform="translate(46, 31) scale(2)" style="color: ${tint};">${iconMarkup}</g>
-    <text x="70" y="117" text-anchor="middle" class="clay-title">${safeTitle}</text>`;
+    <defs>
+      <radialGradient id="${p}-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="${p}-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="${sculpture.topColor}" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="${sculpture.midColor}" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="${sculpture.deepColor}" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="${p}-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="${p}-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      ${sculpture.defs(p)}
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#${p}-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#${p}-glow)" />
+    <g clip-path="url(#${p}-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#${p}-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)">${sculpture.markup(p)}</g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">${safeTitle}</text>`;
 }
 
 export const clayTheme: BadgeTheme = {
   name: 'clay',
   palettes: {
     dark: {
-      bg: '#1e2430',
-      surface: '#283142',
-      border: '#374151',
+      bg: '#252d3e',
+      surface: '#364159',
+      border: '#3e4a61',
       text: '#f8fafc',
       muted: '#94a3b8',
       accent: '#38bdf8',
@@ -69,13 +75,13 @@ export const clayTheme: BadgeTheme = {
       silver: '#cbd5e1',
       gold: '#facc15',
       obsidian: '#2dd4bf',
-      lockedBg: '#181d27',
+      lockedBg: '#161b26',
       lockedText: '#64748b',
-      lockedBorder: '#2a3242',
+      lockedBorder: '#2f374a',
     },
     light: {
-      bg: '#f4f1ea',
-      surface: '#fffdf9',
+      bg: '#f2ede4',
+      surface: '#ffffff',
       border: '#e5dfd2',
       text: '#1e293b',
       muted: '#64748b',
@@ -84,9 +90,9 @@ export const clayTheme: BadgeTheme = {
       silver: '#475569',
       gold: '#a16207',
       obsidian: '#0f766e',
-      lockedBg: '#ece8df',
+      lockedBg: '#ddd6c7',
       lockedText: '#64748b',
-      lockedBorder: '#d6d0c4',
+      lockedBorder: '#cfc7b7',
     },
   },
   extraStyles: `

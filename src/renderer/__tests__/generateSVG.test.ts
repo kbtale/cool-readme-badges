@@ -120,6 +120,26 @@ describe('SVG Theme Renderer', () => {
     expect(svg).toContain('--badge-accent: #58a6ff');
   });
 
+  it('renders sculpted 3D clay gradients with scoped IDs across all 20 badges', () => {
+    const darkSvg = generateSVG(ALL_BADGE_IDS, 'clay', 'dark');
+    const lightSvg = generateSVG(ALL_BADGE_IDS, 'clay', 'light');
+    const singleSvg = generateSVG(['nightOwl'], 'clay', 'dark');
+
+    expect(darkSvg).toContain('<radialGradient');
+    expect(darkSvg).toContain('<linearGradient');
+    expect(darkSvg).toContain('<clipPath');
+    expect(lightSvg).toContain('--badge-bg: #f2ede4');
+
+    const darkClass = darkSvg.match(/class="(crb-[a-z0-9]+)"/)?.[1];
+    const lightClass = lightSvg.match(/class="(crb-[a-z0-9]+)"/)?.[1];
+    const singleClass = singleSvg.match(/class="(crb-[a-z0-9]+)"/)?.[1];
+    expect(darkClass).toBeDefined();
+    expect(lightClass).toBeDefined();
+    expect(singleClass).toBeDefined();
+    expect(darkClass).not.toBe(lightClass);
+    expect(darkClass).not.toBe(singleClass);
+  });
+
   it('calculates the root viewBox dynamically for a square 4-column grid', () => {
     const keys = ['nightOwl', 'earlyBird', 'weekendWarrior', 'marathoner', 'sprinter', 'polyglot'];
     const svg = generateSVG(keys);

@@ -103,9 +103,10 @@ function normalizeBadgeInputs(inputs: BadgeInput[]): {
 function computeScopeId(
   themeName: string,
   colorMode: string,
-  overrides: ThemeConfig
+  overrides: ThemeConfig,
+  idsKey: string
 ): string {
-  const raw = `${themeName}-${colorMode}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
+  const raw = `${themeName}-${colorMode}-${idsKey}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
   let hash = 5381;
   for (let i = 0; i < raw.length; i++) {
     hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
@@ -124,7 +125,7 @@ export function generateSVG(
   const matrix = calculateGrid(ids, gridConfig);
   const theme = themeRegistry[themeName] || themeRegistry['sticker']!;
   const safeCustom = sanitizeThemeConfig(customTheme);
-  const scopeClass = computeScopeId(theme.name, colorMode, safeCustom);
+  const scopeClass = computeScopeId(theme.name, colorMode, safeCustom, ids.join(','));
 
   const lightPalette = applyOverrides(theme.palettes.light, safeCustom);
   const darkPalette = applyOverrides(theme.palettes.dark, safeCustom);
@@ -173,6 +174,7 @@ export function generateSVG(
     const evaluation = evaluationsById.get(b.id);
     const ctx: BadgeRenderContext = {
       id: meta.id,
+      scopeId: scopeClass,
       title: meta.title,
       description: meta.description,
       tier: evaluation ? evaluation.tier : 'bronze',
