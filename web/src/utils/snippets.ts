@@ -71,26 +71,39 @@ jobs:
 ${withLines.join('\n')}`;
 }
 
+export function buildGithubNewWorkflowUrl(username: string, workflowYaml: string): string {
+  const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
+  const params = new URLSearchParams({
+    filename: '.github/workflows/badges.yml',
+    value: workflowYaml,
+  });
+  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/new/main?${params.toString()}`;
+}
+
+export function buildGithubEditReadmeUrl(username: string): string {
+  const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
+  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/edit/main/README.md`;
+}
+
+export function buildGithubActionsUrl(username: string): string {
+  const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
+  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/actions`;
+}
+
 export function generateReadmeSnippet(config: StudioExportConfig): string {
   if (config.injectReadme) {
-    return `## Achievements
-
-<!-- COOL-BADGES:START -->
+    return `<!-- COOL-BADGES:START -->
 <!-- COOL-BADGES:END -->`;
   }
 
   if (config.outputMode === 'individual') {
-    return `## Achievements
-
-<p align="center">
+    return `<p align="center">
   <img src="./badges/starMagnet.svg" alt="Star Magnet" />
   <img src="./badges/mergeMaster.svg" alt="Merge Master" />
 </p>`;
   }
 
-  return `## Achievements
-
-![GitHub Achievement Badges](./badges.svg)`;
+  return `![GitHub Achievement Badges](./badges.svg)`;
 }
 
 export function generateCliCommand(config: StudioExportConfig): string {
