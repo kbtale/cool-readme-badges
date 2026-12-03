@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -8,11 +8,14 @@ import {
   ExternalLink,
   KeyRound,
   LoaderCircle,
+  LogOut,
   Moon,
+  RefreshCw,
   RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
+  Trash2,
   X,
 } from 'lucide-react';
 import { Button } from '@ui-sdk/react/button';
@@ -71,6 +74,8 @@ import {
   generateSVG,
   isValidHexColor,
   themeRegistry,
+  type ReadmePlacement,
+  type SavedBadgeConfig,
   type ThemeConfig,
 } from '@engine/renderer/index.js';
 
@@ -99,6 +104,24 @@ const SORT_OPTIONS = [
   { value: 'category', label: 'Group by category' },
 ];
 
+const PLACEMENT_OPTIONS: Array<{ value: ReadmePlacement; label: string }> = [
+  { value: 'top', label: 'Top' },
+  { value: 'after-heading', label: 'After heading' },
+  { value: 'bottom', label: 'Bottom' },
+];
+
+interface GithubAppStatus {
+  configured: boolean;
+  appSlug: string | null;
+  connected: boolean;
+  login?: string;
+  installationId?: number;
+  uninstallUrl?: string;
+  hasProfileRepo?: boolean;
+  badgesInstalled?: boolean;
+  savedConfig?: SavedBadgeConfig | null;
+}
+
 const ALL_BADGE_IDS = Object.keys(badgeRegistry);
 
 export function App() {
@@ -115,12 +138,27 @@ export function App() {
   const [inMemoryToken, setInMemoryToken] = useState('');
   const [installDialogOpen, setInstallDialogOpen] = useState(false);
 
+  const [appStatus, setAppStatus] = useState<GithubAppStatus>({
+    configured: false,
+    appSlug: null,
+    connected: false,
+  });
+  const [isSyncingApp, setIsSyncingApp] = useState(false);
+  const [isRemovingApp, setIsRemovingApp] = useState(false);
+  const [appBanner, setAppBanner] = useState<{
+    tone: 'success' | 'warning' | 'error';
+    text: string;
+    linkHref?: string;
+    linkLabel?: string;
+  } | null>(null);
+
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
   const [theme, setTheme] = useState<string>('clay');
   const [colorMode, setColorMode] = useState<'dark' | 'light' | 'auto'>('dark');
   const [canvasBackdrop, setCanvasBackdrop] = useState<'dark' | 'light'>('dark');
+  const [placement, setPlacement] = useState<ReadmePlacement>('bottom');
   const [columns, setColumns] = useState<number>(4);
   const [sortBy, setSortBy] = useState<BadgeSortBy>('tier');
   const [outputMode, setOutputMode] = useState<'grid' | 'individual'>('grid');
@@ -337,12 +375,209 @@ export function App() {
     setColumns(4);
     setSortBy('tier');
     setOutputMode('grid');
+    setPlacement('bottom');
     setShowLocked(false);
     setExcludedBadges([]);
     setCustomBg('');
     setCustomText('');
     setCustomAccent('');
     toast('Reset to defaults');
+  };
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const statusParam = url.searchParams.get('app_status');
+    const errorParam = url.searchParams.get('app_error');
+    const userParam = url.searchParams.get('user');
+    const badgesParam = url.searchParams.get('badges');
+
+    if (statusParam === 'installed' && userParam) {
+      setAppBanner({
+        tone: 'success',
+        text: `Installed ${badgesParam ?? ''} badges in ${userParam}/${userParam}.`,
+        linkHref: `https://github.com/${encodeURIComponent(userParam)}`,
+        linkLabel: 'View profile on GitHub',
+      });
+      toast(`Badges installed for @${userParam}`);
+    } else if (statusParam === 'needs_profile_repo' && userParam) {
+      setAppBanner({
+        tone: 'warning',
+        text: `Connected as @${userParam}, but ${userParam}/${userParam} does not exist yet.`,
+        linkHref: buildGithubCreateProfileRepoUrl(userParam),
+        linkLabel: `Create ${userParam}/${userParam}`,
+      });
+    } else if (statusParam === 'connected' && userParam) {
+      toast(`Connected as @${userParam}`);
+    } else if (errorParam) {
+      setAppBanner({
+        tone: 'error',
+        text: 'Could not complete GitHub App connection. Try again or use the GitHub Action tab.',
+      });
+    }
+
+    if (statusParam || errorParam) {
+      url.searchParams.delete('app_status');
+      url.searchParams.delete('app_error');
+      url.searchParams.delete('user');
+      url.searchParams.delete('badges');
+      window.history.replaceState({}, '', url.pathname + url.search);
+    }
+
+    let cancelled = false;
+    fetch('/api/github/config', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: GithubAppStatus | null) => {
+        if (cancelled || !data || typeof data.configured !== 'boolean') {
+          return;
+        }
+        setAppStatus(data);
+        if (data.connected && data.login) {
+          setInstallUsername(data.login);
+          setUsernameInput((prev) => prev || data.login || '');
+          if (typeof data.hasProfileRepo === 'boolean') {
+            setHasProfileRepo(data.hasProfileRepo);
+          }
+          const saved = data.savedConfig;
+          if (saved) {
+            if (saved.theme && themeRegistry[saved.theme]) setTheme(saved.theme);
+            if (saved.colorMode === 'dark' || saved.colorMode === 'light' || saved.colorMode === 'auto') {
+              setColorMode(saved.colorMode);
+              if (saved.colorMode !== 'auto') setCanvasBackdrop(saved.colorMode);
+            }
+            if (
+              saved.placement === 'top' ||
+              saved.placement === 'after-heading' ||
+              saved.placement === 'bottom'
+            ) {
+              setPlacement(saved.placement);
+            }
+            if (typeof saved.columns === 'number') setColumns(saved.columns);
+            if (saved.sortBy === 'default' || saved.sortBy === 'tier' || saved.sortBy === 'category') {
+              setSortBy(saved.sortBy);
+            }
+            if (typeof saved.showLocked === 'boolean') setShowLocked(saved.showLocked);
+            if (saved.outputMode === 'grid' || saved.outputMode === 'individual') {
+              setOutputMode(saved.outputMode);
+            }
+            if (Array.isArray(saved.excludeBadges)) setExcludedBadges(saved.excludeBadges);
+            if (saved.customTheme?.bgColor) setCustomBg(saved.customTheme.bgColor);
+            if (saved.customTheme?.textColor) setCustomText(saved.customTheme.textColor);
+            if (saved.customTheme?.accentColor) setCustomAccent(saved.customTheme.accentColor);
+          }
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const appInstallHref = useMemo(() => {
+    const params = new URLSearchParams({
+      theme,
+      colorMode,
+      placement,
+      columns: String(columns),
+      sortBy,
+      outputMode,
+      showLocked: String(showLocked),
+    });
+    if (excludedBadges.length > 0) params.set('exclude', excludedBadges.join(','));
+    if (customTheme.bgColor) params.set('bgColor', customTheme.bgColor);
+    if (customTheme.textColor) params.set('textColor', customTheme.textColor);
+    if (customTheme.accentColor) params.set('accentColor', customTheme.accentColor);
+    return `/api/github/install?${params.toString()}`;
+  }, [theme, colorMode, placement, columns, sortBy, outputMode, showLocked, excludedBadges, customTheme]);
+
+  const handleAppSync = async () => {
+    setIsSyncingApp(true);
+    try {
+      const response = await fetch('/api/github/sync', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          theme,
+          colorMode,
+          placement,
+          columns,
+          sortBy,
+          outputMode,
+          showLocked,
+          excludeBadges: excludedBadges,
+          customTheme,
+        }),
+      });
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        status?: string;
+        badgeCount?: number;
+        repoUrl?: string;
+        error?: string;
+      };
+      if (!response.ok || !payload.ok) {
+        toast(payload.error ?? 'Failed to update README');
+        return;
+      }
+      setAppStatus((prev) => ({ ...prev, badgesInstalled: true, hasProfileRepo: true }));
+      setAppBanner({
+        tone: 'success',
+        text:
+          payload.status === 'unchanged'
+            ? 'Your README badges are already up to date.'
+            : `Updated ${payload.badgeCount ?? ''} badges in ${appStatus.login}/${appStatus.login}.`,
+        linkHref: appStatus.login ? `https://github.com/${encodeURIComponent(appStatus.login)}` : payload.repoUrl,
+        linkLabel: 'View on GitHub',
+      });
+      toast(payload.status === 'unchanged' ? 'Already up to date' : 'README badges updated');
+    } catch {
+      toast('Network error while updating README');
+    } finally {
+      setIsSyncingApp(false);
+    }
+  };
+
+  const handleAppRemove = async () => {
+    setIsRemovingApp(true);
+    try {
+      const response = await fetch('/api/github/remove', {
+        method: 'POST',
+        credentials: 'same-origin',
+      });
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        uninstallUrl?: string;
+        error?: string;
+      };
+      if (!response.ok || !payload.ok) {
+        toast(payload.error ?? 'Failed to remove badges');
+        return;
+      }
+      setAppStatus((prev) => ({ ...prev, badgesInstalled: false }));
+      setAppBanner({
+        tone: 'warning',
+        text: 'Removed badges.svg and markers from your README. You can also uninstall the app in GitHub Settings.',
+        linkHref: payload.uninstallUrl ?? appStatus.uninstallUrl,
+        linkLabel: 'Open GitHub App Settings',
+      });
+      toast('Removed badges from README');
+    } catch {
+      toast('Network error while removing badges');
+    } finally {
+      setIsRemovingApp(false);
+    }
+  };
+
+  const handleAppLogout = async () => {
+    await fetch('/api/github/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
+    setAppStatus((prev) => ({
+      configured: prev.configured,
+      appSlug: prev.appSlug,
+      connected: false,
+    }));
+    setAppBanner(null);
+    toast('Signed out');
   };
 
   return (
@@ -382,13 +617,23 @@ export function App() {
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
 
-            <Button
-              onClick={() => setInstallDialogOpen(true)}
-              className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#111110] px-3.5 text-xs font-medium text-white hover:bg-[#2a2a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
-            >
-              Add to GitHub
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Button>
+            {appStatus.connected && appStatus.login ? (
+              <Button
+                onClick={() => setInstallDialogOpen(true)}
+                className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                @{appStatus.login}
+              </Button>
+            ) : (
+              <Button
+                onClick={() => setInstallDialogOpen(true)}
+                className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#111110] px-3.5 text-xs font-medium text-white hover:bg-[#2a2a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+              >
+                Add to GitHub
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -459,6 +704,42 @@ export function App() {
               );
             })}
           </div>
+
+          {appBanner && (
+            <div
+              role="status"
+              className={`mx-auto mt-4 flex max-w-xl flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-left text-xs font-medium ${
+                appBanner.tone === 'success'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
+                  : appBanner.tone === 'warning'
+                    ? 'border-amber-200 bg-amber-50 text-amber-950'
+                    : 'border-red-200 bg-red-50 text-red-900'
+              }`}
+            >
+              <span>{appBanner.text}</span>
+              <div className="flex items-center gap-2">
+                {appBanner.linkHref && appBanner.linkLabel && (
+                  <a
+                    href={appBanner.linkHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
+                  >
+                    {appBanner.linkLabel}
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setAppBanner(null)}
+                  aria-label="Dismiss status message"
+                  className="rounded p-0.5 opacity-70 hover:opacity-100"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
 
           {fetchError && (
             <p
@@ -608,6 +889,33 @@ export function App() {
                             className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] tabular-nums data-checked:text-[#111110]"
                           >
                             {col}
+                          </SegmentedControlItem>
+                        ))}
+                      </SegmentedControl>
+                    </div>
+
+                    <div className="space-y-2">
+                      <span className="block text-xs font-semibold text-[#111110]">
+                        README position
+                      </span>
+                      <SegmentedControl
+                        aria-label="README position"
+                        value={placement}
+                        onValueChange={(next) => {
+                          if (next === 'top' || next === 'after-heading' || next === 'bottom') {
+                            setPlacement(next);
+                          }
+                        }}
+                        className="w-full rounded-xl bg-[#f2f1ec] p-1"
+                      >
+                        <SegmentedControlIndicator />
+                        {PLACEMENT_OPTIONS.map((option) => (
+                          <SegmentedControlItem
+                            key={option.value}
+                            value={option.value}
+                            className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
+                          >
+                            {option.label}
                           </SegmentedControlItem>
                         ))}
                       </SegmentedControl>
@@ -860,9 +1168,35 @@ export function App() {
                 Download SVG
               </Button>
 
+              {appStatus.connected && (
+                <Button
+                  onClick={handleAppSync}
+                  disabled={isSyncingApp}
+                  className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654] disabled:opacity-60"
+                >
+                  {isSyncingApp ? (
+                    <>
+                      <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      Updating
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      Update my README
+                    </>
+                  )}
+                </Button>
+              )}
+
               <Dialog open={installDialogOpen} onOpenChange={setInstallDialogOpen}>
-                <DialogTrigger className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]">
-                  Add to my GitHub Repo
+                <DialogTrigger
+                  className={`pressable inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                    appStatus.connected
+                      ? 'border border-[#dcdad2] bg-white text-[#111110] hover:bg-[#f2f1ec]'
+                      : 'bg-[#0e7c66] text-white shadow-xs hover:bg-[#0b6654]'
+                  }`}
+                >
+                  {appStatus.connected ? 'Manage App' : 'Add to my GitHub Repo'}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </DialogTrigger>
                 <DialogBackdrop />
@@ -870,11 +1204,18 @@ export function App() {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <DialogTitle className="text-lg font-bold tracking-[-0.025em] text-[#111110]">
-                        Install automatically in 1 commit
+                        {appStatus.connected
+                          ? `Manage @${appStatus.login}/${appStatus.login}`
+                          : appStatus.configured
+                            ? 'Install automatically with GitHub App'
+                            : 'Install automatically in 1 commit'}
                       </DialogTitle>
                       <DialogDescription className="mt-1 text-xs leading-relaxed text-[#5c5b57]">
-                        Commit one pre-filled workflow file. Everything else runs automatically in
-                        your profile repo.
+                        {appStatus.connected
+                          ? 'Update theme or position anytime, or cleanly remove badges from your README.'
+                          : appStatus.configured
+                            ? 'Install once on your profile repo. Zero workflow YAML files, auto-refreshed daily.'
+                            : 'Commit one pre-filled workflow file. Everything else runs automatically in your profile repo.'}
                       </DialogDescription>
                     </div>
                     <DialogClose
@@ -885,17 +1226,29 @@ export function App() {
                     </DialogClose>
                   </div>
 
-                  <Tabs defaultValue="github" className="mt-5">
+                  <Tabs
+                    key={appStatus.configured ? 'app-enabled' : 'action-only'}
+                    defaultValue={appStatus.configured ? 'app' : 'github'}
+                    className="mt-5"
+                  >
                     <TabsList
                       aria-label="Install method"
                       className="rounded-xl bg-[#f2f1ec] p-1"
                     >
                       <TabsIndicator />
+                      {appStatus.configured && (
+                        <TabsTab
+                          value="app"
+                          className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
+                        >
+                          GitHub App
+                        </TabsTab>
+                      )}
                       <TabsTab
                         value="github"
                         className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
                       >
-                        Auto-Install
+                        GitHub Action
                       </TabsTab>
                       <TabsTab
                         value="yaml"
@@ -910,6 +1263,171 @@ export function App() {
                         Local CLI
                       </TabsTab>
                     </TabsList>
+
+                    {appStatus.configured && (
+                      <TabsPanel value="app" className="mt-5 space-y-4">
+                        <div className="space-y-2">
+                          <span className="block text-xs font-semibold text-[#111110]">
+                            Position in README.md
+                          </span>
+                          <SegmentedControl
+                            aria-label="README badge position"
+                            value={placement}
+                            onValueChange={(next) => {
+                              if (
+                                next === 'top' ||
+                                next === 'after-heading' ||
+                                next === 'bottom'
+                              ) {
+                                setPlacement(next);
+                              }
+                            }}
+                            className="w-full rounded-xl bg-[#f2f1ec] p-1"
+                          >
+                            <SegmentedControlIndicator />
+                            {PLACEMENT_OPTIONS.map((option) => (
+                              <SegmentedControlItem
+                                key={option.value}
+                                value={option.value}
+                                className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
+                              >
+                                {option.label}
+                              </SegmentedControlItem>
+                            ))}
+                          </SegmentedControl>
+                          <p className="text-[11px] text-[#6e6c65]">
+                            You can also move the invisible COOL-BADGES comment lines anywhere in
+                            your README later.
+                          </p>
+                        </div>
+
+                        {appStatus.connected && appStatus.login ? (
+                          <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
+                            <div className="flex items-center justify-between gap-2 text-xs">
+                              <span className="font-mono font-semibold text-[#111110]">
+                                {appStatus.login}/{appStatus.login}
+                              </span>
+                              <a
+                                href={`https://github.com/${encodeURIComponent(appStatus.login)}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 font-medium text-[#0e7c66] hover:underline"
+                              >
+                                View profile
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                              </a>
+                            </div>
+
+                            <Button
+                              onClick={handleAppSync}
+                              disabled={isSyncingApp}
+                              className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] disabled:opacity-60"
+                            >
+                              {isSyncingApp ? (
+                                <>
+                                  <LoaderCircle
+                                    className="h-4 w-4 animate-spin"
+                                    aria-hidden="true"
+                                  />
+                                  Updating README...
+                                </>
+                              ) : (
+                                <>
+                                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                                  Save & update README now
+                                </>
+                              )}
+                            </Button>
+
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e4e2dc] pt-3">
+                              <Button
+                                onClick={handleAppRemove}
+                                disabled={isRemovingApp}
+                                className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                {isRemovingApp ? 'Removing...' : 'Remove from README'}
+                              </Button>
+
+                              <div className="flex items-center gap-2">
+                                {appStatus.uninstallUrl && (
+                                  <a
+                                    href={appStatus.uninstallUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
+                                  >
+                                    Uninstall app
+                                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                  </a>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={handleAppLogout}
+                                  className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
+                                >
+                                  <LogOut className="h-3 w-3" aria-hidden="true" />
+                                  Sign out
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
+                            <a
+                              href={appInstallHref}
+                              className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+                            >
+                              Install GitHub App (2 clicks)
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </a>
+
+                            <ul className="space-y-2 border-t border-[#e4e2dc] pt-3 text-xs text-[#454440]">
+                              <li className="flex items-start gap-2">
+                                <Check
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  Zero workflow YAML files added to your repository
+                                </span>
+                              </li>
+                              <li className="flex items-start gap-2">
+                                <Check
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  Generates <code className="font-mono text-[11px]">badges.svg</code>{' '}
+                                  and inserts it into{' '}
+                                  <code className="font-mono text-[11px]">README.md</code>{' '}
+                                  automatically
+                                </span>
+                              </li>
+                              <li className="flex items-start gap-2">
+                                <Check
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  Refreshes daily; remove or uninstall anytime in 1 click
+                                </span>
+                              </li>
+                            </ul>
+
+                            <div className="flex items-center justify-between border-t border-[#e4e2dc] pt-3 text-[11px] text-[#6e6c65]">
+                              <span>Already installed?</span>
+                              <a
+                                href="/api/github/login"
+                                className="font-semibold text-[#111110] hover:underline"
+                              >
+                                Sign in to restyle or remove
+                              </a>
+                            </div>
+                          </div>
+                        )}
+                      </TabsPanel>
+                    )}
 
                     <TabsPanel value="github" className="mt-5 space-y-4">
                       <Field>
