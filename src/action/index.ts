@@ -93,7 +93,7 @@ export async function run(): Promise<void> {
     const token = core.getInput('github_token', { required: true });
     const username = core.getInput('username') || github.context.repo.owner;
     const outputPathInput = core.getInput('output_path') || 'badges.svg';
-    const rawTheme = core.getInput('theme') || 'sticker';
+    const rawTheme = core.getInput('theme') || 'clay';
     const rawColorMode = core.getInput('color_mode') || 'dark';
     const rawColumns = core.getInput('columns') || '4';
     const themeConfigJson = core.getInput('theme_config');
@@ -114,8 +114,8 @@ export async function run(): Promise<void> {
 
     let theme = rawTheme;
     if (!themeRegistry[theme]) {
-      core.warning(`Unknown theme "${rawTheme}". Falling back to "sticker".`);
-      theme = 'sticker';
+      core.warning(`Unknown theme "${rawTheme}". Falling back to "clay".`);
+      theme = 'clay';
     }
 
     let colorMode = rawColorMode;
@@ -231,13 +231,13 @@ export async function run(): Promise<void> {
         selectedBadges.map((b) => b.id)
       );
       const readmeResult = updateReadmeFile(absoluteReadmePath, markdownSnippet);
-      if (!readmeResult.foundMarkers) {
-        core.warning(
-          `README markers not found in ${readmePathInput}. Add <!-- COOL-BADGES:START --> and <!-- COOL-BADGES:END --> to enable automatic injection.`
-        );
-      } else if (readmeResult.updated) {
+      if (readmeResult.updated) {
         filesToStage.push(path.relative(process.cwd(), absoluteReadmePath));
-        core.info(`Updated badges block in ${absoluteReadmePath}`);
+        core.info(
+          readmeResult.appended
+            ? `Appended badges block to ${absoluteReadmePath}`
+            : `Updated badges block in ${absoluteReadmePath}`
+        );
       }
     }
 

@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-d5xnjz" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-1lca2j7" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-d5xnjz {
-      --badge-bg: #ffffff;
-      --badge-surface: #f8fafc;
-      --badge-border: #0f172a;
-      --badge-text: #0f172a;
-      --badge-muted: #475569;
+    .crb-1lca2j7 {
+      --badge-bg: #f2ede4;
+      --badge-surface: #ffffff;
+      --badge-border: #e5dfd2;
+      --badge-text: #1e293b;
+      --badge-muted: #64748b;
       --badge-accent: #0284c7;
       --tier-bronze: #9a5216;
       --tier-silver: #475569;
       --tier-gold: #a16207;
       --tier-obsidian: #0f766e;
-      --badge-locked-bg: #f4f4f5;
-      --badge-locked-text: #71717a;
-      --badge-locked-border: #a1a1aa;
+      --badge-locked-bg: #ddd6c7;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      .crb-d5xnjz {
-      --badge-bg: #18181b;
-      --badge-surface: #27272a;
-      --badge-border: #f8fafc;
-      --badge-text: #fafafa;
-      --badge-muted: #a1a1aa;
+      .crb-1lca2j7 {
+      --badge-bg: #252d3e;
+      --badge-surface: #364159;
+      --badge-border: #3e4a61;
+      --badge-text: #f8fafc;
+      --badge-muted: #94a3b8;
       --badge-accent: #38bdf8;
       --tier-bronze: #d98c4a;
       --tier-silver: #cbd5e1;
       --tier-gold: #facc15;
       --tier-obsidian: #2dd4bf;
-      --badge-locked-bg: #18181b;
-      --badge-locked-text: #71717a;
-      --badge-locked-border: #3f3f46;
+      --badge-locked-bg: #161b26;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #2f374a;
       }
     }
-    .crb-d5xnjz .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-d5xnjz .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .sticker-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .crb-1lca2j7 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-1lca2j7 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
   
@@ -44,10 +44,56 @@
       <title id="title-explorer">Explorer</title>
       <desc id="desc-explorer">Contributed to 10+ unique external repos</desc>
       
-    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
-    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
-    <circle cx="67" cy="52" r="34" fill="#15803d" />
-    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><polygon points="12 3 15 12 12 21 9 12 12 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12h4M17 12h4M12 10.5l1.5 1.5-1.5 1.5-1.5-1.5 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="67" y="114" text-anchor="middle" class="sticker-title">Explorer</text>
+    <defs>
+      <radialGradient id="crb-1lca2j7-explorer-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-1lca2j7-explorer-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#10b981" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#047857" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-1lca2j7-explorer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-1lca2j7-explorer-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <radialGradient id="crb-1lca2j7-explorer-ring" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fef3c7" />
+    <stop offset="55%" stop-color="#f59e0b" />
+    <stop offset="100%" stop-color="#92400e" />
+  </radialGradient><radialGradient id="crb-1lca2j7-explorer-dial" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="55%" stop-color="#e2e8f0" />
+    <stop offset="100%" stop-color="#94a3b8" />
+  </radialGradient><linearGradient id="crb-1lca2j7-explorer-n" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#fda4af" />
+    <stop offset="52%" stop-color="#ef4444" />
+    <stop offset="100%" stop-color="#991b1b" />
+  </linearGradient><linearGradient id="crb-1lca2j7-explorer-s" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#bae6fd" />
+    <stop offset="52%" stop-color="#38bdf8" />
+    <stop offset="100%" stop-color="#0369a1" />
+  </linearGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1lca2j7-explorer-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1lca2j7-explorer-glow)" />
+    <g clip-path="url(#crb-1lca2j7-explorer-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-1lca2j7-explorer-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="40" r="27" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="40" r="27" fill="url(#crb-1lca2j7-explorer-ring)"/><circle cx="40" cy="40" r="20.5" fill="url(#crb-1lca2j7-explorer-dial)"/><polygon points="40,21 47,40 40,59 33,40" transform="translate(2,3)" fill="#090d16" opacity="0.2"/><polygon points="40,21 46.5,40 33.5,40" fill="url(#crb-1lca2j7-explorer-n)"/><polygon points="40,59 46.5,40 33.5,40" fill="url(#crb-1lca2j7-explorer-s)"/><circle cx="40" cy="40" r="4.5" fill="url(#crb-1lca2j7-explorer-ring)"/><circle cx="38.8" cy="38.8" r="1.4" fill="#ffffff" opacity="0.8"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Explorer</text>
     </g>
 </svg>

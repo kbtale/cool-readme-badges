@@ -4,9 +4,9 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-sticker-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/preview-sticker-light.svg" />
-    <img alt="Cool Readme Badges preview" src="./assets/preview-sticker-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-clay-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/preview-clay-light.svg" />
+    <img alt="Cool Readme Badges preview" src="./assets/preview-clay-dark.svg" />
   </picture>
 </p>
 
@@ -31,12 +31,15 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
 
 ## Quickstart (GitHub Action)
 
-Create `.github/workflows/badges.yml` in your GitHub profile repository (`<username>/<username>`):
+Add one file `.github/workflows/badges.yml` to your GitHub profile repository (`<username>/<username>`):
 
 ```yaml
 name: Update README Badges
 
 on:
+  push:
+    paths:
+      - '.github/workflows/badges.yml'
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
@@ -52,24 +55,15 @@ jobs:
       - uses: kbtale/cool-readme-badges@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          theme: 'sticker'
+          theme: 'clay'
           color_mode: 'auto'
+          readme_path: 'README.md'
 ```
 
-Then embed the generated SVG in your `README.md`:
-
-```markdown
-![GitHub Achievement Badges](./badges.svg)
-```
-
-### Automatic README Marker Injection
-
-Set `readme_path: 'README.md'` in your workflow and place these two comment markers anywhere in your `README.md`. The Action updates only the content between the markers:
-
-```markdown
-<!-- COOL-BADGES:START -->
-<!-- COOL-BADGES:END -->
-```
+Everything else is automatic:
+- Committing `badges.yml` triggers the workflow immediately (no manual Actions run required).
+- With `readme_path: 'README.md'`, the Action automatically generates `badges.svg`, appends the badge block wrapped in `<!-- COOL-BADGES:START -->` / `<!-- COOL-BADGES:END -->` if not yet present, and refreshes it daily at midnight UTC.
+- To control exact placement in your `README.md`, move the `<!-- COOL-BADGES:START -->` and `<!-- COOL-BADGES:END -->` comments anywhere in the file.
 
 ## Badge Glossary
 
@@ -117,7 +111,13 @@ All 20 achievements evaluated from your GitHub profile, grouped by category:
 
 ## Theme Gallery
 
-### Sticker (`theme: 'sticker'`, default)
+### Clay (`theme: 'clay'`, default)
+
+Soft sculpted 3D claymorphism square tiles with raised highlights, cast shadows, and custom 3D vector figurines.
+
+![Clay theme dark preview](./assets/preview-clay-dark.svg)
+
+### Sticker (`theme: 'sticker'`)
 
 Die-cut vinyl laptop sticker look with thick crisp outlines and bold offset shadows.
 
@@ -147,12 +147,6 @@ WCAG AAA (`>= 7:1` contrast) accessibility-first square badge tiles with bold bo
 
 ![High Contrast theme dark preview](./assets/preview-high-contrast-dark.svg)
 
-### Clay (`theme: 'clay'`)
-
-Soft tactile 3D claymorphism square tiles with raised highlights and plush rounded geometry.
-
-![Clay theme dark preview](./assets/preview-clay-dark.svg)
-
 ### Characters (`theme: 'characters'`)
 
 Custom illustrated mascot characters for all 20 achievements.
@@ -170,7 +164,7 @@ Technical CAD drafting grid with corner registration marks and monospace labels.
 Generate SVGs locally in seconds with zero setup using built-in demo profiles (`indie`, `maintainer`, `polyglot`, `all`) or a live GitHub token:
 
 ```bash
-npx cool-readme-badges --demo all --theme sticker --mode dark --out badges.svg
+npx cool-readme-badges --demo all --theme clay --mode dark --out badges.svg
 ```
 
 Generate badges for a live GitHub profile:
@@ -182,7 +176,7 @@ GITHUB_TOKEN=ghp_your_token npx cool-readme-badges --user octocat --theme clay -
 Common flags:
 - `--demo <indie|maintainer|polyglot|all>`: Use a built-in deterministic demo profile.
 - `--user <username>` and `--token <pat>`: Fetch live GitHub GraphQL data.
-- `--theme <sticker|basic|minimal|retro-pixel|high-contrast|clay|characters|blueprint>`: Visual theme.
+- `--theme <clay|sticker|basic|minimal|retro-pixel|high-contrast|characters|blueprint>`: Visual theme (default: `clay`).
 - `--mode <dark|light|auto>`: Color mode.
 - `--columns <n>`: Number of grid columns (default: `4`).
 - `--show-locked`: Include muted locked badges.
@@ -200,7 +194,7 @@ Common flags:
 | `username` | `github.repository_owner` | GitHub username to evaluate. |
 | `output_path` | `badges.svg` | Output SVG file path (`grid` mode) or folder (`individual` mode). |
 | `output_mode` | `grid` | `grid` (single SVG) or `individual` (one SVG file per badge). |
-| `theme` | `sticker` | Visual theme: `sticker`, `basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, or `blueprint`. |
+| `theme` | `clay` | Visual theme: `clay`, `sticker`, `basic`, `minimal`, `retro-pixel`, `high-contrast`, `characters`, or `blueprint`. |
 | `color_mode` | `dark` | Color mode: `dark`, `light`, or `auto` (`prefers-color-scheme`). |
 | `columns` | `4` | Grid column count. |
 | `include_badges` | *(all)* | Optional comma-separated list of badge IDs to include. |

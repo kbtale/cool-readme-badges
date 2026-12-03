@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-1s7wjwf" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-d74g43" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-1s7wjwf {
-      --badge-bg: #ffffff;
-      --badge-surface: #f8fafc;
-      --badge-border: #0f172a;
-      --badge-text: #0f172a;
-      --badge-muted: #475569;
+    .crb-d74g43 {
+      --badge-bg: #f2ede4;
+      --badge-surface: #ffffff;
+      --badge-border: #e5dfd2;
+      --badge-text: #1e293b;
+      --badge-muted: #64748b;
       --badge-accent: #0284c7;
       --tier-bronze: #9a5216;
       --tier-silver: #475569;
       --tier-gold: #a16207;
       --tier-obsidian: #0f766e;
-      --badge-locked-bg: #f4f4f5;
-      --badge-locked-text: #71717a;
-      --badge-locked-border: #a1a1aa;
+      --badge-locked-bg: #ddd6c7;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      .crb-1s7wjwf {
-      --badge-bg: #18181b;
-      --badge-surface: #27272a;
-      --badge-border: #f8fafc;
-      --badge-text: #fafafa;
-      --badge-muted: #a1a1aa;
+      .crb-d74g43 {
+      --badge-bg: #252d3e;
+      --badge-surface: #364159;
+      --badge-border: #3e4a61;
+      --badge-text: #f8fafc;
+      --badge-muted: #94a3b8;
       --badge-accent: #38bdf8;
       --tier-bronze: #d98c4a;
       --tier-silver: #cbd5e1;
       --tier-gold: #facc15;
       --tier-obsidian: #2dd4bf;
-      --badge-locked-bg: #18181b;
-      --badge-locked-text: #71717a;
-      --badge-locked-border: #3f3f46;
+      --badge-locked-bg: #161b26;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #2f374a;
       }
     }
-    .crb-1s7wjwf .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-1s7wjwf .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .sticker-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .crb-d74g43 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-d74g43 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
   
@@ -44,10 +44,48 @@
       <title id="title-marathoner">Marathoner</title>
       <desc id="desc-marathoner">30+ day contribution streak</desc>
       
-    <rect x="6" y="6" width="130" height="130" rx="22" fill="#0f172a" opacity="0.32" />
-    <rect x="2" y="2" width="130" height="130" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="3.5" />
-    <circle cx="67" cy="52" r="34" fill="#d97706" />
-    <g transform="translate(43, 28) scale(2)" style="color: #ffffff;"><path d="M12.5 3c.5 3.5-2.5 5.2-2.5 8.2 0 1.4 1 2.5 2.4 2.5 1.7 0 2.8-1.5 2.4-3.7 2.4 1.6 3.7 4 3.7 6.5A6.5 6.5 0 0 1 5.5 16.5C5.5 12 8.8 8.3 12.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="67" y="114" text-anchor="middle" class="sticker-title">Marathoner</text>
+    <defs>
+      <radialGradient id="crb-d74g43-marathoner-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-d74g43-marathoner-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#fdba74" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#f97316" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#c2410c" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-d74g43-marathoner-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-d74g43-marathoner-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <radialGradient id="crb-d74g43-marathoner-outer" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fed7aa" />
+    <stop offset="55%" stop-color="#f97316" />
+    <stop offset="100%" stop-color="#9a3412" />
+  </radialGradient><radialGradient id="crb-d74g43-marathoner-inner" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fef9c3" />
+    <stop offset="55%" stop-color="#facc15" />
+    <stop offset="100%" stop-color="#ea580c" />
+  </radialGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-d74g43-marathoner-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-d74g43-marathoner-glow)" />
+    <g clip-path="url(#crb-d74g43-marathoner-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-d74g43-marathoner-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><path d="M42 11c2 11-8 16-8 26 0 4 3 7 7 7 5 0 8-5 7-11 8 5 13 13 13 22a21 21 0 0 1-42 0c0-15 11-26 23-44Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M42 11c2 11-8 16-8 26 0 4 3 7 7 7 5 0 8-5 7-11 8 5 13 13 13 22a21 21 0 0 1-42 0c0-15 11-26 23-44Z" fill="url(#crb-d74g43-marathoner-outer)"/><path d="M41 37c5 5 9 10 9 17a10 10 0 0 1-20 0c0-6 5-12 11-17Z" fill="url(#crb-d74g43-marathoner-inner)"/><path d="M27 42c-1 6 0 12 3 16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/><ellipse cx="38" cy="49" rx="2.4" ry="4.5" transform="rotate(-15 38 49)" fill="#ffffff" opacity="0.65"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Marathoner</text>
     </g>
 </svg>

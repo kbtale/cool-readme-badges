@@ -75,7 +75,7 @@ const VALUE_OPTIONS = new Set([
 
 export function parseCliArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
-    theme: 'sticker',
+    theme: 'clay',
     mode: 'dark',
     columns: 4,
     showLocked: false,
