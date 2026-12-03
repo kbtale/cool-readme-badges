@@ -1,0 +1,45 @@
+export {
+  getGithubAppEnv,
+  normalizePrivateKey,
+  normalizeSyncConfig,
+  toCompactSavedConfig,
+  parseConfigFromSearchParams,
+  type GithubAppEnv,
+  type NormalizedBadgeSyncConfig,
+} from './config.js';
+export {
+  createAppJwt,
+  signToken,
+  verifyToken,
+  verifyWebhookSignature,
+  parseCookies,
+  serializeCookie,
+  isHttpsRequest,
+  SESSION_COOKIE_NAME,
+  PENDING_CONFIG_COOKIE_NAME,
+  type AppSessionPayload,
+} from './auth.js';
+export {
+  listAppInstallations,
+  createInstallationToken,
+  exchangeOAuthCode,
+  getAuthenticatedUser,
+  listUserInstallations,
+  getRepoMetadata,
+  getRepoFile,
+  listRepoDirectoryFiles,
+  commitRepoChanges,
+  type GithubInstallationSummary,
+  type GithubRepoMetadata,
+  type GithubRepoFile,
+  type RepoFileChange,
+} from './client.js';
+export {
+  inspectUserInstallation,
+  syncUserBadges,
+  removeUserBadges,
+  type SyncMode,
+  type SyncUserBadgesResult,
+  type RemoveUserBadgesResult,
+  type InspectInstallationResult,
+} from './sync.js';

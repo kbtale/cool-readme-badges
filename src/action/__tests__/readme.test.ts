@@ -3,6 +3,8 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {
   injectReadmeBadges,
+  removeReadmeBadges,
+  parseReadmeBadgeConfig,
   updateReadmeFile,
   BADGES_START_MARKER,
   BADGES_END_MARKER,
@@ -80,5 +82,33 @@ describe('README Marker Injection & Individual SVG Output', () => {
 
     const md = buildBadgesMarkdown('individual', 'badges', ['starMagnet']);
     expect(md).toBe('<img src="./badges/starMagnet.svg" alt="Star Magnet" />');
+  });
+
+  it('supports top and after-heading placement, embedded config parsing, replaceOnly, and clean removal', () => {
+    const snippet = '![GitHub Achievement Badges](./badges.svg)';
+    const original = '# Hi, I am kbtale\n\nBuilding developer tools.\n';
+
+    const afterHeading = injectReadmeBadges(original, snippet, {
+      placement: 'after-heading',
+      config: { theme: 'clay', colorMode: 'dark', placement: 'after-heading' },
+    });
+    expect(afterHeading.content).toContain('# Hi, I am kbtale\n\n<!-- COOL-BADGES:START');
+    expect(afterHeading.content).toContain('Building developer tools.');
+    expect(parseReadmeBadgeConfig(afterHeading.content)).toEqual({
+      theme: 'clay',
+      colorMode: 'dark',
+      placement: 'after-heading',
+    });
+
+    const atTop = injectReadmeBadges(original, snippet, { placement: 'top' });
+    expect(atTop.content.startsWith(BADGES_START_MARKER)).toBe(true);
+
+    const skipped = injectReadmeBadges(original, snippet, { replaceOnly: true });
+    expect(skipped.updated).toBe(false);
+    expect(skipped.content).toBe(original);
+
+    const removed = removeReadmeBadges(afterHeading.content);
+    expect(removed.removed).toBe(true);
+    expect(removed.content).toBe('# Hi, I am kbtale\n\nBuilding developer tools.\n');
   });
 });
