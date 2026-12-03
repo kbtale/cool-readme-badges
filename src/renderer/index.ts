@@ -18,6 +18,19 @@ export {
 } from './calculateGrid.js';
 export { badgeRegistry, type BadgeMetadata } from './badgeInfo.js';
 export {
+  BADGES_START_MARKER,
+  BADGES_END_MARKER,
+  injectReadmeBadges,
+  removeReadmeBadges,
+  parseReadmeBadgeConfig,
+  hasReadmeBadgeMarkers,
+  type ReadmePlacement,
+  type SavedBadgeConfig,
+  type ReadmeInjectionOptions,
+  type ReadmeInjectionResult,
+  type ReadmeRemovalResult,
+} from './readmeMarkers.js';
+export {
   themeRegistry,
   THEME_NAMES,
   type BadgeTheme,
