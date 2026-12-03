@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-1e7jmx9" viewBox="0 0 608 296" width="608" height="296">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-idr5ig" viewBox="0 0 608 296" width="608" height="296">
   
   <style>
-    .crb-1e7jmx9 {
+    .crb-idr5ig {
       --badge-bg: #ffffff;
       --badge-surface: #f6f8fa;
       --badge-border: #d0d7de;
@@ -17,8 +17,8 @@
       --badge-locked-border: #d8dee4;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-1e7jmx9 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-1e7jmx9 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-idr5ig .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-idr5ig .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
     .badge-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
   
   </style>
