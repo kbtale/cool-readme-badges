@@ -1,9 +1,9 @@
-import { characterIcons } from '../../icons/characterIcons.js';
+import { characterArtworks } from '../../icons/characterIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderCharacterCard(ctx: BadgeRenderContext): string {
-  const mascot = characterIcons[ctx.id] ?? characterIcons.starMagnet!;
+  const art = characterArtworks[ctx.id] ?? characterArtworks.starMagnet!;
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
 
   if (!ctx.unlocked) {
@@ -12,7 +12,8 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
 
     return `
       <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1.5" stroke-dasharray="5 3" />
-      <g transform="translate(32, 16) scale(1.18)" opacity="0.28">${mascot}</g>
+      <circle cx="70" cy="52" r="39" fill="var(--badge-surface)" />
+      <g transform="translate(30, 12)" opacity="0.24">${art.markup}</g>
       <rect x="28" y="99" width="84" height="3.5" rx="1.75" fill="var(--badge-locked-border)" />
       <rect x="28" y="99" width="${barWidth}" height="3.5" rx="1.75" fill="var(--badge-locked-text)" />
       <text x="70" y="121" text-anchor="middle" class="char-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
@@ -20,8 +21,9 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
 
   return `
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1.5" />
-    <circle cx="70" cy="54" r="37" fill="var(--badge-surface)" />
-    <g transform="translate(32, 16) scale(1.18)">${mascot}</g>
+    <circle cx="70" cy="52" r="41" fill="${art.backdrop}" opacity="0.92" />
+    <circle cx="70" cy="52" r="41" fill="none" stroke="var(--badge-border)" stroke-width="1.2" opacity="0.7" />
+    <g transform="translate(30, 12)">${art.markup}</g>
     <text x="70" y="120" text-anchor="middle" class="char-title">${safeTitle}</text>`;
 }
 
