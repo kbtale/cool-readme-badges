@@ -12,7 +12,6 @@ import {
   RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
@@ -348,8 +347,6 @@ export function App() {
     toast('Reset to defaults');
   };
 
-  const brandThumb = themeThumbnails.sticker ?? '';
-
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-[#111110]">
       <ToastRegion>
@@ -364,10 +361,12 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-[#e4e2dc]/80 bg-[#f7f6f2]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div
-              className="h-7 w-7 overflow-hidden rounded-lg [&>svg]:h-7 [&>svg]:w-7"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: brandThumb }}
+            <img
+              src="./favicon.svg"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-lg"
             />
             <span className="text-sm font-semibold tracking-[-0.02em] text-[#111110]">
               Cool Readme Badges
@@ -861,7 +860,6 @@ export function App() {
 
               <Dialog open={installDialogOpen} onOpenChange={setInstallDialogOpen}>
                 <DialogTrigger className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   Add to my GitHub Repo
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </DialogTrigger>
