@@ -1,28 +1,28 @@
-import { vectorIcons } from '../../icons/vectorIcons.js';
+import { highContrastIcons } from '../../icons/highContrastIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderHighContrastCard(ctx: BadgeRenderContext): string {
-  const iconMarkup = vectorIcons[ctx.id] ?? vectorIcons.starMagnet!;
+  const iconMarkup = highContrastIcons[ctx.id] ?? highContrastIcons.starMagnet!;
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
 
   if (!ctx.unlocked) {
     const ratio = getProgressRatio(ctx.progress);
-    const barWidth = Math.max(6, Math.round(ratio * 84));
+    const barWidth = Math.max(8, Math.round(ratio * 84));
 
     return `
-      <rect x="1" y="1" width="138" height="138" rx="8" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="2" stroke-dasharray="6 4" />
-      <g transform="translate(46, 28) scale(2)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
-      <rect x="28" y="96" width="84" height="6" rx="2" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1.5" />
-      <rect x="28" y="96" width="${barWidth}" height="6" rx="2" fill="var(--badge-locked-text)" />
-      <text x="70" y="122" text-anchor="middle" class="hc-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
+      <rect x="1.25" y="1.25" width="137.5" height="137.5" rx="10" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="2.5" stroke-dasharray="6 4" />
+      <g transform="translate(26, 11) scale(1.1)" opacity="0.4">${iconMarkup}</g>
+      <rect x="28" y="99" width="84" height="6" rx="2" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="2" />
+      <rect x="28" y="99" width="${barWidth}" height="6" rx="2" fill="var(--badge-locked-text)" />
+      <text x="70" y="124" text-anchor="middle" class="hc-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   return `
-    <rect x="1" y="1" width="138" height="138" rx="8" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="2" />
-    <rect x="34" y="20" width="72" height="72" rx="10" fill="var(--badge-surface)" stroke="var(--badge-border)" stroke-width="2" />
-    <g transform="translate(46, 32) scale(2)" style="color: var(--badge-accent);">${iconMarkup}</g>
-    <text x="70" y="120" text-anchor="middle" class="hc-title">${safeTitle}</text>`;
+    <rect x="1.25" y="1.25" width="137.5" height="137.5" rx="10" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="2.5" />
+    <g transform="translate(25, 11) scale(1.12)">${iconMarkup}</g>
+    <line x1="1.25" y1="103" x2="138.75" y2="103" stroke="var(--badge-border)" stroke-width="2.5" />
+    <text x="70" y="124" text-anchor="middle" class="hc-title">${safeTitle}</text>`;
 }
 
 export const highContrastTheme: BadgeTheme = {
