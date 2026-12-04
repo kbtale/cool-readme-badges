@@ -1,53 +1,40 @@
-import { vectorIcons } from '../../icons/vectorIcons.js';
+import { basicIcons } from '../../icons/basicIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
-const BADGE_ACCENTS: Record<string, string> = {
-  nightOwl: '#58a6ff',
-  earlyBird: '#f0883e',
-  weekendWarrior: '#f78166',
-  marathoner: '#fb8500',
-  sprinter: '#e3b341',
-  polyglot: '#39c5cf',
-  omniglot: '#2dd4bf',
-  wordsmith: '#79c0ff',
-  codeDiet: '#3fb950',
-  mergeMaster: '#38bdf8',
-  hawkEye: '#2dd4bf',
-  bugHunter: '#f85149',
-  necromancer: '#d29922',
-  teamPlayer: '#58a6ff',
-  explorer: '#56d364',
-  starMagnet: '#e3b341',
-  trendSetter: '#f778ba',
-  socialButterfly: '#fb7185',
-  soloArtist: '#a5d6ff',
-  archivist: '#d4a373',
-};
-
 function renderBasicCard(ctx: BadgeRenderContext): string {
-  const iconMarkup = vectorIcons[ctx.id] ?? vectorIcons.starMagnet!;
+  const artwork = basicIcons[ctx.id] ?? basicIcons.starMagnet!;
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
-  const iconColor = BADGE_ACCENTS[ctx.id] ?? 'var(--badge-accent)';
+  const p = `${ctx.scopeId}-${ctx.id}`;
 
   if (!ctx.unlocked) {
     const ratio = getProgressRatio(ctx.progress);
-    const barWidth = Math.max(6, Math.round(ratio * 84));
+    const barWidth = Math.max(8, Math.round(ratio * 84));
 
     return `
-      <rect x="0.5" y="0.5" width="139" height="139" rx="14" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" stroke-dasharray="4 3" />
-      <rect x="34" y="20" width="72" height="72" rx="16" fill="var(--badge-surface)" stroke="var(--badge-locked-border)" stroke-width="1" />
-      <g transform="translate(46, 32) scale(2)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
-      <rect x="28" y="100" width="84" height="3" rx="1.5" fill="var(--badge-locked-border)" />
-      <rect x="28" y="100" width="${barWidth}" height="3" rx="1.5" fill="var(--badge-locked-text)" />
-      <text x="70" y="122" text-anchor="middle" class="badge-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
+      <defs>
+        ${artwork.defs(p)}
+      </defs>
+      <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" stroke-dasharray="4 3" />
+      <rect x="31" y="18" width="78" height="76" rx="20" fill="var(--badge-surface)" stroke="var(--badge-locked-border)" stroke-width="1" />
+      <g transform="translate(30, 16)" opacity="0.28">${artwork.markup(p)}</g>
+      <rect x="28" y="101" width="84" height="3.5" rx="1.75" fill="var(--badge-locked-border)" />
+      <rect x="28" y="101" width="${barWidth}" height="3.5" rx="1.75" fill="var(--badge-locked-text)" />
+      <text x="70" y="123" text-anchor="middle" class="badge-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   return `
-    <rect x="0.5" y="0.5" width="139" height="139" rx="14" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="32" y="20" width="76" height="76" rx="18" fill="var(--badge-surface)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(46, 34) scale(2)" style="color: ${iconColor};">${iconMarkup}</g>
-    <text x="70" y="120" text-anchor="middle" class="badge-title">${safeTitle}</text>`;
+    <defs>
+      <linearGradient id="${p}-card" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </linearGradient>
+      ${artwork.defs(p)}
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#${p}-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <g transform="translate(26, 13) scale(1.1)">${artwork.markup(p)}</g>
+    <text x="70" y="121" text-anchor="middle" class="badge-title">${safeTitle}</text>`;
 }
 
 export const basicTheme: BadgeTheme = {
