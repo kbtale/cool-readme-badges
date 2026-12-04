@@ -1,9 +1,9 @@
-import { vectorIcons } from '../../icons/vectorIcons.js';
+import { minimalIcons } from '../../icons/minimalIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderMinimalCard(ctx: BadgeRenderContext): string {
-  const iconMarkup = vectorIcons[ctx.id] ?? vectorIcons.starMagnet!;
+  const artwork = minimalIcons[ctx.id] ?? minimalIcons.starMagnet!;
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
 
   if (!ctx.unlocked) {
@@ -11,18 +11,19 @@ function renderMinimalCard(ctx: BadgeRenderContext): string {
     const barWidth = Math.max(6, Math.round(ratio * 84));
 
     return `
-      <rect x="0.5" y="0.5" width="139" height="139" rx="4" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" />
-      <g transform="translate(46, 30) scale(2)" style="color: var(--badge-locked-text);">${iconMarkup}</g>
-      <rect x="28" y="98" width="84" height="2" fill="var(--badge-locked-border)" />
-      <rect x="28" y="98" width="${barWidth}" height="2" fill="var(--badge-locked-text)" />
-      <text x="70" y="121" text-anchor="middle" class="minimal-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
+      <rect x="0.5" y="0.5" width="139" height="139" rx="6" fill="var(--badge-locked-bg)" stroke="var(--badge-locked-border)" stroke-width="1" />
+      <g transform="translate(26, 12) scale(1.1)" opacity="0.24">${artwork.markup}</g>
+      <rect x="28" y="100" width="84" height="2" fill="var(--badge-locked-border)" />
+      <rect x="28" y="100" width="${barWidth}" height="2" fill="var(--badge-locked-text)" />
+      <text x="70" y="122" text-anchor="middle" class="minimal-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   return `
-    <rect x="0.5" y="0.5" width="139" height="139" rx="4" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(46, 28) scale(2)" style="color: var(--badge-text);">${iconMarkup}</g>
-    <line x1="28" y1="96" x2="112" y2="96" stroke="var(--badge-border)" stroke-width="1" />
-    <text x="70" y="119" text-anchor="middle" class="minimal-title">${safeTitle}</text>`;
+    <rect x="0.5" y="0.5" width="139" height="139" rx="6" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <circle cx="126" cy="14" r="3" fill="${artwork.accent}" />
+    <g transform="translate(26, 12) scale(1.1)">${artwork.markup}</g>
+    <line x1="18" y1="101" x2="122" y2="101" stroke="var(--badge-border)" stroke-width="1" />
+    <text x="70" y="121" text-anchor="middle" class="minimal-title">${safeTitle}</text>`;
 }
 
 export const minimalTheme: BadgeTheme = {
@@ -60,7 +61,7 @@ export const minimalTheme: BadgeTheme = {
     },
   },
   extraStyles: `
-    .minimal-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+    .minimal-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12px; font-weight: 600; letter-spacing: -0.015em; }
   `,
   renderCard: renderMinimalCard,
 };
