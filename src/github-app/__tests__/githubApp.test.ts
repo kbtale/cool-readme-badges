@@ -2,6 +2,7 @@ import { createHmac, createVerify, generateKeyPairSync } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
   createAppJwt,
+  getGithubAppEnv,
   normalizePrivateKey,
   normalizeSyncConfig,
   parseConfigFromSearchParams,
@@ -96,5 +97,41 @@ describe('GitHub App Auth & Config', () => {
     const defaults = normalizeSyncConfig(null);
     expect(defaults.theme).toBe('clay');
     expect(defaults.placement).toBe('bottom');
+  });
+
+  it('normalizes GITHUB_APP_SLUG when a full GitHub App URL is configured', () => {
+    const prev = {
+      GITHUB_APP_ID: process.env.GITHUB_APP_ID,
+      GITHUB_APP_SLUG: process.env.GITHUB_APP_SLUG,
+      GITHUB_APP_PRIVATE_KEY: process.env.GITHUB_APP_PRIVATE_KEY,
+      GITHUB_APP_CLIENT_ID: process.env.GITHUB_APP_CLIENT_ID,
+      GITHUB_APP_CLIENT_SECRET: process.env.GITHUB_APP_CLIENT_SECRET,
+      GITHUB_APP_WEBHOOK_SECRET: process.env.GITHUB_APP_WEBHOOK_SECRET,
+    };
+
+    try {
+      process.env.GITHUB_APP_ID = '12345';
+      process.env.GITHUB_APP_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\nABC\n-----END PRIVATE KEY-----';
+      process.env.GITHUB_APP_CLIENT_ID = 'Iv1.test';
+      process.env.GITHUB_APP_CLIENT_SECRET = 'secret-test';
+      process.env.GITHUB_APP_WEBHOOK_SECRET = 'whsec-test';
+
+      process.env.GITHUB_APP_SLUG = 'https://github.com/apps/cool-readme-badges';
+      expect(getGithubAppEnv()?.appSlug).toBe('cool-readme-badges');
+
+      process.env.GITHUB_APP_SLUG = 'https://github.com/apps/cool-readme-badges/installations/new';
+      expect(getGithubAppEnv()?.appSlug).toBe('cool-readme-badges');
+
+      process.env.GITHUB_APP_SLUG = 'cool-readme-badges/';
+      expect(getGithubAppEnv()?.appSlug).toBe('cool-readme-badges');
+    } finally {
+      for (const [key, val] of Object.entries(prev)) {
+        if (val === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = val;
+        }
+      }
+    }
   });
 });

@@ -1,5 +1,6 @@
 export {
   getGithubAppEnv,
+  normalizeAppSlug,
   normalizePrivateKey,
   normalizeSyncConfig,
   toCompactSavedConfig,
