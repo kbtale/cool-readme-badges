@@ -59,13 +59,10 @@ import { Toast, ToastRegion, ToastTitle, toast } from '@ui-sdk/react/toast';
 import {
   evaluateAllBadges,
   filterAndSortBadges,
+  type BadgeCategory,
   type BadgeSortBy,
 } from '@engine/calculators/index.js';
-import {
-  DEMO_PROFILE_KEYS,
-  DEMO_PROFILES,
-  type DemoProfileKey,
-} from '@engine/fetcher/demoProfiles.js';
+import { DEMO_PROFILES } from '@engine/fetcher/demoProfiles.js';
 import { fetchPublicGithubProfile } from '@engine/fetcher/restFallback.js';
 import type { DeveloperProfile } from '@engine/fetcher/types.js';
 import {
@@ -110,6 +107,130 @@ const PLACEMENT_OPTIONS: Array<{ value: ReadmePlacement; label: string }> = [
   { value: 'bottom', label: 'Bottom' },
 ];
 
+type BadgeGuideFilter = 'all' | BadgeCategory;
+
+const BADGE_CATEGORY_LABELS: Record<BadgeCategory, string> = {
+  temporal: 'Temporal',
+  language: 'Language',
+  collaboration: 'Collaboration',
+  milestones: 'Milestones',
+};
+
+const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
+  { value: 'all', label: 'All (20)' },
+  { value: 'temporal', label: 'Temporal' },
+  { value: 'language', label: 'Language' },
+  { value: 'collaboration', label: 'Collaboration' },
+  { value: 'milestones', label: 'Milestones' },
+];
+
+const BADGE_GUIDE_ENTRIES: Array<{
+  id: string;
+  category: BadgeCategory;
+  rule: string;
+}> = [
+  {
+    id: 'nightOwl',
+    category: 'temporal',
+    rule: '20%+ of commits between 00:00 and 05:00 in your local timezone.',
+  },
+  {
+    id: 'earlyBird',
+    category: 'temporal',
+    rule: '20%+ of commits between 05:00 and 08:00 in your local timezone.',
+  },
+  {
+    id: 'weekendWarrior',
+    category: 'temporal',
+    rule: 'Over 50% of commits made on Saturdays and Sundays in your local timezone.',
+  },
+  {
+    id: 'marathoner',
+    category: 'temporal',
+    rule: 'Longest consecutive daily contribution streak of 30+ days.',
+  },
+  {
+    id: 'sprinter',
+    category: 'temporal',
+    rule: '50+ contributions recorded in a single day.',
+  },
+  {
+    id: 'polyglot',
+    category: 'language',
+    rule: '5+ programming languages each representing at least 1% of your codebase.',
+  },
+  {
+    id: 'omniglot',
+    category: 'language',
+    rule: '10+ programming languages each representing at least 1% of your codebase.',
+  },
+  {
+    id: 'wordsmith',
+    category: 'language',
+    rule: 'Over 25% of your total written code is Markdown.',
+  },
+  {
+    id: 'codeDiet',
+    category: 'language',
+    rule: 'Own a non-Markdown repository with over 128 stars and under 50 KB disk usage.',
+  },
+  {
+    id: 'mergeMaster',
+    category: 'collaboration',
+    rule: '50+ merged pull requests.',
+  },
+  {
+    id: 'hawkEye',
+    category: 'collaboration',
+    rule: '50+ pull request reviews.',
+  },
+  {
+    id: 'bugHunter',
+    category: 'collaboration',
+    rule: '50+ closed issues.',
+  },
+  {
+    id: 'necromancer',
+    category: 'collaboration',
+    rule: 'Resolved an issue that had been open for 365+ days.',
+  },
+  {
+    id: 'teamPlayer',
+    category: 'collaboration',
+    rule: 'Contributed to a repository with 10+ active members.',
+  },
+  {
+    id: 'explorer',
+    category: 'collaboration',
+    rule: 'Contributed to 10+ unique external repositories.',
+  },
+  {
+    id: 'starMagnet',
+    category: 'milestones',
+    rule: 'Over 100 total stars across your owned repositories.',
+  },
+  {
+    id: 'trendSetter',
+    category: 'milestones',
+    rule: 'Own a repository with 128+ stars growing at 128+ stars per month.',
+  },
+  {
+    id: 'socialButterfly',
+    category: 'milestones',
+    rule: '50+ followers and 50+ following.',
+  },
+  {
+    id: 'soloArtist',
+    category: 'milestones',
+    rule: '500+ commits across solo repositories.',
+  },
+  {
+    id: 'archivist',
+    category: 'milestones',
+    rule: 'Maintain 5+ archived repositories.',
+  },
+];
+
 interface GithubAppStatus {
   configured: boolean;
   appSlug: string | null;
@@ -125,10 +246,10 @@ interface GithubAppStatus {
 const ALL_BADGE_IDS = Object.keys(badgeRegistry);
 
 export function App() {
-  const [activeDemo, setActiveDemo] = useState<DemoProfileKey | null>('all');
   const [profile, setProfile] = useState<DeveloperProfile>(DEMO_PROFILES.all.profile);
   const [dataSource, setDataSource] = useState<'demo' | 'rest' | 'graphql'>('demo');
   const [limitedNote, setLimitedNote] = useState<string | null>(null);
+  const [guideCategory, setGuideCategory] = useState<BadgeGuideFilter>('all');
 
   const [usernameInput, setUsernameInput] = useState('');
   const [installUsername, setInstallUsername] = useState('');
@@ -219,6 +340,31 @@ export function App() {
     return map;
   }, [colorMode, canvasBackdrop]);
 
+  const badgeGuideThumbnails = useMemo(() => {
+    const previewMode = colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light') ? 'light' : 'dark';
+    const map: Record<string, string> = {};
+    for (const entry of BADGE_GUIDE_ENTRIES) {
+      map[entry.id] = generateSVG([entry.id], theme, previewMode, customTheme, {
+        ...DEFAULT_GRID_CONFIG,
+        columns: 1,
+      });
+    }
+    return map;
+  }, [theme, colorMode, canvasBackdrop, customTheme]);
+
+  const evaluationsById = useMemo(
+    () => new Map(allEvaluations.map((evaluation) => [evaluation.id, evaluation])),
+    [allEvaluations]
+  );
+
+  const visibleGuideEntries = useMemo(
+    () =>
+      guideCategory === 'all'
+        ? BADGE_GUIDE_ENTRIES
+        : BADGE_GUIDE_ENTRIES.filter((entry) => entry.category === guideCategory),
+    [guideCategory]
+  );
+
   const effectivePalette = useMemo(() => {
     const themeDef = themeRegistry[theme] ?? themeRegistry.clay!;
     const modeKey =
@@ -295,14 +441,6 @@ export function App() {
     excludedBadges.length > 0 ||
     Object.keys(customTheme).length > 0;
 
-  const handleSelectDemo = (key: DemoProfileKey) => {
-    setActiveDemo(key);
-    setProfile(DEMO_PROFILES[key].profile);
-    setDataSource('demo');
-    setLimitedNote(null);
-    setFetchError(null);
-  };
-
   const handleFetchUser = async (event?: React.FormEvent) => {
     event?.preventDefault();
     const targetUser = usernameInput.trim().replace(/^@/, '');
@@ -316,7 +454,6 @@ export function App() {
 
     try {
       const result = await fetchPublicGithubProfile(targetUser, inMemoryToken || undefined);
-      setActiveDemo(null);
       setProfile(result.profile);
       setInstallUsername(result.profile.username);
       setHasProfileRepo(result.hasProfileRepo ?? null);
@@ -608,6 +745,13 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <a
+              href="#badge-guide"
+              className="pressable inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
+            >
+              Badges
+            </a>
+
+            <a
               href="https://github.com/kbtale/cool-readme-badges"
               target="_blank"
               rel="noreferrer"
@@ -644,8 +788,9 @@ export function App() {
             GitHub badges for your README, installed automatically.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#5c5b57] sm:text-base">
-            Pick a style and commit one pre-filled workflow file. GitHub Actions immediately
-            generates your SVG badges, adds them to your README, and updates them daily.
+            {appStatus.configured
+              ? 'Pick a style and connect the GitHub App in 2 clicks. Zero YAML files: it generates your SVG badges, adds them to your README, and updates them daily.'
+              : 'Pick a style and add your badges automatically. Generates self-contained SVG badges for your GitHub profile README and refreshes them daily.'}
           </p>
 
           <form
@@ -681,29 +826,6 @@ export function App() {
               )}
             </Button>
           </form>
-
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs text-[#6e6c65]">
-            <span>Try a sample:</span>
-            {DEMO_PROFILE_KEYS.map((key) => {
-              const entry = DEMO_PROFILES[key];
-              const isSelected = activeDemo === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => handleSelectDemo(key)}
-                  aria-pressed={isSelected}
-                  className={`pressable rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-[#111110] text-white'
-                      : 'bg-[#ebe9e1] text-[#454440] hover:bg-[#dfddd4] hover:text-[#111110]'
-                  }`}
-                >
-                  {entry.label}
-                </button>
-              );
-            })}
-          </div>
 
           {appBanner && (
             <div
@@ -1629,6 +1751,97 @@ export function App() {
                   />
                   <span className="mt-2.5 text-xs font-semibold text-[#111110]">{item.name}</span>
                 </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="badge-guide" aria-label="Badge guide" className="mt-12 scroll-mt-20">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold tracking-[-0.02em] text-[#111110] sm:text-lg">
+                All 20 badges
+              </h2>
+              <p className="mt-0.5 text-xs text-[#5c5b57]">
+                Every achievement is calculated automatically from your GitHub activity.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <SegmentedControl
+                aria-label="Filter badges by category"
+                value={guideCategory}
+                onValueChange={(next) => {
+                  if (
+                    next === 'all' ||
+                    next === 'temporal' ||
+                    next === 'language' ||
+                    next === 'collaboration' ||
+                    next === 'milestones'
+                  ) {
+                    setGuideCategory(next);
+                  }
+                }}
+                className="rounded-xl bg-[#ebe9e1] p-1"
+              >
+                <SegmentedControlIndicator />
+                {BADGE_GUIDE_FILTERS.map((filter) => (
+                  <SegmentedControlItem
+                    key={filter.value}
+                    value={filter.value}
+                    className="inline-flex h-7 cursor-pointer items-center whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
+                  >
+                    {filter.label}
+                  </SegmentedControlItem>
+                ))}
+              </SegmentedControl>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {visibleGuideEntries.map((entry) => {
+              const meta = badgeRegistry[entry.id];
+              const evaluation = evaluationsById.get(entry.id);
+              const showLiveStatus = dataSource !== 'demo' && evaluation !== undefined;
+              return (
+                <article
+                  key={entry.id}
+                  className="flex items-center gap-3.5 rounded-2xl border border-[#e4e2dc] bg-white p-3.5 shadow-[0_2px_10px_rgba(17,17,16,0.03)]"
+                >
+                  <div
+                    className={`badge-guide-thumb flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-xl ${
+                      canvasBackdrop === 'dark' ? 'bg-[#0d1117]' : 'bg-[#f8fafc]'
+                    }`}
+                    dangerouslySetInnerHTML={{ __html: badgeGuideThumbnails[entry.id] ?? '' }}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <h3 className="text-sm font-semibold tracking-[-0.015em] text-[#111110]">
+                        {meta?.title ?? entry.id}
+                      </h3>
+                      <span className="rounded-full bg-[#f2f1ec] px-2 py-0.5 text-[10px] font-medium text-[#5c5b57]">
+                        {BADGE_CATEGORY_LABELS[entry.category]}
+                      </span>
+                      {showLiveStatus && evaluation.unlocked && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                          <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                          Earned
+                        </span>
+                      )}
+                      {showLiveStatus && !evaluation.unlocked && (
+                        <span className="rounded-full bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#7b7971]">
+                          Locked
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5c5b57]">{entry.rule}</p>
+                    {showLiveStatus && evaluation.statLabel && (
+                      <p className="mt-1 font-mono text-[11px] text-[#7b7971] tabular-nums">
+                        @{profile.username}: {evaluation.statLabel}
+                      </p>
+                    )}
+                  </div>
+                </article>
               );
             })}
           </div>

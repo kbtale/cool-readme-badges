@@ -1,6 +1,6 @@
 # Cool Readme Badges
 
-Automated, zero-hosting SVG developer achievement badges for your GitHub profile README. Powered by a shared TypeScript engine that runs as a GitHub Action, a zero-config local CLI, and an interactive Web Badge Studio.
+Automated SVG developer achievement badges for your GitHub profile README. Powered by a shared TypeScript engine that runs as a 2-click GitHub App, a self-hosted GitHub Action, a zero-config local CLI, and an interactive Web Badge Studio.
 
 <p align="center">
   <picture>
@@ -11,9 +11,9 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
 </p>
 
 <p align="center">
-  <a href="https://kbtale.github.io/cool-readme-badges/"><strong>Open Interactive Web Badge Studio</strong></a>
+  <a href="https://badges.carlosblog.com/"><strong>Open Web Badge Studio</strong></a>
   &nbsp;|&nbsp;
-  <a href="#quickstart-github-action">GitHub Action Quickstart</a>
+  <a href="#quickstart">Quickstart</a>
   &nbsp;|&nbsp;
   <a href="#theme-gallery">8 Themes</a>
   &nbsp;|&nbsp;
@@ -24,12 +24,24 @@ Automated, zero-hosting SVG developer achievement badges for your GitHub profile
 
 ## Why Cool Readme Badges?
 
-- **Zero external servers:** Runs directly inside GitHub Actions on a schedule and commits static, self-contained SVG files to your profile repository.
+- **2-click GitHub App or self-hosted Action:** Install directly from [badges.carlosblog.com](https://badges.carlosblog.com/) with zero YAML files, or run it yourself via GitHub Actions. Either way, static self-contained SVG files are committed directly to your profile repository.
 - **20 developer achievements:** Recognizes commit habits, language range, open-source collaboration, and repository milestones from real GitHub activity.
-- **8 GitHub-Camo-safe square themes:** Handcrafted pure SVG themes (`sticker`, `basic`, `minimal`, `retro-pixel`, `high-contrast`, `clay`, `characters`, `blueprint`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
-- **Interactive Web Badge Studio:** Preview any GitHub profile or demo preset live in your browser, test custom hex palettes with WCAG contrast checks, curate badges, download SVGs, and copy your ready-to-paste workflow YAML at [kbtale.github.io/cool-readme-badges](https://kbtale.github.io/cool-readme-badges/).
+- **8 GitHub-Camo-safe square themes:** Handcrafted pure SVG themes (`clay`, `sticker`, `characters`, `retro-pixel`, `blueprint`, `basic`, `minimal`, `high-contrast`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
+- **Interactive Web Badge Studio:** Preview any GitHub profile live in your browser, test custom hex palettes with WCAG contrast checks, curate badges, download SVGs, and manage your README badges at [badges.carlosblog.com](https://badges.carlosblog.com/).
 
-## Quickstart (GitHub Action)
+## Quickstart
+
+### Option 1: GitHub App (2 Clicks, Recommended)
+
+1. Open [badges.carlosblog.com](https://badges.carlosblog.com/), pick one of the 8 themes, and choose your README position (**Top**, **After heading**, or **Bottom**).
+2. Click **Add to my GitHub Repo** -> **Install GitHub App (2 clicks)** and authorize your `<username>/<username>` profile repository.
+
+Everything runs automatically with zero workflow YAML files:
+- Generates `badges.svg` and injects it into `README.md` wrapped in invisible `<!-- COOL-BADGES:START -->` / `<!-- COOL-BADGES:END -->` markers.
+- Refreshes your badges automatically every day.
+- Return to [badges.carlosblog.com](https://badges.carlosblog.com/) anytime to switch themes, change placement, or cleanly remove badges in 1 click.
+
+### Option 2: GitHub Action (Self-Hosted Workflow)
 
 Add one file `.github/workflows/badges.yml` to your GitHub profile repository (`<username>/<username>`):
 
