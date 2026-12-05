@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  AlignLeft,
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   Check,
   ChevronDown,
+  Contrast,
   Copy,
   Download,
   ExternalLink,
@@ -10,11 +14,13 @@ import {
   LoaderCircle,
   LogOut,
   Moon,
+  Paintbrush,
   RefreshCw,
   RotateCcw,
-  ShieldCheck,
+  Settings,
   SlidersHorizontal,
   Sun,
+  Terminal,
   Trash2,
   X,
 } from 'lucide-react';
@@ -37,7 +43,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@ui-sdk/react/drawer';
-import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field';
+import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
 import {
   SegmentedControl,
@@ -53,7 +59,7 @@ import {
   SelectValue,
 } from '@ui-sdk/react/select';
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { Toast, ToastRegion, ToastTitle, toast } from '@ui-sdk/react/toast';
 
 import {
@@ -84,20 +90,28 @@ import {
   generateWorkflowYaml,
 } from './utils/snippets.ts';
 
+function GithubMark({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+    </svg>
+  );
+}
+
 const THEME_GALLERY = [
-  { id: 'clay', name: 'Clay', sampleBadge: 'marathoner' },
-  { id: 'sticker', name: 'Sticker', sampleBadge: 'starMagnet' },
-  { id: 'characters', name: 'Characters', sampleBadge: 'nightOwl' },
-  { id: 'retro-pixel', name: 'Retro Pixel', sampleBadge: 'sprinter' },
-  { id: 'blueprint', name: 'Blueprint', sampleBadge: 'explorer' },
-  { id: 'basic', name: 'Basic', sampleBadge: 'polyglot' },
-  { id: 'minimal', name: 'Minimal', sampleBadge: 'codeDiet' },
-  { id: 'high-contrast', name: 'High Contrast', sampleBadge: 'mergeMaster' },
+  { id: 'clay', name: 'Clay', sampleBadge: 'marathoner', isDefault: true },
+  { id: 'sticker', name: 'Sticker', sampleBadge: 'starMagnet', isDefault: false },
+  { id: 'characters', name: 'Characters', sampleBadge: 'nightOwl', isDefault: false },
+  { id: 'retro-pixel', name: 'Retro Pixel', sampleBadge: 'sprinter', isDefault: false },
+  { id: 'blueprint', name: 'Blueprint', sampleBadge: 'explorer', isDefault: false },
+  { id: 'basic', name: 'Basic', sampleBadge: 'polyglot', isDefault: false },
+  { id: 'minimal', name: 'Minimal', sampleBadge: 'codeDiet', isDefault: false },
+  { id: 'high-contrast', name: 'High Contrast', sampleBadge: 'mergeMaster', isDefault: false },
 ] as const;
 
 const SORT_OPTIONS = [
-  { value: 'default', label: 'Default order' },
   { value: 'tier', label: 'Top activity first' },
+  { value: 'default', label: 'Default order' },
   { value: 'category', label: 'Group by category' },
 ];
 
@@ -277,9 +291,9 @@ export function App() {
   const [fetchError, setFetchError] = useState<string | null>(null);
 
   const [theme, setTheme] = useState<string>('clay');
-  const [colorMode, setColorMode] = useState<'dark' | 'light' | 'auto'>('dark');
-  const [canvasBackdrop, setCanvasBackdrop] = useState<'dark' | 'light'>('dark');
-  const [placement, setPlacement] = useState<ReadmePlacement>('bottom');
+  const [colorMode, setColorMode] = useState<'dark' | 'light' | 'auto'>('light');
+  const [canvasBackdrop, setCanvasBackdrop] = useState<'dark' | 'light'>('light');
+  const [placement, setPlacement] = useState<ReadmePlacement>('top');
   const [columns, setColumns] = useState<number>(4);
   const [sortBy, setSortBy] = useState<BadgeSortBy>('tier');
   const [outputMode, setOutputMode] = useState<'grid' | 'individual'>('grid');
@@ -328,29 +342,32 @@ export function App() {
     [selectedBadges, theme, colorMode, customTheme, columns]
   );
 
+  const previewModeKey =
+    colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light')
+      ? 'light'
+      : 'dark';
+
   const themeThumbnails = useMemo(() => {
-    const previewMode = colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light') ? 'light' : 'dark';
     const map: Record<string, string> = {};
     for (const item of THEME_GALLERY) {
-      map[item.id] = generateSVG([item.sampleBadge], item.id, previewMode, undefined, {
+      map[item.id] = generateSVG([item.sampleBadge], item.id, previewModeKey, undefined, {
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
       });
     }
     return map;
-  }, [colorMode, canvasBackdrop]);
+  }, [previewModeKey]);
 
   const badgeGuideThumbnails = useMemo(() => {
-    const previewMode = colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light') ? 'light' : 'dark';
     const map: Record<string, string> = {};
     for (const entry of BADGE_GUIDE_ENTRIES) {
-      map[entry.id] = generateSVG([entry.id], theme, previewMode, customTheme, {
+      map[entry.id] = generateSVG([entry.id], theme, previewModeKey, customTheme, {
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
       });
     }
     return map;
-  }, [theme, colorMode, canvasBackdrop, customTheme]);
+  }, [theme, previewModeKey, customTheme]);
 
   const evaluationsById = useMemo(
     () => new Map(allEvaluations.map((evaluation) => [evaluation.id, evaluation])),
@@ -367,17 +384,13 @@ export function App() {
 
   const effectivePalette = useMemo(() => {
     const themeDef = themeRegistry[theme] ?? themeRegistry.clay!;
-    const modeKey =
-      colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light')
-        ? 'light'
-        : 'dark';
-    const base = themeDef.palettes[modeKey];
+    const base = themeDef.palettes[previewModeKey];
     return {
       bg: customTheme.bgColor ?? base.bg,
       text: customTheme.textColor ?? base.text,
       accent: customTheme.accentColor ?? base.accent,
     };
-  }, [theme, colorMode, canvasBackdrop, customTheme]);
+  }, [theme, previewModeKey, customTheme]);
 
   const contrastRatio = useMemo(
     () => getContrastRatio(effectivePalette.text, effectivePalette.bg),
@@ -401,7 +414,7 @@ export function App() {
       sortBy,
       showLocked,
       outputMode,
-      maxBadges: showAllBadges ? null : null,
+      maxBadges: null,
       excludeBadges: excludedBadges,
       customTheme,
       injectReadme,
@@ -414,7 +427,6 @@ export function App() {
       sortBy,
       showLocked,
       outputMode,
-      showAllBadges,
       excludedBadges,
       customTheme,
       injectReadme,
@@ -512,8 +524,9 @@ export function App() {
     setColumns(4);
     setSortBy('tier');
     setOutputMode('grid');
-    setPlacement('bottom');
+    setPlacement('top');
     setShowLocked(false);
+    setInjectReadme(true);
     setExcludedBadges([]);
     setCustomBg('');
     setCustomText('');
@@ -577,7 +590,11 @@ export function App() {
           const saved = data.savedConfig;
           if (saved) {
             if (saved.theme && themeRegistry[saved.theme]) setTheme(saved.theme);
-            if (saved.colorMode === 'dark' || saved.colorMode === 'light' || saved.colorMode === 'auto') {
+            if (
+              saved.colorMode === 'dark' ||
+              saved.colorMode === 'light' ||
+              saved.colorMode === 'auto'
+            ) {
               setColorMode(saved.colorMode);
               if (saved.colorMode !== 'auto') setCanvasBackdrop(saved.colorMode);
             }
@@ -625,7 +642,17 @@ export function App() {
     if (customTheme.textColor) params.set('textColor', customTheme.textColor);
     if (customTheme.accentColor) params.set('accentColor', customTheme.accentColor);
     return `/api/github/install?${params.toString()}`;
-  }, [theme, colorMode, placement, columns, sortBy, outputMode, showLocked, excludedBadges, customTheme]);
+  }, [
+    theme,
+    colorMode,
+    placement,
+    columns,
+    sortBy,
+    outputMode,
+    showLocked,
+    excludedBadges,
+    customTheme,
+  ]);
 
   const handleAppSync = async () => {
     setIsSyncingApp(true);
@@ -664,7 +691,9 @@ export function App() {
           payload.status === 'unchanged'
             ? 'Your README badges are already up to date.'
             : `Updated ${payload.badgeCount ?? ''} badges in ${appStatus.login}/${appStatus.login}.`,
-        linkHref: appStatus.login ? `https://github.com/${encodeURIComponent(appStatus.login)}` : payload.repoUrl,
+        linkHref: appStatus.login
+          ? `https://github.com/${encodeURIComponent(appStatus.login)}`
+          : payload.repoUrl,
         linkLabel: 'View on GitHub',
       });
       toast(payload.status === 'unchanged' ? 'Already up to date' : 'README badges updated');
@@ -707,7 +736,9 @@ export function App() {
   };
 
   const handleAppLogout = async () => {
-    await fetch('/api/github/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
+    await fetch('/api/github/logout', { method: 'POST', credentials: 'same-origin' }).catch(
+      () => {}
+    );
     setAppStatus((prev) => ({
       configured: prev.configured,
       appSlug: prev.appSlug,
@@ -716,6 +747,16 @@ export function App() {
     setAppBanner(null);
     toast('Signed out');
   };
+
+  const earnedPercent = Math.max(5, Math.min(100, Math.round((unlockedTotal / 20) * 100)));
+  const previewHeaderLabel =
+    dataSource === 'demo' ? 'username/README.md' : `${profile.username}/README.md`;
+  const dataSourceBadgeText =
+    dataSource === 'graphql'
+      ? 'Full GraphQL'
+      : dataSource === 'rest'
+        ? 'Public REST preview'
+        : 'Live studio preview';
 
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-[#111110]">
@@ -728,672 +769,371 @@ export function App() {
         )}
       </ToastRegion>
 
-      <header className="sticky top-0 z-30 border-b border-[#e4e2dc]/80 bg-[#f7f6f2]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
+      <header className="sticky top-0 z-30 border-b border-[#e4e2dc] bg-[#f7f6f2]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <a href="#" className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]">
             <img
               src="./favicon.svg"
               alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7 rounded-lg"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg shadow-xs"
             />
-            <span className="text-sm font-semibold tracking-[-0.02em] text-[#111110]">
+            <span className="text-[15px] font-bold tracking-[-0.025em] text-[#111110]">
               Cool Readme Badges
             </span>
-          </div>
+          </a>
 
-          <div className="flex items-center gap-2">
+          <nav className="flex items-center gap-2 sm:gap-4" aria-label="Primary">
             <a
               href="#badge-guide"
-              className="pressable inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
+              className="pressable inline-flex h-9 items-center rounded-lg px-2.5 text-xs font-medium text-[#454440] hover:bg-[#eceae3] hover:text-[#111110] sm:text-[13px]"
             >
-              Badges
+              All 20 badges
             </a>
 
             <a
               href="https://github.com/kbtale/cool-readme-badges"
               target="_blank"
               rel="noreferrer"
-              className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
+              className="pressable hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-[#454440] hover:bg-[#eceae3] hover:text-[#111110] sm:inline-flex"
             >
+              <GithubMark className="h-4 w-4 text-[#111110]" />
               GitHub
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
 
             {appStatus.connected && appStatus.login ? (
               <Button
                 onClick={() => setInstallDialogOpen(true)}
-                className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+                className="pressable inline-flex h-9 items-center gap-2 rounded-xl border border-[#0e7c66] bg-[#e7f5f1] px-3.5 text-xs font-semibold text-[#065f46] hover:bg-[#d6efe7] sm:text-[13px]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
                 @{appStatus.login}
               </Button>
             ) : (
               <Button
                 onClick={() => setInstallDialogOpen(true)}
-                className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#111110] px-3.5 text-xs font-medium text-white hover:bg-[#2a2a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+                className="pressable inline-flex h-9 items-center gap-2 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:text-[13px]"
               >
+                <GithubMark className="h-4 w-4" />
                 Add to GitHub
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Button>
             )}
-          </div>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
-        <section className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-bold tracking-[-0.035em] text-[#111110] sm:text-5xl sm:leading-[1.06]">
-            GitHub badges for your README, installed automatically.
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#5c5b57] sm:text-base">
-            {appStatus.configured
-              ? 'Pick a style and connect the GitHub App in 2 clicks. Zero YAML files: it generates your SVG badges, adds them to your README, and updates them daily.'
-              : 'Pick a style and add your badges automatically. Generates self-contained SVG badges for your GitHub profile README and refreshes them daily.'}
-          </p>
+      <main className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8 lg:pt-12">
+        <section className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start lg:gap-12">
+          <div className="lg:pt-6">
+            <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-5xl sm:leading-[1.06]">
+              Your GitHub activity, made badge-worthy.
+            </h1>
 
-          <form
-            onSubmit={handleFetchUser}
-            className="mx-auto mt-6 flex max-w-md items-center gap-2 rounded-2xl border border-[#dcdad2] bg-white p-1.5 shadow-[0_6px_24px_rgba(17,17,16,0.06)] focus-within:border-[#111110]"
-          >
-            <span className="pl-3 text-sm font-medium text-[#8a8880]" aria-hidden="true">
-              @
-            </span>
-            <Input
-              aria-label="GitHub username"
-              value={usernameInput}
-              onChange={(e) => {
-                setUsernameInput(e.target.value);
-                setInstallUsername(e.target.value);
-                setHasProfileRepo(null);
-              }}
-              placeholder="your-github-username"
-              className="h-9 min-w-0 flex-1 bg-transparent text-sm text-[#111110] placeholder:text-[#9c9a92] focus:outline-none"
-            />
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="pressable inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28] disabled:opacity-60"
-            >
-              {isLoading ? (
-                <>
-                  <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                  Loading
-                </>
-              ) : (
-                'Preview'
-              )}
-            </Button>
-          </form>
-
-          {appBanner && (
-            <div
-              role="status"
-              className={`mx-auto mt-4 flex max-w-xl flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-left text-xs font-medium ${
-                appBanner.tone === 'success'
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
-                  : appBanner.tone === 'warning'
-                    ? 'border-amber-200 bg-amber-50 text-amber-950'
-                    : 'border-red-200 bg-red-50 text-red-900'
-              }`}
-            >
-              <span>{appBanner.text}</span>
-              <div className="flex items-center gap-2">
-                {appBanner.linkHref && appBanner.linkLabel && (
-                  <a
-                    href={appBanner.linkHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
-                  >
-                    {appBanner.linkLabel}
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setAppBanner(null)}
-                  aria-label="Dismiss status message"
-                  className="rounded p-0.5 opacity-70 hover:opacity-100"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {fetchError && (
-            <p
-              role="alert"
-              className="mx-auto mt-3 max-w-md rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800"
-            >
-              {fetchError}
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#5c5b57]">
+              {appStatus.configured
+                ? 'Turn your real GitHub activity into personalized SVG achievement badges for your profile README. Install through the GitHub App, no YAML required, and refresh daily.'
+                : 'Turn your real GitHub activity into personalized SVG achievement badges for your profile README. Install automatically and keep them refreshed daily.'}
             </p>
-          )}
-        </section>
 
-        <section className="mt-8 overflow-hidden rounded-3xl border border-[#e2e0d8] bg-white shadow-[0_12px_40px_rgba(17,17,16,0.06)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eceae3] px-4 py-3 sm:px-6">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#e4e2dc]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#e4e2dc]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#e4e2dc]" />
-              </div>
-              <span className="font-mono text-xs font-medium text-[#111110]">
-                {profile.username}/README.md
-              </span>
-              <span className="rounded-full bg-[#f2f1ec] px-2.5 py-0.5 text-[11px] font-medium text-[#5c5b57] tabular-nums">
-                {unlockedTotal} of 20 earned
-              </span>
-              {dataSource === 'rest' && (
-                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
-                  Public REST preview
-                </span>
-              )}
-              {dataSource === 'graphql' && (
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
-                  Full GraphQL
-                </span>
-              )}
-            </div>
-
-            <SegmentedControl
-              aria-label="Color mode"
-              value={colorMode}
-              onValueChange={(next) => {
-                if (next === 'dark' || next === 'light' || next === 'auto') {
-                  setColorMode(next);
-                  if (next === 'dark' || next === 'light') {
-                    setCanvasBackdrop(next);
-                  }
-                }
-              }}
-              className="rounded-xl bg-[#f2f1ec] p-1"
+            <form
+              onSubmit={handleFetchUser}
+              className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center"
             >
-              <SegmentedControlIndicator />
-              <SegmentedControlItem
-                value="dark"
-                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
-              >
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                Dark
-              </SegmentedControlItem>
-              <SegmentedControlItem
-                value="light"
-                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
-              >
-                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                Light
-              </SegmentedControlItem>
-              <SegmentedControlItem
-                value="auto"
-                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
-              >
-                Auto
-              </SegmentedControlItem>
-            </SegmentedControl>
-          </div>
-
-          {limitedNote && (
-            <div className="border-b border-amber-200/80 bg-amber-50/70 px-5 py-2 text-center text-xs text-amber-900">
-              {limitedNote}
-            </div>
-          )}
-
-          <div
-            className={`flex min-h-[300px] items-center justify-center px-4 py-8 transition-colors duration-200 sm:min-h-[340px] sm:px-10 sm:py-12 ${
-              canvasBackdrop === 'dark' ? 'studio-dot-dark' : 'studio-dot-light'
-            }`}
-          >
-            <div
-              className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
-              dangerouslySetInnerHTML={{ __html: renderedSvg }}
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#eceae3] bg-[#faf9f6] px-4 py-3.5 sm:px-6">
-            <div className="flex flex-wrap items-center gap-2">
-              {unlockedTotal > 8 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllBadges((prev) => !prev)}
-                  className="pressable inline-flex h-9 items-center rounded-xl border border-[#dcdad2] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
-                >
-                  {showAllBadges ? 'Show top 8' : `Show all ${unlockedTotal}`}
-                </button>
-              )}
-
-              <Drawer side="right">
-                <DrawerTrigger className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]">
-                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                  Customize
-                  {hasCustomizations && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
-                  )}
-                </DrawerTrigger>
-                <DrawerBackdrop />
-                <DrawerContent>
-                  <div className="flex items-start justify-between border-b border-[#eceae3] px-6 py-5">
-                    <div>
-                      <DrawerTitle className="text-base font-semibold tracking-[-0.02em] text-[#111110]">
-                        Customize badges
-                      </DrawerTitle>
-                      <DrawerDescription className="mt-0.5 text-xs text-[#5c5b57]">
-                        Fine-tune layout, custom hex colors, curation, and GraphQL token.
-                      </DrawerDescription>
-                    </div>
-                    <DrawerClose
-                      aria-label="Close customize panel"
-                      className="pressable rounded-lg p-1.5 text-[#5c5b57] hover:bg-[#f2f1ec] hover:text-[#111110]"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </DrawerClose>
-                  </div>
-
-                  <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 py-5">
-                    <div className="space-y-2">
-                      <span className="block text-xs font-semibold text-[#111110]">Columns</span>
-                      <SegmentedControl
-                        aria-label="Grid columns"
-                        value={String(columns)}
-                        onValueChange={(next) => {
-                          if (next) setColumns(Number(next));
-                        }}
-                        className="w-full justify-between rounded-xl bg-[#f2f1ec] p-1"
-                      >
-                        <SegmentedControlIndicator />
-                        {['2', '3', '4', '5', '6'].map((col) => (
-                          <SegmentedControlItem
-                            key={col}
-                            value={col}
-                            className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] tabular-nums data-checked:text-[#111110]"
-                          >
-                            {col}
-                          </SegmentedControlItem>
-                        ))}
-                      </SegmentedControl>
-                    </div>
-
-                    <div className="space-y-2">
-                      <span className="block text-xs font-semibold text-[#111110]">
-                        README position
-                      </span>
-                      <SegmentedControl
-                        aria-label="README position"
-                        value={placement}
-                        onValueChange={(next) => {
-                          if (next === 'top' || next === 'after-heading' || next === 'bottom') {
-                            setPlacement(next);
-                          }
-                        }}
-                        className="w-full rounded-xl bg-[#f2f1ec] p-1"
-                      >
-                        <SegmentedControlIndicator />
-                        {PLACEMENT_OPTIONS.map((option) => (
-                          <SegmentedControlItem
-                            key={option.value}
-                            value={option.value}
-                            className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
-                          >
-                            {option.label}
-                          </SegmentedControlItem>
-                        ))}
-                      </SegmentedControl>
-                    </div>
-
-                    <div className="space-y-2">
-                      <span className="block text-xs font-semibold text-[#111110]">
-                        Output format
-                      </span>
-                      <SegmentedControl
-                        aria-label="Output format"
-                        value={outputMode}
-                        onValueChange={(next) => {
-                          if (next === 'grid' || next === 'individual') {
-                            setOutputMode(next);
-                          }
-                        }}
-                        className="w-full rounded-xl bg-[#f2f1ec] p-1"
-                      >
-                        <SegmentedControlIndicator />
-                        <SegmentedControlItem
-                          value="grid"
-                          className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
-                        >
-                          Single Grid SVG
-                        </SegmentedControlItem>
-                        <SegmentedControlItem
-                          value="individual"
-                          className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
-                        >
-                          Individual Files
-                        </SegmentedControlItem>
-                      </SegmentedControl>
-                    </div>
-
-                    <Field className="space-y-2">
-                      <FieldLabel className="block text-xs font-semibold text-[#111110]">
-                        Sort order
-                      </FieldLabel>
-                      <Select
-                        items={SORT_OPTIONS}
-                        value={sortBy}
-                        onValueChange={(next) => {
-                          if (next === 'default' || next === 'tier' || next === 'category') {
-                            setSortBy(next);
-                          }
-                        }}
-                      >
-                        <SelectTrigger className="flex h-10 w-full items-center justify-between rounded-xl border border-[#dcdad2] bg-white px-3 text-xs font-medium text-[#111110] hover:border-[#b8b5ab]">
-                          <SelectValue />
-                          <ChevronDown className="h-4 w-4 text-[#5c5b57]" aria-hidden="true" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {SORT_OPTIONS.map((item) => (
-                            <SelectItem key={item.value} value={item.value}>
-                              <span>{item.label}</span>
-                              <SelectItemIndicator>
-                                <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
-                              </SelectItemIndicator>
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </Field>
-
-                    <div className="space-y-3.5 border-t border-[#eceae3] pt-5">
-                      <label className="flex cursor-pointer items-center justify-between gap-4">
-                        <div>
-                          <div className="text-xs font-semibold text-[#111110]">
-                            Show locked badges
-                          </div>
-                          <div className="text-[11px] text-[#5c5b57]">
-                            Display unearned badges with subtle progress bars
-                          </div>
-                        </div>
-                        <Switch checked={showLocked} onCheckedChange={setShowLocked}>
-                          <SwitchThumb />
-                        </Switch>
-                      </label>
-
-                      <label className="flex cursor-pointer items-center justify-between gap-4">
-                        <div>
-                          <div className="text-xs font-semibold text-[#111110]">
-                            Auto-inject README markers
-                          </div>
-                          <div className="text-[11px] text-[#5c5b57]">
-                            Update between COOL-BADGES comments automatically
-                          </div>
-                        </div>
-                        <Switch checked={injectReadme} onCheckedChange={setInjectReadme}>
-                          <SwitchThumb />
-                        </Switch>
-                      </label>
-                    </div>
-
-                    <div className="space-y-3 border-t border-[#eceae3] pt-5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-[#111110]">Custom colors</span>
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
-                            contrastRating === 'Low'
-                              ? 'bg-amber-100 text-amber-900'
-                              : 'bg-emerald-50 text-emerald-800'
-                          }`}
-                        >
-                          <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                          {contrastRatio
-                            ? `${contrastRatio.toFixed(1)}:1 ${contrastRating}`
-                            : 'Contrast'}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2">
-                        {[
-                          {
-                            label: 'Background',
-                            value: customBg,
-                            fallback: effectivePalette.bg,
-                            setter: setCustomBg,
-                          },
-                          {
-                            label: 'Text',
-                            value: customText,
-                            fallback: effectivePalette.text,
-                            setter: setCustomText,
-                          },
-                          {
-                            label: 'Accent',
-                            value: customAccent,
-                            fallback: effectivePalette.accent,
-                            setter: setCustomAccent,
-                          },
-                        ].map((field) => (
-                          <label key={field.label} className="block text-[11px] text-[#5c5b57]">
-                            {field.label}
-                            <div className="mt-1 flex items-center gap-1.5 rounded-lg border border-[#dcdad2] bg-white px-2 py-1.5">
-                              <input
-                                type="color"
-                                aria-label={`${field.label} color`}
-                                value={isValidHexColor(field.value) ? field.value : field.fallback}
-                                onChange={(e) => field.setter(e.target.value)}
-                                className="h-4 w-4 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0"
-                              />
-                              <input
-                                type="text"
-                                value={field.value}
-                                onChange={(e) => field.setter(e.target.value)}
-                                placeholder={field.fallback}
-                                className="min-w-0 flex-1 font-mono text-[11px] text-[#111110] focus:outline-none"
-                              />
-                            </div>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="space-y-2.5 border-t border-[#eceae3] pt-5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-[#111110]">
-                          Visible badges ({20 - excludedBadges.length}/20)
-                        </span>
-                        {excludedBadges.length > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setExcludedBadges([])}
-                            className="text-[11px] font-medium text-[#0e7c66] hover:underline"
-                          >
-                            Show all
-                          </button>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {ALL_BADGE_IDS.map((id) => {
-                          const meta = badgeRegistry[id]!;
-                          const excluded = excludedBadges.includes(id);
-                          return (
-                            <button
-                              key={id}
-                              type="button"
-                              onClick={() => toggleBadgeVisibility(id)}
-                              aria-pressed={!excluded}
-                              className={`pressable rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
-                                excluded
-                                  ? 'border-[#eceae3] bg-[#faf9f6] text-[#9c9a92] line-through'
-                                  : 'border-[#dcdad2] bg-white text-[#111110] hover:border-[#b8b5ab]'
-                              }`}
-                            >
-                              {meta.title}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="space-y-2 border-t border-[#eceae3] pt-5">
-                      <Field>
-                        <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold text-[#111110]">
-                          <KeyRound className="h-3.5 w-3.5 text-[#5c5b57]" aria-hidden="true" />
-                          Optional GraphQL token
-                        </FieldLabel>
-                        <FieldDescription className="mt-0.5 text-[11px] leading-relaxed text-[#5c5b57]">
-                          Kept in memory only, never saved to localStorage. Unlocks full 365-day
-                          streaks and PR reviews in live previews.
-                        </FieldDescription>
-                        <div className="mt-2 flex items-center gap-2">
-                          <Input
-                            type="password"
-                            value={tokenInput}
-                            onChange={(e) => setTokenInput(e.target.value)}
-                            placeholder="ghp_..."
-                            className="h-9 min-w-0 flex-1 rounded-xl border border-[#dcdad2] bg-white px-3 text-xs text-[#111110] focus:border-[#111110] focus:outline-none"
-                          />
-                          <Button
-                            onClick={() => {
-                              setInMemoryToken(tokenInput.trim());
-                              toast(tokenInput.trim() ? 'Token active for session' : 'Token cleared');
-                            }}
-                            className="pressable h-9 shrink-0 rounded-xl bg-[#111110] px-3 text-xs font-medium text-white hover:bg-[#2a2a28]"
-                          >
-                            Apply
-                          </Button>
-                        </div>
-                      </Field>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-[#eceae3] bg-[#faf9f6] px-6 py-4">
-                    <button
-                      type="button"
-                      onClick={handleResetCustomizations}
-                      className="pressable inline-flex items-center gap-1.5 text-xs font-medium text-[#5c5b57] hover:text-[#111110]"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Reset all
-                    </button>
-                    <DrawerClose className="pressable inline-flex h-9 items-center rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28]">
-                      Done
-                    </DrawerClose>
-                  </div>
-                </DrawerContent>
-              </Drawer>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex h-12 flex-1 items-center gap-2.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 shadow-[0_2px_8px_rgba(17,17,16,0.03)] focus-within:border-[#0e7c66] focus-within:ring-2 focus-within:ring-[#0e7c66]/15">
+                <GithubMark className="h-4.5 w-4.5 shrink-0 text-[#111110]" />
+                <Input
+                  aria-label="GitHub username"
+                  value={usernameInput}
+                  onChange={(e) => {
+                    setUsernameInput(e.target.value);
+                    setInstallUsername(e.target.value);
+                    setHasProfileRepo(null);
+                  }}
+                  placeholder="@your-github-username"
+                  className="h-full min-w-0 flex-1 bg-transparent text-sm text-[#111110] placeholder:text-[#8c8a82] focus:outline-none"
+                />
+              </div>
               <Button
-                onClick={handleDownloadSvg}
-                className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
+                type="submit"
+                disabled={isLoading}
+                className="pressable inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111110] px-5 text-sm font-semibold text-white hover:bg-[#2a2a28] disabled:opacity-60"
               >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                Download SVG
+                {isLoading ? (
+                  <>
+                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Loading
+                  </>
+                ) : (
+                  <>
+                    Preview
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </>
+                )}
               </Button>
+            </form>
 
-              {appStatus.connected && (
-                <Button
-                  onClick={handleAppSync}
-                  disabled={isSyncingApp}
-                  className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654] disabled:opacity-60"
-                >
-                  {isSyncingApp ? (
-                    <>
-                      <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                      Updating
-                    </>
-                  ) : (
-                    <>
-                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Update my README
-                    </>
+            {fetchError ? (
+              <p
+                role="alert"
+                className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800"
+              >
+                {fetchError}
+              </p>
+            ) : (
+              <p className="mt-3 flex items-center gap-2 text-xs text-[#6e6c65]">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0e7c66]" aria-hidden="true" />
+                {dataSource === 'demo' ? (
+                  <span>
+                    <strong className="font-medium text-[#454440]">Ready when you are!</strong> Enter
+                    a username to see your badges.
+                  </span>
+                ) : (
+                  <span>
+                    Showing live achievements for{' '}
+                    <strong className="font-mono text-[#111110]">@{profile.username}</strong>.
+                  </span>
+                )}
+              </p>
+            )}
+
+            <div className="mt-8 border-t border-[#e4e2dc] pt-5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[#5c5b57]">
+                <GithubMark className="h-5 w-5 text-[#111110]" />
+                <span className="inline-flex items-center gap-1.5 text-[#065f46]">
+                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
+                  GitHub App
+                </span>
+                <span className="text-[#d6d3cb]" aria-hidden="true">
+                  /
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#065f46]">
+                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
+                  No YAML
+                </span>
+                <span className="text-[#d6d3cb]" aria-hidden="true">
+                  /
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#065f46]">
+                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
+                  Daily refresh
+                </span>
+              </div>
+            </div>
+
+            {appBanner && (
+              <div
+                role="status"
+                className={`mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs font-medium ${
+                  appBanner.tone === 'success'
+                    ? 'border-[#0e7c66]/30 bg-[#e7f5f1] text-[#065f46]'
+                    : appBanner.tone === 'warning'
+                      ? 'border-amber-200 bg-amber-50 text-amber-950'
+                      : 'border-red-200 bg-red-50 text-red-900'
+                }`}
+              >
+                <span>{appBanner.text}</span>
+                <div className="flex items-center gap-2">
+                  {appBanner.linkHref && appBanner.linkLabel && (
+                    <a
+                      href={appBanner.linkHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
+                    >
+                      {appBanner.linkLabel}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
                   )}
-                </Button>
+                  <button
+                    type="button"
+                    onClick={() => setAppBanner(null)}
+                    aria-label="Dismiss status message"
+                    className="rounded p-0.5 opacity-70 hover:opacity-100"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="min-w-0 space-y-4">
+            <div className="overflow-hidden rounded-2xl border border-[#e4e2dc] bg-white shadow-[0_8px_32px_rgba(17,17,16,0.05)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eceae3] px-4 py-3.5 sm:px-5">
+                <div className="flex items-center gap-2.5">
+                  <GithubMark className="h-4.5 w-4.5 text-[#111110]" />
+                  <span className="font-mono text-xs font-medium text-[#111110] sm:text-[13px]">
+                    {previewHeaderLabel}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-[#5c5b57] tabular-nums">
+                      {unlockedTotal} of 20 earned
+                    </span>
+                    <div
+                      className="h-1.5 w-20 overflow-hidden rounded-full bg-[#eceae3]"
+                      aria-hidden="true"
+                    >
+                      <div
+                        className="h-full rounded-full bg-[#0e7c66] transition-all duration-300"
+                        style={{ width: `${earnedPercent}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#e4e2dc] bg-[#faf9f6] px-2.5 py-1 text-[11px] font-medium text-[#454440]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
+                    {dataSourceBadgeText}
+                  </span>
+                </div>
+              </div>
+
+              {limitedNote && (
+                <div className="border-b border-amber-200/80 bg-amber-50/70 px-5 py-2 text-xs text-amber-900">
+                  {limitedNote}
+                </div>
               )}
 
-              <Dialog open={installDialogOpen} onOpenChange={setInstallDialogOpen}>
-                <DialogTrigger
-                  className={`pressable inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
-                    appStatus.connected
-                      ? 'border border-[#dcdad2] bg-white text-[#111110] hover:bg-[#f2f1ec]'
-                      : 'bg-[#0e7c66] text-white shadow-xs hover:bg-[#0b6654]'
+              <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 pt-4 pb-3 sm:px-5">
+                <SegmentedControl
+                  aria-label="Color mode"
+                  value={colorMode}
+                  onValueChange={(next) => {
+                    if (next === 'dark' || next === 'light' || next === 'auto') {
+                      setColorMode(next);
+                      if (next === 'dark' || next === 'light') {
+                        setCanvasBackdrop(next);
+                      }
+                    }
+                  }}
+                >
+                  <SegmentedControlIndicator />
+                  <SegmentedControlItem
+                    value="dark"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                  >
+                    <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+                    Dark
+                  </SegmentedControlItem>
+                  <SegmentedControlItem
+                    value="light"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                  >
+                    <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+                    Light
+                  </SegmentedControlItem>
+                  <SegmentedControlItem
+                    value="auto"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                  >
+                    <Contrast className="h-3.5 w-3.5" aria-hidden="true" />
+                    Auto
+                  </SegmentedControlItem>
+                </SegmentedControl>
+
+                <SegmentedControl
+                  aria-label="Preview badge count"
+                  value={showAllBadges ? 'all' : 'top8'}
+                  onValueChange={(next) => {
+                    if (next === 'all') setShowAllBadges(true);
+                    if (next === 'top8') setShowAllBadges(false);
+                  }}
+                >
+                  <SegmentedControlIndicator />
+                  <SegmentedControlItem
+                    value="top8"
+                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                  >
+                    Top 8
+                  </SegmentedControlItem>
+                  <SegmentedControlItem
+                    value="all"
+                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                  >
+                    All earned
+                  </SegmentedControlItem>
+                </SegmentedControl>
+              </div>
+
+              <div className="px-4 pb-5 sm:px-5">
+                <div
+                  className={`flex min-h-[280px] items-center justify-center rounded-2xl border p-4 transition-colors duration-200 sm:min-h-[310px] sm:p-6 ${
+                    canvasBackdrop === 'dark'
+                      ? 'studio-dot-dark border-[#21262d]'
+                      : 'studio-dot-light border-[#eceae3]'
                   }`}
                 >
-                  {appStatus.connected ? 'Manage App' : 'Add to my GitHub Repo'}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </DialogTrigger>
-                <DialogBackdrop />
-                <DialogContent>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <DialogTitle className="text-lg font-bold tracking-[-0.025em] text-[#111110]">
-                        {appStatus.connected
-                          ? `Manage @${appStatus.login}/${appStatus.login}`
-                          : appStatus.configured
-                            ? 'Install automatically with GitHub App'
-                            : 'Install automatically in 1 commit'}
-                      </DialogTitle>
-                      <DialogDescription className="mt-1 text-xs leading-relaxed text-[#5c5b57]">
-                        {appStatus.connected
-                          ? 'Update theme or position anytime, or cleanly remove badges from your README.'
-                          : appStatus.configured
-                            ? 'Install once on your profile repo. Zero workflow YAML files, auto-refreshed daily.'
-                            : 'Commit one pre-filled workflow file. Everything else runs automatically in your profile repo.'}
-                      </DialogDescription>
-                    </div>
-                    <DialogClose
-                      aria-label="Close install dialog"
-                      className="pressable rounded-lg p-1.5 text-[#5c5b57] hover:bg-[#f2f1ec] hover:text-[#111110]"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </DialogClose>
-                  </div>
+                  <div
+                    className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
+                    dangerouslySetInnerHTML={{ __html: renderedSvg }}
+                  />
+                </div>
+              </div>
 
-                  <Tabs
-                    key={appStatus.configured ? 'app-enabled' : 'action-only'}
-                    defaultValue={appStatus.configured ? 'app' : 'github'}
-                    className="mt-5"
-                  >
-                    <TabsList
-                      aria-label="Install method"
-                      className="rounded-xl bg-[#f2f1ec] p-1"
-                    >
-                      <TabsIndicator />
-                      {appStatus.configured && (
-                        <TabsTab
-                          value="app"
-                          className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
-                        >
-                          GitHub App
-                        </TabsTab>
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#eceae3] bg-[#faf9f6] px-4 py-3.5 sm:px-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Drawer side="right">
+                    <DrawerTrigger className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]">
+                      <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                      Customize
+                      {hasCustomizations && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
                       )}
-                      <TabsTab
-                        value="github"
-                        className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
-                      >
-                        GitHub Action
-                      </TabsTab>
-                      <TabsTab
-                        value="yaml"
-                        className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
-                      >
-                        Raw YAML
-                      </TabsTab>
-                      <TabsTab
-                        value="cli"
-                        className="h-8 cursor-pointer rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-selected:text-[#111110]"
-                      >
-                        Local CLI
-                      </TabsTab>
-                    </TabsList>
+                    </DrawerTrigger>
+                    <DrawerBackdrop />
+                    <DrawerContent>
+                      <div className="flex items-start justify-between gap-4 border-b border-[#eceae3] px-6 py-5">
+                        <div>
+                          <DrawerTitle className="text-xl font-bold tracking-[-0.025em] text-[#111110]">
+                            Customize badges
+                          </DrawerTitle>
+                          <DrawerDescription className="mt-1 text-xs text-[#5c5b57]">
+                            Fine-tune layout, custom hex colors, curation, and GraphQL token.
+                          </DrawerDescription>
+                        </div>
+                        <DrawerClose
+                          aria-label="Close customize panel"
+                          className="pressable flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4e2dc] bg-white text-[#5c5b57] hover:bg-[#f7f6f2] hover:text-[#111110]"
+                        >
+                          <X className="h-4 w-4" aria-hidden="true" />
+                        </DrawerClose>
+                      </div>
 
-                    {appStatus.configured && (
-                      <TabsPanel value="app" className="mt-5 space-y-4">
+                      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
                         <div className="space-y-2">
                           <span className="block text-xs font-semibold text-[#111110]">
-                            Position in README.md
+                            Grid columns
                           </span>
                           <SegmentedControl
-                            aria-label="README badge position"
+                            aria-label="Grid columns"
+                            value={String(columns)}
+                            onValueChange={(next) => {
+                              if (next) setColumns(Number(next));
+                            }}
+                            className="w-full"
+                          >
+                            <SegmentedControlIndicator />
+                            {['2', '3', '4', '5', '6'].map((col) => (
+                              <SegmentedControlItem
+                                key={col}
+                                value={col}
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] tabular-nums data-checked:font-semibold data-checked:text-[#065f46]"
+                              >
+                                {col}
+                              </SegmentedControlItem>
+                            ))}
+                          </SegmentedControl>
+                        </div>
+
+                        <div className="space-y-2">
+                          <span className="block text-xs font-semibold text-[#111110]">
+                            README position
+                          </span>
+                          <SegmentedControl
+                            aria-label="README position"
                             value={placement}
                             onValueChange={(next) => {
                               if (
@@ -1404,365 +1144,795 @@ export function App() {
                                 setPlacement(next);
                               }
                             }}
-                            className="w-full rounded-xl bg-[#f2f1ec] p-1"
+                            className="w-full"
                           >
                             <SegmentedControlIndicator />
                             {PLACEMENT_OPTIONS.map((option) => (
                               <SegmentedControlItem
                                 key={option.value}
                                 value={option.value}
-                                className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
                               >
                                 {option.label}
                               </SegmentedControlItem>
                             ))}
                           </SegmentedControl>
-                          <p className="text-[11px] text-[#6e6c65]">
-                            You can also move the invisible COOL-BADGES comment lines anywhere in
-                            your README later.
-                          </p>
                         </div>
 
-                        {appStatus.connected && appStatus.login ? (
-                          <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
-                            <div className="flex items-center justify-between gap-2 text-xs">
-                              <span className="font-mono font-semibold text-[#111110]">
-                                {appStatus.login}/{appStatus.login}
-                              </span>
-                              <a
-                                href={`https://github.com/${encodeURIComponent(appStatus.login)}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 font-medium text-[#0e7c66] hover:underline"
+                        <div className="space-y-2">
+                          <span className="block text-xs font-semibold text-[#111110]">
+                            Output format
+                          </span>
+                          <SegmentedControl
+                            aria-label="Output format"
+                            value={outputMode}
+                            onValueChange={(next) => {
+                              if (next === 'grid' || next === 'individual') {
+                                setOutputMode(next);
+                              }
+                            }}
+                            className="w-full"
+                          >
+                            <SegmentedControlIndicator />
+                            <SegmentedControlItem
+                              value="grid"
+                              className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                            >
+                              Single Grid SVG
+                            </SegmentedControlItem>
+                            <SegmentedControlItem
+                              value="individual"
+                              className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                            >
+                              Individual Files
+                            </SegmentedControlItem>
+                          </SegmentedControl>
+                        </div>
+
+                        <Field className="space-y-2">
+                          <FieldLabel className="block text-xs font-semibold text-[#111110]">
+                            Sort order
+                          </FieldLabel>
+                          <Select
+                            items={SORT_OPTIONS}
+                            value={sortBy}
+                            onValueChange={(next) => {
+                              if (next === 'default' || next === 'tier' || next === 'category') {
+                                setSortBy(next);
+                              }
+                            }}
+                          >
+                            <SelectTrigger className="flex h-10 w-full items-center justify-between rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:border-[#b8b5ab]">
+                              <SelectValue />
+                              <ChevronDown className="h-4 w-4 text-[#5c5b57]" aria-hidden="true" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {SORT_OPTIONS.map((item) => (
+                                <SelectItem key={item.value} value={item.value}>
+                                  <span>{item.label}</span>
+                                  <SelectItemIndicator>
+                                    <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
+                                  </SelectItemIndicator>
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </Field>
+
+                        <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
+                          <label className="flex cursor-pointer items-start gap-3">
+                            <Switch checked={showLocked} onCheckedChange={setShowLocked}>
+                              <SwitchThumb />
+                            </Switch>
+                            <div>
+                              <div className="text-xs font-semibold text-[#111110]">
+                                Show locked badges
+                              </div>
+                              <div className="mt-0.5 text-[11px] leading-snug text-[#6e6c65]">
+                                Display unearned badges with subtle progress bars.
+                              </div>
+                            </div>
+                          </label>
+
+                          <label className="flex cursor-pointer items-start gap-3">
+                            <Switch checked={injectReadme} onCheckedChange={setInjectReadme}>
+                              <SwitchThumb />
+                            </Switch>
+                            <div>
+                              <div className="text-xs font-semibold text-[#111110]">
+                                Auto-inject README markers
+                              </div>
+                              <div className="mt-0.5 text-[11px] leading-snug text-[#6e6c65]">
+                                Automatically add HTML comments for clean placement.
+                              </div>
+                            </div>
+                          </label>
+                        </div>
+
+                        <div className="space-y-3 border-t border-[#eceae3] pt-5">
+                          <span className="block text-xs font-semibold text-[#111110]">
+                            Custom colors
+                          </span>
+
+                          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                            <div className="space-y-1.5">
+                              <label
+                                htmlFor="custom-bg-hex"
+                                className="block text-[11px] font-medium text-[#5c5b57]"
                               >
-                                View profile
-                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                              </a>
+                                Background
+                              </label>
+                              <div className="flex h-10 items-center gap-2 rounded-xl border border-[#dcdad2] bg-white px-2.5 focus-within:border-[#0e7c66]">
+                                <input
+                                  type="color"
+                                  aria-label="Pick background color"
+                                  value={
+                                    isValidHexColor(customBg)
+                                      ? customBg.trim()
+                                      : effectivePalette.bg
+                                  }
+                                  onChange={(e) => setCustomBg(e.target.value)}
+                                  className="h-6 w-6 shrink-0 cursor-pointer rounded-md border border-[#e4e2dc] bg-transparent p-0"
+                                />
+                                <input
+                                  id="custom-bg-hex"
+                                  value={customBg}
+                                  onChange={(e) => setCustomBg(e.target.value)}
+                                  placeholder={effectivePalette.bg}
+                                  className="w-full min-w-0 bg-transparent font-mono text-xs text-[#111110] placeholder:text-[#8c8a82] focus:outline-none"
+                                />
+                              </div>
                             </div>
 
-                            <Button
-                              onClick={handleAppSync}
-                              disabled={isSyncingApp}
-                              className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] disabled:opacity-60"
-                            >
-                              {isSyncingApp ? (
-                                <>
-                                  <LoaderCircle
-                                    className="h-4 w-4 animate-spin"
-                                    aria-hidden="true"
-                                  />
-                                  Updating README...
-                                </>
-                              ) : (
-                                <>
-                                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                                  Save & update README now
-                                </>
-                              )}
-                            </Button>
-
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e4e2dc] pt-3">
-                              <Button
-                                onClick={handleAppRemove}
-                                disabled={isRemovingApp}
-                                className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+                            <div className="space-y-1.5">
+                              <label
+                                htmlFor="custom-text-hex"
+                                className="block text-[11px] font-medium text-[#5c5b57]"
                               >
-                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                {isRemovingApp ? 'Removing...' : 'Remove from README'}
-                              </Button>
+                                Text
+                              </label>
+                              <div className="flex h-10 items-center gap-2 rounded-xl border border-[#dcdad2] bg-white px-2.5 focus-within:border-[#0e7c66]">
+                                <input
+                                  type="color"
+                                  aria-label="Pick text color"
+                                  value={
+                                    isValidHexColor(customText)
+                                      ? customText.trim()
+                                      : effectivePalette.text
+                                  }
+                                  onChange={(e) => setCustomText(e.target.value)}
+                                  className="h-6 w-6 shrink-0 cursor-pointer rounded-md border border-[#e4e2dc] bg-transparent p-0"
+                                />
+                                <input
+                                  id="custom-text-hex"
+                                  value={customText}
+                                  onChange={(e) => setCustomText(e.target.value)}
+                                  placeholder={effectivePalette.text}
+                                  className="w-full min-w-0 bg-transparent font-mono text-xs text-[#111110] placeholder:text-[#8c8a82] focus:outline-none"
+                                />
+                              </div>
+                            </div>
 
-                              <div className="flex items-center gap-2">
-                                {appStatus.uninstallUrl && (
-                                  <a
-                                    href={appStatus.uninstallUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
-                                  >
-                                    Uninstall app
-                                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                                  </a>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={handleAppLogout}
-                                  className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#5c5b57] hover:bg-[#eceae3] hover:text-[#111110]"
-                                >
-                                  <LogOut className="h-3 w-3" aria-hidden="true" />
-                                  Sign out
-                                </button>
+                            <div className="space-y-1.5">
+                              <label
+                                htmlFor="custom-accent-hex"
+                                className="block text-[11px] font-medium text-[#5c5b57]"
+                              >
+                                Accent
+                              </label>
+                              <div className="flex h-10 items-center gap-2 rounded-xl border border-[#dcdad2] bg-white px-2.5 focus-within:border-[#0e7c66]">
+                                <input
+                                  type="color"
+                                  aria-label="Pick accent color"
+                                  value={
+                                    isValidHexColor(customAccent)
+                                      ? customAccent.trim()
+                                      : effectivePalette.accent
+                                  }
+                                  onChange={(e) => setCustomAccent(e.target.value)}
+                                  className="h-6 w-6 shrink-0 cursor-pointer rounded-md border border-[#e4e2dc] bg-transparent p-0"
+                                />
+                                <input
+                                  id="custom-accent-hex"
+                                  value={customAccent}
+                                  onChange={(e) => setCustomAccent(e.target.value)}
+                                  placeholder={effectivePalette.accent}
+                                  className="w-full min-w-0 bg-transparent font-mono text-xs text-[#111110] placeholder:text-[#8c8a82] focus:outline-none"
+                                />
                               </div>
                             </div>
                           </div>
-                        ) : (
-                          <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
-                            <a
-                              href={appInstallHref}
-                              className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
-                            >
-                              Install GitHub App (2 clicks)
-                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </a>
 
-                            <ul className="space-y-2 border-t border-[#e4e2dc] pt-3 text-xs text-[#454440]">
-                              <li className="flex items-start gap-2">
-                                <Check
-                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
-                                  aria-hidden="true"
-                                />
-                                <span>
-                                  Zero workflow YAML files added to your repository
-                                </span>
-                              </li>
-                              <li className="flex items-start gap-2">
-                                <Check
-                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
-                                  aria-hidden="true"
-                                />
-                                <span>
-                                  Generates <code className="font-mono text-[11px]">badges.svg</code>{' '}
-                                  and inserts it into{' '}
-                                  <code className="font-mono text-[11px]">README.md</code>{' '}
-                                  automatically
-                                </span>
-                              </li>
-                              <li className="flex items-start gap-2">
-                                <Check
-                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
-                                  aria-hidden="true"
-                                />
-                                <span>
-                                  Refreshes daily; remove or uninstall anytime in 1 click
-                                </span>
-                              </li>
-                            </ul>
-
-                            <div className="flex items-center justify-between border-t border-[#e4e2dc] pt-3 text-[11px] text-[#6e6c65]">
-                              <span>Already installed?</span>
-                              <a
-                                href="/api/github/login"
-                                className="font-semibold text-[#111110] hover:underline"
+                          <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-[#e7f5f1] px-3.5 py-2.5 text-xs text-[#065f46]">
+                            <Contrast className="h-4 w-4 shrink-0 text-[#0e7c66]" aria-hidden="true" />
+                            <span className="font-medium tabular-nums">
+                              Contrast ratio: {contrastRatio !== null ? `${contrastRatio.toFixed(2)}:1` : 'N/A'}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                  contrastRating === 'AAA'
+                                    ? 'bg-[#0e7c66] text-white'
+                                    : 'bg-[#d0ebe2] text-[#065f46]/70'
+                                }`}
                               >
-                                Sign in to restyle or remove
-                              </a>
+                                AAA
+                              </span>
+                              <span
+                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                  contrastRating === 'AA' || contrastRating === 'AAA'
+                                    ? 'bg-[#0e7c66] text-white'
+                                    : 'bg-amber-200 text-amber-950'
+                                }`}
+                              >
+                                {contrastRating === 'Low' ? 'Low' : 'AA'}
+                              </span>
                             </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2.5 border-t border-[#eceae3] pt-5">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-semibold text-[#111110]">
+                              Badge visibility
+                            </span>
+                            {excludedBadges.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => setExcludedBadges([])}
+                                className="text-[11px] font-semibold text-[#0e7c66] hover:underline"
+                              >
+                                Show all 20
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3">
+                            {ALL_BADGE_IDS.map((badgeId) => {
+                              const meta = badgeRegistry[badgeId];
+                              const isVisible = !excludedBadges.includes(badgeId);
+                              return (
+                                <button
+                                  key={badgeId}
+                                  type="button"
+                                  onClick={() => toggleBadgeVisibility(badgeId)}
+                                  aria-pressed={isVisible}
+                                  className="flex items-center gap-2 rounded-lg py-1 text-left text-xs text-[#2a2a28] hover:text-[#111110]"
+                                >
+                                  <span
+                                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                                      isVisible
+                                        ? 'border-[#0e7c66] bg-[#0e7c66] text-white'
+                                        : 'border-[#c8c5bc] bg-white'
+                                    }`}
+                                    aria-hidden="true"
+                                  >
+                                    {isVisible && <Check className="h-3 w-3 stroke-[2.5]" />}
+                                  </span>
+                                  <span className="truncate">{meta?.title ?? badgeId}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 border-t border-[#eceae3] pt-5">
+                          <label
+                            htmlFor="optional-github-pat"
+                            className="block text-xs font-semibold text-[#111110]"
+                          >
+                            GitHub token (optional)
+                          </label>
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                            <div className="flex h-10 flex-1 items-center gap-2 rounded-xl border border-[#dcdad2] bg-white px-3 focus-within:border-[#0e7c66]">
+                              <KeyRound
+                                className="h-3.5 w-3.5 shrink-0 text-[#8c8a82]"
+                                aria-hidden="true"
+                              />
+                              <input
+                                id="optional-github-pat"
+                                type="password"
+                                value={tokenInput}
+                                onChange={(e) => {
+                                  setTokenInput(e.target.value);
+                                  setInMemoryToken(e.target.value.trim());
+                                }}
+                                placeholder="ghp_..."
+                                autoComplete="off"
+                                className="w-full min-w-0 bg-transparent font-mono text-xs text-[#111110] placeholder:text-[#8c8a82] focus:outline-none"
+                              />
+                              {tokenInput && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setTokenInput('');
+                                    setInMemoryToken('');
+                                  }}
+                                  aria-label="Clear token"
+                                  className="text-[#8c8a82] hover:text-[#111110]"
+                                >
+                                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                            </div>
+                            <span className="text-[11px] leading-snug text-[#6e6c65] sm:max-w-[180px]">
+                              Enables full GraphQL stats (in-memory only, never saved).
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-[#eceae3] bg-[#faf9f6] px-6 py-4">
+                        <Button
+                          onClick={handleResetCustomizations}
+                          className="pressable flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#dcdad2] bg-white text-xs font-semibold text-[#111110] hover:bg-[#f2f1ec]"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                          Reset to defaults
+                        </Button>
+                      </div>
+                    </DrawerContent>
+                  </Drawer>
+
+                  <Button
+                    onClick={handleDownloadSvg}
+                    className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    Download SVG
+                  </Button>
+
+                  {appStatus.connected && (
+                    <Button
+                      onClick={handleAppSync}
+                      disabled={isSyncingApp}
+                      className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#0e7c66] bg-[#e7f5f1] px-3.5 text-xs font-semibold text-[#065f46] hover:bg-[#d6efe7] disabled:opacity-60"
+                    >
+                      {isSyncingApp ? (
+                        <>
+                          <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                          Updating
+                        </>
+                      ) : (
+                        <>
+                          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                          Update my README
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
+
+                <Dialog open={installDialogOpen} onOpenChange={setInstallDialogOpen}>
+                  <DialogTrigger
+                    className={`pressable inline-flex h-9 items-center gap-2 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                      appStatus.connected
+                        ? 'border border-[#dcdad2] bg-white text-[#111110] hover:bg-[#f2f1ec]'
+                        : 'bg-[#0e7c66] text-white shadow-xs hover:bg-[#0b6654]'
+                    }`}
+                  >
+                    <GithubMark className="h-4 w-4" />
+                    {appStatus.connected ? 'Manage App' : 'Add to my GitHub Repo'}
+                  </DialogTrigger>
+                  <DialogBackdrop />
+                  <DialogContent>
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <DialogTitle className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110]">
+                          {appStatus.connected
+                            ? `Manage @${appStatus.login}/${appStatus.login}`
+                            : appStatus.configured
+                              ? 'Install with GitHub App'
+                              : 'Add to your GitHub profile'}
+                        </DialogTitle>
+                        <DialogDescription className="mt-1 text-sm text-[#5c5b57]">
+                          {appStatus.connected
+                            ? 'Update your theme or README position anytime, or cleanly remove badges.'
+                            : appStatus.configured
+                              ? 'Connect your profile repo once. No workflow files needed, refreshed daily.'
+                              : 'Generate your SVG badges automatically and refresh them daily.'}
+                        </DialogDescription>
+                      </div>
+                      <DialogClose
+                        aria-label="Close install dialog"
+                        className="pressable flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e4e2dc] bg-white text-[#5c5b57] hover:bg-[#f7f6f2] hover:text-[#111110]"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </DialogClose>
+                    </div>
+
+                    <Tabs
+                      key={appStatus.configured ? 'app-enabled' : 'action-only'}
+                      defaultValue={appStatus.configured ? 'app' : 'github'}
+                      className="mt-6"
+                    >
+                      <TabsList aria-label="Install method">
+                        {appStatus.configured && (
+                          <TabsTab
+                            value="app"
+                            className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:font-semibold data-selected:text-[#065f46]"
+                          >
+                            <GithubMark className="h-4 w-4" />
+                            GitHub App
+                          </TabsTab>
+                        )}
+                        <TabsTab
+                          value="github"
+                          className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:font-semibold data-selected:text-[#065f46]"
+                        >
+                          <Settings className="h-4 w-4" aria-hidden="true" />
+                          GitHub Action
+                        </TabsTab>
+                        <TabsTab
+                          value="cli"
+                          className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:font-semibold data-selected:text-[#065f46]"
+                        >
+                          <Terminal className="h-4 w-4" aria-hidden="true" />
+                          Local CLI
+                        </TabsTab>
+                      </TabsList>
+
+                      {appStatus.configured && (
+                        <TabsPanel value="app" className="mt-5 space-y-5">
+                          <div className="space-y-2">
+                            <span className="block text-xs font-semibold text-[#111110]">
+                              Position in README.md
+                            </span>
+                            <SegmentedControl
+                              aria-label="README badge position"
+                              value={placement}
+                              onValueChange={(next) => {
+                                if (
+                                  next === 'top' ||
+                                  next === 'after-heading' ||
+                                  next === 'bottom'
+                                ) {
+                                  setPlacement(next);
+                                }
+                              }}
+                              className="w-full"
+                            >
+                              <SegmentedControlIndicator />
+                              <SegmentedControlItem
+                                value="top"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                              >
+                                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                Top
+                              </SegmentedControlItem>
+                              <SegmentedControlItem
+                                value="after-heading"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                              >
+                                <AlignLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                                After heading
+                              </SegmentedControlItem>
+                              <SegmentedControlItem
+                                value="bottom"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                              >
+                                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                Bottom
+                              </SegmentedControlItem>
+                            </SegmentedControl>
+                            <p className="text-[11px] text-[#6e6c65]">
+                              Move the COOL-BADGES comments anytime.
+                            </p>
+                          </div>
+
+                          {appStatus.connected && appStatus.login ? (
+                            <div className="space-y-4">
+                              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#e4e2dc] bg-[#faf9f6] px-4 py-2.5 text-xs">
+                                <span className="font-mono font-semibold text-[#111110]">
+                                  {appStatus.login}/{appStatus.login}
+                                </span>
+                                <a
+                                  href={`https://github.com/${encodeURIComponent(appStatus.login)}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 font-semibold text-[#0e7c66] hover:underline"
+                                >
+                                  View profile
+                                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                </a>
+                              </div>
+
+                              <Button
+                                onClick={handleAppSync}
+                                disabled={isSyncingApp}
+                                className="pressable flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] disabled:opacity-60"
+                              >
+                                {isSyncingApp ? (
+                                  <>
+                                    <LoaderCircle
+                                      className="h-4 w-4 animate-spin"
+                                      aria-hidden="true"
+                                    />
+                                    Updating README...
+                                  </>
+                                ) : (
+                                  <>
+                                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                                    Save & update README now
+                                  </>
+                                )}
+                              </Button>
+
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eceae3] pt-4">
+                                <Button
+                                  onClick={handleAppRemove}
+                                  disabled={isRemovingApp}
+                                  className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                  {isRemovingApp ? 'Removing...' : 'Remove from README'}
+                                </Button>
+
+                                <div className="flex items-center gap-2">
+                                  {appStatus.uninstallUrl && (
+                                    <a
+                                      href={appStatus.uninstallUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#5c5b57] hover:bg-[#f2f1ec] hover:text-[#111110]"
+                                    >
+                                      Uninstall app
+                                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                    </a>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={handleAppLogout}
+                                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#5c5b57] hover:bg-[#f2f1ec] hover:text-[#111110]"
+                                  >
+                                    <LogOut className="h-3 w-3" aria-hidden="true" />
+                                    Sign out
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="space-y-5">
+                              <a
+                                href={appInstallHref}
+                                className="pressable flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+                              >
+                                <GithubMark className="h-5 w-5" />
+                                Install GitHub App
+                              </a>
+
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                <div className="flex items-start gap-2 text-xs leading-snug text-[#5c5b57]">
+                                  <span
+                                    className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#0e7c66] text-white"
+                                    aria-hidden="true"
+                                  >
+                                    <Check className="h-3 w-3 stroke-[2.5]" />
+                                  </span>
+                                  <span>No workflow files added to your repo</span>
+                                </div>
+                                <div className="flex items-start gap-2 text-xs leading-snug text-[#5c5b57]">
+                                  <span
+                                    className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#0e7c66] text-white"
+                                    aria-hidden="true"
+                                  >
+                                    <Check className="h-3 w-3 stroke-[2.5]" />
+                                  </span>
+                                  <span>Automatic badges.svg and README.md injection</span>
+                                </div>
+                                <div className="flex items-start gap-2 text-xs leading-snug text-[#5c5b57]">
+                                  <span
+                                    className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#0e7c66] text-white"
+                                    aria-hidden="true"
+                                  >
+                                    <Check className="h-3 w-3 stroke-[2.5]" />
+                                  </span>
+                                  <span>Daily refresh with clean removal anytime</span>
+                                </div>
+                              </div>
+
+                              <div className="border-t border-[#eceae3] pt-4 text-center text-xs text-[#6e6c65]">
+                                Already installed?{' '}
+                                <a
+                                  href="/api/github/login"
+                                  className="font-semibold text-[#0e7c66] hover:underline"
+                                >
+                                  Sign in to restyle or remove
+                                </a>
+                              </div>
+                            </div>
+                          )}
+                        </TabsPanel>
+                      )}
+
+                      <TabsPanel value="github" className="mt-5 space-y-4">
+                        <Field>
+                          <FieldLabel className="block text-xs font-semibold text-[#111110]">
+                            Your GitHub username
+                          </FieldLabel>
+                          <div className="mt-1.5 flex items-center rounded-xl border border-[#dcdad2] bg-white px-3 focus-within:border-[#0e7c66]">
+                            <span className="text-xs font-medium text-[#8a8880]">github.com/</span>
+                            <Input
+                              value={installUsername}
+                              onChange={(e) => {
+                                setInstallUsername(e.target.value);
+                                setHasProfileRepo(null);
+                              }}
+                              placeholder="your-username"
+                              className="h-10 min-w-0 flex-1 bg-transparent px-1 text-sm font-medium text-[#111110] placeholder:text-[#9c9a92] focus:outline-none"
+                            />
+                          </div>
+                        </Field>
+
+                        {hasProfileRepo === false && activeGithubUsername && (
+                          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-950">
+                            <span>
+                              No{' '}
+                              <strong className="font-mono">
+                                {activeGithubUsername}/{activeGithubUsername}
+                              </strong>{' '}
+                              profile repo found yet.
+                            </span>
+                            <a
+                              href={createProfileRepoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-amber-900 underline underline-offset-2"
+                            >
+                              Create it first
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          </div>
+                        )}
+
+                        <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
+                          {activeGithubUsername ? (
+                            <a
+                              href={newWorkflowUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654]"
+                            >
+                              Install in {activeGithubUsername}/{activeGithubUsername}
+                              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                          ) : (
+                            <Button
+                              disabled
+                              className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl bg-[#d6d4cc] px-4 text-sm font-semibold text-[#5c5b57]"
+                            >
+                              Enter your GitHub username above
+                            </Button>
+                          )}
+
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e4e2dc] pt-3 text-xs text-[#5c5b57]">
+                            <span>Self-hosted GitHub Actions workflow</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyText(workflowYaml, 'Workflow YAML')}
+                              className="inline-flex items-center gap-1.5 font-semibold text-[#0e7c66] hover:underline"
+                            >
+                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                              Copy workflow YAML
+                            </button>
+                          </div>
+                        </div>
+
+                        {hasProfileRepo !== false && (
+                          <div className="flex items-center justify-between text-[11px] text-[#6e6c65]">
+                            <span>Need a GitHub profile repo first?</span>
+                            <a
+                              href={createProfileRepoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-[#111110] hover:underline"
+                            >
+                              Create {activeGithubUsername || 'username'}/
+                              {activeGithubUsername || 'username'}
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
                           </div>
                         )}
                       </TabsPanel>
-                    )}
 
-                    <TabsPanel value="github" className="mt-5 space-y-4">
-                      <Field>
-                        <FieldLabel className="block text-xs font-semibold text-[#111110]">
-                          Your GitHub username
-                        </FieldLabel>
-                        <div className="mt-1.5 flex items-center rounded-xl border border-[#dcdad2] bg-[#faf9f6] px-3 focus-within:border-[#111110] focus-within:bg-white">
-                          <span className="text-xs font-medium text-[#8a8880]">github.com/</span>
-                          <Input
-                            value={installUsername}
-                            onChange={(e) => {
-                              setInstallUsername(e.target.value);
-                              setHasProfileRepo(null);
-                            }}
-                            placeholder="your-username"
-                            className="h-10 min-w-0 flex-1 bg-transparent px-1 text-sm font-medium text-[#111110] placeholder:text-[#9c9a92] focus:outline-none"
-                          />
-                        </div>
-                      </Field>
-
-                      {hasProfileRepo === false && activeGithubUsername && (
-                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-950">
-                          <span>
-                            No{' '}
-                            <strong className="font-mono">
-                              {activeGithubUsername}/{activeGithubUsername}
-                            </strong>{' '}
-                            profile repo found yet.
-                          </span>
-                          <a
-                            href={createProfileRepoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-amber-900 underline underline-offset-2"
-                          >
-                            Create it first
-                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </a>
-                        </div>
-                      )}
-
-                      <div className="space-y-3 rounded-2xl border border-[#e4e2dc] bg-[#faf9f6] p-4">
-                        {activeGithubUsername ? (
-                          <a
-                            href={newWorkflowUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="pressable flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
-                          >
-                            Install in {activeGithubUsername}/{activeGithubUsername}
-                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <Button
-                            disabled
-                            className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-xl bg-[#d6d4cc] px-4 text-sm font-semibold text-[#5c5b57]"
-                          >
-                            Enter your GitHub username above
-                          </Button>
-                        )}
-
-                        <p className="text-center text-[11px] text-[#5c5b57]">
-                          Opens GitHub with{' '}
-                          <code className="rounded bg-[#eceae3] px-1 py-0.5 font-mono text-[10px] text-[#111110]">
-                            .github/workflows/badges.yml
+                      <TabsPanel value="cli" className="mt-5 space-y-3">
+                        <p className="text-xs text-[#5c5b57]">
+                          Generate SVGs locally with zero configuration. Replace{' '}
+                          <code className="rounded bg-[#f2f1ec] px-1 py-0.5 font-mono text-[11px]">
+                            --user
                           </code>{' '}
-                          and commit message pre-filled. Just click{' '}
-                          <strong className="text-[#111110]">Commit changes</strong>.
+                          with{' '}
+                          <code className="rounded bg-[#f2f1ec] px-1 py-0.5 font-mono text-[11px]">
+                            --demo all
+                          </code>{' '}
+                          to test without a token.
                         </p>
-
-                        <ul className="space-y-2 border-t border-[#e4e2dc] pt-3 text-xs text-[#454440]">
-                          <li className="flex items-start gap-2">
-                            <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
-                              aria-hidden="true"
-                            />
-                            <span>Runs automatically the instant you commit (no Actions tab)</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
-                              aria-hidden="true"
-                            />
-                            <span>
-                              Generates your SVG badges and adds them to{' '}
-                              <code className="font-mono text-[11px]">README.md</code> automatically
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0e7c66]"
-                              aria-hidden="true"
-                            />
-                            <span>Refreshes your profile automatically every day at midnight UTC</span>
-                          </li>
-                        </ul>
-                      </div>
-
-                      {hasProfileRepo !== false && (
-                        <div className="flex items-center justify-between text-[11px] text-[#6e6c65]">
-                          <span>Need a GitHub profile repo first?</span>
-                          <a
-                            href={createProfileRepoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-[#111110] hover:underline"
+                        <pre className="overflow-x-auto rounded-xl bg-[#111110] p-4 font-mono text-xs leading-relaxed text-slate-100">
+                          <code>{cliCommand}</code>
+                        </pre>
+                        <div className="flex justify-end">
+                          <Button
+                            onClick={() => handleCopyText(cliCommand, 'CLI command')}
+                            className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28]"
                           >
-                            Create {activeGithubUsername || 'username'}/
-                            {activeGithubUsername || 'username'}
-                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </a>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            Copy command
+                          </Button>
                         </div>
-                      )}
-                    </TabsPanel>
-
-                    <TabsPanel value="cli" className="mt-5 space-y-3">
-                      <p className="text-xs text-[#5c5b57]">
-                        Generate SVGs locally with zero configuration. Replace{' '}
-                        <code className="rounded bg-[#f2f1ec] px-1 py-0.5 font-mono text-[11px]">
-                          --user
-                        </code>{' '}
-                        with{' '}
-                        <code className="rounded bg-[#f2f1ec] px-1 py-0.5 font-mono text-[11px]">
-                          --demo all
-                        </code>{' '}
-                        to test without a token.
-                      </p>
-                      <pre className="overflow-x-auto rounded-xl bg-[#111110] p-4 font-mono text-xs leading-relaxed text-slate-100">
-                        <code>{cliCommand}</code>
-                      </pre>
-                      <div className="flex justify-end">
-                        <Button
-                          onClick={() => handleCopyText(cliCommand, 'CLI command')}
-                          className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28]"
-                        >
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          Copy command
-                        </Button>
-                      </div>
-                    </TabsPanel>
-
-                    <TabsPanel value="yaml" className="mt-5 space-y-3">
-                      <pre className="max-h-72 overflow-auto rounded-xl bg-[#111110] p-4 font-mono text-xs leading-relaxed text-slate-100">
-                        <code>{workflowYaml}</code>
-                      </pre>
-                      <div className="flex justify-end">
-                        <Button
-                          onClick={() => handleCopyText(workflowYaml, 'Workflow YAML')}
-                          className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28]"
-                        >
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          Copy YAML
-                        </Button>
-                      </div>
-                    </TabsPanel>
-                  </Tabs>
-                </DialogContent>
-              </Dialog>
+                      </TabsPanel>
+                    </Tabs>
+                  </DialogContent>
+                </Dialog>
+              </div>
             </div>
-          </div>
-        </section>
 
-        <section aria-label="Choose a badge theme" className="mt-6">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-xs font-semibold tracking-wider text-[#5c5b57] uppercase">
-              Choose a theme (8 styles)
-            </h2>
-            <span className="text-xs text-[#6e6c65]">Click any style to preview live</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
-            {THEME_GALLERY.map((item) => {
-              const isSelected = theme === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setTheme(item.id)}
-                  aria-pressed={isSelected}
-                  className={`theme-tile pressable group relative flex flex-col items-center rounded-2xl border p-3 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
-                    isSelected
-                      ? 'border-[#111110] bg-white ring-1 ring-[#111110]'
-                      : 'border-[#e4e2dc] bg-white/80 hover:border-[#c8c5bc] hover:bg-white'
-                  }`}
+            <section
+              aria-label="Badge style"
+              className="rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_4px_20px_rgba(17,17,16,0.04)]"
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e7f5f1] text-[#0e7c66]"
+                  aria-hidden="true"
                 >
-                  {isSelected && (
-                    <span
-                      className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#111110] text-white"
-                      aria-hidden="true"
+                  <Paintbrush className="h-4.5 w-4.5" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold tracking-[-0.015em] text-[#111110]">
+                    Badge Style
+                  </h2>
+                  <p className="text-xs text-[#6e6c65]">Choose how your badges look.</p>
+                </div>
+              </div>
+
+              <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+                {THEME_GALLERY.map((item) => {
+                  const isSelected = theme === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setTheme(item.id)}
+                      aria-pressed={isSelected}
+                      className={`theme-tile pressable flex flex-col items-center rounded-xl border p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                        isSelected
+                          ? 'border-[#0e7c66] bg-[#f8fdfb] ring-1 ring-[#0e7c66]'
+                          : 'border-[#eceae3] bg-[#faf9f6] hover:border-[#d6d3cb] hover:bg-white'
+                      }`}
                     >
-                      <Check className="h-2.5 w-2.5" />
-                    </span>
-                  )}
-                  <div
-                    className={`theme-thumb flex h-20 w-20 items-center justify-center rounded-xl ${
-                      canvasBackdrop === 'dark' ? 'bg-[#0d1117]' : 'bg-[#f8fafc]'
-                    }`}
-                    dangerouslySetInnerHTML={{ __html: themeThumbnails[item.id] ?? '' }}
-                  />
-                  <span className="mt-2.5 text-xs font-semibold text-[#111110]">{item.name}</span>
-                </button>
-              );
-            })}
+                      <div
+                        className={`theme-thumb flex h-16 w-16 items-center justify-center rounded-lg ${
+                          canvasBackdrop === 'dark' ? 'bg-[#0d1117]' : 'bg-white'
+                        }`}
+                        dangerouslySetInnerHTML={{ __html: themeThumbnails[item.id] ?? '' }}
+                      />
+                      <span className="mt-2 text-[11px] font-semibold leading-tight text-[#111110]">
+                        {item.name}
+                      </span>
+                      {item.isDefault && (
+                        <span className="mt-1 rounded-md bg-[#e7f5f1] px-1.5 py-0.5 text-[10px] font-semibold text-[#065f46]">
+                          Default
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
           </div>
         </section>
 
-        <section id="badge-guide" aria-label="Badge guide" className="mt-12 scroll-mt-20">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <section
+          id="badge-guide"
+          aria-label="All 20 badges"
+          className="mt-16 scroll-mt-24 border-t border-[#e4e2dc] pt-12"
+        >
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold tracking-[-0.02em] text-[#111110] sm:text-lg">
+              <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110]">
                 All 20 badges
               </h2>
-              <p className="mt-0.5 text-xs text-[#5c5b57]">
+              <p className="mt-1 text-sm text-[#5c5b57]">
                 Every achievement is calculated automatically from your GitHub activity.
               </p>
             </div>
@@ -1782,14 +1952,13 @@ export function App() {
                     setGuideCategory(next);
                   }
                 }}
-                className="rounded-xl bg-[#ebe9e1] p-1"
               >
                 <SegmentedControlIndicator />
                 {BADGE_GUIDE_FILTERS.map((filter) => (
                   <SegmentedControlItem
                     key={filter.value}
                     value={filter.value}
-                    className="inline-flex h-7 cursor-pointer items-center whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-[#5c5b57] data-checked:text-[#111110]"
+                    className="inline-flex h-8 cursor-pointer items-center whitespace-nowrap rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
                   >
                     {filter.label}
                   </SegmentedControlItem>
@@ -1798,7 +1967,7 @@ export function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             {visibleGuideEntries.map((entry) => {
               const meta = badgeRegistry[entry.id];
               const evaluation = evaluationsById.get(entry.id);
@@ -1806,30 +1975,32 @@ export function App() {
               return (
                 <article
                   key={entry.id}
-                  className="flex items-center gap-3.5 rounded-2xl border border-[#e4e2dc] bg-white p-3.5 shadow-[0_2px_10px_rgba(17,17,16,0.03)]"
+                  className="flex items-center gap-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_2px_10px_rgba(17,17,16,0.03)]"
                 >
                   <div
-                    className={`badge-guide-thumb flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-xl ${
-                      canvasBackdrop === 'dark' ? 'bg-[#0d1117]' : 'bg-[#f8fafc]'
+                    className={`badge-guide-thumb flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-xl border ${
+                      canvasBackdrop === 'dark'
+                        ? 'border-[#21262d] bg-[#0d1117]'
+                        : 'border-[#eceae3] bg-[#faf9f6]'
                     }`}
                     dangerouslySetInnerHTML={{ __html: badgeGuideThumbnails[entry.id] ?? '' }}
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <h3 className="text-sm font-semibold tracking-[-0.015em] text-[#111110]">
+                      <h3 className="text-sm font-bold tracking-[-0.015em] text-[#111110]">
                         {meta?.title ?? entry.id}
                       </h3>
-                      <span className="rounded-full bg-[#f2f1ec] px-2 py-0.5 text-[10px] font-medium text-[#5c5b57]">
+                      <span className="rounded-md bg-[#f2f1ec] px-2 py-0.5 text-[10px] font-semibold text-[#5c5b57]">
                         {BADGE_CATEGORY_LABELS[entry.category]}
                       </span>
                       {showLiveStatus && evaluation.unlocked && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
-                          <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[10px] font-semibold text-[#065f46]">
+                          <Check className="h-2.5 w-2.5 text-[#0e7c66]" aria-hidden="true" />
                           Earned
                         </span>
                       )}
                       {showLiveStatus && !evaluation.unlocked && (
-                        <span className="rounded-full bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#7b7971]">
+                        <span className="rounded-md bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#7b7971]">
                           Locked
                         </span>
                       )}
@@ -1847,6 +2018,30 @@ export function App() {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-[#e4e2dc] bg-[#f7f6f2]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-[#6e6c65] sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <img src="./favicon.svg" alt="" width={20} height={20} className="h-5 w-5 rounded" />
+            <span className="font-semibold text-[#111110]">Cool Readme Badges</span>
+            <span>Open-source GPL-3.0</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="#badge-guide" className="hover:text-[#111110]">
+              All 20 badges
+            </a>
+            <a
+              href="https://github.com/kbtale/cool-readme-badges"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[#111110]"
+            >
+              GitHub
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
