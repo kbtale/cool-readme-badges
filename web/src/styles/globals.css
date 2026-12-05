@@ -23,6 +23,21 @@ body {
   color: #111110;
 }
 
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="radio"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]),
+a[href],
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 .studio-dot-dark {
   background-color: #0d1117;
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);

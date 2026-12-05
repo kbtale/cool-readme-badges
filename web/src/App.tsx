@@ -799,7 +799,7 @@ export function App() {
             ) : (
               <Button
                 onClick={() => setInstallDialogOpen(true)}
-                className="pressable inline-flex h-9 items-center gap-2 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:text-[13px]"
+                className="pressable inline-flex h-9 items-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:text-[13px]"
               >
                 <GithubMark className="h-4 w-4" />
                 Add to GitHub
@@ -843,7 +843,7 @@ export function App() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="pressable inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111110] px-5 text-sm font-semibold text-white hover:bg-[#2a2a28] disabled:opacity-60"
+                className="pressable inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-5 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] disabled:opacity-60"
               >
                 {isLoading ? (
                   <>
@@ -1828,7 +1828,7 @@ export function App() {
                         <div className="flex justify-end">
                           <Button
                             onClick={() => handleCopyText(cliCommand, 'CLI command')}
-                            className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#111110] px-4 text-xs font-semibold text-white hover:bg-[#2a2a28]"
+                            className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654]"
                           >
                             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                             Copy command

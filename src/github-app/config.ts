@@ -52,9 +52,23 @@ export function normalizePrivateKey(raw: string): string {
   return trimmed;
 }
 
+export function normalizeAppSlug(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return '';
+  }
+
+  const withoutOrigin = trimmed
+    .replace(/^https?:\/\/(?:www\.)?github\.com/i, '')
+    .replace(/^\/+/, '');
+  const withoutAppsPrefix = withoutOrigin.replace(/^apps\//i, '');
+  const slug = withoutAppsPrefix.split(/[/?#]/)[0]?.trim() ?? '';
+  return slug;
+}
+
 export function getGithubAppEnv(): GithubAppEnv | null {
   const appId = process.env.GITHUB_APP_ID?.trim();
-  const appSlug = process.env.GITHUB_APP_SLUG?.trim();
+  const appSlug = normalizeAppSlug(process.env.GITHUB_APP_SLUG ?? '');
   const rawPrivateKey = process.env.GITHUB_APP_PRIVATE_KEY?.trim();
   const clientId = process.env.GITHUB_APP_CLIENT_ID?.trim();
   const clientSecret = process.env.GITHUB_APP_CLIENT_SECRET?.trim();
