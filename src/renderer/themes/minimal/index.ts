@@ -20,7 +20,6 @@ function renderMinimalCard(ctx: BadgeRenderContext): string {
 
   return `
     <rect x="0.5" y="0.5" width="139" height="139" rx="6" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <circle cx="126" cy="14" r="3" fill="${artwork.accent}" />
     <g transform="translate(26, 12) scale(1.1)">${artwork.markup}</g>
     <line x1="18" y1="101" x2="122" y2="101" stroke="var(--badge-border)" stroke-width="1" />
     <text x="70" y="121" text-anchor="middle" class="minimal-title">${safeTitle}</text>`;

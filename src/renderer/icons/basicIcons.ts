@@ -23,8 +23,7 @@ export const basicIcons: Record<string, BasicArtwork> = {
     markup: (p) =>
       `<path d="M44 16a22 22 0 1 0 16 37 16.5 16.5 0 1 1-16-37Z" fill="url(#${p}-m)"/>` +
       `<path d="M31 24c-4.5 5.5-5.5 13-3.5 19.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>` +
-      `<path d="M54 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="url(#${p}-s)"/>` +
-      `<path d="M61 36l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3Z" fill="#fef08a" opacity="0.9"/>`,
+      `<path d="M55 19l2.4 5.8 5.8 2.4-5.8 2.4-2.4 5.8-2.4-5.8-5.8-2.4 5.8-2.4Z" fill="url(#${p}-s)"/>`,
   },
   earlyBird: {
     accent: '#fb923c',
@@ -118,15 +117,12 @@ export const basicIcons: Record<string, BasicArtwork> = {
   codeDiet: {
     accent: '#4ade80',
     glow: '#22c55e',
-    defs: (p) =>
-      lg(`${p}-lf`, '15%', '10%', '85%', '90%', '#86efac', '#15803d') +
-      rg(`${p}-dp`, '30%', '25%', '75%', '#e0f2fe', '#0284c7'),
+    defs: (p) => lg(`${p}-lf`, '15%', '10%', '85%', '90%', '#86efac', '#15803d'),
     markup: (p) =>
       `<path d="M61 18C38 18 21 29.5 18 54.5L16 64l9.5-2C50.5 59 61 41.5 61 18Z" fill="url(#${p}-lf)"/>` +
       `<path d="M61 18L20 59l5.5 3C50.5 59 61 41.5 61 18Z" fill="#14532d" opacity="0.2"/>` +
-      `<path d="M21 58.5C32 46.5 43 35.5 55.5 23.5" fill="none" stroke="#dcfce7" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>` +
-      `<circle cx="47.5" cy="46.5" r="4.6" fill="url(#${p}-dp)"/>` +
-      `<circle cx="46" cy="45" r="1.4" fill="#ffffff" opacity="0.88"/>`,
+      `<path d="M21 58.5C32 46.5 43 35.5 55.5 23.5" fill="none" stroke="#dcfce7" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>` +
+      `<path d="M35 45l-3.5-9.5M44 36l-3-8.5M38.5 42l9.5 3M47.5 33l8 2.5" fill="none" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" opacity="0.72"/>`,
   },
   mergeMaster: {
     accent: '#38bdf8',
