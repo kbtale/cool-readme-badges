@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-13z54gb" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-16xdp1h" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-13z54gb {
+    .crb-16xdp1h {
       --badge-bg: #f2ede4;
       --badge-surface: #ffffff;
       --badge-border: #e5dfd2;
@@ -17,25 +17,9 @@
       --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      .crb-13z54gb {
-      --badge-bg: #252d3e;
-      --badge-surface: #364159;
-      --badge-border: #3e4a61;
-      --badge-text: #f8fafc;
-      --badge-muted: #94a3b8;
-      --badge-accent: #38bdf8;
-      --tier-bronze: #d98c4a;
-      --tier-silver: #cbd5e1;
-      --tier-gold: #facc15;
-      --tier-obsidian: #2dd4bf;
-      --badge-locked-bg: #161b26;
-      --badge-locked-text: #64748b;
-      --badge-locked-border: #2f374a;
-      }
-    }
-    .crb-13z54gb .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-13z54gb .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-16xdp1h .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-16xdp1h .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-16xdp1h .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
     .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
@@ -45,28 +29,28 @@
       <desc id="desc-omniglot">Used 10+ languages &gt;1%</desc>
       
     <defs>
-      <radialGradient id="crb-13z54gb-omniglot-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-16xdp1h-omniglot-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-13z54gb-omniglot-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-16xdp1h-omniglot-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-13z54gb-omniglot-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-16xdp1h-omniglot-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-13z54gb-omniglot-clip">
+      <clipPath id="crb-16xdp1h-omniglot-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <radialGradient id="crb-13z54gb-omniglot-sea" cx="32%" cy="26%" r="72%">
+      <radialGradient id="crb-16xdp1h-omniglot-sea" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="55%" stop-color="#0ea5e9" />
     <stop offset="100%" stop-color="#075985" />
-  </radialGradient><radialGradient id="crb-13z54gb-omniglot-land" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-16xdp1h-omniglot-land" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#a7f3d0" />
     <stop offset="55%" stop-color="#10b981" />
     <stop offset="100%" stop-color="#047857" />
@@ -74,10 +58,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-13z54gb-omniglot-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-13z54gb-omniglot-glow)" />
-    <g clip-path="url(#crb-13z54gb-omniglot-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-13z54gb-omniglot-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-16xdp1h-omniglot-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-16xdp1h-omniglot-glow)" />
+    <g clip-path="url(#crb-16xdp1h-omniglot-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-16xdp1h-omniglot-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -85,7 +69,7 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="40" r="26" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="40" r="26" fill="url(#crb-13z54gb-omniglot-sea)"/><path d="M22 28c7 1 11 7 8 13-2 4-8 4-11 9a26 26 0 0 1 3-22Z" fill="url(#crb-13z54gb-omniglot-land)"/><path d="M48 18c8 4 14 11 16 20-5 2-11-1-13-6-2-5 0-9-3-14Z" fill="url(#crb-13z54gb-omniglot-land)"/><path d="M44 51c6-2 12 0 15 5a26 26 0 0 1-19 10c1-6 1-11 4-15Z" fill="url(#crb-13z54gb-omniglot-land)"/><ellipse cx="30" cy="27" rx="8" ry="4.2" transform="rotate(-32 30 27)" fill="#ffffff" opacity="0.52"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="40" r="26" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="40" r="26" fill="url(#crb-16xdp1h-omniglot-sea)"/><path d="M22 28c7 1 11 7 8 13-2 4-8 4-11 9a26 26 0 0 1 3-22Z" fill="url(#crb-16xdp1h-omniglot-land)"/><path d="M48 18c8 4 14 11 16 20-5 2-11-1-13-6-2-5 0-9-3-14Z" fill="url(#crb-16xdp1h-omniglot-land)"/><path d="M44 51c6-2 12 0 15 5a26 26 0 0 1-19 10c1-6 1-11 4-15Z" fill="url(#crb-16xdp1h-omniglot-land)"/><ellipse cx="30" cy="27" rx="8" ry="4.2" transform="rotate(-32 30 27)" fill="#ffffff" opacity="0.52"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Omniglot</text>
     </g>
 </svg>

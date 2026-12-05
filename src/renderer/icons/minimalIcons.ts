@@ -169,4 +169,78 @@ export const minimalIcons: Record<string, MinimalArtwork> = {
       `<rect x="27" y="40" width="26" height="12" fill="var(--badge-bg)"/>` +
       `<rect x="33" y="44.5" width="14" height="3" fill="var(--badge-text)"/>`,
   },
+  githubVeteran: {
+    accent: '#d97706',
+    markup:
+      `<path d="M26 44l-5 22 9-4 7 6 5-20ZM54 44l5 22-9-4-7 6-5-20Z" fill="#d97706"/>` +
+      `<circle cx="40" cy="33" r="20" fill="var(--badge-text)"/>` +
+      `<polygon points="40,21 43,28 50.5,29 45,34 46.5,41.5 40,37.8 33.5,41.5 35,34 29.5,29 37,28" fill="var(--badge-bg)"/>`,
+  },
+  prolificBuilder: {
+    accent: '#0d9488',
+    markup:
+      `<rect x="13" y="42" width="24" height="22" fill="var(--badge-text)"/>` +
+      `<rect x="43" y="42" width="24" height="22" fill="var(--badge-text)"/>` +
+      `<rect x="28" y="16" width="24" height="22" fill="#0d9488"/>`,
+  },
+  forkMagnet: {
+    accent: '#dc2626',
+    markup:
+      `<path d="M15 24h12v18a13 13 0 0 0 26 0V24h12v18a25 25 0 0 1-50 0Z" fill="var(--badge-text)"/>` +
+      `<rect x="15" y="15" width="12" height="9" fill="#dc2626"/>` +
+      `<rect x="53" y="15" width="12" height="9" fill="#dc2626"/>` +
+      `<circle cx="40" cy="23" r="6" fill="#dc2626"/>`,
+  },
+  stargazer: {
+    accent: '#4f46e5',
+    markup:
+      `<path d="M35 48l-8 17M43 48l8 17" stroke="var(--badge-text)" stroke-width="4" stroke-linecap="square"/>` +
+      `<polygon points="15,47 47,25 56,39 24,61" fill="var(--badge-text)"/>` +
+      `<polygon points="45,23 54,17 63,31 54,37" fill="#4f46e5"/>` +
+      `<polygon points="62,11 64.2,16 69.5,16.5 65.5,20 66.8,25.2 62,22.4 57.2,25.2 58.5,20 54.5,16.5 59.8,16" fill="#4f46e5"/>`,
+  },
+  stackSpecialist: {
+    accent: '#0284c7',
+    markup:
+      `<polygon points="24,18 56,18 68,35 40,66 12,35" fill="var(--badge-text)"/>` +
+      `<polygon points="24,18 56,18 48,35 32,35" fill="#0284c7"/>` +
+      `<path d="M12 35h56" stroke="var(--badge-bg)" stroke-width="2.6"/>`,
+  },
+  liveShipper: {
+    accent: '#059669',
+    markup:
+      `<rect x="12" y="18" width="56" height="44" rx="4" fill="var(--badge-text)"/>` +
+      `<rect x="12" y="18" width="56" height="12" rx="4" fill="#059669"/>` +
+      `<circle cx="31" cy="46" r="7" fill="#059669"/>` +
+      `<rect x="44" y="41" width="16" height="3.5" fill="var(--badge-bg)"/>` +
+      `<rect x="44" y="48" width="12" height="3.5" fill="var(--badge-bg)"/>`,
+  },
+  openSourceCitizen: {
+    accent: '#16a34a',
+    markup:
+      `<circle cx="40" cy="40" r="24" fill="var(--badge-text)"/>` +
+      `<circle cx="40" cy="40" r="16" fill="#16a34a"/>` +
+      `<path d="M31 40.5l6.5 6.5L50 33.5" fill="none" stroke="var(--badge-bg)" stroke-width="5" stroke-linecap="square"/>`,
+  },
+  longTermMaintainer: {
+    accent: '#d97706',
+    markup:
+      `<rect x="34" y="12" width="12" height="8" fill="#d97706"/>` +
+      `<circle cx="40" cy="44" r="22" fill="var(--badge-text)"/>` +
+      `<circle cx="40" cy="44" r="15" fill="var(--badge-bg)"/>` +
+      `<path d="M40 44V32M40 44l8.5 5" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="square"/>`,
+  },
+  activeFleet: {
+    accent: '#0284c7',
+    markup:
+      `<polygon points="14,44 66,18 48,62 36,48" fill="var(--badge-text)"/>` +
+      `<polygon points="36,48 66,18 46,54" fill="#0284c7"/>`,
+  },
+  topicTagger: {
+    accent: '#7c3aed',
+    markup:
+      `<path d="M16 39L39 16h24v24L40 63a5 5 0 0 1-7 0L16 46a5 5 0 0 1 0-7Z" fill="var(--badge-text)"/>` +
+      `<circle cx="52" cy="27" r="4.5" fill="#7c3aed"/>` +
+      `<path d="M31 39h14M28 47h14M36 33l-4 19M43 33l-4 19" fill="none" stroke="var(--badge-bg)" stroke-width="3.2" stroke-linecap="square"/>`,
+  },
 };

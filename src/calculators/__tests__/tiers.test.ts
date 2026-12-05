@@ -30,7 +30,7 @@ describe('Tiered Badge Evaluation & Curation', () => {
     expect(buildProgress(1200, thresholds)).toEqual({ current: 1200, target: 1000 });
   });
 
-  it('evaluates all 20 badges with stat labels and preserves calculateAllBadges', () => {
+  it('evaluates all 30 badges with stat labels and preserves calculateAllBadges', () => {
     const richProfile = {
       ...nightOwlProfile,
       languages: polyglotProfile.languages,
@@ -40,7 +40,7 @@ describe('Tiered Badge Evaluation & Curation', () => {
     };
 
     const evaluations = evaluateAllBadges(richProfile);
-    expect(evaluations).toHaveLength(20);
+    expect(evaluations).toHaveLength(30);
 
     const mergeMaster = evaluations.find((b) => b.id === 'mergeMaster');
     expect(mergeMaster?.unlocked).toBe(true);

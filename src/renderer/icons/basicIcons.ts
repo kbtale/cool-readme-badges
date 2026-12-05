@@ -295,4 +295,119 @@ export const basicIcons: Record<string, BasicArtwork> = {
       `<rect x="27" y="40" width="26" height="12" rx="4" fill="#ffffff" opacity="0.92"/>` +
       `<rect x="33" y="44.5" width="14" height="3" rx="1.5" fill="#92400e" opacity="0.72"/>`,
   },
+  githubVeteran: {
+    accent: '#f59e0b',
+    glow: '#d97706',
+    defs: (p) =>
+      lg(`${p}-rb`, '0%', '0%', '0%', '100%', '#fb7185', '#9f1239') +
+      lg(`${p}-md`, '15%', '10%', '85%', '90%', '#fef08a', '#b45309'),
+    markup: (p) =>
+      `<path d="M26 44l-6 22 10-4.5 7 6.5 6-21ZM54 44l6 22-10-4.5-7 6.5-6-21Z" fill="url(#${p}-rb)"/>` +
+      `<circle cx="40" cy="33" r="21" fill="url(#${p}-md)"/>` +
+      `<circle cx="40" cy="33" r="15" fill="#d97706" opacity="0.45"/>` +
+      `<polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="#fffbeb"/>`,
+  },
+  prolificBuilder: {
+    accent: '#10b981',
+    glow: '#059669',
+    defs: (p) =>
+      lg(`${p}-b1`, '0%', '0%', '0%', '100%', '#fde047', '#d97706') +
+      lg(`${p}-b2`, '0%', '0%', '0%', '100%', '#60a5fa', '#1d4ed8') +
+      lg(`${p}-b3`, '0%', '0%', '0%', '100%', '#6ee7b7', '#047857'),
+    markup: (p) =>
+      `<rect x="13" y="42" width="25" height="22" rx="4.5" fill="url(#${p}-b1)"/>` +
+      `<rect x="42" y="42" width="25" height="22" rx="4.5" fill="url(#${p}-b2)"/>` +
+      `<rect x="27.5" y="16" width="25" height="22" rx="4.5" fill="url(#${p}-b3)"/>` +
+      `<path d="M32 21h14M18 47h12M47 47h12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>`,
+  },
+  forkMagnet: {
+    accent: '#ef4444',
+    glow: '#dc2626',
+    defs: (p) =>
+      lg(`${p}-mg`, '0%', '0%', '0%', '100%', '#fb7185', '#b91c1c') +
+      lg(`${p}-nd`, '0%', '0%', '100%', '100%', '#67e8f9', '#0284c7'),
+    markup: (p) =>
+      `<path d="M15 24h12v18a13 13 0 0 0 26 0V24h12v18a25 25 0 0 1-50 0Z" fill="url(#${p}-mg)"/>` +
+      `<rect x="15" y="15" width="12" height="10" rx="2" fill="#cbd5e1"/>` +
+      `<rect x="53" y="15" width="12" height="10" rx="2" fill="#cbd5e1"/>` +
+      `<circle cx="40" cy="23" r="6.8" fill="url(#${p}-nd)"/>`,
+  },
+  stargazer: {
+    accent: '#6366f1',
+    glow: '#4f46e5',
+    defs: (p) =>
+      lg(`${p}-tb`, '0%', '0%', '100%', '100%', '#818cf8', '#312e81') +
+      lg(`${p}-br`, '0%', '0%', '100%', '100%', '#fef08a', '#b45309'),
+    markup: (p) =>
+      `<path d="M35 48l-9 18M43 48l9 18" stroke="url(#${p}-br)" stroke-width="4.5" stroke-linecap="round"/>` +
+      `<polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-tb)"/>` +
+      `<polygon points="44,23 54,16 64,32 54,39" fill="url(#${p}-br)"/>` +
+      `<polygon points="62,10 64.4,15.5 70.4,16 65.8,20 67.2,26 62,22.8 56.8,26 58.2,20 53.6,16 59.6,15.5" fill="#fde047"/>`,
+  },
+  stackSpecialist: {
+    accent: '#0ea5e9',
+    glow: '#0284c7',
+    defs: (p) =>
+      lg(`${p}-dm`, '15%', '10%', '85%', '90%', '#7dd3fc', '#1d4ed8') +
+      lg(`${p}-f1`, '0%', '0%', '0%', '100%', '#e0f2fe', '#38bdf8'),
+    markup: (p) =>
+      `<polygon points="24,18 56,18 68,35 40,66 12,35" fill="url(#${p}-dm)"/>` +
+      `<polygon points="24,18 56,18 48,35 32,35" fill="url(#${p}-f1)"/>` +
+      `<path d="M12 35h56M32 35L40 66M48 35L40 66" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6"/>`,
+  },
+  liveShipper: {
+    accent: '#10b981',
+    glow: '#059669',
+    defs: (p) =>
+      lg(`${p}-br`, '0%', '0%', '100%', '0%', '#34d399', '#059669') +
+      lg(`${p}-bd`, '0%', '0%', '0%', '100%', '#ffffff', '#e2e8f0'),
+    markup: (p) =>
+      `<rect x="12" y="18" width="56" height="44" rx="8" fill="url(#${p}-bd)"/>` +
+      `<path d="M12 26a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v5H12Z" fill="url(#${p}-br)"/>` +
+      `<circle cx="21" cy="24.5" r="2.2" fill="#fef08a"/><circle cx="28" cy="24.5" r="2.2" fill="#ffffff" opacity="0.8"/>` +
+      `<circle cx="32" cy="46" r="7.5" fill="#22c55e"/>` +
+      `<path d="M45 42h14M45 49h10" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round"/>`,
+  },
+  openSourceCitizen: {
+    accent: '#22c55e',
+    glow: '#16a34a',
+    defs: (p) =>
+      rg(`${p}-sl`, '35%', '30%', '72%', '#86efac', '#15803d'),
+    markup: (p) =>
+      `<path d="M40 12l6.5 4.8 8-.8 3.2 7.4 7.4 3.2-.8 8L69 41l-4.8 6.5.8 8-7.4 3.2-3.2 7.4-8-.8L40 70l-6.5-4.8-8 .8-3.2-7.4-7.4-3.2.8-8L11 41l4.8-6.5-.8-8 7.4-3.2 3.2-7.4 8 .8Z" fill="url(#${p}-sl)"/>` +
+      `<circle cx="40" cy="41" r="16" fill="#4ade80" opacity="0.45"/>` +
+      `<path d="M31 41.5l6.5 6.5L50.5 34" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  longTermMaintainer: {
+    accent: '#f59e0b',
+    glow: '#d97706',
+    defs: (p) =>
+      lg(`${p}-cs`, '15%', '10%', '85%', '90%', '#fef08a', '#b45309'),
+    markup: (p) =>
+      `<rect x="34" y="12" width="12" height="9" rx="3" fill="url(#${p}-cs)"/>` +
+      `<circle cx="40" cy="44" r="22" fill="url(#${p}-cs)"/>` +
+      `<circle cx="40" cy="44" r="16" fill="#fffbeb"/>` +
+      `<path d="M40 44V32M40 44l9 5" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round"/>` +
+      `<circle cx="40" cy="44" r="2.6" fill="#d97706"/>`,
+  },
+  activeFleet: {
+    accent: '#0ea5e9',
+    glow: '#0284c7',
+    defs: (p) =>
+      lg(`${p}-p1`, '10%', '10%', '90%', '90%', '#7dd3fc', '#1d4ed8'),
+    markup: (p) =>
+      `<polygon points="14,44 66,18 48,62 36,48" fill="url(#${p}-p1)"/>` +
+      `<polygon points="36,48 66,18 45,55" fill="#1e3a8a" opacity="0.35"/>` +
+      `<polygon points="16,24 36,16 29,29" fill="#fb923c"/>`,
+  },
+  topicTagger: {
+    accent: '#8b5cf6',
+    glow: '#6d28d9',
+    defs: (p) =>
+      lg(`${p}-tg`, '10%', '10%', '90%', '90%', '#c4b5fd', '#5b21b6'),
+    markup: (p) =>
+      `<path d="M16 39L39 16h24v24L40 63a6 6 0 0 1-8.5 0L16 47.5a6 6 0 0 1 0-8.5Z" fill="url(#${p}-tg)"/>` +
+      `<circle cx="52" cy="27" r="4.5" fill="#fef08a"/>` +
+      `<path d="M31 39h14M28 47h14M36 33l-4 19M43 33l-4 19" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>`,
+  },
 };

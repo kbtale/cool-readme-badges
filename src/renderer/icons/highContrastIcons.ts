@@ -109,4 +109,50 @@ export const highContrastIcons: Record<string, string> = {
     `<rect x="11" y="15" width="58" height="13" rx="3" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2.5"/>` +
     `<rect x="26" y="39" width="28" height="14" rx="2" fill="var(--badge-bg)"/>` +
     `<rect x="32" y="44" width="16" height="4" fill="var(--badge-text)"/>`,
+  githubVeteran:
+    `<path d="M25 44l-5 23 10-4.5 7 6.5 5-21ZM55 44l5 23-10-4.5-7 6.5-5-21Z" fill="var(--badge-accent)"/>` +
+    `<circle cx="40" cy="33" r="21" fill="var(--badge-text)"/>` +
+    `<circle cx="40" cy="33" r="14.5" fill="var(--badge-bg)"/>` +
+    `<polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="var(--badge-accent)"/>`,
+  prolificBuilder:
+    `<rect x="12" y="42" width="26" height="23" rx="3" fill="var(--badge-text)"/>` +
+    `<rect x="42" y="42" width="26" height="23" rx="3" fill="var(--badge-text)"/>` +
+    `<rect x="27" y="15" width="26" height="23" rx="3" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2.5"/>` +
+    `<rect x="18" y="48" width="14" height="4" fill="var(--badge-bg)"/><rect x="48" y="48" width="14" height="4" fill="var(--badge-bg)"/>`,
+  forkMagnet:
+    `<path d="M14 25h13v17a13 13 0 0 0 26 0V25h13v17a26 26 0 0 1-52 0Z" fill="var(--badge-text)"/>` +
+    `<rect x="14" y="14" width="13" height="10" fill="var(--badge-accent)"/>` +
+    `<rect x="53" y="14" width="13" height="10" fill="var(--badge-accent)"/>` +
+    `<circle cx="40" cy="23" r="7.5" fill="var(--badge-accent)"/>`,
+  stargazer:
+    `<path d="M35 48l-9 18M43 48l9 18" stroke="var(--badge-text)" stroke-width="5.5" stroke-linecap="round"/>` +
+    `<polygon points="14,47 47,25 56,39 23,61" fill="var(--badge-text)"/>` +
+    `<polygon points="44,23 54,16 64,32 54,39" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2"/>` +
+    `<polygon points="62,10 64.5,15.5 70.5,16 66,20 67.2,26 62,22.8 56.8,26 58,20 53.5,16 59.5,15.5" fill="var(--badge-accent)"/>`,
+  stackSpecialist:
+    `<polygon points="23,17 57,17 69,35 40,67 11,35" fill="var(--badge-text)"/>` +
+    `<polygon points="25,20 55,20 48,34 32,34" fill="var(--badge-accent)"/>` +
+    `<path d="M14 35h52M32 35L40 64M48 35L40 64" stroke="var(--badge-bg)" stroke-width="3.2"/>`,
+  liveShipper:
+    `<rect x="11" y="17" width="58" height="46" rx="5" fill="var(--badge-text)"/>` +
+    `<rect x="15" y="31" width="50" height="28" rx="2" fill="var(--badge-bg)"/>` +
+    `<circle cx="30" cy="45" r="8" fill="var(--badge-accent)"/>` +
+    `<rect x="44" y="40" width="16" height="4.5" fill="var(--badge-text)"/>` +
+    `<rect x="44" y="48" width="12" height="4.5" fill="var(--badge-text)"/>`,
+  openSourceCitizen:
+    `<circle cx="40" cy="40" r="25" fill="var(--badge-text)"/>` +
+    `<circle cx="40" cy="40" r="18" fill="var(--badge-bg)"/>` +
+    `<path d="M30 40.5l7 7L51 32" fill="none" stroke="var(--badge-accent)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  longTermMaintainer:
+    `<rect x="33" y="11" width="14" height="9" rx="2" fill="var(--badge-accent)"/>` +
+    `<circle cx="40" cy="44" r="23" fill="var(--badge-text)"/>` +
+    `<circle cx="40" cy="44" r="16" fill="var(--badge-bg)"/>` +
+    `<path d="M40 44V31M40 44l9 5.5" fill="none" stroke="var(--badge-accent)" stroke-width="4.8" stroke-linecap="round"/>`,
+  activeFleet:
+    `<polygon points="12,44 68,16 49,64 36,48" fill="var(--badge-text)"/>` +
+    `<polygon points="36,48 68,16 46,56" fill="var(--badge-accent)"/>`,
+  topicTagger:
+    `<path d="M15 39L39 15h25v25L40 64a6 6 0 0 1-8.5 0L15 47.5a6 6 0 0 1 0-8.5Z" fill="var(--badge-text)"/>` +
+    `<circle cx="52" cy="27" r="5" fill="var(--badge-accent)"/>` +
+    `<path d="M30 39h15M27 47h15M36 33l-4 19M43 33l-4 19" fill="none" stroke="var(--badge-bg)" stroke-width="4" stroke-linecap="round"/>`,
 };

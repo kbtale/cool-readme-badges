@@ -7,18 +7,22 @@ export interface LanguageBadgeResult {
   omniglot: boolean;
   wordsmith: boolean;
   codeDiet: boolean;
+  stackSpecialist: boolean;
 }
 
 const POLYGLOT_THRESHOLDS = [5, 7, 10, 15] as const;
 const OMNIGLOT_THRESHOLDS = [10, 12, 16, 20] as const;
 const WORDSMITH_THRESHOLDS = [25, 40, 60, 80] as const;
 const CODE_DIET_THRESHOLDS = [128, 300, 1000, 5000] as const;
+const STACK_SPECIALIST_THRESHOLDS = [5, 12, 25, 50] as const;
 
 interface LanguageMetrics {
   significantLanguagesCount: number;
   markdownPct: number;
   bestCompactRepoStars: number;
   bestCompactRepoKb: number;
+  topLanguageName: string | null;
+  topLanguageRepoCount: number;
 }
 
 function measureLanguageMetrics(profile: DeveloperProfile): LanguageMetrics {
@@ -44,6 +48,7 @@ function measureLanguageMetrics(profile: DeveloperProfile): LanguageMetrics {
 
   let bestCompactRepoStars = 0;
   let bestCompactRepoKb = 0;
+  const repoCountByLanguage = new Map<string, number>();
 
   for (const repo of repositories) {
     if (repo.diskUsage < 50 && repo.primaryLanguage?.toLowerCase() !== 'markdown') {
@@ -52,6 +57,22 @@ function measureLanguageMetrics(profile: DeveloperProfile): LanguageMetrics {
         bestCompactRepoKb = repo.diskUsage;
       }
     }
+
+    if (repo.primaryLanguage) {
+      repoCountByLanguage.set(
+        repo.primaryLanguage,
+        (repoCountByLanguage.get(repo.primaryLanguage) ?? 0) + 1
+      );
+    }
+  }
+
+  let topLanguageName: string | null = null;
+  let topLanguageRepoCount = 0;
+  for (const [lang, count] of repoCountByLanguage.entries()) {
+    if (count > topLanguageRepoCount) {
+      topLanguageRepoCount = count;
+      topLanguageName = lang;
+    }
   }
 
   return {
@@ -59,6 +80,8 @@ function measureLanguageMetrics(profile: DeveloperProfile): LanguageMetrics {
     markdownPct: totalByteSize > 0 ? (markdownSize / totalByteSize) * 100 : 0,
     bestCompactRepoStars,
     bestCompactRepoKb,
+    topLanguageName,
+    topLanguageRepoCount,
   };
 }
 
@@ -77,10 +100,17 @@ export function evaluateLanguageBadges(profile: DeveloperProfile): BadgeEvaluati
   const codeDietTier = resolveTier(metrics.bestCompactRepoStars, CODE_DIET_THRESHOLDS, true);
   const codeDietProgress = buildProgress(metrics.bestCompactRepoStars, CODE_DIET_THRESHOLDS, true);
 
+  const specialistTier = resolveTier(metrics.topLanguageRepoCount, STACK_SPECIALIST_THRESHOLDS);
+  const specialistProgress = buildProgress(metrics.topLanguageRepoCount, STACK_SPECIALIST_THRESHOLDS);
+
   const codeDietLabel =
     codeDietTier !== null
       ? `${formatCompactNumber(metrics.bestCompactRepoStars)} stars in ${metrics.bestCompactRepoKb}KB`
       : `${formatCompactNumber(metrics.bestCompactRepoStars)} stars (<50KB)`;
+
+  const specialistLabel = metrics.topLanguageName
+    ? `${metrics.topLanguageRepoCount} ${metrics.topLanguageName} repos`
+    : `${metrics.topLanguageRepoCount} repos`;
 
   return [
     {
@@ -119,6 +149,15 @@ export function evaluateLanguageBadges(profile: DeveloperProfile): BadgeEvaluati
       progress: codeDietProgress,
       score: computeTierScore(codeDietTier, codeDietProgress),
     },
+    {
+      id: 'stackSpecialist',
+      category: 'language',
+      unlocked: specialistTier !== null,
+      tier: specialistTier,
+      statLabel: specialistLabel,
+      progress: specialistProgress,
+      score: computeTierScore(specialistTier, specialistProgress),
+    },
   ];
 }
 
@@ -129,5 +168,6 @@ export function calculateLanguageBadges(profile: DeveloperProfile): LanguageBadg
     omniglot: resolveTier(metrics.significantLanguagesCount, OMNIGLOT_THRESHOLDS) !== null,
     wordsmith: resolveTier(metrics.markdownPct, WORDSMITH_THRESHOLDS, true) !== null,
     codeDiet: resolveTier(metrics.bestCompactRepoStars, CODE_DIET_THRESHOLDS, true) !== null,
+    stackSpecialist: resolveTier(metrics.topLanguageRepoCount, STACK_SPECIALIST_THRESHOLDS) !== null,
   };
 }

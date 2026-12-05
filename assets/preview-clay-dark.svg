@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-ujiugp" viewBox="0 0 608 296" width="608" height="296">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-yf2uwe" viewBox="0 0 608 340" width="608" height="340">
   
   <style>
-    .crb-ujiugp {
+    .crb-yf2uwe {
       --badge-bg: #252d3e;
       --badge-surface: #364159;
       --badge-border: #3e4a61;
@@ -17,8 +17,9 @@
       --badge-locked-border: #2f374a;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-ujiugp .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-ujiugp .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-yf2uwe .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-yf2uwe .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-yf2uwe .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
     .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
@@ -28,24 +29,24 @@
       <desc id="desc-codeDiet">Popular repo under 50KB</desc>
       
     <defs>
-      <radialGradient id="crb-ujiugp-codeDiet-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-yf2uwe-codeDiet-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-ujiugp-codeDiet-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-yf2uwe-codeDiet-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#86efac" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#22c55e" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#15803d" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-ujiugp-codeDiet-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-yf2uwe-codeDiet-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-ujiugp-codeDiet-clip">
+      <clipPath id="crb-yf2uwe-codeDiet-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <radialGradient id="crb-ujiugp-codeDiet-leaf" cx="32%" cy="26%" r="72%">
+      <radialGradient id="crb-yf2uwe-codeDiet-leaf" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#bbf7d0" />
     <stop offset="55%" stop-color="#22c55e" />
     <stop offset="100%" stop-color="#15803d" />
@@ -53,10 +54,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-codeDiet-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-codeDiet-glow)" />
-    <g clip-path="url(#crb-ujiugp-codeDiet-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-codeDiet-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-codeDiet-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-codeDiet-glow)" />
+    <g clip-path="url(#crb-yf2uwe-codeDiet-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-codeDiet-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -64,44 +65,45 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><path d="M62 17C38 17 20 29 17 56l-2 9 9-2C51 60 62 42 62 17Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M62 17C38 17 20 29 17 56l-2 9 9-2C51 60 62 42 62 17Z" fill="url(#crb-ujiugp-codeDiet-leaf)"/><path d="M22 58c10-12 22-23 34-34" fill="none" stroke="#dcfce7" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/><path d="M35 45l-3.5-10M44 36l-3-9M39 42l10 3.2M48 33l8.5 2.5" fill="none" stroke="#dcfce7" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/><path d="M31 28c7-4 14-6 21-6" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.52"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><path d="M62 17C38 17 20 29 17 56l-2 9 9-2C51 60 62 42 62 17Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M62 17C38 17 20 29 17 56l-2 9 9-2C51 60 62 42 62 17Z" fill="url(#crb-yf2uwe-codeDiet-leaf)"/><path d="M22 58c10-12 22-23 34-34" fill="none" stroke="#dcfce7" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/><path d="M35 45l-3.5-10M44 36l-3-9M39 42l10 3.2M48 33l8.5 2.5" fill="none" stroke="#dcfce7" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/><path d="M31 28c7-4 14-6 21-6" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.52"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Code Diet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">5.4k stars in 24KB</text>
     </g>
     <g transform="translate(156, 0)" role="img" aria-labelledby="title-explorer desc-explorer">
       <title id="title-explorer">Explorer</title>
       <desc id="desc-explorer">Contributed to 10+ unique external repos</desc>
       
     <defs>
-      <radialGradient id="crb-ujiugp-explorer-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-yf2uwe-explorer-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-ujiugp-explorer-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-yf2uwe-explorer-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#10b981" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#047857" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-ujiugp-explorer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-yf2uwe-explorer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-ujiugp-explorer-clip">
+      <clipPath id="crb-yf2uwe-explorer-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <radialGradient id="crb-ujiugp-explorer-ring" cx="32%" cy="26%" r="72%">
+      <radialGradient id="crb-yf2uwe-explorer-ring" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fef3c7" />
     <stop offset="55%" stop-color="#f59e0b" />
     <stop offset="100%" stop-color="#92400e" />
-  </radialGradient><radialGradient id="crb-ujiugp-explorer-dial" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-yf2uwe-explorer-dial" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#ffffff" />
     <stop offset="55%" stop-color="#e2e8f0" />
     <stop offset="100%" stop-color="#94a3b8" />
-  </radialGradient><linearGradient id="crb-ujiugp-explorer-n" x1="15%" y1="10%" x2="85%" y2="92%">
+  </radialGradient><linearGradient id="crb-yf2uwe-explorer-n" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fda4af" />
     <stop offset="52%" stop-color="#ef4444" />
     <stop offset="100%" stop-color="#991b1b" />
-  </linearGradient><linearGradient id="crb-ujiugp-explorer-s" x1="15%" y1="10%" x2="85%" y2="92%">
+  </linearGradient><linearGradient id="crb-yf2uwe-explorer-s" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="52%" stop-color="#38bdf8" />
     <stop offset="100%" stop-color="#0369a1" />
@@ -109,10 +111,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-explorer-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-explorer-glow)" />
-    <g clip-path="url(#crb-ujiugp-explorer-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-explorer-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-explorer-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-explorer-glow)" />
+    <g clip-path="url(#crb-yf2uwe-explorer-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-explorer-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -120,36 +122,192 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="40" r="27" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="40" r="27" fill="url(#crb-ujiugp-explorer-ring)"/><circle cx="40" cy="40" r="20.5" fill="url(#crb-ujiugp-explorer-dial)"/><polygon points="40,21 47,40 40,59 33,40" transform="translate(2,3)" fill="#090d16" opacity="0.2"/><polygon points="40,21 46.5,40 33.5,40" fill="url(#crb-ujiugp-explorer-n)"/><polygon points="40,59 46.5,40 33.5,40" fill="url(#crb-ujiugp-explorer-s)"/><circle cx="40" cy="40" r="4.5" fill="url(#crb-ujiugp-explorer-ring)"/><circle cx="38.8" cy="38.8" r="1.4" fill="#ffffff" opacity="0.8"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="40" r="27" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="40" r="27" fill="url(#crb-yf2uwe-explorer-ring)"/><circle cx="40" cy="40" r="20.5" fill="url(#crb-yf2uwe-explorer-dial)"/><polygon points="40,21 47,40 40,59 33,40" transform="translate(2,3)" fill="#090d16" opacity="0.2"/><polygon points="40,21 46.5,40 33.5,40" fill="url(#crb-yf2uwe-explorer-n)"/><polygon points="40,59 46.5,40 33.5,40" fill="url(#crb-yf2uwe-explorer-s)"/><circle cx="40" cy="40" r="4.5" fill="url(#crb-yf2uwe-explorer-ring)"/><circle cx="38.8" cy="38.8" r="1.4" fill="#ffffff" opacity="0.8"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Explorer</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">52 external repos</text>
     </g>
-    <g transform="translate(312, 0)" role="img" aria-labelledby="title-marathoner desc-marathoner">
-      <title id="title-marathoner">Marathoner</title>
-      <desc id="desc-marathoner">30+ day contribution streak</desc>
+    <g transform="translate(312, 0)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
+      <title id="title-forkMagnet">Fork Magnet</title>
+      <desc id="desc-forkMagnet">5+ total forks across owned repos</desc>
       
     <defs>
-      <radialGradient id="crb-ujiugp-marathoner-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-yf2uwe-forkMagnet-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-ujiugp-marathoner-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-yf2uwe-forkMagnet-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#fda4af" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#ef4444" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#991b1b" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-yf2uwe-forkMagnet-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-yf2uwe-forkMagnet-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <linearGradient id="crb-yf2uwe-forkMagnet-mg" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#fca5a5" />
+    <stop offset="52%" stop-color="#ef4444" />
+    <stop offset="100%" stop-color="#991b1b" />
+  </linearGradient><linearGradient id="crb-yf2uwe-forkMagnet-tp" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="52%" stop-color="#cbd5e1" />
+    <stop offset="100%" stop-color="#64748b" />
+  </linearGradient><radialGradient id="crb-yf2uwe-forkMagnet-nd" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#67e8f9" />
+    <stop offset="55%" stop-color="#06b6d4" />
+    <stop offset="100%" stop-color="#155e75" />
+  </radialGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-forkMagnet-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-forkMagnet-glow)" />
+    <g clip-path="url(#crb-yf2uwe-forkMagnet-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-forkMagnet-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><path d="M21 20v23a19 19 0 0 0 38 0V20" transform="translate(3,5)" fill="none" stroke="#090d16" stroke-width="14" stroke-linecap="round" opacity="0.26"/><path d="M21 20v23a19 19 0 0 0 38 0V20" fill="none" stroke="url(#crb-yf2uwe-forkMagnet-mg)" stroke-width="13" stroke-linecap="butt"/><rect x="14.5" y="14" width="13" height="11" rx="3.5" fill="url(#crb-yf2uwe-forkMagnet-tp)"/><rect x="52.5" y="14" width="13" height="11" rx="3.5" fill="url(#crb-yf2uwe-forkMagnet-tp)"/><path d="M18 32v11c0 8 4 14 10 17" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/><circle cx="40" cy="24" r="7" transform="translate(2,3)" fill="#090d16" opacity="0.22"/><circle cx="40" cy="24" r="7" fill="url(#crb-yf2uwe-forkMagnet-nd)"/><path d="M35 35l5-5 5 5" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Fork Magnet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">2.1k total forks</text>
+    </g>
+    <g transform="translate(468, 0)" role="img" aria-labelledby="title-githubVeteran desc-githubVeteran">
+      <title id="title-githubVeteran">GitHub Veteran</title>
+      <desc id="desc-githubVeteran">2+ years on GitHub</desc>
+      
+    <defs>
+      <radialGradient id="crb-yf2uwe-githubVeteran-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-yf2uwe-githubVeteran-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#d97706" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#78350f" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-yf2uwe-githubVeteran-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-yf2uwe-githubVeteran-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <linearGradient id="crb-yf2uwe-githubVeteran-rib" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#fca5a5" />
+    <stop offset="52%" stop-color="#e11d48" />
+    <stop offset="100%" stop-color="#881337" />
+  </linearGradient><radialGradient id="crb-yf2uwe-githubVeteran-med" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fef08a" />
+    <stop offset="55%" stop-color="#f59e0b" />
+    <stop offset="100%" stop-color="#92400e" />
+  </radialGradient><radialGradient id="crb-yf2uwe-githubVeteran-in" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fde68a" />
+    <stop offset="55%" stop-color="#d97706" />
+    <stop offset="100%" stop-color="#78350f" />
+  </radialGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-githubVeteran-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-githubVeteran-glow)" />
+    <g clip-path="url(#crb-yf2uwe-githubVeteran-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-githubVeteran-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><path d="M26 44l-6 23 11-5 7 7 6-23ZM54 44l6 23-11-5-7 7-6-23Z" transform="translate(2,4)" fill="#090d16" opacity="0.24"/><path d="M26 44l-6 23 11-5 7 7 6-23Z" fill="url(#crb-yf2uwe-githubVeteran-rib)"/><path d="M54 44l6 23-11-5-7 7-6-23Z" fill="url(#crb-yf2uwe-githubVeteran-rib)"/><circle cx="40" cy="33" r="22" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><circle cx="40" cy="33" r="22" fill="url(#crb-yf2uwe-githubVeteran-med)"/><circle cx="40" cy="33" r="16" fill="url(#crb-yf2uwe-githubVeteran-in)"/><polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="#fffbeb"/><path d="M25 22c4-5 11-8 18-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.58"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">GitHub Veteran</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">12y on GitHub</text>
+    </g>
+    <g transform="translate(0, 178)" role="img" aria-labelledby="title-longTermMaintainer desc-longTermMaintainer">
+      <title id="title-longTermMaintainer">Maintainer</title>
+      <desc id="desc-longTermMaintainer">Maintained a repository for 1+ year</desc>
+      
+    <defs>
+      <radialGradient id="crb-yf2uwe-longTermMaintainer-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-yf2uwe-longTermMaintainer-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-yf2uwe-longTermMaintainer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-yf2uwe-longTermMaintainer-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <radialGradient id="crb-yf2uwe-longTermMaintainer-cs" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fef08a" />
+    <stop offset="55%" stop-color="#f59e0b" />
+    <stop offset="100%" stop-color="#92400e" />
+  </radialGradient><radialGradient id="crb-yf2uwe-longTermMaintainer-fc" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="55%" stop-color="#f8fafc" />
+    <stop offset="100%" stop-color="#cbd5e1" />
+  </radialGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-longTermMaintainer-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-longTermMaintainer-glow)" />
+    <g clip-path="url(#crb-yf2uwe-longTermMaintainer-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-longTermMaintainer-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="44" r="23" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><rect x="34" y="11" width="12" height="9" rx="4" fill="url(#crb-yf2uwe-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="23" fill="url(#crb-yf2uwe-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="17" fill="url(#crb-yf2uwe-longTermMaintainer-fc)"/><path d="M40 44V32M40 44l9 5" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="44" r="3" fill="#d97706"/><path d="M24 32c3-5 9-8 15-8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Maintainer</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">8.9y maintained</text>
+    </g>
+    <g transform="translate(156, 178)" role="img" aria-labelledby="title-marathoner desc-marathoner">
+      <title id="title-marathoner">Marathoner</title>
+      <desc id="desc-marathoner">30+ day contribution streak</desc>
+      
+    <defs>
+      <radialGradient id="crb-yf2uwe-marathoner-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-yf2uwe-marathoner-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#fdba74" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#f97316" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#c2410c" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-ujiugp-marathoner-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-yf2uwe-marathoner-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-ujiugp-marathoner-clip">
+      <clipPath id="crb-yf2uwe-marathoner-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <radialGradient id="crb-ujiugp-marathoner-outer" cx="32%" cy="26%" r="72%">
+      <radialGradient id="crb-yf2uwe-marathoner-outer" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fed7aa" />
     <stop offset="55%" stop-color="#f97316" />
     <stop offset="100%" stop-color="#9a3412" />
-  </radialGradient><radialGradient id="crb-ujiugp-marathoner-inner" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-yf2uwe-marathoner-inner" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fef9c3" />
     <stop offset="55%" stop-color="#facc15" />
     <stop offset="100%" stop-color="#ea580c" />
@@ -157,10 +315,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-marathoner-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-marathoner-glow)" />
-    <g clip-path="url(#crb-ujiugp-marathoner-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-marathoner-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-marathoner-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-marathoner-glow)" />
+    <g clip-path="url(#crb-yf2uwe-marathoner-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-marathoner-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -168,44 +326,45 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><path d="M42 11c2 11-8 16-8 26 0 4 3 7 7 7 5 0 8-5 7-11 8 5 13 13 13 22a21 21 0 0 1-42 0c0-15 11-26 23-44Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M42 11c2 11-8 16-8 26 0 4 3 7 7 7 5 0 8-5 7-11 8 5 13 13 13 22a21 21 0 0 1-42 0c0-15 11-26 23-44Z" fill="url(#crb-ujiugp-marathoner-outer)"/><path d="M41 37c5 5 9 10 9 17a10 10 0 0 1-20 0c0-6 5-12 11-17Z" fill="url(#crb-ujiugp-marathoner-inner)"/><path d="M27 42c-1 6 0 12 3 16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/><ellipse cx="38" cy="49" rx="2.4" ry="4.5" transform="rotate(-15 38 49)" fill="#ffffff" opacity="0.65"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><path d="M42 11c2 11-8 16-8 26 0 4 3 7 7 7 5 0 8-5 7-11 8 5 13 13 13 22a21 21 0 0 1-42 0c0-15 11-26 23-44Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M42 11c2 11-8 16-8 26 0 4 3 7 7 7 5 0 8-5 7-11 8 5 13 13 13 22a21 21 0 0 1-42 0c0-15 11-26 23-44Z" fill="url(#crb-yf2uwe-marathoner-outer)"/><path d="M41 37c5 5 9 10 9 17a10 10 0 0 1-20 0c0-6 5-12 11-17Z" fill="url(#crb-yf2uwe-marathoner-inner)"/><path d="M27 42c-1 6 0 12 3 16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/><ellipse cx="38" cy="49" rx="2.4" ry="4.5" transform="rotate(-15 38 49)" fill="#ffffff" opacity="0.65"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Marathoner</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">370d streak</text>
     </g>
-    <g transform="translate(468, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
+    <g transform="translate(312, 178)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
       <title id="title-mergeMaster">Merge Master</title>
       <desc id="desc-mergeMaster">50+ merged PRs</desc>
       
     <defs>
-      <radialGradient id="crb-ujiugp-mergeMaster-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-yf2uwe-mergeMaster-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-ujiugp-mergeMaster-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-yf2uwe-mergeMaster-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-ujiugp-mergeMaster-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-yf2uwe-mergeMaster-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-ujiugp-mergeMaster-clip">
+      <clipPath id="crb-yf2uwe-mergeMaster-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <linearGradient id="crb-ujiugp-mergeMaster-stem" x1="15%" y1="10%" x2="85%" y2="92%">
+      <linearGradient id="crb-yf2uwe-mergeMaster-stem" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="52%" stop-color="#38bdf8" />
     <stop offset="100%" stop-color="#0369a1" />
-  </linearGradient><radialGradient id="crb-ujiugp-mergeMaster-n1" cx="32%" cy="26%" r="72%">
+  </linearGradient><radialGradient id="crb-yf2uwe-mergeMaster-n1" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fef08a" />
     <stop offset="55%" stop-color="#f59e0b" />
     <stop offset="100%" stop-color="#b45309" />
-  </radialGradient><radialGradient id="crb-ujiugp-mergeMaster-n2" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-yf2uwe-mergeMaster-n2" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#a7f3d0" />
     <stop offset="55%" stop-color="#10b981" />
     <stop offset="100%" stop-color="#047857" />
-  </radialGradient><radialGradient id="crb-ujiugp-mergeMaster-n3" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-yf2uwe-mergeMaster-n3" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="55%" stop-color="#38bdf8" />
     <stop offset="100%" stop-color="#0369a1" />
@@ -213,10 +372,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-mergeMaster-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-mergeMaster-glow)" />
-    <g clip-path="url(#crb-ujiugp-mergeMaster-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-mergeMaster-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-mergeMaster-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-mergeMaster-glow)" />
+    <g clip-path="url(#crb-yf2uwe-mergeMaster-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-mergeMaster-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -224,40 +383,41 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.25" fill="none" stroke="#090d16" stroke-width="8" stroke-linecap="round"><path d="M26 22v36"/><path d="M26 30c0 12 10 22 28 22"/></g><path d="M26 22v36" fill="none" stroke="url(#crb-ujiugp-mergeMaster-stem)" stroke-width="8" stroke-linecap="round"/><path d="M26 30c0 12 10 22 28 22" fill="none" stroke="url(#crb-ujiugp-mergeMaster-stem)" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="21" r="9.5" fill="url(#crb-ujiugp-mergeMaster-n1)"/><circle cx="26" cy="59" r="9.5" fill="url(#crb-ujiugp-mergeMaster-n3)"/><circle cx="55" cy="52" r="9.5" fill="url(#crb-ujiugp-mergeMaster-n2)"/><circle cx="23" cy="18" r="2.6" fill="#ffffff" opacity="0.72"/><circle cx="23" cy="56" r="2.6" fill="#ffffff" opacity="0.72"/><circle cx="52" cy="49" r="2.6" fill="#ffffff" opacity="0.72"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.25" fill="none" stroke="#090d16" stroke-width="8" stroke-linecap="round"><path d="M26 22v36"/><path d="M26 30c0 12 10 22 28 22"/></g><path d="M26 22v36" fill="none" stroke="url(#crb-yf2uwe-mergeMaster-stem)" stroke-width="8" stroke-linecap="round"/><path d="M26 30c0 12 10 22 28 22" fill="none" stroke="url(#crb-yf2uwe-mergeMaster-stem)" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="21" r="9.5" fill="url(#crb-yf2uwe-mergeMaster-n1)"/><circle cx="26" cy="59" r="9.5" fill="url(#crb-yf2uwe-mergeMaster-n3)"/><circle cx="55" cy="52" r="9.5" fill="url(#crb-yf2uwe-mergeMaster-n2)"/><circle cx="23" cy="18" r="2.6" fill="#ffffff" opacity="0.72"/><circle cx="23" cy="56" r="2.6" fill="#ffffff" opacity="0.72"/><circle cx="52" cy="49" r="2.6" fill="#ffffff" opacity="0.72"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Merge Master</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">1.1k merged PRs</text>
     </g>
-    <g transform="translate(0, 156)" role="img" aria-labelledby="title-polyglot desc-polyglot">
+    <g transform="translate(468, 178)" role="img" aria-labelledby="title-polyglot desc-polyglot">
       <title id="title-polyglot">Polyglot</title>
       <desc id="desc-polyglot">Used 5+ languages &gt;1%</desc>
       
     <defs>
-      <radialGradient id="crb-ujiugp-polyglot-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-yf2uwe-polyglot-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-ujiugp-polyglot-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-yf2uwe-polyglot-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#5eead4" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#14b8a6" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#0f766e" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-ujiugp-polyglot-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-yf2uwe-polyglot-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-ujiugp-polyglot-clip">
+      <clipPath id="crb-yf2uwe-polyglot-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <linearGradient id="crb-ujiugp-polyglot-left" x1="15%" y1="10%" x2="85%" y2="92%">
+      <linearGradient id="crb-yf2uwe-polyglot-left" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#99f6e4" />
     <stop offset="52%" stop-color="#14b8a6" />
     <stop offset="100%" stop-color="#0f766e" />
-  </linearGradient><linearGradient id="crb-ujiugp-polyglot-mid" x1="15%" y1="10%" x2="85%" y2="92%">
+  </linearGradient><linearGradient id="crb-yf2uwe-polyglot-mid" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fef08a" />
     <stop offset="52%" stop-color="#f59e0b" />
     <stop offset="100%" stop-color="#b45309" />
-  </linearGradient><linearGradient id="crb-ujiugp-polyglot-right" x1="15%" y1="10%" x2="85%" y2="92%">
+  </linearGradient><linearGradient id="crb-yf2uwe-polyglot-right" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="52%" stop-color="#38bdf8" />
     <stop offset="100%" stop-color="#0369a1" />
@@ -265,10 +425,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-polyglot-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-polyglot-glow)" />
-    <g clip-path="url(#crb-ujiugp-polyglot-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-polyglot-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-polyglot-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-yf2uwe-polyglot-glow)" />
+    <g clip-path="url(#crb-yf2uwe-polyglot-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-yf2uwe-polyglot-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -276,147 +436,8 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.25" fill="none" stroke="#090d16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 27L13 40l13 13"/><path d="M45 20l-10 40"/><path d="M54 27l13 13-13 13"/></g><path d="M26 27L13 40l13 13" fill="none" stroke="url(#crb-ujiugp-polyglot-left)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 20l-10 40" fill="none" stroke="url(#crb-ujiugp-polyglot-mid)" stroke-width="8" stroke-linecap="round"/><path d="M54 27l13 13-13 13" fill="none" stroke="url(#crb-ujiugp-polyglot-right)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 29l-7 7M44 23l-3 12M56 29l7 7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.25" fill="none" stroke="#090d16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 27L13 40l13 13"/><path d="M45 20l-10 40"/><path d="M54 27l13 13-13 13"/></g><path d="M26 27L13 40l13 13" fill="none" stroke="url(#crb-yf2uwe-polyglot-left)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 20l-10 40" fill="none" stroke="url(#crb-yf2uwe-polyglot-mid)" stroke-width="8" stroke-linecap="round"/><path d="M54 27l13 13-13 13" fill="none" stroke="url(#crb-yf2uwe-polyglot-right)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 29l-7 7M44 23l-3 12M56 29l7 7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Polyglot</text>
-    </g>
-    <g transform="translate(156, 156)" role="img" aria-labelledby="title-soloArtist desc-soloArtist">
-      <title id="title-soloArtist">Solo Artist</title>
-      <desc id="desc-soloArtist">500+ commits in solo repos</desc>
-      
-    <defs>
-      <radialGradient id="crb-ujiugp-soloArtist-tile" cx="30%" cy="22%" r="85%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="58%" style="stop-color: var(--badge-bg)" />
-        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
-      </radialGradient>
-      <radialGradient id="crb-ujiugp-soloArtist-glow" cx="34%" cy="28%" r="74%">
-        <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.28" />
-        <stop offset="65%" stop-color="#94a3b8" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#475569" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="crb-ujiugp-soloArtist-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-      </linearGradient>
-      <clipPath id="crb-ujiugp-soloArtist-clip">
-        <rect x="2" y="2" width="136" height="134" rx="34" />
-      </clipPath>
-      <linearGradient id="crb-ujiugp-soloArtist-m1" x1="15%" y1="10%" x2="85%" y2="92%">
-    <stop offset="0%" stop-color="#cbd5e1" />
-    <stop offset="52%" stop-color="#64748b" />
-    <stop offset="100%" stop-color="#1e293b" />
-  </linearGradient><linearGradient id="crb-ujiugp-soloArtist-m2" x1="15%" y1="10%" x2="85%" y2="92%">
-    <stop offset="0%" stop-color="#ffffff" />
-    <stop offset="52%" stop-color="#e2e8f0" />
-    <stop offset="100%" stop-color="#94a3b8" />
-  </linearGradient><radialGradient id="crb-ujiugp-soloArtist-crown" cx="32%" cy="26%" r="72%">
-    <stop offset="0%" stop-color="#fef08a" />
-    <stop offset="55%" stop-color="#f59e0b" />
-    <stop offset="100%" stop-color="#b45309" />
-  </radialGradient>
-    </defs>
-    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
-    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-soloArtist-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-soloArtist-glow)" />
-    <g clip-path="url(#crb-ujiugp-soloArtist-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-soloArtist-sheen)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
-    </g>
-    <g transform="translate(25, 8) scale(1.12)"><path d="M14 61L36 25l10 17 8-11 12 30Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M14 61L36 25l10 17 8-11 12 30Z" fill="url(#crb-ujiugp-soloArtist-m1)" stroke="url(#crb-ujiugp-soloArtist-m1)" stroke-width="8" stroke-linejoin="round"/><path d="M27 39l9-14 8 13-5 3-4-4-4 4Z" fill="url(#crb-ujiugp-soloArtist-m2)" stroke="url(#crb-ujiugp-soloArtist-m2)" stroke-width="3" stroke-linejoin="round"/><polygon points="24,23 26,11 33,17 39,9 45,17 52,11 54,23" transform="translate(2,3)" fill="#090d16" opacity="0.22"/><polygon points="24,23 26,11 33,17 39,9 45,17 52,11 54,23" fill="url(#crb-ujiugp-soloArtist-crown)" stroke="url(#crb-ujiugp-soloArtist-crown)" stroke-width="3" stroke-linejoin="round"/><circle cx="39" cy="8.5" r="2.6" fill="#fef9c3"/></g>
-    <text x="70" y="120" text-anchor="middle" class="clay-title">Solo Artist</text>
-    </g>
-    <g transform="translate(312, 156)" role="img" aria-labelledby="title-sprinter desc-sprinter">
-      <title id="title-sprinter">Sprinter</title>
-      <desc id="desc-sprinter">50+ contributions in a single day</desc>
-      
-    <defs>
-      <radialGradient id="crb-ujiugp-sprinter-tile" cx="30%" cy="22%" r="85%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="58%" style="stop-color: var(--badge-bg)" />
-        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
-      </radialGradient>
-      <radialGradient id="crb-ujiugp-sprinter-glow" cx="34%" cy="28%" r="74%">
-        <stop offset="0%" stop-color="#fde047" stop-opacity="0.28" />
-        <stop offset="65%" stop-color="#eab308" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#a16207" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="crb-ujiugp-sprinter-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-      </linearGradient>
-      <clipPath id="crb-ujiugp-sprinter-clip">
-        <rect x="2" y="2" width="136" height="134" rx="34" />
-      </clipPath>
-      <linearGradient id="crb-ujiugp-sprinter-bolt" x1="15%" y1="10%" x2="85%" y2="92%">
-    <stop offset="0%" stop-color="#fef08a" />
-    <stop offset="52%" stop-color="#f59e0b" />
-    <stop offset="100%" stop-color="#b45309" />
-  </linearGradient>
-    </defs>
-    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
-    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-sprinter-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-sprinter-glow)" />
-    <g clip-path="url(#crb-ujiugp-sprinter-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-sprinter-sheen)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
-    </g>
-    <g transform="translate(25, 8) scale(1.12)"><path d="M45 12L21 43h17l-5 25 26-34H42l3-22Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M45 12L21 43h17l-5 25 26-34H42l3-22Z" fill="url(#crb-ujiugp-sprinter-bolt)" stroke="url(#crb-ujiugp-sprinter-bolt)" stroke-width="8" stroke-linejoin="round"/><path d="M41 19L28 36" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" opacity="0.72"/></g>
-    <text x="70" y="120" text-anchor="middle" class="clay-title">Sprinter</text>
-    </g>
-    <g transform="translate(468, 156)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
-      <title id="title-starMagnet">Star Magnet</title>
-      <desc id="desc-starMagnet">Over 100 total stars</desc>
-      
-    <defs>
-      <radialGradient id="crb-ujiugp-starMagnet-tile" cx="30%" cy="22%" r="85%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="58%" style="stop-color: var(--badge-bg)" />
-        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
-      </radialGradient>
-      <radialGradient id="crb-ujiugp-starMagnet-glow" cx="34%" cy="28%" r="74%">
-        <stop offset="0%" stop-color="#fde047" stop-opacity="0.28" />
-        <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="crb-ujiugp-starMagnet-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-      </linearGradient>
-      <clipPath id="crb-ujiugp-starMagnet-clip">
-        <rect x="2" y="2" width="136" height="134" rx="34" />
-      </clipPath>
-      <radialGradient id="crb-ujiugp-starMagnet-star" cx="32%" cy="26%" r="72%">
-    <stop offset="0%" stop-color="#fef9c3" />
-    <stop offset="55%" stop-color="#facc15" />
-    <stop offset="100%" stop-color="#b45309" />
-  </radialGradient>
-    </defs>
-    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
-    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-starMagnet-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-ujiugp-starMagnet-glow)" />
-    <g clip-path="url(#crb-ujiugp-starMagnet-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-ujiugp-starMagnet-sheen)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
-      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
-    </g>
-    <g transform="translate(25, 8) scale(1.12)"><path d="M40 12l8.5 17.5 19.3 2.8-14 13.6 3.3 19.2L40 56l-17.1 9.1 3.3-19.2-14-13.6 19.3-2.8L40 12Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M40 12l8.5 17.5 19.3 2.8-14 13.6 3.3 19.2L40 56l-17.1 9.1 3.3-19.2-14-13.6 19.3-2.8L40 12Z" fill="url(#crb-ujiugp-starMagnet-star)" stroke="url(#crb-ujiugp-starMagnet-star)" stroke-width="5" stroke-linejoin="round"/><ellipse cx="35" cy="30" rx="5.5" ry="2.8" transform="rotate(-35 35 30)" fill="#ffffff" opacity="0.68"/></g>
-    <text x="70" y="120" text-anchor="middle" class="clay-title">Star Magnet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">15 languages</text>
     </g>
 </svg>

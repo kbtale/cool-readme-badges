@@ -16,6 +16,14 @@ export interface RepositoryStats {
   diskUsage: number;
   primaryLanguage: string | null;
   createdAt: string;
+  pushedAt?: string | null;
+  homepage?: string | null;
+  licenseSpdxId?: string | null;
+  topics?: string[];
+  hasPages?: boolean;
+  isTemplate?: boolean;
+  hasDiscussions?: boolean;
+  openIssuesCount?: number;
   isArchived: boolean;
   totalCommits: number;
   collaboratorCount: number;
@@ -37,6 +45,9 @@ export interface ContributedRepoStats {
 
 export interface DeveloperProfile {
   username: string;
+  accountCreatedAt?: string | null;
+  publicGists?: number;
+  starredCount?: number;
   totalCommits: number;
   totalPRs: number;
   totalMergedPRs: number;
@@ -60,8 +71,11 @@ export interface DeveloperProfile {
 
 export interface RawGithubResponse {
   user: {
+    createdAt?: string | null;
     followers: { totalCount: number };
     following: { totalCount: number };
+    gists?: { totalCount: number } | null;
+    starredRepositories?: { totalCount: number } | null;
     location: string | null;
     contributionsCollection: {
       totalCommitContributions: number;
@@ -127,6 +141,20 @@ export interface RawGithubResponse {
           name: string;
         } | null;
         createdAt: string;
+        pushedAt?: string | null;
+        homepageUrl?: string | null;
+        licenseInfo?: {
+          spdxId?: string | null;
+        } | null;
+        repositoryTopics?: {
+          nodes: Array<{
+            topic: {
+              name: string;
+            };
+          } | null>;
+        } | null;
+        isTemplate?: boolean;
+        hasDiscussionsEnabled?: boolean;
         isArchived: boolean;
         mentionableUsers: {
           totalCount: number;

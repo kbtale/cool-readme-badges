@@ -1,4 +1,6 @@
-export type BadgeCategory = 'temporal' | 'language' | 'collaboration' | 'milestones';
+export type BadgeCategory = 'temporal' | 'language' | 'collaboration' | 'milestones' | 'craft';
+
+export type BadgeDataSource = 'rest' | 'rest-partial' | 'graphql-only';
 
 export type BadgeTier = 'bronze' | 'silver' | 'gold' | 'obsidian';
 

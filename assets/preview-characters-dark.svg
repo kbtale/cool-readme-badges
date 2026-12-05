@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-ndzu40" viewBox="0 0 608 296" width="608" height="296">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-1q31vnp" viewBox="0 0 608 340" width="608" height="340">
   
   <style>
-    .crb-ndzu40 {
+    .crb-1q31vnp {
       --badge-bg: #11151d;
       --badge-surface: #1b2230;
       --badge-border: #2d3748;
@@ -17,8 +17,9 @@
       --badge-locked-border: #283044;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-ndzu40 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-ndzu40 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-1q31vnp .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-1q31vnp .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-1q31vnp .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
     .char-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
@@ -28,303 +29,311 @@
       <desc id="desc-codeDiet">Popular repo under 50KB</desc>
       
     <defs>
-      <linearGradient id="crb-ndzu40-codeDiet-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+      <linearGradient id="crb-1q31vnp-codeDiet-bg" x1="14%" y1="6%" x2="86%" y2="94%">
         <stop offset="0%" stop-color="#fef3c7" />
         <stop offset="52%" stop-color="#fda4af" />
         <stop offset="100%" stop-color="#e11d48" />
       </linearGradient>
-      <radialGradient id="crb-ndzu40-codeDiet-glow" cx="50%" cy="44%" r="58%">
+      <radialGradient id="crb-1q31vnp-codeDiet-glow" cx="50%" cy="44%" r="58%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
         <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
       </radialGradient>
-      <linearGradient id="crb-ndzu40-codeDiet-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <linearGradient id="crb-1q31vnp-codeDiet-rim" x1="15%" y1="0%" x2="85%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
         <stop offset="50%" stop-color="#fecdd3" stop-opacity="0.35" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
       </linearGradient>
-      <filter id="crb-ndzu40-codeDiet-drop" x="-16%" y="-14%" width="132%" height="134%">
+      <filter id="crb-1q31vnp-codeDiet-drop" x="-16%" y="-14%" width="132%" height="134%">
         <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
       </filter>
-      <clipPath id="crb-ndzu40-codeDiet-med">
+      <clipPath id="crb-1q31vnp-codeDiet-med">
         <circle cx="70" cy="54" r="45.5" />
       </clipPath>
-      <radialGradient id="crb-ndzu40-codeDiet-fr" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="56%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/></radialGradient><radialGradient id="crb-ndzu40-codeDiet-lf" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#86efac"/><stop offset="56%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+      <radialGradient id="crb-1q31vnp-codeDiet-fr" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="56%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/></radialGradient><radialGradient id="crb-1q31vnp-codeDiet-lf" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#86efac"/><stop offset="56%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
     </defs>
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
     <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-codeDiet-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-codeDiet-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-codeDiet-glow)" />
-      <g filter="url(#crb-ndzu40-codeDiet-drop)" transform="translate(22.5, 7.5) scale(1.185)"><ellipse cx="40" cy="65" rx="27" ry="7.5" fill="url(#crb-ndzu40-codeDiet-lf)"/><ellipse cx="40" cy="48" rx="20.5" ry="15.5" fill="url(#crb-ndzu40-codeDiet-fr)"/><ellipse cx="40" cy="54" rx="13.5" ry="8.5" fill="#dcfce7"/><circle cx="28" cy="29.5" r="8.5" fill="url(#crb-ndzu40-codeDiet-fr)"/><circle cx="52" cy="29.5" r="8.5" fill="url(#crb-ndzu40-codeDiet-fr)"/><circle cx="28" cy="29.5" r="5.4" fill="#fef9c3"/><circle cx="52" cy="29.5" r="5.4" fill="#fef9c3"/><circle cx="28.6" cy="29.5" r="2.9" fill="#0f172a"/><circle cx="52.6" cy="29.5" r="2.9" fill="#0f172a"/><circle cx="29.8" cy="28.2" r="1.1" fill="#ffffff"/><circle cx="53.8" cy="28.2" r="1.1" fill="#ffffff"/><path d="M22 36c6-2 30-2 36 0v3.5c-6-2-30-2-36 0Z" fill="#ffffff"/><path d="M22 37.8c6-1.8 30-1.8 36 0" fill="none" stroke="#f43f5e" stroke-width="1.4"/><path d="M28.5 45.5c5.5 6 17.5 6 23 0" fill="none" stroke="#14532d" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="24" cy="44.5" rx="3.4" ry="2.1" fill="#fb7185" opacity="0.65"/><ellipse cx="56" cy="44.5" rx="3.4" ry="2.1" fill="#fb7185" opacity="0.65"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-codeDiet-rim)" stroke-width="2.4" />
+    <g clip-path="url(#crb-1q31vnp-codeDiet-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-codeDiet-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-codeDiet-glow)" />
+      <g filter="url(#crb-1q31vnp-codeDiet-drop)" transform="translate(22.5, 7.5) scale(1.185)"><ellipse cx="40" cy="65" rx="27" ry="7.5" fill="url(#crb-1q31vnp-codeDiet-lf)"/><ellipse cx="40" cy="48" rx="20.5" ry="15.5" fill="url(#crb-1q31vnp-codeDiet-fr)"/><ellipse cx="40" cy="54" rx="13.5" ry="8.5" fill="#dcfce7"/><circle cx="28" cy="29.5" r="8.5" fill="url(#crb-1q31vnp-codeDiet-fr)"/><circle cx="52" cy="29.5" r="8.5" fill="url(#crb-1q31vnp-codeDiet-fr)"/><circle cx="28" cy="29.5" r="5.4" fill="#fef9c3"/><circle cx="52" cy="29.5" r="5.4" fill="#fef9c3"/><circle cx="28.6" cy="29.5" r="2.9" fill="#0f172a"/><circle cx="52.6" cy="29.5" r="2.9" fill="#0f172a"/><circle cx="29.8" cy="28.2" r="1.1" fill="#ffffff"/><circle cx="53.8" cy="28.2" r="1.1" fill="#ffffff"/><path d="M22 36c6-2 30-2 36 0v3.5c-6-2-30-2-36 0Z" fill="#ffffff"/><path d="M22 37.8c6-1.8 30-1.8 36 0" fill="none" stroke="#f43f5e" stroke-width="1.4"/><path d="M28.5 45.5c5.5 6 17.5 6 23 0" fill="none" stroke="#14532d" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="24" cy="44.5" rx="3.4" ry="2.1" fill="#fb7185" opacity="0.65"/><ellipse cx="56" cy="44.5" rx="3.4" ry="2.1" fill="#fb7185" opacity="0.65"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-codeDiet-rim)" stroke-width="2.4" />
     </g>
     <text x="70" y="123" text-anchor="middle" class="char-title">Code Diet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">5.4k stars in 24KB</text>
     </g>
     <g transform="translate(156, 0)" role="img" aria-labelledby="title-explorer desc-explorer">
       <title id="title-explorer">Explorer</title>
       <desc id="desc-explorer">Contributed to 10+ unique external repos</desc>
       
     <defs>
-      <linearGradient id="crb-ndzu40-explorer-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+      <linearGradient id="crb-1q31vnp-explorer-bg" x1="14%" y1="6%" x2="86%" y2="94%">
         <stop offset="0%" stop-color="#fef08a" />
         <stop offset="52%" stop-color="#34d399" />
         <stop offset="100%" stop-color="#0369a1" />
       </linearGradient>
-      <radialGradient id="crb-ndzu40-explorer-glow" cx="50%" cy="44%" r="58%">
+      <radialGradient id="crb-1q31vnp-explorer-glow" cx="50%" cy="44%" r="58%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
         <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
       </radialGradient>
-      <linearGradient id="crb-ndzu40-explorer-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <linearGradient id="crb-1q31vnp-explorer-rim" x1="15%" y1="0%" x2="85%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
         <stop offset="50%" stop-color="#fde68a" stop-opacity="0.35" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
       </linearGradient>
-      <filter id="crb-ndzu40-explorer-drop" x="-16%" y="-14%" width="132%" height="134%">
+      <filter id="crb-1q31vnp-explorer-drop" x="-16%" y="-14%" width="132%" height="134%">
         <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
       </filter>
-      <clipPath id="crb-ndzu40-explorer-med">
+      <clipPath id="crb-1q31vnp-explorer-med">
         <circle cx="70" cy="54" r="45.5" />
       </clipPath>
-      <radialGradient id="crb-ndzu40-explorer-cg" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="56%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient><linearGradient id="crb-ndzu40-explorer-ht" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fffbeb"/><stop offset="52%" stop-color="#d6d3d1"/><stop offset="100%" stop-color="#78716c"/></linearGradient>
+      <radialGradient id="crb-1q31vnp-explorer-cg" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="56%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient><linearGradient id="crb-1q31vnp-explorer-ht" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fffbeb"/><stop offset="52%" stop-color="#d6d3d1"/><stop offset="100%" stop-color="#78716c"/></linearGradient>
     </defs>
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
     <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-explorer-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-explorer-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-explorer-glow)" />
-      <g filter="url(#crb-ndzu40-explorer-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M21 33l-5-17 15 8ZM59 33l5-17-15 8Z" fill="url(#crb-ndzu40-explorer-cg)"/><path d="M22.5 30l-2-9.5 8.5 5ZM57.5 30l2-9.5-8.5 5Z" fill="#fecdd3"/><path d="M21 65c2-12 8-18 19-18s17 6 19 18Z" fill="url(#crb-ndzu40-explorer-cg)"/><polygon points="29,50 51,50 40,62" fill="#ef4444"/><ellipse cx="40" cy="39.5" rx="18.5" ry="15.5" fill="url(#crb-ndzu40-explorer-cg)"/><path d="M24 42.5c4.5-2.2 10-3.2 16-3.2s11.5 1 16 3.2c-2 8.5-8.5 12.8-16 12.8s-14-4.3-16-12.8Z" fill="#fffbeb"/><path d="M24 25.5c2-9.5 30-9.5 32 0Z" fill="url(#crb-ndzu40-explorer-ht)"/><ellipse cx="40" cy="25.5" rx="20.5" ry="4" fill="url(#crb-ndzu40-explorer-ht)"/><path d="M25.5 23.5h29" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="37.5" r="3" fill="#0f172a"/><circle cx="47" cy="37.5" r="3" fill="#0f172a"/><circle cx="34" cy="36.4" r="1.1" fill="#ffffff"/><circle cx="48" cy="36.4" r="1.1" fill="#ffffff"/><ellipse cx="40" cy="42.5" rx="3.2" ry="2.3" fill="#1e293b"/><path d="M35.5 46.5c2.2 2.6 6.8 2.6 9 0" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round"/><circle cx="57" cy="54.5" r="8.2" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><polygon points="57,49 59.8,54.5 57,60 54.2,54.5" fill="#ef4444"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-explorer-rim)" stroke-width="2.4" />
+    <g clip-path="url(#crb-1q31vnp-explorer-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-explorer-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-explorer-glow)" />
+      <g filter="url(#crb-1q31vnp-explorer-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M21 33l-5-17 15 8ZM59 33l5-17-15 8Z" fill="url(#crb-1q31vnp-explorer-cg)"/><path d="M22.5 30l-2-9.5 8.5 5ZM57.5 30l2-9.5-8.5 5Z" fill="#fecdd3"/><path d="M21 65c2-12 8-18 19-18s17 6 19 18Z" fill="url(#crb-1q31vnp-explorer-cg)"/><polygon points="29,50 51,50 40,62" fill="#ef4444"/><ellipse cx="40" cy="39.5" rx="18.5" ry="15.5" fill="url(#crb-1q31vnp-explorer-cg)"/><path d="M24 42.5c4.5-2.2 10-3.2 16-3.2s11.5 1 16 3.2c-2 8.5-8.5 12.8-16 12.8s-14-4.3-16-12.8Z" fill="#fffbeb"/><path d="M24 25.5c2-9.5 30-9.5 32 0Z" fill="url(#crb-1q31vnp-explorer-ht)"/><ellipse cx="40" cy="25.5" rx="20.5" ry="4" fill="url(#crb-1q31vnp-explorer-ht)"/><path d="M25.5 23.5h29" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="37.5" r="3" fill="#0f172a"/><circle cx="47" cy="37.5" r="3" fill="#0f172a"/><circle cx="34" cy="36.4" r="1.1" fill="#ffffff"/><circle cx="48" cy="36.4" r="1.1" fill="#ffffff"/><ellipse cx="40" cy="42.5" rx="3.2" ry="2.3" fill="#1e293b"/><path d="M35.5 46.5c2.2 2.6 6.8 2.6 9 0" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round"/><circle cx="57" cy="54.5" r="8.2" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><polygon points="57,49 59.8,54.5 57,60 54.2,54.5" fill="#ef4444"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-explorer-rim)" stroke-width="2.4" />
     </g>
     <text x="70" y="123" text-anchor="middle" class="char-title">Explorer</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">52 external repos</text>
     </g>
-    <g transform="translate(312, 0)" role="img" aria-labelledby="title-marathoner desc-marathoner">
+    <g transform="translate(312, 0)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
+      <title id="title-forkMagnet">Fork Magnet</title>
+      <desc id="desc-forkMagnet">5+ total forks across owned repos</desc>
+      
+    <defs>
+      <linearGradient id="crb-1q31vnp-forkMagnet-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+        <stop offset="0%" stop-color="#fecdd3" />
+        <stop offset="52%" stop-color="#fb7185" />
+        <stop offset="100%" stop-color="#9f1239" />
+      </linearGradient>
+      <radialGradient id="crb-1q31vnp-forkMagnet-glow" cx="50%" cy="44%" r="58%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
+      </radialGradient>
+      <linearGradient id="crb-1q31vnp-forkMagnet-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+        <stop offset="50%" stop-color="#fda4af" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
+      </linearGradient>
+      <filter id="crb-1q31vnp-forkMagnet-drop" x="-16%" y="-14%" width="132%" height="134%">
+        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
+      </filter>
+      <clipPath id="crb-1q31vnp-forkMagnet-med">
+        <circle cx="70" cy="54" r="45.5" />
+      </clipPath>
+      <radialGradient id="crb-1q31vnp-forkMagnet-rp" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fb923c"/><stop offset="56%" stop-color="#c2410c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient><linearGradient id="crb-1q31vnp-forkMagnet-mg" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="52%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient>
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
+    <g clip-path="url(#crb-1q31vnp-forkMagnet-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-forkMagnet-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-forkMagnet-glow)" />
+      <g filter="url(#crb-1q31vnp-forkMagnet-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M21 28l-2-11 11 5ZM59 28l2-11-11 5Z" fill="url(#crb-1q31vnp-forkMagnet-rp)"/><path d="M23 26l-1-6 6 3ZM57 26l1-6-6 3Z" fill="#fffbeb"/><ellipse cx="40" cy="38" rx="19" ry="15.5" fill="url(#crb-1q31vnp-forkMagnet-rp)"/><ellipse cx="29" cy="42" rx="7.5" ry="5.5" fill="#fffbeb"/><ellipse cx="51" cy="42" rx="7.5" ry="5.5" fill="#fffbeb"/><circle cx="32.5" cy="36" r="2.8" fill="#0f172a"/><circle cx="47.5" cy="36" r="2.8" fill="#0f172a"/><circle cx="33.4" cy="35" r="1" fill="#ffffff"/><circle cx="48.4" cy="35" r="1" fill="#ffffff"/><ellipse cx="40" cy="41.5" rx="3.2" ry="2.2" fill="#1e293b"/><path d="M31 50v7a9 9 0 0 0 18 0v-7" fill="none" stroke="url(#crb-1q31vnp-forkMagnet-mg)" stroke-width="5.5"/><rect x="28" y="47" width="6" height="4.5" rx="1" fill="#e2e8f0"/><rect x="46" y="47" width="6" height="4.5" rx="1" fill="#e2e8f0"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-forkMagnet-rim)" stroke-width="2.4" />
+    </g>
+    <text x="70" y="123" text-anchor="middle" class="char-title">Fork Magnet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">2.1k total forks</text>
+    </g>
+    <g transform="translate(468, 0)" role="img" aria-labelledby="title-githubVeteran desc-githubVeteran">
+      <title id="title-githubVeteran">GitHub Veteran</title>
+      <desc id="desc-githubVeteran">2+ years on GitHub</desc>
+      
+    <defs>
+      <linearGradient id="crb-1q31vnp-githubVeteran-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="52%" stop-color="#0d9488" />
+        <stop offset="100%" stop-color="#134e4a" />
+      </linearGradient>
+      <radialGradient id="crb-1q31vnp-githubVeteran-glow" cx="50%" cy="44%" r="58%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
+      </radialGradient>
+      <linearGradient id="crb-1q31vnp-githubVeteran-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+        <stop offset="50%" stop-color="#fde68a" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
+      </linearGradient>
+      <filter id="crb-1q31vnp-githubVeteran-drop" x="-16%" y="-14%" width="132%" height="134%">
+        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
+      </filter>
+      <clipPath id="crb-1q31vnp-githubVeteran-med">
+        <circle cx="70" cy="54" r="45.5" />
+      </clipPath>
+      <radialGradient id="crb-1q31vnp-githubVeteran-tr" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#86efac"/><stop offset="56%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient><linearGradient id="crb-1q31vnp-githubVeteran-sh" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fde68a"/><stop offset="52%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
+    <g clip-path="url(#crb-1q31vnp-githubVeteran-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-githubVeteran-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-githubVeteran-glow)" />
+      <g filter="url(#crb-1q31vnp-githubVeteran-drop)" transform="translate(22.5, 7.5) scale(1.185)"><ellipse cx="40" cy="57" rx="22" ry="13" fill="url(#crb-1q31vnp-githubVeteran-sh)"/><ellipse cx="40" cy="36" rx="17" ry="15" fill="url(#crb-1q31vnp-githubVeteran-tr)"/><circle cx="33" cy="35" r="5" fill="none" stroke="#facc15" stroke-width="2.2"/><circle cx="47" cy="35" r="5" fill="none" stroke="#facc15" stroke-width="2.2"/><line x1="38" y1="35" x2="42" y2="35" stroke="#facc15" stroke-width="2"/><circle cx="33" cy="35" r="2.5" fill="#0f172a"/><circle cx="47" cy="35" r="2.5" fill="#0f172a"/><circle cx="33.9" cy="34" r="0.9" fill="#ffffff"/><circle cx="47.9" cy="34" r="0.9" fill="#ffffff"/><path d="M35 43c2.5 2.4 7.5 2.4 10 0" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/><polygon points="40,51 42,55.5 47,56 43.2,59 44.3,64 40,61.4 35.7,64 36.8,59 33,56 38,55.5" fill="#fef08a"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-githubVeteran-rim)" stroke-width="2.4" />
+    </g>
+    <text x="70" y="123" text-anchor="middle" class="char-title">GitHub Veteran</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">12y on GitHub</text>
+    </g>
+    <g transform="translate(0, 178)" role="img" aria-labelledby="title-longTermMaintainer desc-longTermMaintainer">
+      <title id="title-longTermMaintainer">Maintainer</title>
+      <desc id="desc-longTermMaintainer">Maintained a repository for 1+ year</desc>
+      
+    <defs>
+      <linearGradient id="crb-1q31vnp-longTermMaintainer-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+        <stop offset="0%" stop-color="#fef3c7" />
+        <stop offset="52%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#78350f" />
+      </linearGradient>
+      <radialGradient id="crb-1q31vnp-longTermMaintainer-glow" cx="50%" cy="44%" r="58%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
+      </radialGradient>
+      <linearGradient id="crb-1q31vnp-longTermMaintainer-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+        <stop offset="50%" stop-color="#fde68a" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
+      </linearGradient>
+      <filter id="crb-1q31vnp-longTermMaintainer-drop" x="-16%" y="-14%" width="132%" height="134%">
+        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
+      </filter>
+      <clipPath id="crb-1q31vnp-longTermMaintainer-med">
+        <circle cx="70" cy="54" r="45.5" />
+      </clipPath>
+      <radialGradient id="crb-1q31vnp-longTermMaintainer-bg" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#64748b"/><stop offset="56%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></radialGradient><linearGradient id="crb-1q31vnp-longTermMaintainer-wt" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fef08a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
+    <g clip-path="url(#crb-1q31vnp-longTermMaintainer-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-longTermMaintainer-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-longTermMaintainer-glow)" />
+      <g filter="url(#crb-1q31vnp-longTermMaintainer-drop)" transform="translate(22.5, 7.5) scale(1.185)"><circle cx="24" cy="24" r="6" fill="url(#crb-1q31vnp-longTermMaintainer-bg)"/><circle cx="56" cy="24" r="6" fill="url(#crb-1q31vnp-longTermMaintainer-bg)"/><ellipse cx="40" cy="37" rx="18.5" ry="15.5" fill="#f8fafc"/><path d="M24 31c4-7 10-9 13-6l-4 17-10-4ZM56 31c-4-7-10-9-13-6l4 17 10-4Z" fill="url(#crb-1q31vnp-longTermMaintainer-bg)"/><circle cx="33" cy="36" r="2.7" fill="#0f172a"/><circle cx="47" cy="36" r="2.7" fill="#0f172a"/><circle cx="33.9" cy="35" r="1" fill="#ffffff"/><circle cx="47.9" cy="35" r="1" fill="#ffffff"/><ellipse cx="40" cy="42" rx="3.2" ry="2.2" fill="#0f172a"/><circle cx="40" cy="57" r="9" fill="url(#crb-1q31vnp-longTermMaintainer-wt)"/><circle cx="40" cy="57" r="6.2" fill="#fffbeb"/><path d="M40 57v-4M40 57l3.5 2" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-longTermMaintainer-rim)" stroke-width="2.4" />
+    </g>
+    <text x="70" y="123" text-anchor="middle" class="char-title">Maintainer</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">8.9y maintained</text>
+    </g>
+    <g transform="translate(156, 178)" role="img" aria-labelledby="title-marathoner desc-marathoner">
       <title id="title-marathoner">Marathoner</title>
       <desc id="desc-marathoner">30+ day contribution streak</desc>
       
     <defs>
-      <linearGradient id="crb-ndzu40-marathoner-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+      <linearGradient id="crb-1q31vnp-marathoner-bg" x1="14%" y1="6%" x2="86%" y2="94%">
         <stop offset="0%" stop-color="#fef08a" />
         <stop offset="52%" stop-color="#fb923c" />
         <stop offset="100%" stop-color="#c2410c" />
       </linearGradient>
-      <radialGradient id="crb-ndzu40-marathoner-glow" cx="50%" cy="44%" r="58%">
+      <radialGradient id="crb-1q31vnp-marathoner-glow" cx="50%" cy="44%" r="58%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
         <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
       </radialGradient>
-      <linearGradient id="crb-ndzu40-marathoner-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <linearGradient id="crb-1q31vnp-marathoner-rim" x1="15%" y1="0%" x2="85%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
         <stop offset="50%" stop-color="#fde047" stop-opacity="0.35" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
       </linearGradient>
-      <filter id="crb-ndzu40-marathoner-drop" x="-16%" y="-14%" width="132%" height="134%">
+      <filter id="crb-1q31vnp-marathoner-drop" x="-16%" y="-14%" width="132%" height="134%">
         <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
       </filter>
-      <clipPath id="crb-ndzu40-marathoner-med">
+      <clipPath id="crb-1q31vnp-marathoner-med">
         <circle cx="70" cy="54" r="45.5" />
       </clipPath>
-      <radialGradient id="crb-ndzu40-marathoner-sh" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="56%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/></radialGradient><linearGradient id="crb-ndzu40-marathoner-hb" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="52%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient><linearGradient id="crb-ndzu40-marathoner-js" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="52%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+      <radialGradient id="crb-1q31vnp-marathoner-sh" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="56%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/></radialGradient><linearGradient id="crb-1q31vnp-marathoner-hb" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="52%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient><linearGradient id="crb-1q31vnp-marathoner-js" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="52%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
     </defs>
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
     <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-marathoner-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-marathoner-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-marathoner-glow)" />
-      <g filter="url(#crb-ndzu40-marathoner-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M56 26c6-3 12-2 15 2-4 2-8 2-13 3Z" fill="url(#crb-ndzu40-marathoner-hb)"/><path d="M56 29c5 0 10 3 12 7-4 0-8-2-12-3Z" fill="url(#crb-ndzu40-marathoner-hb)"/><path d="M22 30l-4-15 15 8ZM58 30l4-15-15 8Z" fill="url(#crb-ndzu40-marathoner-sh)"/><path d="M23.5 27.5l-1.5-8.5 8.5 4.5ZM56.5 27.5l1.5-8.5-8.5 4.5Z" fill="#fffbeb"/><path d="M20 65c2-12 8-18 20-18s18 6 20 18Z" fill="url(#crb-ndzu40-marathoner-js)"/><path d="M35 53c2-2.5 5-5 5-5s3 2.5 5 5c1.5 2 1 5-1.5 6.5-2 1.2-5 1.2-7 0-2.5-1.5-3-4.5-1.5-6.5Z" fill="#fde047"/><ellipse cx="40" cy="38.5" rx="19" ry="16" fill="url(#crb-ndzu40-marathoner-sh)"/><path d="M22 40c5-1.8 10.5-2.5 18-2.5s13 .7 18 2.5c-2 8.8-9 14.5-18 14.5S24 48.8 22 40Z" fill="#fffbeb"/><path d="M21.5 31c6-3.5 31-3.5 37 0v5.5c-6-3-31-3-37 0Z" fill="url(#crb-ndzu40-marathoner-hb)"/><circle cx="32.8" cy="39.2" r="3" fill="#0f172a"/><circle cx="47.2" cy="39.2" r="3" fill="#0f172a"/><circle cx="33.8" cy="38.1" r="1.1" fill="#ffffff"/><circle cx="48.2" cy="38.1" r="1.1" fill="#ffffff"/><ellipse cx="27.5" cy="43.8" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/><ellipse cx="52.5" cy="43.8" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/><ellipse cx="40" cy="43.5" rx="3.2" ry="2.2" fill="#1e293b"/><path d="M35.5 47.5c2.2 2.6 6.8 2.6 9 0" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-marathoner-rim)" stroke-width="2.4" />
+    <g clip-path="url(#crb-1q31vnp-marathoner-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-marathoner-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-marathoner-glow)" />
+      <g filter="url(#crb-1q31vnp-marathoner-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M56 26c6-3 12-2 15 2-4 2-8 2-13 3Z" fill="url(#crb-1q31vnp-marathoner-hb)"/><path d="M56 29c5 0 10 3 12 7-4 0-8-2-12-3Z" fill="url(#crb-1q31vnp-marathoner-hb)"/><path d="M22 30l-4-15 15 8ZM58 30l4-15-15 8Z" fill="url(#crb-1q31vnp-marathoner-sh)"/><path d="M23.5 27.5l-1.5-8.5 8.5 4.5ZM56.5 27.5l1.5-8.5-8.5 4.5Z" fill="#fffbeb"/><path d="M20 65c2-12 8-18 20-18s18 6 20 18Z" fill="url(#crb-1q31vnp-marathoner-js)"/><path d="M35 53c2-2.5 5-5 5-5s3 2.5 5 5c1.5 2 1 5-1.5 6.5-2 1.2-5 1.2-7 0-2.5-1.5-3-4.5-1.5-6.5Z" fill="#fde047"/><ellipse cx="40" cy="38.5" rx="19" ry="16" fill="url(#crb-1q31vnp-marathoner-sh)"/><path d="M22 40c5-1.8 10.5-2.5 18-2.5s13 .7 18 2.5c-2 8.8-9 14.5-18 14.5S24 48.8 22 40Z" fill="#fffbeb"/><path d="M21.5 31c6-3.5 31-3.5 37 0v5.5c-6-3-31-3-37 0Z" fill="url(#crb-1q31vnp-marathoner-hb)"/><circle cx="32.8" cy="39.2" r="3" fill="#0f172a"/><circle cx="47.2" cy="39.2" r="3" fill="#0f172a"/><circle cx="33.8" cy="38.1" r="1.1" fill="#ffffff"/><circle cx="48.2" cy="38.1" r="1.1" fill="#ffffff"/><ellipse cx="27.5" cy="43.8" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/><ellipse cx="52.5" cy="43.8" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/><ellipse cx="40" cy="43.5" rx="3.2" ry="2.2" fill="#1e293b"/><path d="M35.5 47.5c2.2 2.6 6.8 2.6 9 0" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-marathoner-rim)" stroke-width="2.4" />
     </g>
     <text x="70" y="123" text-anchor="middle" class="char-title">Marathoner</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">370d streak</text>
     </g>
-    <g transform="translate(468, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
+    <g transform="translate(312, 178)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
       <title id="title-mergeMaster">Merge Master</title>
       <desc id="desc-mergeMaster">50+ merged PRs</desc>
       
     <defs>
-      <linearGradient id="crb-ndzu40-mergeMaster-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+      <linearGradient id="crb-1q31vnp-mergeMaster-bg" x1="14%" y1="6%" x2="86%" y2="94%">
         <stop offset="0%" stop-color="#a7f3d0" />
         <stop offset="52%" stop-color="#38bdf8" />
         <stop offset="100%" stop-color="#2563eb" />
       </linearGradient>
-      <radialGradient id="crb-ndzu40-mergeMaster-glow" cx="50%" cy="44%" r="58%">
+      <radialGradient id="crb-1q31vnp-mergeMaster-glow" cx="50%" cy="44%" r="58%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
         <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
       </radialGradient>
-      <linearGradient id="crb-ndzu40-mergeMaster-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <linearGradient id="crb-1q31vnp-mergeMaster-rim" x1="15%" y1="0%" x2="85%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
         <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.35" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
       </linearGradient>
-      <filter id="crb-ndzu40-mergeMaster-drop" x="-16%" y="-14%" width="132%" height="134%">
+      <filter id="crb-1q31vnp-mergeMaster-drop" x="-16%" y="-14%" width="132%" height="134%">
         <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
       </filter>
-      <clipPath id="crb-ndzu40-mergeMaster-med">
+      <clipPath id="crb-1q31vnp-mergeMaster-med">
         <circle cx="70" cy="54" r="45.5" />
       </clipPath>
-      <radialGradient id="crb-ndzu40-mergeMaster-oc" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#d8b4fe"/><stop offset="56%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#4c1d95"/></radialGradient><radialGradient id="crb-ndzu40-mergeMaster-nd" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fef08a"/><stop offset="56%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient><radialGradient id="crb-ndzu40-mergeMaster-m2" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="56%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></radialGradient>
+      <radialGradient id="crb-1q31vnp-mergeMaster-oc" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#d8b4fe"/><stop offset="56%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#4c1d95"/></radialGradient><radialGradient id="crb-1q31vnp-mergeMaster-nd" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fef08a"/><stop offset="56%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient><radialGradient id="crb-1q31vnp-mergeMaster-m2" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="56%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></radialGradient>
     </defs>
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
     <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-mergeMaster-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-mergeMaster-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-mergeMaster-glow)" />
-      <g filter="url(#crb-ndzu40-mergeMaster-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M16 55c8-3 16-3 24 4c8-7 16-7 24-4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/><path d="M25 47c-9 4-14 11-10 16 3 4 10 1 12-5M55 47c9 4 14 11 10 16-3 4-10 1-12-5M33 52c-2 8.5-5.5 13-1 14 4.5 1 6.5-3.5 7.5-9.5M47 52c2 8.5 5.5 13 1 14-4.5 1-6.5-3.5-7.5-9.5" fill="none" stroke="url(#crb-ndzu40-mergeMaster-oc)" stroke-width="7.2" stroke-linecap="round"/><ellipse cx="40" cy="35" rx="20" ry="18" fill="url(#crb-ndzu40-mergeMaster-oc)"/><ellipse cx="32.5" cy="23" rx="7" ry="3.2" transform="rotate(-18 32.5 23)" fill="#ffffff" opacity="0.36"/><circle cx="32.5" cy="37.5" r="3.8" fill="#0f172a"/><circle cx="47.5" cy="37.5" r="3.8" fill="#0f172a"/><circle cx="33.8" cy="36.2" r="1.4" fill="#ffffff"/><circle cx="48.8" cy="36.2" r="1.4" fill="#ffffff"/><ellipse cx="26.5" cy="42" rx="3" ry="1.8" fill="#f472b6" opacity="0.65"/><ellipse cx="53.5" cy="42" rx="3" ry="1.8" fill="#f472b6" opacity="0.65"/><path d="M34.5 44c2.8 3.2 8.2 3.2 11 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><circle cx="15.5" cy="54" r="5.5" fill="url(#crb-ndzu40-mergeMaster-nd)"/><circle cx="64.5" cy="54" r="5.5" fill="url(#crb-ndzu40-mergeMaster-m2)"/><circle cx="40" cy="60.5" r="4.5" fill="#ffffff"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-mergeMaster-rim)" stroke-width="2.4" />
+    <g clip-path="url(#crb-1q31vnp-mergeMaster-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-mergeMaster-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-mergeMaster-glow)" />
+      <g filter="url(#crb-1q31vnp-mergeMaster-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M16 55c8-3 16-3 24 4c8-7 16-7 24-4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/><path d="M25 47c-9 4-14 11-10 16 3 4 10 1 12-5M55 47c9 4 14 11 10 16-3 4-10 1-12-5M33 52c-2 8.5-5.5 13-1 14 4.5 1 6.5-3.5 7.5-9.5M47 52c2 8.5 5.5 13 1 14-4.5 1-6.5-3.5-7.5-9.5" fill="none" stroke="url(#crb-1q31vnp-mergeMaster-oc)" stroke-width="7.2" stroke-linecap="round"/><ellipse cx="40" cy="35" rx="20" ry="18" fill="url(#crb-1q31vnp-mergeMaster-oc)"/><ellipse cx="32.5" cy="23" rx="7" ry="3.2" transform="rotate(-18 32.5 23)" fill="#ffffff" opacity="0.36"/><circle cx="32.5" cy="37.5" r="3.8" fill="#0f172a"/><circle cx="47.5" cy="37.5" r="3.8" fill="#0f172a"/><circle cx="33.8" cy="36.2" r="1.4" fill="#ffffff"/><circle cx="48.8" cy="36.2" r="1.4" fill="#ffffff"/><ellipse cx="26.5" cy="42" rx="3" ry="1.8" fill="#f472b6" opacity="0.65"/><ellipse cx="53.5" cy="42" rx="3" ry="1.8" fill="#f472b6" opacity="0.65"/><path d="M34.5 44c2.8 3.2 8.2 3.2 11 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><circle cx="15.5" cy="54" r="5.5" fill="url(#crb-1q31vnp-mergeMaster-nd)"/><circle cx="64.5" cy="54" r="5.5" fill="url(#crb-1q31vnp-mergeMaster-m2)"/><circle cx="40" cy="60.5" r="4.5" fill="#ffffff"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-mergeMaster-rim)" stroke-width="2.4" />
     </g>
     <text x="70" y="123" text-anchor="middle" class="char-title">Merge Master</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">1.1k merged PRs</text>
     </g>
-    <g transform="translate(0, 156)" role="img" aria-labelledby="title-polyglot desc-polyglot">
+    <g transform="translate(468, 178)" role="img" aria-labelledby="title-polyglot desc-polyglot">
       <title id="title-polyglot">Polyglot</title>
       <desc id="desc-polyglot">Used 5+ languages &gt;1%</desc>
       
     <defs>
-      <linearGradient id="crb-ndzu40-polyglot-bg" x1="14%" y1="6%" x2="86%" y2="94%">
+      <linearGradient id="crb-1q31vnp-polyglot-bg" x1="14%" y1="6%" x2="86%" y2="94%">
         <stop offset="0%" stop-color="#6ee7b7" />
         <stop offset="52%" stop-color="#0d9488" />
         <stop offset="100%" stop-color="#0369a1" />
       </linearGradient>
-      <radialGradient id="crb-ndzu40-polyglot-glow" cx="50%" cy="44%" r="58%">
+      <radialGradient id="crb-1q31vnp-polyglot-glow" cx="50%" cy="44%" r="58%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
         <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
       </radialGradient>
-      <linearGradient id="crb-ndzu40-polyglot-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <linearGradient id="crb-1q31vnp-polyglot-rim" x1="15%" y1="0%" x2="85%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
         <stop offset="50%" stop-color="#99f6e4" stop-opacity="0.35" />
         <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
       </linearGradient>
-      <filter id="crb-ndzu40-polyglot-drop" x="-16%" y="-14%" width="132%" height="134%">
+      <filter id="crb-1q31vnp-polyglot-drop" x="-16%" y="-14%" width="132%" height="134%">
         <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
       </filter>
-      <clipPath id="crb-ndzu40-polyglot-med">
+      <clipPath id="crb-1q31vnp-polyglot-med">
         <circle cx="70" cy="54" r="45.5" />
       </clipPath>
-      <radialGradient id="crb-ndzu40-polyglot-r" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fda4af"/><stop offset="56%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></radialGradient><linearGradient id="crb-ndzu40-polyglot-w" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fde047"/><stop offset="52%" stop-color="#22c55e"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+      <radialGradient id="crb-1q31vnp-polyglot-r" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fda4af"/><stop offset="56%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></radialGradient><linearGradient id="crb-1q31vnp-polyglot-w" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fde047"/><stop offset="52%" stop-color="#22c55e"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
     </defs>
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
     <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-polyglot-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-polyglot-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-polyglot-glow)" />
-      <g filter="url(#crb-ndzu40-polyglot-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M29 21c-2-7.5 4.5-10.5 8.5-5 2-5.5 8.5-6.5 9.5 0 3.5-3 6.5 0 4.5 5.5Z" fill="#fde047"/><path d="M24 43c-7.5 5.5-9.5 16-4 23l16-2Z" fill="url(#crb-ndzu40-polyglot-w)"/><ellipse cx="41" cy="49" rx="16" ry="17.5" fill="url(#crb-ndzu40-polyglot-r)"/><path d="M46 42c8.5 2 14.5 10.5 11.5 20l-14.5-3Z" fill="url(#crb-ndzu40-polyglot-w)"/><circle cx="40" cy="31" r="14.5" fill="url(#crb-ndzu40-polyglot-r)"/><ellipse cx="44.5" cy="31.5" rx="9.5" ry="8" fill="#ffffff"/><circle cx="44" cy="30.5" r="3.3" fill="#0f172a"/><circle cx="45.2" cy="29.3" r="1.2" fill="#ffffff"/><path d="M50 30c8.5 0 11.5 4.8 10 11.2-3.8-1-6.8-1.5-10-1.5Z" fill="#facc15"/><path d="M50 39c3.8 0 6.2 1 7.2 3.8-3.5 1-5.5 0-7.2-1Z" fill="#334155"/><path d="M15 39l-4.5 4 4.5 4M65 39l4.5 4-4.5 4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-polyglot-rim)" stroke-width="2.4" />
+    <g clip-path="url(#crb-1q31vnp-polyglot-med)">
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-polyglot-bg)" />
+      <circle cx="70" cy="54" r="45.5" fill="url(#crb-1q31vnp-polyglot-glow)" />
+      <g filter="url(#crb-1q31vnp-polyglot-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M29 21c-2-7.5 4.5-10.5 8.5-5 2-5.5 8.5-6.5 9.5 0 3.5-3 6.5 0 4.5 5.5Z" fill="#fde047"/><path d="M24 43c-7.5 5.5-9.5 16-4 23l16-2Z" fill="url(#crb-1q31vnp-polyglot-w)"/><ellipse cx="41" cy="49" rx="16" ry="17.5" fill="url(#crb-1q31vnp-polyglot-r)"/><path d="M46 42c8.5 2 14.5 10.5 11.5 20l-14.5-3Z" fill="url(#crb-1q31vnp-polyglot-w)"/><circle cx="40" cy="31" r="14.5" fill="url(#crb-1q31vnp-polyglot-r)"/><ellipse cx="44.5" cy="31.5" rx="9.5" ry="8" fill="#ffffff"/><circle cx="44" cy="30.5" r="3.3" fill="#0f172a"/><circle cx="45.2" cy="29.3" r="1.2" fill="#ffffff"/><path d="M50 30c8.5 0 11.5 4.8 10 11.2-3.8-1-6.8-1.5-10-1.5Z" fill="#facc15"/><path d="M50 39c3.8 0 6.2 1 7.2 3.8-3.5 1-5.5 0-7.2-1Z" fill="#334155"/><path d="M15 39l-4.5 4 4.5 4M65 39l4.5 4-4.5 4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-1q31vnp-polyglot-rim)" stroke-width="2.4" />
     </g>
     <text x="70" y="123" text-anchor="middle" class="char-title">Polyglot</text>
-    </g>
-    <g transform="translate(156, 156)" role="img" aria-labelledby="title-soloArtist desc-soloArtist">
-      <title id="title-soloArtist">Solo Artist</title>
-      <desc id="desc-soloArtist">500+ commits in solo repos</desc>
-      
-    <defs>
-      <linearGradient id="crb-ndzu40-soloArtist-bg" x1="14%" y1="6%" x2="86%" y2="94%">
-        <stop offset="0%" stop-color="#bae6fd" />
-        <stop offset="52%" stop-color="#60a5fa" />
-        <stop offset="100%" stop-color="#334155" />
-      </linearGradient>
-      <radialGradient id="crb-ndzu40-soloArtist-glow" cx="50%" cy="44%" r="58%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
-        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
-        <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
-      </radialGradient>
-      <linearGradient id="crb-ndzu40-soloArtist-rim" x1="15%" y1="0%" x2="85%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
-        <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.35" />
-        <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
-      </linearGradient>
-      <filter id="crb-ndzu40-soloArtist-drop" x="-16%" y="-14%" width="132%" height="134%">
-        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
-      </filter>
-      <clipPath id="crb-ndzu40-soloArtist-med">
-        <circle cx="70" cy="54" r="45.5" />
-      </clipPath>
-      <radialGradient id="crb-ndzu40-soloArtist-wf" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#ffffff"/><stop offset="56%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#64748b"/></radialGradient><linearGradient id="crb-ndzu40-soloArtist-cr" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="52%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-soloArtist-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-soloArtist-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-soloArtist-glow)" />
-      <g filter="url(#crb-ndzu40-soloArtist-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M22 33l-2-16 14 9ZM58 33l2-16-14 9Z" fill="url(#crb-ndzu40-soloArtist-wf)"/><path d="M23.5 30l-1-9.5 8.5 5.5ZM56.5 30l1-9.5-8.5 5.5Z" fill="#94a3b8"/><path d="M20 65c2-12 8-19 20-19s18 7 20 19Z" fill="url(#crb-ndzu40-soloArtist-wf)"/><path d="M22 41c0-11.5 8.5-18.5 18-18.5s18 7 18 18.5c0 9.5-8.5 15.5-18 16.5-9.5-1-18-7-18-16.5Z" fill="url(#crb-ndzu40-soloArtist-wf)"/><path d="M22 41c5.5 1 9.5 4.2 12.5 9.5 3.2 4.2 7.8 4.2 11 0 3-5.3 7-8.5 12.5-9.5-2 8.5-8.5 14.5-18 15.5-9.5-1-16-7-18-15.5Z" fill="#ffffff"/><polygon points="27,24 29.5,12 35,18.5 40,9.5 45,18.5 50.5,12 53,24" fill="url(#crb-ndzu40-soloArtist-cr)"/><circle cx="40" cy="19.5" r="2.2" fill="#38bdf8"/><circle cx="33" cy="39" r="3" fill="#0f172a"/><circle cx="47" cy="39" r="3" fill="#0f172a"/><circle cx="34" cy="37.8" r="1.1" fill="#ffffff"/><circle cx="48" cy="37.8" r="1.1" fill="#ffffff"/><polygon points="36.8,44.5 43.2,44.5 40,49" fill="#1e293b"/><path d="M35.5 51c2.2 2.2 6.8 2.2 9 0" fill="none" stroke="#334155" stroke-width="2.1" stroke-linecap="round"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-soloArtist-rim)" stroke-width="2.4" />
-    </g>
-    <text x="70" y="123" text-anchor="middle" class="char-title">Solo Artist</text>
-    </g>
-    <g transform="translate(312, 156)" role="img" aria-labelledby="title-sprinter desc-sprinter">
-      <title id="title-sprinter">Sprinter</title>
-      <desc id="desc-sprinter">50+ contributions in a single day</desc>
-      
-    <defs>
-      <linearGradient id="crb-ndzu40-sprinter-bg" x1="14%" y1="6%" x2="86%" y2="94%">
-        <stop offset="0%" stop-color="#67e8f9" />
-        <stop offset="52%" stop-color="#0284c7" />
-        <stop offset="100%" stop-color="#1e3a8a" />
-      </linearGradient>
-      <radialGradient id="crb-ndzu40-sprinter-glow" cx="50%" cy="44%" r="58%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
-        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
-        <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
-      </radialGradient>
-      <linearGradient id="crb-ndzu40-sprinter-rim" x1="15%" y1="0%" x2="85%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
-        <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.35" />
-        <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
-      </linearGradient>
-      <filter id="crb-ndzu40-sprinter-drop" x="-16%" y="-14%" width="132%" height="134%">
-        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
-      </filter>
-      <clipPath id="crb-ndzu40-sprinter-med">
-        <circle cx="70" cy="54" r="45.5" />
-      </clipPath>
-      <radialGradient id="crb-ndzu40-sprinter-f" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fef08a"/><stop offset="56%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient><linearGradient id="crb-ndzu40-sprinter-g" x1="16%" y1="8%" x2="84%" y2="92%"><stop offset="0%" stop-color="#fda4af"/><stop offset="52%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#9f1239"/></linearGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-sprinter-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-sprinter-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-sprinter-glow)" />
-      <g filter="url(#crb-ndzu40-sprinter-drop)" transform="translate(22.5, 7.5) scale(1.185)"><path d="M8 34h10M6 43h9M62 34h10M65 43h9" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.78"/><path d="M23 27l-5-12 13 5ZM57 27l5-12-13 5Z" fill="url(#crb-ndzu40-sprinter-f)"/><path d="M21 65c2-12 8-18 19-18s17 6 19 18Z" fill="url(#crb-ndzu40-sprinter-f)"/><ellipse cx="40" cy="38" rx="19" ry="16.5" fill="url(#crb-ndzu40-sprinter-f)"/><circle cx="29" cy="27" r="2" fill="#78350f"/><circle cx="51" cy="27" r="2" fill="#78350f"/><circle cx="40" cy="24" r="2.2" fill="#78350f"/><path d="M31.5 42.5l-4 7.5M48.5 42.5l4 7.5" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/><rect x="21" y="31" width="38" height="11.5" rx="5.75" fill="url(#crb-ndzu40-sprinter-g)"/><path d="M25.5 34.5h10.5M44.5 34.5h9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/><ellipse cx="40" cy="48.5" rx="9" ry="6" fill="#fef9c3"/><polygon points="36.8,45 43.2,45 40,48.5" fill="#451a03"/><path d="M35 50.5c2.5 2.8 7.5 2.8 10 0" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-sprinter-rim)" stroke-width="2.4" />
-    </g>
-    <text x="70" y="123" text-anchor="middle" class="char-title">Sprinter</text>
-    </g>
-    <g transform="translate(468, 156)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
-      <title id="title-starMagnet">Star Magnet</title>
-      <desc id="desc-starMagnet">Over 100 total stars</desc>
-      
-    <defs>
-      <linearGradient id="crb-ndzu40-starMagnet-bg" x1="14%" y1="6%" x2="86%" y2="94%">
-        <stop offset="0%" stop-color="#a5b4fc" />
-        <stop offset="52%" stop-color="#6366f1" />
-        <stop offset="100%" stop-color="#1e1b4b" />
-      </linearGradient>
-      <radialGradient id="crb-ndzu40-starMagnet-glow" cx="50%" cy="44%" r="58%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
-        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.04" />
-        <stop offset="100%" stop-color="#090d16" stop-opacity="0.18" />
-      </radialGradient>
-      <linearGradient id="crb-ndzu40-starMagnet-rim" x1="15%" y1="0%" x2="85%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
-        <stop offset="50%" stop-color="#fde047" stop-opacity="0.35" />
-        <stop offset="100%" stop-color="#090d16" stop-opacity="0.28" />
-      </linearGradient>
-      <filter id="crb-ndzu40-starMagnet-drop" x="-16%" y="-14%" width="132%" height="134%">
-        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
-      </filter>
-      <clipPath id="crb-ndzu40-starMagnet-med">
-        <circle cx="70" cy="54" r="45.5" />
-      </clipPath>
-      <radialGradient id="crb-ndzu40-starMagnet-cb" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="56%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient><radialGradient id="crb-ndzu40-starMagnet-st" cx="35%" cy="26%" r="74%"><stop offset="0%" stop-color="#ffffff"/><stop offset="56%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
-    <g clip-path="url(#crb-ndzu40-starMagnet-med)">
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-starMagnet-bg)" />
-      <circle cx="70" cy="54" r="45.5" fill="url(#crb-ndzu40-starMagnet-glow)" />
-      <g filter="url(#crb-ndzu40-starMagnet-drop)" transform="translate(22.5, 7.5) scale(1.185)"><circle cx="24" cy="23" r="7.2" fill="url(#crb-ndzu40-starMagnet-cb)"/><circle cx="56" cy="23" r="7.2" fill="url(#crb-ndzu40-starMagnet-cb)"/><circle cx="24" cy="23" r="3.6" fill="#fef3c7"/><circle cx="56" cy="23" r="3.6" fill="#fef3c7"/><path d="M20 65c2-12 8-19 20-19s18 7 20 19Z" fill="url(#crb-ndzu40-starMagnet-cb)"/><ellipse cx="40" cy="37" rx="19" ry="16" fill="url(#crb-ndzu40-starMagnet-cb)"/><ellipse cx="40" cy="42.5" rx="9" ry="6.2" fill="#fffbeb"/><circle cx="32.5" cy="35.5" r="3.2" fill="#0f172a"/><circle cx="47.5" cy="35.5" r="3.2" fill="#0f172a"/><circle cx="33.6" cy="34.4" r="1.2" fill="#fde047"/><circle cx="48.6" cy="34.4" r="1.2" fill="#fde047"/><ellipse cx="27" cy="40.5" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/><ellipse cx="53" cy="40.5" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/><ellipse cx="40" cy="40.2" rx="3.2" ry="2.2" fill="#451a03"/><path d="M36 44.5c2 2.2 6 2.2 8 0" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/><polygon points="40,45.5 43.4,52.5 51.2,53.6 45.6,59 47,66.6 40,62.9 33,66.6 34.4,59 28.8,53.6 36.6,52.5" fill="url(#crb-ndzu40-starMagnet-st)"/><circle cx="26.5" cy="56.5" r="4.8" fill="url(#crb-ndzu40-starMagnet-cb)"/><circle cx="53.5" cy="56.5" r="4.8" fill="url(#crb-ndzu40-starMagnet-cb)"/></g>
-      <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#crb-ndzu40-starMagnet-rim)" stroke-width="2.4" />
-    </g>
-    <text x="70" y="123" text-anchor="middle" class="char-title">Star Magnet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">15 languages</text>
     </g>
 </svg>

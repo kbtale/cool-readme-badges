@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-1yn9pua" viewBox="0 0 608 296" width="608" height="296">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-17c92xz" viewBox="0 0 608 340" width="608" height="340">
   
   <style>
-    .crb-1yn9pua {
+    .crb-17c92xz {
       --badge-bg: #0d1117;
       --badge-surface: #161b22;
       --badge-border: #30363d;
@@ -17,8 +17,9 @@
       --badge-locked-border: #21262d;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-1yn9pua .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-1yn9pua .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-17c92xz .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-17c92xz .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-17c92xz .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
     .badge-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
   
   </style>
@@ -28,127 +29,135 @@
       <desc id="desc-codeDiet">Popular repo under 50KB</desc>
       
     <defs>
-      <linearGradient id="crb-1yn9pua-codeDiet-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-17c92xz-codeDiet-card" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
-      <linearGradient id="crb-1yn9pua-codeDiet-lf" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+      <linearGradient id="crb-17c92xz-codeDiet-lf" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-codeDiet-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-codeDiet-card)" stroke="var(--badge-border)" stroke-width="1" />
     <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M61 18C38 18 21 29.5 18 54.5L16 64l9.5-2C50.5 59 61 41.5 61 18Z" fill="url(#crb-1yn9pua-codeDiet-lf)"/><path d="M61 18L20 59l5.5 3C50.5 59 61 41.5 61 18Z" fill="#14532d" opacity="0.2"/><path d="M21 58.5C32 46.5 43 35.5 55.5 23.5" fill="none" stroke="#dcfce7" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/><path d="M35 45l-3.5-9.5M44 36l-3-8.5M38.5 42l9.5 3M47.5 33l8 2.5" fill="none" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" opacity="0.72"/></g>
+    <g transform="translate(26, 13) scale(1.1)"><path d="M61 18C38 18 21 29.5 18 54.5L16 64l9.5-2C50.5 59 61 41.5 61 18Z" fill="url(#crb-17c92xz-codeDiet-lf)"/><path d="M61 18L20 59l5.5 3C50.5 59 61 41.5 61 18Z" fill="#14532d" opacity="0.2"/><path d="M21 58.5C32 46.5 43 35.5 55.5 23.5" fill="none" stroke="#dcfce7" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/><path d="M35 45l-3.5-9.5M44 36l-3-8.5M38.5 42l9.5 3M47.5 33l8 2.5" fill="none" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" opacity="0.72"/></g>
     <text x="70" y="121" text-anchor="middle" class="badge-title">Code Diet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">5.4k stars in 24KB</text>
     </g>
     <g transform="translate(156, 0)" role="img" aria-labelledby="title-explorer desc-explorer">
       <title id="title-explorer">Explorer</title>
       <desc id="desc-explorer">Contributed to 10+ unique external repos</desc>
       
     <defs>
-      <linearGradient id="crb-1yn9pua-explorer-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-17c92xz-explorer-card" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
-      <linearGradient id="crb-1yn9pua-explorer-rg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></linearGradient><radialGradient id="crb-1yn9pua-explorer-dl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient><linearGradient id="crb-1yn9pua-explorer-n" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#dc2626"/></linearGradient><linearGradient id="crb-1yn9pua-explorer-s" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+      <linearGradient id="crb-17c92xz-explorer-rg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></linearGradient><radialGradient id="crb-17c92xz-explorer-dl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient><linearGradient id="crb-17c92xz-explorer-n" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#dc2626"/></linearGradient><linearGradient id="crb-17c92xz-explorer-s" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-explorer-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-explorer-card)" stroke="var(--badge-border)" stroke-width="1" />
     <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><circle cx="40" cy="40" r="25" fill="url(#crb-1yn9pua-explorer-rg)"/><circle cx="40" cy="40" r="19.5" fill="url(#crb-1yn9pua-explorer-dl)"/><path d="M40 23v2.5M40 54.5V57M23 40h2.5M54.5 40H57" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/><polygon points="40,22 46,40 34,40" fill="url(#crb-1yn9pua-explorer-n)"/><polygon points="40,58 46,40 34,40" fill="url(#crb-1yn9pua-explorer-s)"/><circle cx="40" cy="40" r="3.6" fill="url(#crb-1yn9pua-explorer-rg)"/><circle cx="39" cy="39" r="1.2" fill="#ffffff" opacity="0.85"/></g>
+    <g transform="translate(26, 13) scale(1.1)"><circle cx="40" cy="40" r="25" fill="url(#crb-17c92xz-explorer-rg)"/><circle cx="40" cy="40" r="19.5" fill="url(#crb-17c92xz-explorer-dl)"/><path d="M40 23v2.5M40 54.5V57M23 40h2.5M54.5 40H57" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/><polygon points="40,22 46,40 34,40" fill="url(#crb-17c92xz-explorer-n)"/><polygon points="40,58 46,40 34,40" fill="url(#crb-17c92xz-explorer-s)"/><circle cx="40" cy="40" r="3.6" fill="url(#crb-17c92xz-explorer-rg)"/><circle cx="39" cy="39" r="1.2" fill="#ffffff" opacity="0.85"/></g>
     <text x="70" y="121" text-anchor="middle" class="badge-title">Explorer</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">52 external repos</text>
     </g>
-    <g transform="translate(312, 0)" role="img" aria-labelledby="title-marathoner desc-marathoner">
+    <g transform="translate(312, 0)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
+      <title id="title-forkMagnet">Fork Magnet</title>
+      <desc id="desc-forkMagnet">5+ total forks across owned repos</desc>
+      
+    <defs>
+      <linearGradient id="crb-17c92xz-forkMagnet-card" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </linearGradient>
+      <linearGradient id="crb-17c92xz-forkMagnet-mg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient><linearGradient id="crb-17c92xz-forkMagnet-nd" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-forkMagnet-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <g transform="translate(26, 13) scale(1.1)"><path d="M15 24h12v18a13 13 0 0 0 26 0V24h12v18a25 25 0 0 1-50 0Z" fill="url(#crb-17c92xz-forkMagnet-mg)"/><rect x="15" y="15" width="12" height="10" rx="2" fill="#cbd5e1"/><rect x="53" y="15" width="12" height="10" rx="2" fill="#cbd5e1"/><circle cx="40" cy="23" r="6.8" fill="url(#crb-17c92xz-forkMagnet-nd)"/></g>
+    <text x="70" y="121" text-anchor="middle" class="badge-title">Fork Magnet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">2.1k total forks</text>
+    </g>
+    <g transform="translate(468, 0)" role="img" aria-labelledby="title-githubVeteran desc-githubVeteran">
+      <title id="title-githubVeteran">GitHub Veteran</title>
+      <desc id="desc-githubVeteran">2+ years on GitHub</desc>
+      
+    <defs>
+      <linearGradient id="crb-17c92xz-githubVeteran-card" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </linearGradient>
+      <linearGradient id="crb-17c92xz-githubVeteran-rb" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#9f1239"/></linearGradient><linearGradient id="crb-17c92xz-githubVeteran-md" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-githubVeteran-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <g transform="translate(26, 13) scale(1.1)"><path d="M26 44l-6 22 10-4.5 7 6.5 6-21ZM54 44l6 22-10-4.5-7 6.5-6-21Z" fill="url(#crb-17c92xz-githubVeteran-rb)"/><circle cx="40" cy="33" r="21" fill="url(#crb-17c92xz-githubVeteran-md)"/><circle cx="40" cy="33" r="15" fill="#d97706" opacity="0.45"/><polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="#fffbeb"/></g>
+    <text x="70" y="121" text-anchor="middle" class="badge-title">GitHub Veteran</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">12y on GitHub</text>
+    </g>
+    <g transform="translate(0, 178)" role="img" aria-labelledby="title-longTermMaintainer desc-longTermMaintainer">
+      <title id="title-longTermMaintainer">Maintainer</title>
+      <desc id="desc-longTermMaintainer">Maintained a repository for 1+ year</desc>
+      
+    <defs>
+      <linearGradient id="crb-17c92xz-longTermMaintainer-card" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </linearGradient>
+      <linearGradient id="crb-17c92xz-longTermMaintainer-cs" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+    </defs>
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-longTermMaintainer-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <g transform="translate(26, 13) scale(1.1)"><rect x="34" y="12" width="12" height="9" rx="3" fill="url(#crb-17c92xz-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="22" fill="url(#crb-17c92xz-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="16" fill="#fffbeb"/><path d="M40 44V32M40 44l9 5" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round"/><circle cx="40" cy="44" r="2.6" fill="#d97706"/></g>
+    <text x="70" y="121" text-anchor="middle" class="badge-title">Maintainer</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">8.9y maintained</text>
+    </g>
+    <g transform="translate(156, 178)" role="img" aria-labelledby="title-marathoner desc-marathoner">
       <title id="title-marathoner">Marathoner</title>
       <desc id="desc-marathoner">30+ day contribution streak</desc>
       
     <defs>
-      <linearGradient id="crb-1yn9pua-marathoner-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-17c92xz-marathoner-card" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
-      <linearGradient id="crb-1yn9pua-marathoner-f1" x1="30%" y1="5%" x2="70%" y2="95%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#dc2626"/></linearGradient><linearGradient id="crb-1yn9pua-marathoner-f2" x1="40%" y1="15%" x2="60%" y2="95%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+      <linearGradient id="crb-17c92xz-marathoner-f1" x1="30%" y1="5%" x2="70%" y2="95%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#dc2626"/></linearGradient><linearGradient id="crb-17c92xz-marathoner-f2" x1="40%" y1="15%" x2="60%" y2="95%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-marathoner-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-marathoner-card)" stroke="var(--badge-border)" stroke-width="1" />
     <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M42 13c2 10.5-7 15.5-7 24.5 0 3.8 2.8 6.6 6.4 6.6 4.6 0 7.4-4.6 6.4-10.2 7.6 4.8 11.8 12 11.8 20.3A19.6 19.6 0 0 1 20.4 54.2C20.4 39.8 30.8 29.2 42 13Z" fill="url(#crb-1yn9pua-marathoner-f1)"/><path d="M40.5 36.5c4.5 4.8 8 9.2 8 15.5a8.5 8.5 0 0 1-17 0c0-5.8 4-11 9-15.5Z" fill="url(#crb-1yn9pua-marathoner-f2)"/><ellipse cx="38" cy="49" rx="2.2" ry="4.5" transform="rotate(-12 38 49)" fill="#ffffff" opacity="0.65"/></g>
+    <g transform="translate(26, 13) scale(1.1)"><path d="M42 13c2 10.5-7 15.5-7 24.5 0 3.8 2.8 6.6 6.4 6.6 4.6 0 7.4-4.6 6.4-10.2 7.6 4.8 11.8 12 11.8 20.3A19.6 19.6 0 0 1 20.4 54.2C20.4 39.8 30.8 29.2 42 13Z" fill="url(#crb-17c92xz-marathoner-f1)"/><path d="M40.5 36.5c4.5 4.8 8 9.2 8 15.5a8.5 8.5 0 0 1-17 0c0-5.8 4-11 9-15.5Z" fill="url(#crb-17c92xz-marathoner-f2)"/><ellipse cx="38" cy="49" rx="2.2" ry="4.5" transform="rotate(-12 38 49)" fill="#ffffff" opacity="0.65"/></g>
     <text x="70" y="121" text-anchor="middle" class="badge-title">Marathoner</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">370d streak</text>
     </g>
-    <g transform="translate(468, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
+    <g transform="translate(312, 178)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
       <title id="title-mergeMaster">Merge Master</title>
       <desc id="desc-mergeMaster">50+ merged PRs</desc>
       
     <defs>
-      <linearGradient id="crb-1yn9pua-mergeMaster-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-17c92xz-mergeMaster-card" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
-      <linearGradient id="crb-1yn9pua-mergeMaster-tr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient><radialGradient id="crb-1yn9pua-mergeMaster-a" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></radialGradient><radialGradient id="crb-1yn9pua-mergeMaster-b" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></radialGradient><radialGradient id="crb-1yn9pua-mergeMaster-c" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></radialGradient>
+      <linearGradient id="crb-17c92xz-mergeMaster-tr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient><radialGradient id="crb-17c92xz-mergeMaster-a" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></radialGradient><radialGradient id="crb-17c92xz-mergeMaster-b" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></radialGradient><radialGradient id="crb-17c92xz-mergeMaster-c" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></radialGradient>
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-mergeMaster-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-mergeMaster-card)" stroke="var(--badge-border)" stroke-width="1" />
     <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M26 22v36" stroke="url(#crb-1yn9pua-mergeMaster-tr)" stroke-width="5.5" stroke-linecap="round"/><path d="M26 30c0 12 9.5 21 27 21" fill="none" stroke="url(#crb-1yn9pua-mergeMaster-tr)" stroke-width="5.5" stroke-linecap="round"/><circle cx="26" cy="21" r="8.5" fill="url(#crb-1yn9pua-mergeMaster-a)"/><circle cx="26" cy="21" r="3" fill="#ffffff" opacity="0.85"/><circle cx="26" cy="59" r="8.5" fill="url(#crb-1yn9pua-mergeMaster-b)"/><circle cx="26" cy="59" r="3" fill="#ffffff" opacity="0.85"/><circle cx="54" cy="51" r="8.5" fill="url(#crb-1yn9pua-mergeMaster-c)"/><circle cx="54" cy="51" r="3" fill="#ffffff" opacity="0.85"/></g>
+    <g transform="translate(26, 13) scale(1.1)"><path d="M26 22v36" stroke="url(#crb-17c92xz-mergeMaster-tr)" stroke-width="5.5" stroke-linecap="round"/><path d="M26 30c0 12 9.5 21 27 21" fill="none" stroke="url(#crb-17c92xz-mergeMaster-tr)" stroke-width="5.5" stroke-linecap="round"/><circle cx="26" cy="21" r="8.5" fill="url(#crb-17c92xz-mergeMaster-a)"/><circle cx="26" cy="21" r="3" fill="#ffffff" opacity="0.85"/><circle cx="26" cy="59" r="8.5" fill="url(#crb-17c92xz-mergeMaster-b)"/><circle cx="26" cy="59" r="3" fill="#ffffff" opacity="0.85"/><circle cx="54" cy="51" r="8.5" fill="url(#crb-17c92xz-mergeMaster-c)"/><circle cx="54" cy="51" r="3" fill="#ffffff" opacity="0.85"/></g>
     <text x="70" y="121" text-anchor="middle" class="badge-title">Merge Master</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">1.1k merged PRs</text>
     </g>
-    <g transform="translate(0, 156)" role="img" aria-labelledby="title-polyglot desc-polyglot">
+    <g transform="translate(468, 178)" role="img" aria-labelledby="title-polyglot desc-polyglot">
       <title id="title-polyglot">Polyglot</title>
       <desc id="desc-polyglot">Used 5+ languages &gt;1%</desc>
       
     <defs>
-      <linearGradient id="crb-1yn9pua-polyglot-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-17c92xz-polyglot-card" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
-      <linearGradient id="crb-1yn9pua-polyglot-l" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/></linearGradient><linearGradient id="crb-1yn9pua-polyglot-m" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient><linearGradient id="crb-1yn9pua-polyglot-r" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+      <linearGradient id="crb-17c92xz-polyglot-l" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/></linearGradient><linearGradient id="crb-17c92xz-polyglot-m" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient><linearGradient id="crb-17c92xz-polyglot-r" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-polyglot-card)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-17c92xz-polyglot-card)" stroke="var(--badge-border)" stroke-width="1" />
     <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M27 27L14 40l13 13" fill="none" stroke="url(#crb-1yn9pua-polyglot-l)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 21L35 59" fill="none" stroke="url(#crb-1yn9pua-polyglot-m)" stroke-width="6" stroke-linecap="round"/><path d="M53 27l13 13-13 13" fill="none" stroke="url(#crb-1yn9pua-polyglot-r)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 29.5l-6.5 6.5M55.5 29.5l6.5 6.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/></g>
+    <g transform="translate(26, 13) scale(1.1)"><path d="M27 27L14 40l13 13" fill="none" stroke="url(#crb-17c92xz-polyglot-l)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 21L35 59" fill="none" stroke="url(#crb-17c92xz-polyglot-m)" stroke-width="6" stroke-linecap="round"/><path d="M53 27l13 13-13 13" fill="none" stroke="url(#crb-17c92xz-polyglot-r)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 29.5l-6.5 6.5M55.5 29.5l6.5 6.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/></g>
     <text x="70" y="121" text-anchor="middle" class="badge-title">Polyglot</text>
-    </g>
-    <g transform="translate(156, 156)" role="img" aria-labelledby="title-soloArtist desc-soloArtist">
-      <title id="title-soloArtist">Solo Artist</title>
-      <desc id="desc-soloArtist">500+ commits in solo repos</desc>
-      
-    <defs>
-      <linearGradient id="crb-1yn9pua-soloArtist-card" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </linearGradient>
-      <linearGradient id="crb-1yn9pua-soloArtist-m1" x1="20%" y1="10%" x2="80%" y2="90%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient><linearGradient id="crb-1yn9pua-soloArtist-m2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient><linearGradient id="crb-1yn9pua-soloArtist-cr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-soloArtist-card)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M12 63L37 24l12 20l8-12l12 31Z" fill="url(#crb-1yn9pua-soloArtist-m1)"/><path d="M37 24l12 20l8-12l12 31H42Z" fill="#0f172a" opacity="0.22"/><path d="M27.5 39L37 24l9 15-4.8 3-4.2-4.2-4.2 4.2Z" fill="url(#crb-1yn9pua-soloArtist-m2)"/><polygon points="25,22 27,11 33.5,16.5 38.5,9.5 43.5,16.5 50,11 52,22" fill="url(#crb-1yn9pua-soloArtist-cr)"/><circle cx="38.5" cy="9.5" r="2" fill="#fef9c3"/></g>
-    <text x="70" y="121" text-anchor="middle" class="badge-title">Solo Artist</text>
-    </g>
-    <g transform="translate(312, 156)" role="img" aria-labelledby="title-sprinter desc-sprinter">
-      <title id="title-sprinter">Sprinter</title>
-      <desc id="desc-sprinter">50+ contributions in a single day</desc>
-      
-    <defs>
-      <linearGradient id="crb-1yn9pua-sprinter-card" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </linearGradient>
-      <linearGradient id="crb-1yn9pua-sprinter-b1" x1="20%" y1="5%" x2="80%" y2="95%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient><linearGradient id="crb-1yn9pua-sprinter-b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-sprinter-card)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M45 13L21 43h16.5L32.5 67L59 36H42.5Z" fill="url(#crb-1yn9pua-sprinter-b1)"/><path d="M45 13L40 38l19-2L32.5 67l5-24H21Z" fill="url(#crb-1yn9pua-sprinter-b2)" opacity="0.45"/><path d="M42 19L29 36" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/></g>
-    <text x="70" y="121" text-anchor="middle" class="badge-title">Sprinter</text>
-    </g>
-    <g transform="translate(468, 156)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
-      <title id="title-starMagnet">Star Magnet</title>
-      <desc id="desc-starMagnet">Over 100 total stars</desc>
-      
-    <defs>
-      <linearGradient id="crb-1yn9pua-starMagnet-card" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </linearGradient>
-      <linearGradient id="crb-1yn9pua-starMagnet-s1" x1="20%" y1="10%" x2="80%" y2="90%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient><linearGradient id="crb-1yn9pua-starMagnet-s2" x1="20%" y1="10%" x2="80%" y2="90%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-1yn9pua-starMagnet-card)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M40 13l8.2 16.8L66.8 32.5L53.4 45.5L56.6 64L40 55.2L23.4 64L26.6 45.5L13.2 32.5L31.8 29.8Z" fill="url(#crb-1yn9pua-starMagnet-s1)"/><polygon points="40,13 40,41 48.2,29.8" fill="url(#crb-1yn9pua-starMagnet-s2)" opacity="0.5"/><polygon points="66.8,32.5 40,41 53.4,45.5" fill="url(#crb-1yn9pua-starMagnet-s2)" opacity="0.6"/><polygon points="56.6,64 40,41 40,55.2" fill="url(#crb-1yn9pua-starMagnet-s2)" opacity="0.65"/><polygon points="23.4,64 40,41 26.6,45.5" fill="url(#crb-1yn9pua-starMagnet-s2)" opacity="0.45"/><polygon points="13.2,32.5 40,41 31.8,29.8" fill="#ffffff" opacity="0.32"/></g>
-    <text x="70" y="121" text-anchor="middle" class="badge-title">Star Magnet</text>
+      <text x="70" y="156" text-anchor="middle" class="badge-stat">15 languages</text>
     </g>
 </svg>

@@ -344,4 +344,160 @@ export const claySculptures: Record<string, ClaySculpture> = {
       `<rect x="28" y="40" width="24" height="11" rx="5.5" fill="url(#${p}-tag)"/>` +
       `<rect x="33" y="44" width="14" height="3" rx="1.5" fill="#92400e" opacity="0.55"/>`,
   },
+  githubVeteran: {
+    topColor: '#fcd34d',
+    midColor: '#d97706',
+    deepColor: '#78350f',
+    defs: (p) =>
+      linearGrad(`${p}-rib`, '#fca5a5', '#e11d48', '#881337') +
+      sphereGrad(`${p}-med`, '#fef08a', '#f59e0b', '#92400e') +
+      sphereGrad(`${p}-in`, '#fde68a', '#d97706', '#78350f'),
+    markup: (p) =>
+      `<path d="M26 44l-6 23 11-5 7 7 6-23ZM54 44l6 23-11-5-7 7-6-23Z" transform="translate(2,4)" fill="#090d16" opacity="0.24"/>` +
+      `<path d="M26 44l-6 23 11-5 7 7 6-23Z" fill="url(#${p}-rib)"/>` +
+      `<path d="M54 44l6 23-11-5-7 7-6-23Z" fill="url(#${p}-rib)"/>` +
+      `<circle cx="40" cy="33" r="22" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
+      `<circle cx="40" cy="33" r="22" fill="url(#${p}-med)"/>` +
+      `<circle cx="40" cy="33" r="16" fill="url(#${p}-in)"/>` +
+      `<polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="#fffbeb"/>` +
+      `<path d="M25 22c4-5 11-8 18-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.58"/>`,
+  },
+  prolificBuilder: {
+    topColor: '#5eead4',
+    midColor: '#14b8a6',
+    deepColor: '#0f766e',
+    defs: (p) =>
+      linearGrad(`${p}-b1`, '#fde68a', '#f59e0b', '#b45309') +
+      linearGrad(`${p}-b2`, '#93c5fd', '#3b82f6', '#1d4ed8') +
+      linearGrad(`${p}-b3`, '#6ee7b7', '#10b981', '#047857'),
+    markup: (p) =>
+      `<g transform="translate(3,5)" fill="#090d16" opacity="0.26"><rect x="13" y="42" width="25" height="22" rx="6"/><rect x="42" y="42" width="25" height="22" rx="6"/><rect x="27.5" y="16" width="25" height="22" rx="6"/></g>` +
+      `<rect x="13" y="42" width="25" height="22" rx="6" fill="url(#${p}-b1)"/>` +
+      `<rect x="42" y="42" width="25" height="22" rx="6" fill="url(#${p}-b2)"/>` +
+      `<rect x="27.5" y="16" width="25" height="22" rx="6" fill="url(#${p}-b3)"/>` +
+      `<rect x="32.5" y="12" width="6" height="5" rx="2" fill="#6ee7b7"/><rect x="41.5" y="12" width="6" height="5" rx="2" fill="#6ee7b7"/>` +
+      `<path d="M32 21h14M18 47h13M47 47h13" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>`,
+  },
+  forkMagnet: {
+    topColor: '#fda4af',
+    midColor: '#ef4444',
+    deepColor: '#991b1b',
+    defs: (p) =>
+      linearGrad(`${p}-mg`, '#fca5a5', '#ef4444', '#991b1b') +
+      linearGrad(`${p}-tp`, '#ffffff', '#cbd5e1', '#64748b') +
+      sphereGrad(`${p}-nd`, '#67e8f9', '#06b6d4', '#155e75'),
+    markup: (p) =>
+      `<path d="M21 20v23a19 19 0 0 0 38 0V20" transform="translate(3,5)" fill="none" stroke="#090d16" stroke-width="14" stroke-linecap="round" opacity="0.26"/>` +
+      `<path d="M21 20v23a19 19 0 0 0 38 0V20" fill="none" stroke="url(#${p}-mg)" stroke-width="13" stroke-linecap="butt"/>` +
+      `<rect x="14.5" y="14" width="13" height="11" rx="3.5" fill="url(#${p}-tp)"/>` +
+      `<rect x="52.5" y="14" width="13" height="11" rx="3.5" fill="url(#${p}-tp)"/>` +
+      `<path d="M18 32v11c0 8 4 14 10 17" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>` +
+      `<circle cx="40" cy="24" r="7" transform="translate(2,3)" fill="#090d16" opacity="0.22"/>` +
+      `<circle cx="40" cy="24" r="7" fill="url(#${p}-nd)"/>` +
+      `<path d="M35 35l5-5 5 5" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  stargazer: {
+    topColor: '#93c5fd',
+    midColor: '#6366f1',
+    deepColor: '#312e81',
+    defs: (p) =>
+      linearGrad(`${p}-tb`, '#a5b4fc', '#4f46e5', '#1e1b4b') +
+      linearGrad(`${p}-br`, '#fef08a', '#f59e0b', '#92400e') +
+      sphereGrad(`${p}-st`, '#fef9c3', '#facc15', '#d97706'),
+    markup: (p) =>
+      `<g transform="translate(3,5)" fill="#090d16" opacity="0.26"><path d="M16 48l34-22 9 14-34 22Z"/><path d="M34 50l-8 17M42 50l8 17" stroke="#090d16" stroke-width="5" stroke-linecap="round"/></g>` +
+      `<path d="M35 48l-9 18M43 48l9 18" stroke="url(#${p}-br)" stroke-width="5.2" stroke-linecap="round"/>` +
+      `<polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-tb)" stroke="url(#${p}-tb)" stroke-width="3" stroke-linejoin="round"/>` +
+      `<polygon points="43,23 53,16 64,33 54,40" fill="url(#${p}-br)" stroke="url(#${p}-br)" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<path d="M22 47l20-13" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>` +
+      `<polygon points="62,10 64.4,15.5 70.4,16 65.8,20 67.2,26 62,22.8 56.8,26 58.2,20 53.6,16 59.6,15.5" fill="url(#${p}-st)"/>`,
+  },
+  stackSpecialist: {
+    topColor: '#7dd3fc',
+    midColor: '#0ea5e9',
+    deepColor: '#0369a1',
+    defs: (p) =>
+      linearGrad(`${p}-dm`, '#bae6fd', '#0ea5e9', '#1d4ed8') +
+      linearGrad(`${p}-f1`, '#e0f2fe', '#38bdf8', '#0284c7') +
+      linearGrad(`${p}-f2`, '#7dd3fc', '#0284c7', '#1e3a8a'),
+    markup: (p) =>
+      `<polygon points="24,18 56,18 68,35 40,66 12,35" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
+      `<polygon points="24,18 56,18 68,35 40,66 12,35" fill="url(#${p}-dm)" stroke="url(#${p}-dm)" stroke-width="3" stroke-linejoin="round"/>` +
+      `<polygon points="24,18 56,18 48,35 32,35" fill="url(#${p}-f1)"/>` +
+      `<polygon points="32,35 48,35 40,66" fill="url(#${p}-f2)"/>` +
+      `<path d="M26 22h24" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.72"/>`,
+  },
+  liveShipper: {
+    topColor: '#6ee7b7',
+    midColor: '#10b981',
+    deepColor: '#047857',
+    defs: (p) =>
+      linearGrad(`${p}-win`, '#ffffff', '#e2e8f0', '#94a3b8') +
+      linearGrad(`${p}-bar`, '#34d399', '#059669', '#065f46') +
+      sphereGrad(`${p}-dot`, '#bef264', '#22c55e', '#15803d'),
+    markup: (p) =>
+      `<rect x="12" y="18" width="56" height="44" rx="10" transform="translate(3,5)" fill="#090d16" opacity="0.26"/>` +
+      `<rect x="12" y="18" width="56" height="44" rx="10" fill="url(#${p}-win)"/>` +
+      `<path d="M12 28a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v4H12Z" fill="url(#${p}-bar)"/>` +
+      `<circle cx="21" cy="25" r="2.6" fill="#fef08a"/><circle cx="29" cy="25" r="2.6" fill="#ffffff" opacity="0.8"/>` +
+      `<circle cx="34" cy="46" r="8" fill="url(#${p}-dot)"/>` +
+      `<path d="M47 41h13M47 48h10" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>` +
+      `<path d="M28 41c2-3 5-4 8-3" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>`,
+  },
+  openSourceCitizen: {
+    topColor: '#86efac',
+    midColor: '#22c55e',
+    deepColor: '#15803d',
+    defs: (p) =>
+      sphereGrad(`${p}-sl`, '#86efac', '#16a34a', '#14532d') +
+      sphereGrad(`${p}-cr`, '#dcfce7', '#4ade80', '#15803d'),
+    markup: (p) =>
+      `<circle cx="40" cy="40" r="26" transform="translate(3,5)" fill="#090d16" opacity="0.26"/>` +
+      `<path d="M40 12l6.5 4.8 8-.8 3.2 7.4 7.4 3.2-.8 8L69 41l-4.8 6.5.8 8-7.4 3.2-3.2 7.4-8-.8L40 70l-6.5-4.8-8 .8-3.2-7.4-7.4-3.2.8-8L11 41l4.8-6.5-.8-8 7.4-3.2 3.2-7.4 8 .8Z" fill="url(#${p}-sl)"/>` +
+      `<circle cx="40" cy="41" r="18" fill="url(#${p}-cr)"/>` +
+      `<path d="M31 41.5l6.5 6.5L50.5 34" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  longTermMaintainer: {
+    topColor: '#fde68a',
+    midColor: '#f59e0b',
+    deepColor: '#b45309',
+    defs: (p) =>
+      sphereGrad(`${p}-cs`, '#fef08a', '#f59e0b', '#92400e') +
+      sphereGrad(`${p}-fc`, '#ffffff', '#f8fafc', '#cbd5e1'),
+    markup: (p) =>
+      `<circle cx="40" cy="44" r="23" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
+      `<rect x="34" y="11" width="12" height="9" rx="4" fill="url(#${p}-cs)"/>` +
+      `<circle cx="40" cy="44" r="23" fill="url(#${p}-cs)"/>` +
+      `<circle cx="40" cy="44" r="17" fill="url(#${p}-fc)"/>` +
+      `<path d="M40 44V32M40 44l9 5" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<circle cx="40" cy="44" r="3" fill="#d97706"/>` +
+      `<path d="M24 32c3-5 9-8 15-8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>`,
+  },
+  activeFleet: {
+    topColor: '#7dd3fc',
+    midColor: '#0284c7',
+    deepColor: '#1e3a8a',
+    defs: (p) =>
+      linearGrad(`${p}-p1`, '#bae6fd', '#0ea5e9', '#1d4ed8') +
+      linearGrad(`${p}-p2`, '#fde68a', '#fb923c', '#c2410c'),
+    markup: (p) =>
+      `<polygon points="14,44 66,18 48,62 36,48" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
+      `<polygon points="14,44 66,18 48,62 36,48" fill="url(#${p}-p1)" stroke="url(#${p}-p1)" stroke-width="3" stroke-linejoin="round"/>` +
+      `<polygon points="36,48 66,18 44,53" fill="#1e3a8a" opacity="0.32"/>` +
+      `<polygon points="16,24 38,16 30,30" fill="url(#${p}-p2)" stroke="url(#${p}-p2)" stroke-width="2" stroke-linejoin="round"/>` +
+      `<path d="M24 41l28-14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>`,
+  },
+  topicTagger: {
+    topColor: '#c4b5fd',
+    midColor: '#8b5cf6',
+    deepColor: '#5b21b6',
+    defs: (p) =>
+      linearGrad(`${p}-tg`, '#ddd6fe', '#8b5cf6', '#4c1d95') +
+      sphereGrad(`${p}-ey`, '#fef08a', '#f59e0b', '#b45309'),
+    markup: (p) =>
+      `<path d="M16 39L39 16h24v24L40 63a6 6 0 0 1-8.5 0L16 47.5a6 6 0 0 1 0-8.5Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
+      `<path d="M16 39L39 16h24v24L40 63a6 6 0 0 1-8.5 0L16 47.5a6 6 0 0 1 0-8.5Z" fill="url(#${p}-tg)"/>` +
+      `<circle cx="52" cy="27" r="4.8" fill="url(#${p}-ey)"/>` +
+      `<path d="M31 39h14M28 47h14M36 33l-4 19M43 33l-4 19" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>`,
+  },
 };

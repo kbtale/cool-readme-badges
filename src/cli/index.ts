@@ -23,6 +23,7 @@ export interface CliOptions {
   mode: 'dark' | 'light' | 'auto';
   columns: number;
   showLocked: boolean;
+  showStats: boolean;
   outputMode: 'grid' | 'individual';
   include?: string[];
   exclude?: string[];
@@ -42,6 +43,7 @@ Options:
   --mode <mode>           Color mode (dark | light | auto)
   --columns <n>           Grid column count (default: 4)
   --show-locked           Include locked badges with progress bars
+  --hide-stats            Hide key metric captions below each badge card
   --output-mode <mode>    Output mode (grid | individual)
   --include <ids>         Comma-separated badge IDs to include
   --exclude <ids>         Comma-separated badge IDs to exclude
@@ -79,6 +81,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     mode: 'dark',
     columns: 4,
     showLocked: false,
+    showStats: true,
     outputMode: 'grid',
     sort: 'default',
     help: false,
@@ -92,6 +95,10 @@ export function parseCliArgs(argv: string[]): CliOptions {
     }
     if (arg === '--show-locked') {
       options.showLocked = true;
+      continue;
+    }
+    if (arg === '--hide-stats') {
+      options.showStats = false;
       continue;
     }
 
@@ -226,7 +233,11 @@ export async function runCli(argv: string[]): Promise<number> {
     if (!fs.existsSync(targetPath)) {
       fs.mkdirSync(targetPath, { recursive: true });
     }
-    const svgs = generateIndividualSVGs(selected, options.theme, options.mode);
+    const svgs = generateIndividualSVGs(selected, options.theme, options.mode, undefined, {
+      ...DEFAULT_GRID_CONFIG,
+      columns: 1,
+      showStats: options.showStats,
+    });
     const entries = Object.entries(svgs);
     for (const [filename, content] of entries) {
       fs.writeFileSync(path.join(targetPath, filename), content, 'utf-8');
@@ -240,6 +251,7 @@ export async function runCli(argv: string[]): Promise<number> {
     const svg = generateSVG(selected, options.theme, options.mode, undefined, {
       ...DEFAULT_GRID_CONFIG,
       columns: options.columns,
+      showStats: options.showStats,
     });
     fs.writeFileSync(targetPath, svg, 'utf-8');
     process.stdout.write(`Generated ${selected.length} badges (${options.theme}/${options.mode}) at ${targetPath}\n`);

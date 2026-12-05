@@ -121,21 +121,25 @@ const PLACEMENT_OPTIONS: Array<{ value: ReadmePlacement; label: string }> = [
   { value: 'bottom', label: 'Bottom' },
 ];
 
-type BadgeGuideFilter = 'all' | BadgeCategory;
+type BadgeGuideFilter = 'all' | 'rest' | 'graphql-only' | BadgeCategory;
 
 const BADGE_CATEGORY_LABELS: Record<BadgeCategory, string> = {
   temporal: 'Temporal',
   language: 'Language',
   collaboration: 'Collaboration',
   milestones: 'Milestones',
+  craft: 'Craft',
 };
 
 const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
-  { value: 'all', label: 'All (20)' },
-  { value: 'temporal', label: 'Temporal' },
-  { value: 'language', label: 'Language' },
-  { value: 'collaboration', label: 'Collaboration' },
+  { value: 'all', label: 'All (30)' },
+  { value: 'rest', label: 'Public REST (18)' },
+  { value: 'craft', label: 'Craft' },
   { value: 'milestones', label: 'Milestones' },
+  { value: 'collaboration', label: 'Collaboration' },
+  { value: 'language', label: 'Language' },
+  { value: 'temporal', label: 'Temporal' },
+  { value: 'graphql-only', label: 'GraphQL only (3)' },
 ];
 
 const BADGE_GUIDE_ENTRIES: Array<{
@@ -189,6 +193,11 @@ const BADGE_GUIDE_ENTRIES: Array<{
     rule: 'Own a non-Markdown repository with over 128 stars and under 50 KB disk usage.',
   },
   {
+    id: 'stackSpecialist',
+    category: 'language',
+    rule: 'Own 5+ original repositories built with your top primary language.',
+  },
+  {
     id: 'mergeMaster',
     category: 'collaboration',
     rule: '50+ merged pull requests.',
@@ -219,6 +228,11 @@ const BADGE_GUIDE_ENTRIES: Array<{
     rule: 'Contributed to 10+ unique external repositories.',
   },
   {
+    id: 'stargazer',
+    category: 'collaboration',
+    rule: 'Starred 25+ repositories across GitHub.',
+  },
+  {
     id: 'starMagnet',
     category: 'milestones',
     rule: 'Over 100 total stars across your owned repositories.',
@@ -243,7 +257,49 @@ const BADGE_GUIDE_ENTRIES: Array<{
     category: 'milestones',
     rule: 'Maintain 5+ archived repositories.',
   },
+  {
+    id: 'githubVeteran',
+    category: 'milestones',
+    rule: 'Active GitHub account for 2+ years.',
+  },
+  {
+    id: 'prolificBuilder',
+    category: 'milestones',
+    rule: 'Published 10+ public repositories.',
+  },
+  {
+    id: 'forkMagnet',
+    category: 'milestones',
+    rule: '5+ total forks across your owned original repositories.',
+  },
+  {
+    id: 'liveShipper',
+    category: 'craft',
+    rule: 'Own 2+ repositories with a live homepage URL.',
+  },
+  {
+    id: 'openSourceCitizen',
+    category: 'craft',
+    rule: 'Own 5+ original repositories with an open-source license.',
+  },
+  {
+    id: 'longTermMaintainer',
+    category: 'craft',
+    rule: 'Maintained a repository with pushes spanning 1+ year.',
+  },
+  {
+    id: 'activeFleet',
+    category: 'craft',
+    rule: 'Pushed to 3+ owned repositories within the last 90 days.',
+  },
+  {
+    id: 'topicTagger',
+    category: 'craft',
+    rule: 'Tagged owned repositories with 5+ unique GitHub topics.',
+  },
 ];
+
+const TOTAL_BADGE_COUNT = Object.keys(badgeRegistry).length;
 
 interface GithubAppStatus {
   configured: boolean;
@@ -298,6 +354,7 @@ export function App() {
   const [sortBy, setSortBy] = useState<BadgeSortBy>('tier');
   const [outputMode, setOutputMode] = useState<'grid' | 'individual'>('grid');
   const [showLocked, setShowLocked] = useState<boolean>(false);
+  const [showStats, setShowStats] = useState<boolean>(true);
   const [injectReadme, setInjectReadme] = useState<boolean>(true);
   const [showAllBadges, setShowAllBadges] = useState<boolean>(false);
   const [excludedBadges, setExcludedBadges] = useState<string[]>([]);
@@ -338,8 +395,9 @@ export function App() {
       generateSVG(selectedBadges, theme, colorMode, customTheme, {
         ...DEFAULT_GRID_CONFIG,
         columns,
+        showStats,
       }),
-    [selectedBadges, theme, colorMode, customTheme, columns]
+    [selectedBadges, theme, colorMode, customTheme, columns, showStats]
   );
 
   const previewModeKey =
@@ -374,13 +432,20 @@ export function App() {
     [allEvaluations]
   );
 
-  const visibleGuideEntries = useMemo(
-    () =>
-      guideCategory === 'all'
-        ? BADGE_GUIDE_ENTRIES
-        : BADGE_GUIDE_ENTRIES.filter((entry) => entry.category === guideCategory),
-    [guideCategory]
-  );
+  const visibleGuideEntries = useMemo(() => {
+    if (guideCategory === 'all') {
+      return BADGE_GUIDE_ENTRIES;
+    }
+    if (guideCategory === 'rest') {
+      return BADGE_GUIDE_ENTRIES.filter((entry) => badgeRegistry[entry.id]?.dataSource === 'rest');
+    }
+    if (guideCategory === 'graphql-only') {
+      return BADGE_GUIDE_ENTRIES.filter(
+        (entry) => badgeRegistry[entry.id]?.dataSource === 'graphql-only'
+      );
+    }
+    return BADGE_GUIDE_ENTRIES.filter((entry) => entry.category === guideCategory);
+  }, [guideCategory]);
 
   const effectivePalette = useMemo(() => {
     const themeDef = themeRegistry[theme] ?? themeRegistry.clay!;
@@ -413,6 +478,7 @@ export function App() {
       columns,
       sortBy,
       showLocked,
+      showStats,
       outputMode,
       maxBadges: null,
       excludeBadges: excludedBadges,
@@ -426,6 +492,7 @@ export function App() {
       columns,
       sortBy,
       showLocked,
+      showStats,
       outputMode,
       excludedBadges,
       customTheme,
@@ -457,6 +524,28 @@ export function App() {
     setFetchError(null);
 
     try {
+      if (!inMemoryToken && appStatus.configured) {
+        const previewRes = await fetch(
+          `/api/github/preview?username=${encodeURIComponent(targetUser)}`,
+          { credentials: 'same-origin' }
+        ).catch(() => null);
+
+        if (previewRes?.ok) {
+          const previewData = (await previewRes.json()) as {
+            profile?: DeveloperProfile;
+            source?: 'graphql';
+          };
+          if (previewData.profile) {
+            setProfile(previewData.profile);
+            setInstallUsername(previewData.profile.username);
+            setDataSource('graphql');
+            setLimitedNote(null);
+            toast(`Loaded full GraphQL badges for @${previewData.profile.username}`);
+            return;
+          }
+        }
+      }
+
       const result = await fetchPublicGithubProfile(targetUser, inMemoryToken || undefined);
       setProfile(result.profile);
       setInstallUsername(result.profile.username);
@@ -492,7 +581,7 @@ export function App() {
       theme,
       colorMode,
       customTheme,
-      { ...DEFAULT_GRID_CONFIG, columns }
+      { ...DEFAULT_GRID_CONFIG, columns, showStats }
     );
     const blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -518,6 +607,7 @@ export function App() {
     setOutputMode('grid');
     setPlacement('top');
     setShowLocked(false);
+    setShowStats(true);
     setInjectReadme(true);
     setExcludedBadges([]);
     setCustomBg('');
@@ -602,6 +692,7 @@ export function App() {
               setSortBy(saved.sortBy);
             }
             if (typeof saved.showLocked === 'boolean') setShowLocked(saved.showLocked);
+            if (typeof saved.showStats === 'boolean') setShowStats(saved.showStats);
             if (saved.outputMode === 'grid' || saved.outputMode === 'individual') {
               setOutputMode(saved.outputMode);
             }
@@ -610,6 +701,19 @@ export function App() {
             if (saved.customTheme?.textColor) setCustomText(saved.customTheme.textColor);
             if (saved.customTheme?.accentColor) setCustomAccent(saved.customTheme.accentColor);
           }
+
+          fetch(`/api/github/preview?username=${encodeURIComponent(data.login)}`, {
+            credentials: 'same-origin',
+          })
+            .then((previewRes) => (previewRes.ok ? previewRes.json() : null))
+            .then((previewData: { profile?: DeveloperProfile } | null) => {
+              if (!cancelled && previewData?.profile) {
+                setProfile(previewData.profile);
+                setDataSource('graphql');
+                setLimitedNote(null);
+              }
+            })
+            .catch(() => {});
         }
       })
       .catch(() => {});
@@ -628,6 +732,7 @@ export function App() {
       sortBy,
       outputMode,
       showLocked: String(showLocked),
+      showStats: String(showStats),
     });
     if (excludedBadges.length > 0) params.set('exclude', excludedBadges.join(','));
     if (customTheme.bgColor) params.set('bgColor', customTheme.bgColor);
@@ -642,6 +747,7 @@ export function App() {
     sortBy,
     outputMode,
     showLocked,
+    showStats,
     excludedBadges,
     customTheme,
   ]);
@@ -661,6 +767,7 @@ export function App() {
           sortBy,
           outputMode,
           showLocked,
+          showStats,
           excludeBadges: excludedBadges,
           customTheme,
         }),
@@ -740,7 +847,10 @@ export function App() {
     toast('Signed out');
   };
 
-  const earnedPercent = Math.max(5, Math.min(100, Math.round((unlockedTotal / 20) * 100)));
+  const earnedPercent = Math.max(
+    5,
+    Math.min(100, Math.round((unlockedTotal / TOTAL_BADGE_COUNT) * 100))
+  );
   const previewHeaderLabel =
     dataSource === 'demo' ? 'username/README.md' : `${profile.username}/README.md`;
 
@@ -775,7 +885,7 @@ export function App() {
               href="#badge-guide"
               className="pressable inline-flex h-9 items-center rounded-lg px-2.5 text-xs font-medium text-[#454440] hover:bg-[#eceae3] hover:text-[#111110] sm:text-[13px]"
             >
-              All 20 badges
+              All 30 badges
             </a>
 
             <a
@@ -955,7 +1065,7 @@ export function App() {
 
                 <div className="flex items-center gap-2.5">
                   <span className="text-xs font-medium text-[#5c5b57] tabular-nums">
-                    {unlockedTotal} of 20 earned
+                    {unlockedTotal} of {TOTAL_BADGE_COUNT} earned
                   </span>
                   <div
                     className="h-1.5 w-20 overflow-hidden rounded-full bg-[#eceae3]"
@@ -970,8 +1080,24 @@ export function App() {
               </div>
 
               {limitedNote && (
-                <div className="border-b border-amber-200/80 bg-amber-50/70 px-5 py-2 text-xs text-amber-900">
-                  {limitedNote}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/80 bg-amber-50/70 px-5 py-2.5 text-xs text-amber-950">
+                  <span>{limitedNote}</span>
+                  {appStatus.configured && !appStatus.connected && (
+                    <button
+                      type="button"
+                      onClick={() => setInstallDialogOpen(true)}
+                      className="shrink-0 font-semibold text-[#0e7c66] underline underline-offset-2 hover:text-[#0b6654]"
+                    >
+                      Unlock 30/30 with GitHub App
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {dataSource === 'graphql' && !limitedNote && (
+                <div className="flex items-center gap-2 border-b border-[#0e7c66]/20 bg-[#e7f5f1]/70 px-5 py-2 text-xs font-medium text-[#065f46]">
+                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
+                  <span>Full 365-day GraphQL preview active across all 30 badges.</span>
                 </div>
               )}
 
@@ -1196,6 +1322,20 @@ export function App() {
 
                         <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
                           <label className="flex cursor-pointer items-start gap-3">
+                            <Switch checked={showStats} onCheckedChange={setShowStats}>
+                              <SwitchThumb />
+                            </Switch>
+                            <div>
+                              <div className="text-xs font-semibold text-[#111110]">
+                                Show key metrics
+                              </div>
+                              <div className="mt-0.5 text-[11px] leading-snug text-[#6e6c65]">
+                                Display live stat captions below each badge card.
+                              </div>
+                            </div>
+                          </label>
+
+                          <label className="flex cursor-pointer items-start gap-3">
                             <Switch checked={showLocked} onCheckedChange={setShowLocked}>
                               <SwitchThumb />
                             </Switch>
@@ -1209,7 +1349,7 @@ export function App() {
                             </div>
                           </label>
 
-                          <label className="flex cursor-pointer items-start gap-3">
+                          <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
                             <Switch checked={injectReadme} onCheckedChange={setInjectReadme}>
                               <SwitchThumb />
                             </Switch>
@@ -1357,7 +1497,7 @@ export function App() {
                                 onClick={() => setExcludedBadges([])}
                                 className="text-[11px] font-semibold text-[#0e7c66] hover:underline"
                               >
-                                Show all 20
+                                Show all {TOTAL_BADGE_COUNT}
                               </button>
                             )}
                           </div>
@@ -1366,10 +1506,12 @@ export function App() {
                             {ALL_BADGE_IDS.map((badgeId) => {
                               const meta = badgeRegistry[badgeId];
                               const isVisible = !excludedBadges.includes(badgeId);
+                              const isGraphqlOnly = meta?.dataSource === 'graphql-only';
                               return (
                                 <button
                                   key={badgeId}
                                   type="button"
+                                  title={meta?.dataSourceNote}
                                   onClick={() => toggleBadgeVisibility(badgeId)}
                                   aria-pressed={isVisible}
                                   className="flex items-center gap-2 rounded-lg py-1 text-left text-xs text-[#2a2a28] hover:text-[#111110]"
@@ -1385,6 +1527,11 @@ export function App() {
                                     {isVisible && <Check className="h-3 w-3 stroke-[2.5]" />}
                                   </span>
                                   <span className="truncate">{meta?.title ?? badgeId}</span>
+                                  {isGraphqlOnly && (
+                                    <span className="shrink-0 rounded bg-amber-100 px-1 py-0.5 text-[9px] font-bold text-amber-900">
+                                      GQL
+                                    </span>
+                                  )}
                                 </button>
                               );
                             })}
@@ -1899,16 +2046,16 @@ export function App() {
 
         <section
           id="badge-guide"
-          aria-label="All 20 badges"
+          aria-label="All 30 badges"
           className="mt-16 scroll-mt-24 border-t border-[#e4e2dc] pt-12"
         >
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110]">
-                All 20 badges
+                All 30 badges
               </h2>
               <p className="mt-1 text-sm text-[#5c5b57]">
-                Every achievement is calculated automatically from your GitHub activity.
+                18 work with instant Public REST preview, 9 gain full 365-day accuracy via GraphQL, and 3 require GraphQL via the GitHub App or token.
               </p>
             </div>
 
@@ -1919,10 +2066,13 @@ export function App() {
                 onValueChange={(next) => {
                   if (
                     next === 'all' ||
+                    next === 'rest' ||
+                    next === 'graphql-only' ||
                     next === 'temporal' ||
                     next === 'language' ||
                     next === 'collaboration' ||
-                    next === 'milestones'
+                    next === 'milestones' ||
+                    next === 'craft'
                   ) {
                     setGuideCategory(next);
                   }
@@ -1947,6 +2097,8 @@ export function App() {
               const meta = badgeRegistry[entry.id];
               const evaluation = evaluationsById.get(entry.id);
               const showLiveStatus = dataSource !== 'demo' && evaluation !== undefined;
+              const isGraphqlOnly = meta?.dataSource === 'graphql-only';
+              const isRestFull = meta?.dataSource === 'rest';
               return (
                 <article
                   key={entry.id}
@@ -1968,20 +2120,38 @@ export function App() {
                       <span className="rounded-md bg-[#f2f1ec] px-2 py-0.5 text-[10px] font-semibold text-[#5c5b57]">
                         {BADGE_CATEGORY_LABELS[entry.category]}
                       </span>
+                      {isGraphqlOnly ? (
+                        <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
+                          GraphQL / App only
+                        </span>
+                      ) : isRestFull ? (
+                        <span className="rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[10px] font-semibold text-[#065f46]">
+                          Public REST
+                        </span>
+                      ) : (
+                        <span className="rounded-md bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#5c5b57]">
+                          Full via App
+                        </span>
+                      )}
                       {showLiveStatus && evaluation.unlocked && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[10px] font-semibold text-[#065f46]">
-                          <Check className="h-2.5 w-2.5 text-[#0e7c66]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#0e7c66] px-2 py-0.5 text-[10px] font-semibold text-white">
+                          <Check className="h-2.5 w-2.5" aria-hidden="true" />
                           Earned
                         </span>
                       )}
-                      {showLiveStatus && !evaluation.unlocked && (
+                      {showLiveStatus && !evaluation.unlocked && !isGraphqlOnly && (
                         <span className="rounded-md bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#7b7971]">
                           Locked
                         </span>
                       )}
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-[#5c5b57]">{entry.rule}</p>
-                    {showLiveStatus && evaluation.statLabel && (
+                    {isGraphqlOnly && meta?.dataSourceNote && (
+                      <p className="mt-1 text-[11px] font-medium leading-snug text-amber-900">
+                        {meta.dataSourceNote}
+                      </p>
+                    )}
+                    {showLiveStatus && evaluation.statLabel && !(dataSource === 'rest' && isGraphqlOnly) && (
                       <p className="mt-1 font-mono text-[11px] text-[#7b7971] tabular-nums">
                         @{profile.username}: {evaluation.statLabel}
                       </p>
@@ -2003,7 +2173,7 @@ export function App() {
           </div>
           <div className="flex items-center gap-4">
             <a href="#badge-guide" className="hover:text-[#111110]">
-              All 20 badges
+              All 30 badges
             </a>
             <a
               href="https://github.com/kbtale/cool-readme-badges"

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-100fdnz" viewBox="0 0 140 140" width="140" height="140">
+  
+  <style>
+    .crb-100fdnz {
+      --badge-bg: #f2ede4;
+      --badge-surface: #ffffff;
+      --badge-border: #e5dfd2;
+      --badge-text: #1e293b;
+      --badge-muted: #64748b;
+      --badge-accent: #0284c7;
+      --tier-bronze: #9a5216;
+      --tier-silver: #475569;
+      --tier-gold: #a16207;
+      --tier-obsidian: #0f766e;
+      --badge-locked-bg: #ddd6c7;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #cfc7b7;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .crb-100fdnz .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-100fdnz .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-100fdnz .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
+  
+  </style>
+  
+    <g transform="translate(0, 0)" role="img" aria-labelledby="title-stargazer desc-stargazer">
+      <title id="title-stargazer">Stargazer</title>
+      <desc id="desc-stargazer">Starred 25+ repositories</desc>
+      
+    <defs>
+      <radialGradient id="crb-100fdnz-stargazer-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-100fdnz-stargazer-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#6366f1" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#312e81" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-100fdnz-stargazer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-100fdnz-stargazer-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <linearGradient id="crb-100fdnz-stargazer-tb" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#a5b4fc" />
+    <stop offset="52%" stop-color="#4f46e5" />
+    <stop offset="100%" stop-color="#1e1b4b" />
+  </linearGradient><linearGradient id="crb-100fdnz-stargazer-br" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#fef08a" />
+    <stop offset="52%" stop-color="#f59e0b" />
+    <stop offset="100%" stop-color="#92400e" />
+  </linearGradient><radialGradient id="crb-100fdnz-stargazer-st" cx="32%" cy="26%" r="72%">
+    <stop offset="0%" stop-color="#fef9c3" />
+    <stop offset="55%" stop-color="#facc15" />
+    <stop offset="100%" stop-color="#d97706" />
+  </radialGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-100fdnz-stargazer-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-100fdnz-stargazer-glow)" />
+    <g clip-path="url(#crb-100fdnz-stargazer-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-100fdnz-stargazer-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(3,5)" fill="#090d16" opacity="0.26"><path d="M16 48l34-22 9 14-34 22Z"/><path d="M34 50l-8 17M42 50l8 17" stroke="#090d16" stroke-width="5" stroke-linecap="round"/></g><path d="M35 48l-9 18M43 48l9 18" stroke="url(#crb-100fdnz-stargazer-br)" stroke-width="5.2" stroke-linecap="round"/><polygon points="15,47 47,25 56,39 24,61" fill="url(#crb-100fdnz-stargazer-tb)" stroke="url(#crb-100fdnz-stargazer-tb)" stroke-width="3" stroke-linejoin="round"/><polygon points="43,23 53,16 64,33 54,40" fill="url(#crb-100fdnz-stargazer-br)" stroke="url(#crb-100fdnz-stargazer-br)" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 47l20-13" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/><polygon points="62,10 64.4,15.5 70.4,16 65.8,20 67.2,26 62,22.8 56.8,26 58.2,20 53.6,16 59.6,15.5" fill="url(#crb-100fdnz-stargazer-st)"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Stargazer</text>
+    </g>
+</svg>
