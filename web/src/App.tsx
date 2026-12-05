@@ -445,14 +445,6 @@ export function App() {
     [activeGithubUsername]
   );
 
-  const hasCustomizations =
-    columns !== 4 ||
-    sortBy !== 'tier' ||
-    outputMode !== 'grid' ||
-    showLocked ||
-    excludedBadges.length > 0 ||
-    Object.keys(customTheme).length > 0;
-
   const handleFetchUser = async (event?: React.FormEvent) => {
     event?.preventDefault();
     const targetUser = usernameInput.trim().replace(/^@/, '');
@@ -751,12 +743,6 @@ export function App() {
   const earnedPercent = Math.max(5, Math.min(100, Math.round((unlockedTotal / 20) * 100)));
   const previewHeaderLabel =
     dataSource === 'demo' ? 'username/README.md' : `${profile.username}/README.md`;
-  const dataSourceBadgeText =
-    dataSource === 'graphql'
-      ? 'Full GraphQL'
-      : dataSource === 'rest'
-        ? 'Public REST preview'
-        : 'Live studio preview';
 
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-[#111110]">
@@ -807,7 +793,7 @@ export function App() {
                 onClick={() => setInstallDialogOpen(true)}
                 className="pressable inline-flex h-9 items-center gap-2 rounded-xl border border-[#0e7c66] bg-[#e7f5f1] px-3.5 text-xs font-semibold text-[#065f46] hover:bg-[#d6efe7] sm:text-[13px]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
+                <GithubMark className="h-4 w-4 text-[#0e7c66]" />
                 @{appStatus.login}
               </Button>
             ) : (
@@ -881,8 +867,7 @@ export function App() {
                 {fetchError}
               </p>
             ) : (
-              <p className="mt-3 flex items-center gap-2 text-xs text-[#6e6c65]">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0e7c66]" aria-hidden="true" />
+              <p className="mt-3 text-xs text-[#6e6c65]">
                 {dataSource === 'demo' ? (
                   <span>
                     <strong className="font-medium text-[#454440]">Ready when you are!</strong> Enter
@@ -968,26 +953,19 @@ export function App() {
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-[#5c5b57] tabular-nums">
-                      {unlockedTotal} of 20 earned
-                    </span>
-                    <div
-                      className="h-1.5 w-20 overflow-hidden rounded-full bg-[#eceae3]"
-                      aria-hidden="true"
-                    >
-                      <div
-                        className="h-full rounded-full bg-[#0e7c66] transition-all duration-300"
-                        style={{ width: `${earnedPercent}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#e4e2dc] bg-[#faf9f6] px-2.5 py-1 text-[11px] font-medium text-[#454440]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
-                    {dataSourceBadgeText}
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xs font-medium text-[#5c5b57] tabular-nums">
+                    {unlockedTotal} of 20 earned
                   </span>
+                  <div
+                    className="h-1.5 w-20 overflow-hidden rounded-full bg-[#eceae3]"
+                    aria-hidden="true"
+                  >
+                    <div
+                      className="h-full rounded-full bg-[#0e7c66] transition-all duration-300"
+                      style={{ width: `${earnedPercent}%` }}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -1079,9 +1057,6 @@ export function App() {
                     <DrawerTrigger className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]">
                       <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                       Customize
-                      {hasCustomizations && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c66]" aria-hidden="true" />
-                      )}
                     </DrawerTrigger>
                     <DrawerBackdrop />
                     <DrawerContent>

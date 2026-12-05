@@ -14,8 +14,7 @@ export const blueprintIcons: Record<string, BlueprintArtwork> = {
       `<circle cx="40" cy="40" r="1.6" fill="var(--badge-accent)"/>` +
       `<line x1="40" y1="40" x2="21" y2="27" stroke="var(--badge-accent)" stroke-width="0.75" opacity="0.7"/>` +
       `<path d="M55 18l2.1 5.2 5.2 2.1-5.2 2.1-2.1 5.2-2.1-5.2-5.2-2.1 5.2-2.1Z" fill="var(--badge-accent)" fill-opacity="0.2" stroke="var(--badge-text)" stroke-width="1.4" stroke-linejoin="round"/>` +
-      `<circle cx="55" cy="25.3" r="8.5" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="1.5 2" opacity="0.55"/>` +
-      `<path d="M62 39l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="var(--badge-text)"/>`,
+      `<circle cx="55" cy="25.3" r="8.5" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="1.5 2" opacity="0.55"/>`,
   },
   earlyBird: {
     markup: (p) =>
@@ -103,9 +102,7 @@ export const blueprintIcons: Record<string, BlueprintArtwork> = {
       `<path d="M62 17C38 17 21 29 18 55l-3 10l10-3C51 59 62 41 62 17Z" fill="var(--badge-accent)" fill-opacity="0.12" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/>` +
       `<path d="M62 17C51 28 38 41 25 54l-10 11l10-3C51 59 62 41 62 17Z" fill="url(#${p}-hatch)" opacity="0.85"/>` +
       `<path d="M21 59L57 23" stroke="var(--badge-text)" stroke-width="1.5" stroke-linecap="round"/>` +
-      `<path d="M31 49l-4-11M40 40l-3.5-10.5M49 31l-3-8.5M34 46l11 3.5M43 37l10 3" stroke="var(--badge-accent)" stroke-width="1" stroke-linecap="round" opacity="0.85"/>` +
-      `<circle cx="47" cy="47" r="4.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.4"/>` +
-      `<circle cx="47" cy="47" r="1.5" fill="var(--badge-accent)"/>`,
+      `<path d="M31 49l-4-11M40 40l-3.5-10.5M49 31l-3-8.5M34 46l11 3.5M43 37l10 3" stroke="var(--badge-accent)" stroke-width="1" stroke-linecap="round" opacity="0.85"/>`,
   },
   mergeMaster: {
     markup: (p) =>

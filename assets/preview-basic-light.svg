@@ -32,11 +32,11 @@
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
-      <linearGradient id="crb-idr5ig-codeDiet-lf" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></linearGradient><radialGradient id="crb-idr5ig-codeDiet-dp" cx="30%" cy="25%" r="75%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#0284c7"/></radialGradient>
+      <linearGradient id="crb-idr5ig-codeDiet-lf" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
     </defs>
     <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#crb-idr5ig-codeDiet-card)" stroke="var(--badge-border)" stroke-width="1" />
     <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-    <g transform="translate(26, 13) scale(1.1)"><path d="M61 18C38 18 21 29.5 18 54.5L16 64l9.5-2C50.5 59 61 41.5 61 18Z" fill="url(#crb-idr5ig-codeDiet-lf)"/><path d="M61 18L20 59l5.5 3C50.5 59 61 41.5 61 18Z" fill="#14532d" opacity="0.2"/><path d="M21 58.5C32 46.5 43 35.5 55.5 23.5" fill="none" stroke="#dcfce7" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/><circle cx="47.5" cy="46.5" r="4.6" fill="url(#crb-idr5ig-codeDiet-dp)"/><circle cx="46" cy="45" r="1.4" fill="#ffffff" opacity="0.88"/></g>
+    <g transform="translate(26, 13) scale(1.1)"><path d="M61 18C38 18 21 29.5 18 54.5L16 64l9.5-2C50.5 59 61 41.5 61 18Z" fill="url(#crb-idr5ig-codeDiet-lf)"/><path d="M61 18L20 59l5.5 3C50.5 59 61 41.5 61 18Z" fill="#14532d" opacity="0.2"/><path d="M21 58.5C32 46.5 43 35.5 55.5 23.5" fill="none" stroke="#dcfce7" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/><path d="M35 45l-3.5-9.5M44 36l-3-8.5M38.5 42l9.5 3M47.5 33l8 2.5" fill="none" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" opacity="0.72"/></g>
     <text x="70" y="121" text-anchor="middle" class="badge-title">Code Diet</text>
     </g>
     <g transform="translate(156, 0)" role="img" aria-labelledby="title-explorer desc-explorer">

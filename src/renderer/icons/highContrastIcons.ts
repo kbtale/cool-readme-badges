@@ -37,8 +37,9 @@ export const highContrastIcons: Record<string, string> = {
     `<polygon points="44,49 62,31 69,38 51,56 41,59" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2.6" stroke-linejoin="round"/>`,
   codeDiet:
     `<path d="M63 16C37 16 19 28.5 16 55l-2 10 10-2C50.5 60 63 42 63 16Z" fill="var(--badge-text)"/>` +
+    `<path d="M63 16L18 61l6 2C50.5 60 63 42 63 16Z" fill="var(--badge-accent)"/>` +
     `<path d="M20 60L57 23" stroke="var(--badge-bg)" stroke-width="4.5" stroke-linecap="round"/>` +
-    `<circle cx="47" cy="47" r="6.5" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2.5"/>`,
+    `<path d="M35 45l-4-10M44 36l-3.5-9M39 41l10 3.5" stroke="var(--badge-bg)" stroke-width="3" stroke-linecap="round"/>`,
   mergeMaster:
     `<path d="M25 21v38" stroke="var(--badge-text)" stroke-width="7" stroke-linecap="round"/>` +
     `<path d="M25 29c0 12.5 10 22 29 22" fill="none" stroke="var(--badge-text)" stroke-width="7" stroke-linecap="round"/>` +

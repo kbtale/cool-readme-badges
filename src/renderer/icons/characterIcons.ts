@@ -84,25 +84,28 @@ export const characterArtworks: Record<string, CharacterArtwork> = {
       `<path d="M50 54l3.8 3.8 7.6-8" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
   },
   marathoner: {
-    bgStops: ['#6d28d9', '#be185d', '#f97316'],
+    bgStops: ['#fef08a', '#fb923c', '#c2410c'],
     rimColor: '#fde047',
     defs: (p) =>
-      lg(`${p}-w`, '#fef08a', '#fb923c', '#dc2626') +
-      sg(`${p}-b`, '#fffbeb', '#fde047', '#ea580c') +
-      sg(`${p}-c`, '#fef9c3', '#facc15', '#b45309'),
+      sg(`${p}-sh`, '#fed7aa', '#ea580c', '#9a3412') +
+      lg(`${p}-hb`, '#fca5a5', '#ef4444', '#991b1b') +
+      lg(`${p}-js`, '#38bdf8', '#1d4ed8', '#1e1b4b'),
     markup: (p) =>
-      `<path d="M35 48C17 44 8 30 11 16c7 7 15 11 23 13c-5 5-6 12 1 19Z" fill="url(#${p}-w)"/>` +
-      `<path d="M45 48c18-4 27-18 24-32c-7 7-15 11-23 13c5 5 6 12-1 19Z" fill="url(#${p}-w)"/>` +
-      `<path d="M16 25c4 4 10 7 16 8M64 25c-4 4-10 7-16 8" stroke="#fef9c3" stroke-width="2" stroke-linecap="round" opacity="0.72"/>` +
-      `<path d="M34 23l-5-13 8 7 3-11 3 11 8-7-5 13Z" fill="url(#${p}-c)"/>` +
-      `<ellipse cx="40" cy="51" rx="14.5" ry="16" fill="url(#${p}-b)"/>` +
-      `<ellipse cx="40" cy="54" rx="9" ry="10.5" fill="#fffbeb"/>` +
-      `<circle cx="40" cy="31.5" r="13" fill="url(#${p}-b)"/>` +
-      `<circle cx="34.5" cy="30.5" r="3" fill="#0f172a"/><circle cx="45.5" cy="30.5" r="3" fill="#0f172a"/>` +
-      `<circle cx="35.6" cy="29.3" r="1.2" fill="#ffffff"/><circle cx="46.6" cy="29.3" r="1.2" fill="#ffffff"/>` +
-      `<ellipse cx="30" cy="35" rx="2.8" ry="1.7" fill="#fb7185" opacity="0.6"/>` +
-      `<ellipse cx="50" cy="35" rx="2.8" ry="1.7" fill="#fb7185" opacity="0.6"/>` +
-      `<polygon points="36.5,33.5 43.5,33.5 40,40.5" fill="#ef4444"/>`,
+      `<path d="M56 26c6-3 12-2 15 2-4 2-8 2-13 3Z" fill="url(#${p}-hb)"/>` +
+      `<path d="M56 29c5 0 10 3 12 7-4 0-8-2-12-3Z" fill="url(#${p}-hb)"/>` +
+      `<path d="M22 30l-4-15 15 8ZM58 30l4-15-15 8Z" fill="url(#${p}-sh)"/>` +
+      `<path d="M23.5 27.5l-1.5-8.5 8.5 4.5ZM56.5 27.5l1.5-8.5-8.5 4.5Z" fill="#fffbeb"/>` +
+      `<path d="M20 65c2-12 8-18 20-18s18 6 20 18Z" fill="url(#${p}-js)"/>` +
+      `<path d="M35 53c2-2.5 5-5 5-5s3 2.5 5 5c1.5 2 1 5-1.5 6.5-2 1.2-5 1.2-7 0-2.5-1.5-3-4.5-1.5-6.5Z" fill="#fde047"/>` +
+      `<ellipse cx="40" cy="38.5" rx="19" ry="16" fill="url(#${p}-sh)"/>` +
+      `<path d="M22 40c5-1.8 10.5-2.5 18-2.5s13 .7 18 2.5c-2 8.8-9 14.5-18 14.5S24 48.8 22 40Z" fill="#fffbeb"/>` +
+      `<path d="M21.5 31c6-3.5 31-3.5 37 0v5.5c-6-3-31-3-37 0Z" fill="url(#${p}-hb)"/>` +
+      `<circle cx="32.8" cy="39.2" r="3" fill="#0f172a"/><circle cx="47.2" cy="39.2" r="3" fill="#0f172a"/>` +
+      `<circle cx="33.8" cy="38.1" r="1.1" fill="#ffffff"/><circle cx="48.2" cy="38.1" r="1.1" fill="#ffffff"/>` +
+      `<ellipse cx="27.5" cy="43.8" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/>` +
+      `<ellipse cx="52.5" cy="43.8" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/>` +
+      `<ellipse cx="40" cy="43.5" rx="3.2" ry="2.2" fill="#1e293b"/>` +
+      `<path d="M35.5 47.5c2.2 2.6 6.8 2.6 9 0" fill="none" stroke="#451a03" stroke-width="2.1" stroke-linecap="round"/>`,
   },
   sprinter: {
     bgStops: ['#67e8f9', '#0284c7', '#1e3a8a'],
@@ -334,25 +337,25 @@ export const characterArtworks: Record<string, CharacterArtwork> = {
       `<polygon points="57,49 59.8,54.5 57,60 54.2,54.5" fill="#ef4444"/>`,
   },
   starMagnet: {
-    bgStops: ['#fde68a', '#f9a8d4', '#818cf8'],
-    rimColor: '#fef08a',
+    bgStops: ['#a5b4fc', '#6366f1', '#1e1b4b'],
+    rimColor: '#fde047',
     defs: (p) =>
-      sg(`${p}-rc`, '#cbd5e1', '#64748b', '#1e293b') +
+      sg(`${p}-cb`, '#fef3c7', '#f59e0b', '#92400e') +
       sg(`${p}-st`, '#ffffff', '#fde047', '#d97706'),
     markup: (p) =>
-      `<path d="M56 59c10.5-2 14.5-12.5 9.5-20-4.2-5.2-9.5-1-10.5 4.2" fill="none" stroke="#475569" stroke-width="7.5" stroke-linecap="round"/>` +
-      `<path d="M23 28l-3.5-13 12 6ZM57 28l3.5-13-12 6Z" fill="url(#${p}-rc)"/>` +
-      `<path d="M22 65c2-12 7.5-18 18-18s16 6 18 18Z" fill="url(#${p}-rc)"/>` +
-      `<ellipse cx="40" cy="37.5" rx="19.5" ry="15.5" fill="url(#${p}-rc)"/>` +
-      `<ellipse cx="31.5" cy="36.5" rx="7" ry="5.3" transform="rotate(-12 31.5 36.5)" fill="#1e293b"/>` +
-      `<ellipse cx="48.5" cy="36.5" rx="7" ry="5.3" transform="rotate(12 48.5 36.5)" fill="#1e293b"/>` +
-      `<circle cx="32" cy="36.5" r="2.8" fill="#ffffff"/><circle cx="48" cy="36.5" r="2.8" fill="#ffffff"/>` +
-      `<circle cx="32.7" cy="36.5" r="1.4" fill="#0f172a"/><circle cx="48.7" cy="36.5" r="1.4" fill="#0f172a"/>` +
-      `<ellipse cx="40" cy="43.5" rx="8" ry="5.2" fill="#f8fafc"/>` +
-      `<ellipse cx="40" cy="41.5" rx="3" ry="2.1" fill="#0f172a"/>` +
-      `<path d="M36 45.8c2 2.2 6 2.2 8 0" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>` +
-      `<polygon points="40,46 43.2,52.8 50.6,53.8 45.2,58.8 46.6,66.2 40,62.6 33.4,66.2 34.8,58.8 29.4,53.8 36.8,52.8" fill="url(#${p}-st)"/>` +
-      `<polygon points="20,16 21.8,20 26,20.5 22.8,23.2 23.8,27.5 20,25.2 16.2,27.5 17.2,23.2 14,20.5 18.2,20" fill="url(#${p}-st)"/>`,
+      `<circle cx="24" cy="23" r="7.2" fill="url(#${p}-cb)"/><circle cx="56" cy="23" r="7.2" fill="url(#${p}-cb)"/>` +
+      `<circle cx="24" cy="23" r="3.6" fill="#fef3c7"/><circle cx="56" cy="23" r="3.6" fill="#fef3c7"/>` +
+      `<path d="M20 65c2-12 8-19 20-19s18 7 20 19Z" fill="url(#${p}-cb)"/>` +
+      `<ellipse cx="40" cy="37" rx="19" ry="16" fill="url(#${p}-cb)"/>` +
+      `<ellipse cx="40" cy="42.5" rx="9" ry="6.2" fill="#fffbeb"/>` +
+      `<circle cx="32.5" cy="35.5" r="3.2" fill="#0f172a"/><circle cx="47.5" cy="35.5" r="3.2" fill="#0f172a"/>` +
+      `<circle cx="33.6" cy="34.4" r="1.2" fill="#fde047"/><circle cx="48.6" cy="34.4" r="1.2" fill="#fde047"/>` +
+      `<ellipse cx="27" cy="40.5" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/>` +
+      `<ellipse cx="53" cy="40.5" rx="3" ry="1.8" fill="#fb7185" opacity="0.58"/>` +
+      `<ellipse cx="40" cy="40.2" rx="3.2" ry="2.2" fill="#451a03"/>` +
+      `<path d="M36 44.5c2 2.2 6 2.2 8 0" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>` +
+      `<polygon points="40,45.5 43.4,52.5 51.2,53.6 45.6,59 47,66.6 40,62.9 33,66.6 34.4,59 28.8,53.6 36.6,52.5" fill="url(#${p}-st)"/>` +
+      `<circle cx="26.5" cy="56.5" r="4.8" fill="url(#${p}-cb)"/><circle cx="53.5" cy="56.5" r="4.8" fill="url(#${p}-cb)"/>`,
   },
   trendSetter: {
     bgStops: ['#4c1d95', '#be185d', '#fb923c'],

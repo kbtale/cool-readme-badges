@@ -8,8 +8,7 @@ export const minimalIcons: Record<string, MinimalArtwork> = {
     accent: '#f59e0b',
     markup:
       `<path d="M44 16A24 24 0 1 0 62 54A18 18 0 1 1 44 16Z" fill="var(--badge-text)"/>` +
-      `<circle cx="55" cy="25" r="5" fill="#f59e0b"/>` +
-      `<rect x="61" y="36" width="4" height="4" transform="rotate(45 63 38)" fill="var(--badge-text)"/>`,
+      `<polygon points="56,18 58.8,24.4 65.8,25.2 60.5,29.8 62.1,36.6 56,33 49.9,36.6 51.5,29.8 46.2,25.2 53.2,24.4" fill="#f59e0b"/>`,
   },
   earlyBird: {
     accent: '#ea580c',
@@ -34,8 +33,8 @@ export const minimalIcons: Record<string, MinimalArtwork> = {
   sprinter: {
     accent: '#eab308',
     markup:
-      `<polygon points="46,12 21,43 38,43 33,68 59,36 42,36" fill="var(--badge-text)"/>` +
-      `<polygon points="46,12 42,36 59,36" fill="#eab308"/>`,
+      `<polygon points="46,12 21,43 38,43 42,36" fill="#eab308"/>` +
+      `<polygon points="42,36 59,36 33,68 38,43" fill="var(--badge-text)"/>`,
   },
   polyglot: {
     accent: '#0d9488',
@@ -67,8 +66,8 @@ export const minimalIcons: Record<string, MinimalArtwork> = {
     accent: '#16a34a',
     markup:
       `<path d="M61 18C38 18 21 29.5 18 54.5L16 64l9.5-2C50.5 59 61 41.5 61 18Z" fill="var(--badge-text)"/>` +
-      `<path d="M21 59L56 24" stroke="var(--badge-bg)" stroke-width="3.2" stroke-linecap="round"/>` +
-      `<circle cx="48" cy="46" r="5.5" fill="#16a34a"/>`,
+      `<path d="M61 18L20 59l5.5 3C50.5 59 61 41.5 61 18Z" fill="#16a34a"/>` +
+      `<path d="M21 59L56 24" stroke="var(--badge-bg)" stroke-width="3.2" stroke-linecap="round"/>`,
   },
   mergeMaster: {
     accent: '#0284c7',

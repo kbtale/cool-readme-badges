@@ -35,9 +35,7 @@ export const claySculptures: Record<string, ClaySculpture> = {
       `<path d="M46 14a25 25 0 1 0 18 41 17 17 0 1 1-18-41Z" fill="url(#${p}-moon)" stroke="url(#${p}-moon)" stroke-width="3.5" stroke-linejoin="round"/>` +
       `<path d="M29 24c-5 7-6 15-4 22" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" opacity="0.62"/>` +
       `<polygon points="56,17 58.8,23.5 65.8,24.2 60.4,28.8 62,35.6 56,32 50,35.6 51.6,28.8 46.2,24.2 53.2,23.5" transform="translate(2,3)" fill="#090d16" opacity="0.22"/>` +
-      `<polygon points="56,17 58.8,23.5 65.8,24.2 60.4,28.8 62,35.6 56,32 50,35.6 51.6,28.8 46.2,24.2 53.2,23.5" fill="url(#${p}-star)" stroke="url(#${p}-star)" stroke-width="2.5" stroke-linejoin="round"/>` +
-      `<circle cx="62" cy="41" r="4" fill="url(#${p}-star)"/>` +
-      `<circle cx="60.6" cy="39.6" r="1.4" fill="#ffffff" opacity="0.82"/>`,
+      `<polygon points="56,17 58.8,23.5 65.8,24.2 60.4,28.8 62,35.6 56,32 50,35.6 51.6,28.8 46.2,24.2 53.2,23.5" fill="url(#${p}-star)" stroke="url(#${p}-star)" stroke-width="2.5" stroke-linejoin="round"/>`,
   },
   earlyBird: {
     topColor: '#fdba74',
@@ -149,16 +147,13 @@ export const claySculptures: Record<string, ClaySculpture> = {
     topColor: '#86efac',
     midColor: '#22c55e',
     deepColor: '#15803d',
-    defs: (p) =>
-      sphereGrad(`${p}-leaf`, '#bbf7d0', '#22c55e', '#15803d') +
-      sphereGrad(`${p}-drop`, '#ffffff', '#7dd3fc', '#0284c7'),
+    defs: (p) => sphereGrad(`${p}-leaf`, '#bbf7d0', '#22c55e', '#15803d'),
     markup: (p) =>
       `<path d="M62 17C38 17 20 29 17 56l-2 9 9-2C51 60 62 42 62 17Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
       `<path d="M62 17C38 17 20 29 17 56l-2 9 9-2C51 60 62 42 62 17Z" fill="url(#${p}-leaf)"/>` +
-      `<path d="M22 58c10-12 22-23 34-34" fill="none" stroke="#dcfce7" stroke-width="3.6" stroke-linecap="round" opacity="0.8"/>` +
-      `<path d="M31 28c7-4 14-6 21-6" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>` +
-      `<circle cx="48" cy="46" r="4.5" fill="url(#${p}-drop)"/>` +
-      `<circle cx="46.6" cy="44.6" r="1.4" fill="#ffffff" opacity="0.85"/>`,
+      `<path d="M22 58c10-12 22-23 34-34" fill="none" stroke="#dcfce7" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/>` +
+      `<path d="M35 45l-3.5-10M44 36l-3-9M39 42l10 3.2M48 33l8.5 2.5" fill="none" stroke="#dcfce7" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>` +
+      `<path d="M31 28c7-4 14-6 21-6" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.52"/>`,
   },
   mergeMaster: {
     topColor: '#7dd3fc',
