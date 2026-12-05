@@ -134,7 +134,7 @@ export async function syncUserBadges(options: {
       effectiveConfig.theme,
       effectiveConfig.colorMode,
       customTheme,
-      { ...DEFAULT_GRID_CONFIG, columns: 1 }
+      { ...DEFAULT_GRID_CONFIG, columns: 1, showStats: effectiveConfig.showStats }
     );
     const entries = Object.entries(individualSvgs);
     if (entries.length === 0) {
@@ -158,7 +158,7 @@ export async function syncUserBadges(options: {
       effectiveConfig.theme,
       effectiveConfig.colorMode,
       customTheme,
-      { ...DEFAULT_GRID_CONFIG, columns: effectiveConfig.columns }
+      { ...DEFAULT_GRID_CONFIG, columns: effectiveConfig.columns, showStats: effectiveConfig.showStats }
     );
     const existingSvg = await getRepoFile(token, username, username, 'badges.svg', branch);
     if (existingSvg?.content !== svgContent) {

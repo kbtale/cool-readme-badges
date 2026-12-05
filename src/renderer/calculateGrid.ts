@@ -5,6 +5,7 @@ export interface GridConfig {
   badgeHeight: number;
   gap: number;
   columns: number;
+  showStats?: boolean;
 }
 
 export const DEFAULT_GRID_CONFIG: GridConfig = {

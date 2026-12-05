@@ -35,7 +35,7 @@ describe('SVG Theme Renderer', () => {
       'blueprint',
       'sticker',
     ]);
-    expect(ALL_BADGE_IDS).toHaveLength(20);
+    expect(ALL_BADGE_IDS).toHaveLength(30);
 
     for (const themeName of THEME_NAMES) {
       const evaluations = ALL_BADGE_IDS.map((id) => makeEvaluation(id, true));
@@ -48,6 +48,7 @@ describe('SVG Theme Renderer', () => {
       expect(svg).not.toContain('GOLD');
       expect(svg).not.toContain('SILVER');
       expect(svg).not.toContain('BRONZE');
+      expect(svg).toContain('class="badge-stat"');
 
       for (const id of ALL_BADGE_IDS) {
         expect(svg).toContain(`id="title-${id}"`);
@@ -145,5 +146,32 @@ describe('SVG Theme Renderer', () => {
     const svg = generateSVG(keys);
 
     expect(svg).toContain('viewBox="0 0 608 296"');
+  });
+
+  it('toggles key metric captions beneath badges via showStats option', () => {
+    const evals = [makeEvaluation('archivist', true)];
+    const withStats = generateSVG(evals, 'clay', 'light');
+    const withoutStats = generateSVG(evals, 'clay', 'light', undefined, {
+      badgeWidth: 140,
+      badgeHeight: 140,
+      gap: 16,
+      columns: 4,
+      showStats: false,
+    });
+
+    expect(withStats).toContain('viewBox="0 0 140 162"');
+    expect(withStats).toContain('42% peak');
+    expect(withoutStats).toContain('viewBox="0 0 140 140"');
+    expect(withoutStats).not.toContain('42% peak');
+  });
+
+  it('tracks explicit dataSource metadata across all 30 badges', () => {
+    const entries = Object.values(badgeRegistry);
+    const restCount = entries.filter((entry) => entry.dataSource === 'rest').length;
+    const graphqlOnly = entries.filter((entry) => entry.dataSource === 'graphql-only').map((e) => e.id);
+
+    expect(entries).toHaveLength(30);
+    expect(restCount).toBe(18);
+    expect(graphqlOnly.sort()).toEqual(['necromancer', 'soloArtist', 'teamPlayer']);
   });
 });

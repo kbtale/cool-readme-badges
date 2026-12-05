@@ -102,6 +102,7 @@ export async function run(): Promise<void> {
     const maxBadgesInput = core.getInput('max_badges');
     const rawSortBy = core.getInput('sort_by') || 'default';
     const showLockedInput = core.getInput('show_locked') || 'false';
+    const showStatsInput = core.getInput('show_stats') || 'true';
     const rawOutputMode = core.getInput('output_mode') || 'grid';
     const readmePathInput = core.getInput('readme_path');
     const commitChangesInput = core.getInput('commit_changes') || 'true';
@@ -160,6 +161,7 @@ export async function run(): Promise<void> {
     const includeBadges = parseBadgeIdList(includeBadgesInput);
     const excludeBadges = parseBadgeIdList(excludeBadgesInput);
     const showLocked = showLockedInput.trim().toLowerCase() === 'true';
+    const showStats = showStatsInput.trim().toLowerCase() !== 'false';
     const customTheme = parseCustomTheme(themeConfigJson);
 
     core.info(`Fetching data for ${username || 'repository owner'}...`);
@@ -191,6 +193,7 @@ export async function run(): Promise<void> {
       const individualSvgs = generateIndividualSVGs(selectedBadges, theme, colorMode, customTheme, {
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
+        showStats,
       });
 
       const entries = Object.entries(individualSvgs);
@@ -212,6 +215,7 @@ export async function run(): Promise<void> {
       const svg = generateSVG(selectedBadges, theme, colorMode, customTheme, {
         ...DEFAULT_GRID_CONFIG,
         columns,
+        showStats,
       });
 
       const dir = path.dirname(absoluteOutputPath);

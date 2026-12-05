@@ -9,6 +9,7 @@ export interface CollaborationBadgeResult {
   necromancer: boolean;
   teamPlayer: boolean;
   explorer: boolean;
+  stargazer: boolean;
 }
 
 const MERGE_MASTER_THRESHOLDS = [50, 150, 400, 1000] as const;
@@ -17,6 +18,7 @@ const BUG_HUNTER_THRESHOLDS = [50, 150, 400, 1000] as const;
 const NECROMANCER_THRESHOLDS = [365, 730, 1095, 1825] as const;
 const TEAM_PLAYER_THRESHOLDS = [10, 25, 50, 100] as const;
 const EXPLORER_THRESHOLDS = [10, 20, 35, 50] as const;
+const STARGAZER_THRESHOLDS = [25, 100, 300, 1000] as const;
 
 interface CollaborationMetrics {
   totalMergedPRs: number;
@@ -25,6 +27,7 @@ interface CollaborationMetrics {
   oldestResolvedIssueDays: number;
   maxTeamSize: number;
   externalRepoCount: number;
+  starredCount: number;
 }
 
 function measureCollaborationMetrics(profile: DeveloperProfile): CollaborationMetrics {
@@ -77,6 +80,7 @@ function measureCollaborationMetrics(profile: DeveloperProfile): CollaborationMe
     oldestResolvedIssueDays: Math.floor(oldestResolvedIssueDays),
     maxTeamSize,
     externalRepoCount: uniqueExternalRepos.size,
+    starredCount: profile.starredCount ?? 0,
   };
 }
 
@@ -100,6 +104,9 @@ export function evaluateCollaborationBadges(profile: DeveloperProfile): BadgeEva
 
   const explorerTier = resolveTier(metrics.externalRepoCount, EXPLORER_THRESHOLDS);
   const explorerProgress = buildProgress(metrics.externalRepoCount, EXPLORER_THRESHOLDS);
+
+  const stargazerTier = resolveTier(metrics.starredCount, STARGAZER_THRESHOLDS);
+  const stargazerProgress = buildProgress(metrics.starredCount, STARGAZER_THRESHOLDS);
 
   return [
     {
@@ -156,6 +163,15 @@ export function evaluateCollaborationBadges(profile: DeveloperProfile): BadgeEva
       progress: explorerProgress,
       score: computeTierScore(explorerTier, explorerProgress),
     },
+    {
+      id: 'stargazer',
+      category: 'collaboration',
+      unlocked: stargazerTier !== null,
+      tier: stargazerTier,
+      statLabel: `${formatCompactNumber(metrics.starredCount)} starred`,
+      progress: stargazerProgress,
+      score: computeTierScore(stargazerTier, stargazerProgress),
+    },
   ];
 }
 
@@ -168,5 +184,6 @@ export function calculateCollaborationBadges(profile: DeveloperProfile): Collabo
     necromancer: resolveTier(metrics.oldestResolvedIssueDays, NECROMANCER_THRESHOLDS) !== null,
     teamPlayer: resolveTier(metrics.maxTeamSize, TEAM_PLAYER_THRESHOLDS) !== null,
     explorer: resolveTier(metrics.externalRepoCount, EXPLORER_THRESHOLDS) !== null,
+    stargazer: resolveTier(metrics.starredCount, STARGAZER_THRESHOLDS) !== null,
   };
 }

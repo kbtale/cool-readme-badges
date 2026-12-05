@@ -6,12 +6,12 @@ import { DEMO_PROFILE_KEYS, DEMO_PROFILES } from '../../fetcher/demoProfiles.js'
 import { evaluateAllBadges } from '../../calculators/index.js';
 
 describe('Local CLI & Demo Profiles', () => {
-  it('provides 4 deterministic demo profiles with full showcase unlocking all 20 badges', () => {
+  it('provides 4 deterministic demo profiles with full showcase unlocking all 30 badges', () => {
     expect(DEMO_PROFILE_KEYS).toEqual(['indie', 'maintainer', 'polyglot', 'all']);
 
     const allEvaluations = evaluateAllBadges(DEMO_PROFILES.all.profile);
     const unlockedCount = allEvaluations.filter((b) => b.unlocked).length;
-    expect(unlockedCount).toBe(20);
+    expect(unlockedCount).toBe(30);
   });
 
   it('parses CLI flags accurately and rejects unknown options', () => {

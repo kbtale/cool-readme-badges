@@ -9,10 +9,17 @@ const endpoint = 'https://api.github.com/graphql';
 export const USER_DATA_QUERY = gql`
   query GetUserData($login: String!) {
     user(login: $login) {
+      createdAt
       followers {
         totalCount
       }
       following {
+        totalCount
+      }
+      gists(privacy: PUBLIC) {
+        totalCount
+      }
+      starredRepositories {
         totalCount
       }
       location
@@ -77,7 +84,21 @@ export const USER_DATA_QUERY = gql`
           forkCount
           diskUsage
           createdAt
+          pushedAt
+          homepageUrl
+          isTemplate
+          hasDiscussionsEnabled
           isArchived
+          licenseInfo {
+            spdxId
+          }
+          repositoryTopics(first: 10) {
+            nodes {
+              topic {
+                name
+              }
+            }
+          }
           primaryLanguage {
             name
           }

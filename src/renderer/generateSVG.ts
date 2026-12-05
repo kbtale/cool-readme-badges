@@ -1,7 +1,10 @@
 import { calculateGrid, DEFAULT_GRID_CONFIG, type GridConfig } from './calculateGrid.js';
 import { badgeRegistry } from './badgeInfo.js';
 import { themeRegistry, type BadgeRenderContext, type ThemePalette } from './themes/index.js';
+import { truncateText } from './themes/utils.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
+
+const STAT_FOOTER_HEIGHT = 22;
 
 export interface ThemeConfig {
   bgColor?: string;
@@ -104,14 +107,25 @@ function computeScopeId(
   themeName: string,
   colorMode: string,
   overrides: ThemeConfig,
-  idsKey: string
+  idsKey: string,
+  showStats: boolean
 ): string {
-  const raw = `${themeName}-${colorMode}-${idsKey}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
+  const raw = `${themeName}-${colorMode}-${showStats ? 's' : 'n'}-${idsKey}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
   let hash = 5381;
   for (let i = 0; i < raw.length; i++) {
     hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
   }
   return `crb-${hash.toString(36)}`;
+}
+
+function buildStatStyleRule(scopeClass: string, themeName: string): string {
+  if (themeName === 'retro-pixel' || themeName === 'blueprint') {
+    return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }`;
+  }
+  if (themeName === 'high-contrast') {
+    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }`;
+  }
+  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }`;
 }
 
 export function generateSVG(
@@ -122,10 +136,19 @@ export function generateSVG(
   gridConfig?: GridConfig
 ): string {
   const { ids, evaluationsById } = normalizeBadgeInputs(earnedBadges);
-  const matrix = calculateGrid(ids, gridConfig);
+  const shouldShowStats = gridConfig?.showStats ?? evaluationsById.size > 0;
+  const baseGrid = gridConfig ?? DEFAULT_GRID_CONFIG;
+  const effectiveGrid: GridConfig = shouldShowStats
+    ? {
+        ...baseGrid,
+        badgeHeight: baseGrid.badgeHeight + STAT_FOOTER_HEIGHT,
+      }
+    : baseGrid;
+
+  const matrix = calculateGrid(ids, effectiveGrid);
   const theme = themeRegistry[themeName] || themeRegistry['clay']!;
   const safeCustom = sanitizeThemeConfig(customTheme);
-  const scopeClass = computeScopeId(theme.name, colorMode, safeCustom, ids.join(','));
+  const scopeClass = computeScopeId(theme.name, colorMode, safeCustom, ids.join(','), shouldShowStats);
 
   const lightPalette = applyOverrides(theme.palettes.light, safeCustom);
   const darkPalette = applyOverrides(theme.palettes.dark, safeCustom);
@@ -148,10 +171,13 @@ export function generateSVG(
     }`;
   }
 
+  const statRule = buildStatStyleRule(scopeClass, theme.name);
+
   const styleBlock = `
   <style>${cssVariablesBlock}
     .${scopeClass} .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .${scopeClass} .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }${theme.extraStyles ?? ''}
+    .${scopeClass} .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    ${statRule}${theme.extraStyles ?? ''}
   </style>`;
 
   if (matrix.badges.length === 0) {
@@ -166,6 +192,8 @@ export function generateSVG(
   ${emptyContent}
 </svg>`;
   }
+
+  const isMonospaceTheme = theme.name === 'retro-pixel' || theme.name === 'blueprint';
 
   const groupStrings = matrix.badges.map((b) => {
     const meta = badgeRegistry[b.id];
@@ -186,12 +214,18 @@ export function generateSVG(
     const safeTitle = escapeXml(meta.title);
     const safeDesc = escapeXml(meta.description);
     const ariaLabels = `title-${meta.id} desc-${meta.id}`;
+    const rawStat = isMonospaceTheme ? ctx.statLabel.toUpperCase() : ctx.statLabel;
+    const safeStat = escapeXml(truncateText(rawStat, 21));
+    const statFillAttr = ctx.unlocked ? '' : ' fill="var(--badge-locked-text)"';
+    const statFooter = shouldShowStats
+      ? `\n      <text x="70" y="156" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
+      : '';
 
     return `
     <g transform="translate(${b.x}, ${b.y})" role="img" aria-labelledby="${ariaLabels}">
       <title id="title-${meta.id}">${safeTitle}</title>
       <desc id="desc-${meta.id}">${safeDesc}</desc>
-      ${theme.renderCard(ctx)}
+      ${theme.renderCard(ctx)}${statFooter}
     </g>`;
   });
 

@@ -46,6 +46,10 @@ inputs:
     description: 'Include locked badges with progress indicators (true or false)'
     required: false
     default: 'false'
+  show_stats:
+    description: 'Render live key metric captions beneath each badge card (true or false)'
+    required: false
+    default: 'true'
   theme_config:
     description: 'Optional JSON string for custom hex colors (e.g. {"bgColor": "#0d1117"})'
     required: false

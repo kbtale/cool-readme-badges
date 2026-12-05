@@ -20,6 +20,7 @@ export const CATEGORY_ORDER: Record<BadgeCategory, number> = {
   language: 2,
   collaboration: 3,
   milestones: 4,
+  craft: 5,
 };
 
 export function resolveTier(

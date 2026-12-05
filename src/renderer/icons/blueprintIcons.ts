@@ -247,4 +247,82 @@ export const blueprintIcons: Record<string, BlueprintArtwork> = {
       `<line x1="35" y1="49" x2="45" y2="49" stroke="var(--badge-accent)" stroke-width="1" stroke-linecap="round" opacity="0.75"/>` +
       `<path d="M16 69h48M16 67v4M64 67v4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7"/>`,
   },
+  githubVeteran: {
+    markup: (p) =>
+      `<line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/>` +
+      `<path d="M26 45l-6 21 10-4.5 7 6.5 6-20M54 45l6 21-10-4.5-7 6.5-6-20" fill="var(--badge-accent)" fill-opacity="0.14" stroke="var(--badge-text)" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<circle cx="40" cy="33" r="21" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.9"/>` +
+      `<circle cx="40" cy="33" r="15" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.1"/>` +
+      `<polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="var(--badge-accent)" fill-opacity="0.24" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/>`,
+  },
+  prolificBuilder: {
+    markup: (p) =>
+      `<line x1="40" y1="10" x2="40" y2="70" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/>` +
+      `<rect x="13" y="42" width="25" height="22" rx="2" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/>` +
+      `<rect x="42" y="42" width="25" height="22" rx="2" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.8"/>` +
+      `<rect x="27.5" y="16" width="25" height="22" rx="2" fill="var(--badge-accent)" fill-opacity="0.16" stroke="var(--badge-text)" stroke-width="1.8"/>` +
+      `<line x1="17" y1="48" x2="34" y2="48" stroke="var(--badge-accent)" stroke-width="0.9"/><line x1="46" y1="48" x2="63" y2="48" stroke="var(--badge-accent)" stroke-width="0.9"/>` +
+      `<path d="M13 69h54M13 67v4M67 67v4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7"/>`,
+  },
+  forkMagnet: {
+    markup: (p) =>
+      `<circle cx="40" cy="42" r="24" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.5"/>` +
+      `<path d="M15 15h12v27a13 13 0 0 0 26 0V15h12v27a25 25 0 0 1-50 0Z" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/>` +
+      `<rect x="15" y="15" width="12" height="10" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<rect x="53" y="15" width="12" height="10" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<circle cx="40" cy="23" r="6.5" fill="var(--badge-accent)" fill-opacity="0.24" stroke="var(--badge-text)" stroke-width="1.6"/>`,
+  },
+  stargazer: {
+    markup: (p) =>
+      `<line x1="14" y1="54" x2="64" y2="20" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.55"/>` +
+      `<path d="M35 48l-9 18M43 48l9 18" stroke="var(--badge-text)" stroke-width="2" stroke-linecap="round"/>` +
+      `<polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/>` +
+      `<polygon points="44,23 54,16 64,32 54,39" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/>` +
+      `<path d="M62 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="var(--badge-accent)" fill-opacity="0.25" stroke="var(--badge-text)" stroke-width="1.4"/>`,
+  },
+  stackSpecialist: {
+    markup: (p) =>
+      `<line x1="40" y1="10" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/>` +
+      `<polygon points="24,18 56,18 68,35 40,66 12,35" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/>` +
+      `<polygon points="24,18 56,18 48,35 32,35" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.2"/>` +
+      `<path d="M12 35h56M32 35L40 66M48 35L40 66" stroke="var(--badge-accent)" stroke-width="1" opacity="0.85"/>`,
+  },
+  liveShipper: {
+    markup: (p) =>
+      `<rect x="12" y="18" width="56" height="44" rx="3" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.9"/>` +
+      `<rect x="12" y="18" width="56" height="12" rx="2" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<circle cx="20" cy="24" r="1.8" fill="var(--badge-text)"/><circle cx="27" cy="24" r="1.8" fill="var(--badge-accent)"/>` +
+      `<circle cx="31" cy="46" r="8" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.7"/>` +
+      `<path d="M45 42h15M45 49h11" stroke="var(--badge-text)" stroke-width="1.9" stroke-linecap="round"/>` +
+      `<path d="M12 68h56M12 66v4M68 66v4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7"/>`,
+  },
+  openSourceCitizen: {
+    markup: (p) =>
+      `<circle cx="40" cy="41" r="27" fill="none" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="2.5 2.5" opacity="0.5"/>` +
+      `<path d="M40 13l6.5 4.5 8-.8 3.2 7.2 7.2 3.2-.8 8L68.5 41l-4.5 6.5.8 8-7.2 3.2-3.2 7.2-8-.8L40 69.5l-6.5-4.5-8 .8-3.2-7.2-7.2-3.2.8-8L11.5 41l4.5-6.5-.8-8 7.2-3.2 3.2-7.2 8 .8Z" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/>` +
+      `<circle cx="40" cy="41" r="16" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.2"/>` +
+      `<path d="M31 41.5l6.5 6.5L50.5 34" fill="none" stroke="var(--badge-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  longTermMaintainer: {
+    markup: (p) =>
+      `<line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/>` +
+      `<rect x="34" y="12" width="12" height="9" rx="2" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.7"/>` +
+      `<circle cx="40" cy="44" r="22" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.9"/>` +
+      `<circle cx="40" cy="44" r="16" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.1"/>` +
+      `<path d="M40 44V32M40 44l9 5" fill="none" stroke="var(--badge-text)" stroke-width="2.2" stroke-linecap="round"/>` +
+      `<circle cx="40" cy="44" r="2.2" fill="var(--badge-accent)"/>`,
+  },
+  activeFleet: {
+    markup: (p) =>
+      `<line x1="12" y1="54" x2="68" y2="16" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="3 2.5" opacity="0.5"/>` +
+      `<polygon points="14,44 66,18 48,62 36,48" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/>` +
+      `<line x1="36" y1="48" x2="66" y2="18" stroke="var(--badge-text)" stroke-width="1.4"/>` +
+      `<polygon points="16,24 36,16 29,29" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.4" stroke-linejoin="round"/>`,
+  },
+  topicTagger: {
+    markup: (p) =>
+      `<path d="M16 39L39 16h24v24L40 63a6 6 0 0 1-8.5 0L16 47.5a6 6 0 0 1 0-8.5Z" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/>` +
+      `<circle cx="52" cy="27" r="4.2" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<path d="M31 39h14M28 47h14M36 33l-4 19M43 33l-4 19" fill="none" stroke="var(--badge-text)" stroke-width="2.2" stroke-linecap="round"/>`,
+  },
 };

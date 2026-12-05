@@ -24,6 +24,7 @@ export interface NormalizedBadgeSyncConfig {
   columns: number;
   sortBy: BadgeSortBy;
   showLocked: boolean;
+  showStats: boolean;
   outputMode: 'grid' | 'individual';
   maxBadges: number | null;
   excludeBadges: string[];
@@ -106,6 +107,7 @@ export function normalizeSyncConfig(input?: SavedBadgeConfig | null): Normalized
   const sortBy = VALID_SORT_BY.has(rawSort) ? rawSort : 'tier';
 
   const showLocked = Boolean(input?.showLocked);
+  const showStats = input?.showStats !== false;
 
   const rawOutput = input?.outputMode ?? 'grid';
   const outputMode = VALID_OUTPUT_MODES.has(rawOutput)
@@ -114,7 +116,7 @@ export function normalizeSyncConfig(input?: SavedBadgeConfig | null): Normalized
 
   const rawMax = input?.maxBadges;
   const maxBadges =
-    typeof rawMax === 'number' && Number.isFinite(rawMax) && rawMax > 0 && rawMax <= 20
+    typeof rawMax === 'number' && Number.isFinite(rawMax) && rawMax > 0 && rawMax <= 30
       ? Math.round(rawMax)
       : null;
 
@@ -148,6 +150,7 @@ export function normalizeSyncConfig(input?: SavedBadgeConfig | null): Normalized
     columns,
     sortBy,
     showLocked,
+    showStats,
     outputMode,
     maxBadges,
     excludeBadges,
@@ -166,6 +169,7 @@ export function toCompactSavedConfig(config: NormalizedBadgeSyncConfig): SavedBa
   if (config.columns !== 4) compact.columns = config.columns;
   if (config.sortBy !== 'tier') compact.sortBy = config.sortBy;
   if (config.showLocked) compact.showLocked = true;
+  if (!config.showStats) compact.showStats = false;
   if (config.outputMode !== 'grid') compact.outputMode = config.outputMode;
   if (config.maxBadges !== null) compact.maxBadges = config.maxBadges;
   if (config.excludeBadges.length > 0) compact.excludeBadges = config.excludeBadges;
@@ -198,6 +202,7 @@ export function parseConfigFromSearchParams(params: URLSearchParams): Normalized
     columns: Number.isFinite(columnsRaw) ? columnsRaw : 4,
     sortBy: (params.get('sortBy') ?? 'tier') as BadgeSortBy,
     showLocked: params.get('showLocked') === 'true',
+    showStats: params.get('showStats') !== 'false',
     outputMode: (params.get('outputMode') ?? 'grid') as 'grid' | 'individual',
     maxBadges: maxRaw !== null && Number.isFinite(maxRaw) ? maxRaw : null,
     excludeBadges,

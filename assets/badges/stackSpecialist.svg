@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-1fbuhgj" viewBox="0 0 140 140" width="140" height="140">
+  
+  <style>
+    .crb-1fbuhgj {
+      --badge-bg: #f2ede4;
+      --badge-surface: #ffffff;
+      --badge-border: #e5dfd2;
+      --badge-text: #1e293b;
+      --badge-muted: #64748b;
+      --badge-accent: #0284c7;
+      --tier-bronze: #9a5216;
+      --tier-silver: #475569;
+      --tier-gold: #a16207;
+      --tier-obsidian: #0f766e;
+      --badge-locked-bg: #ddd6c7;
+      --badge-locked-text: #64748b;
+      --badge-locked-border: #cfc7b7;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .crb-1fbuhgj .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-1fbuhgj .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-1fbuhgj .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
+  
+  </style>
+  
+    <g transform="translate(0, 0)" role="img" aria-labelledby="title-stackSpecialist desc-stackSpecialist">
+      <title id="title-stackSpecialist">Specialist</title>
+      <desc id="desc-stackSpecialist">5+ owned repos in one primary language</desc>
+      
+    <defs>
+      <radialGradient id="crb-1fbuhgj-stackSpecialist-tile" cx="30%" cy="22%" r="85%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="58%" style="stop-color: var(--badge-bg)" />
+        <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
+      </radialGradient>
+      <radialGradient id="crb-1fbuhgj-stackSpecialist-glow" cx="34%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="crb-1fbuhgj-stackSpecialist-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="crb-1fbuhgj-stackSpecialist-clip">
+        <rect x="2" y="2" width="136" height="134" rx="34" />
+      </clipPath>
+      <linearGradient id="crb-1fbuhgj-stackSpecialist-dm" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#bae6fd" />
+    <stop offset="52%" stop-color="#0ea5e9" />
+    <stop offset="100%" stop-color="#1d4ed8" />
+  </linearGradient><linearGradient id="crb-1fbuhgj-stackSpecialist-f1" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#e0f2fe" />
+    <stop offset="52%" stop-color="#38bdf8" />
+    <stop offset="100%" stop-color="#0284c7" />
+  </linearGradient><linearGradient id="crb-1fbuhgj-stackSpecialist-f2" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#7dd3fc" />
+    <stop offset="52%" stop-color="#0284c7" />
+    <stop offset="100%" stop-color="#1e3a8a" />
+  </linearGradient>
+    </defs>
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1fbuhgj-stackSpecialist-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1fbuhgj-stackSpecialist-glow)" />
+    <g clip-path="url(#crb-1fbuhgj-stackSpecialist-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-1fbuhgj-stackSpecialist-sheen)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="16" opacity="0.07" transform="translate(-5, -6)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
+      <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
+    </g>
+    <g transform="translate(25, 8) scale(1.12)"><polygon points="24,18 56,18 68,35 40,66 12,35" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><polygon points="24,18 56,18 68,35 40,66 12,35" fill="url(#crb-1fbuhgj-stackSpecialist-dm)" stroke="url(#crb-1fbuhgj-stackSpecialist-dm)" stroke-width="3" stroke-linejoin="round"/><polygon points="24,18 56,18 48,35 32,35" fill="url(#crb-1fbuhgj-stackSpecialist-f1)"/><polygon points="32,35 48,35 40,66" fill="url(#crb-1fbuhgj-stackSpecialist-f2)"/><path d="M26 22h24" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.72"/></g>
+    <text x="70" y="120" text-anchor="middle" class="clay-title">Specialist</text>
+    </g>
+</svg>

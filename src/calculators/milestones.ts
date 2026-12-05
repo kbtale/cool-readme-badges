@@ -8,6 +8,9 @@ export interface MilestoneBadgeResult {
   socialButterfly: boolean;
   soloArtist: boolean;
   archivist: boolean;
+  githubVeteran: boolean;
+  prolificBuilder: boolean;
+  forkMagnet: boolean;
 }
 
 const STAR_MAGNET_THRESHOLDS = [100, 500, 2000, 10000] as const;
@@ -15,9 +18,15 @@ const TREND_SETTER_THRESHOLDS = [128, 300, 750, 2000] as const;
 const SOCIAL_BUTTERFLY_THRESHOLDS = [50, 150, 500, 1000] as const;
 const SOLO_ARTIST_THRESHOLDS = [500, 1500, 4000, 10000] as const;
 const ARCHIVIST_THRESHOLDS = [5, 10, 20, 40] as const;
+const GITHUB_VETERAN_THRESHOLDS = [2, 5, 8, 10] as const;
+const PROLIFIC_BUILDER_THRESHOLDS = [10, 25, 50, 100] as const;
+const FORK_MAGNET_THRESHOLDS = [5, 25, 100, 500] as const;
 
 interface MilestoneMetrics {
   totalStars: number;
+  totalForks: number;
+  repositoryCount: number;
+  accountAgeYears: number;
   maxVelocity: number;
   followers: number;
   following: number;
@@ -27,7 +36,7 @@ interface MilestoneMetrics {
 }
 
 function measureMilestoneMetrics(profile: DeveloperProfile): MilestoneMetrics {
-  const { totalStars, followers, following, repositories } = profile;
+  const { totalStars, totalForks, repositoryCount, followers, following, repositories } = profile;
 
   let maxVelocity = 0;
   let soloCommits = 0;
@@ -35,6 +44,15 @@ function measureMilestoneMetrics(profile: DeveloperProfile): MilestoneMetrics {
 
   const nowMs = Date.now();
   const msInMonth = 1000 * 60 * 60 * 24 * 30;
+  const msInYear = 1000 * 60 * 60 * 24 * 365.25;
+
+  let accountAgeYears = 0;
+  if (profile.accountCreatedAt) {
+    const joinedMs = new Date(profile.accountCreatedAt).getTime();
+    if (!Number.isNaN(joinedMs) && nowMs > joinedMs) {
+      accountAgeYears = Math.floor((nowMs - joinedMs) / msInYear);
+    }
+  }
 
   for (const repo of repositories) {
     if (repo.stars >= 128) {
@@ -62,6 +80,9 @@ function measureMilestoneMetrics(profile: DeveloperProfile): MilestoneMetrics {
 
   return {
     totalStars,
+    totalForks,
+    repositoryCount,
+    accountAgeYears,
     maxVelocity: Math.round(maxVelocity),
     followers,
     following,
@@ -88,6 +109,15 @@ export function evaluateMilestoneBadges(profile: DeveloperProfile): BadgeEvaluat
 
   const archivistTier = resolveTier(metrics.archivedCount, ARCHIVIST_THRESHOLDS);
   const archivistProgress = buildProgress(metrics.archivedCount, ARCHIVIST_THRESHOLDS);
+
+  const veteranTier = resolveTier(metrics.accountAgeYears, GITHUB_VETERAN_THRESHOLDS);
+  const veteranProgress = buildProgress(metrics.accountAgeYears, GITHUB_VETERAN_THRESHOLDS);
+
+  const builderTier = resolveTier(metrics.repositoryCount, PROLIFIC_BUILDER_THRESHOLDS);
+  const builderProgress = buildProgress(metrics.repositoryCount, PROLIFIC_BUILDER_THRESHOLDS);
+
+  const forkTier = resolveTier(metrics.totalForks, FORK_MAGNET_THRESHOLDS);
+  const forkProgress = buildProgress(metrics.totalForks, FORK_MAGNET_THRESHOLDS);
 
   return [
     {
@@ -135,6 +165,33 @@ export function evaluateMilestoneBadges(profile: DeveloperProfile): BadgeEvaluat
       progress: archivistProgress,
       score: computeTierScore(archivistTier, archivistProgress),
     },
+    {
+      id: 'githubVeteran',
+      category: 'milestones',
+      unlocked: veteranTier !== null,
+      tier: veteranTier,
+      statLabel: `${metrics.accountAgeYears}y on GitHub`,
+      progress: veteranProgress,
+      score: computeTierScore(veteranTier, veteranProgress),
+    },
+    {
+      id: 'prolificBuilder',
+      category: 'milestones',
+      unlocked: builderTier !== null,
+      tier: builderTier,
+      statLabel: `${formatCompactNumber(metrics.repositoryCount)} public repos`,
+      progress: builderProgress,
+      score: computeTierScore(builderTier, builderProgress),
+    },
+    {
+      id: 'forkMagnet',
+      category: 'milestones',
+      unlocked: forkTier !== null,
+      tier: forkTier,
+      statLabel: `${formatCompactNumber(metrics.totalForks)} total forks`,
+      progress: forkProgress,
+      score: computeTierScore(forkTier, forkProgress),
+    },
   ];
 }
 
@@ -146,5 +203,8 @@ export function calculateMilestoneBadges(profile: DeveloperProfile): MilestoneBa
     socialButterfly: resolveTier(metrics.socialMin, SOCIAL_BUTTERFLY_THRESHOLDS) !== null,
     soloArtist: resolveTier(metrics.soloCommits, SOLO_ARTIST_THRESHOLDS) !== null,
     archivist: resolveTier(metrics.archivedCount, ARCHIVIST_THRESHOLDS) !== null,
+    githubVeteran: resolveTier(metrics.accountAgeYears, GITHUB_VETERAN_THRESHOLDS) !== null,
+    prolificBuilder: resolveTier(metrics.repositoryCount, PROLIFIC_BUILDER_THRESHOLDS) !== null,
+    forkMagnet: resolveTier(metrics.totalForks, FORK_MAGNET_THRESHOLDS) !== null,
   };
 }

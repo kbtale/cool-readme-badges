@@ -46,6 +46,10 @@ export function parseGithubData(username: string, rawData: RawGithubResponse): D
         }));
 
       const totalCommits = repo.defaultBranchRef?.target?.history?.totalCount || 0;
+      const topics = (repo.repositoryTopics?.nodes || [])
+        .filter(isDefined)
+        .map((entry) => entry.topic.name.toLowerCase())
+        .filter(Boolean);
 
       return {
         name: repo.name,
@@ -54,6 +58,12 @@ export function parseGithubData(username: string, rawData: RawGithubResponse): D
         diskUsage: repo.diskUsage,
         primaryLanguage: repo.primaryLanguage?.name || null,
         createdAt: repo.createdAt,
+        pushedAt: repo.pushedAt ?? null,
+        homepage: repo.homepageUrl?.trim() || null,
+        licenseSpdxId: repo.licenseInfo?.spdxId ?? null,
+        topics,
+        isTemplate: Boolean(repo.isTemplate),
+        hasDiscussions: Boolean(repo.hasDiscussionsEnabled),
         isArchived: repo.isArchived,
         totalCommits,
         collaboratorCount: repo.mentionableUsers?.totalCount || 0,
@@ -82,6 +92,9 @@ export function parseGithubData(username: string, rawData: RawGithubResponse): D
 
   return {
     username,
+    accountCreatedAt: user.createdAt ?? null,
+    publicGists: user.gists?.totalCount ?? 0,
+    starredCount: user.starredRepositories?.totalCount ?? 0,
     totalCommits: contributionsCollection.totalCommitContributions || 0,
     totalPRs: pullRequests.totalCount || 0,
     totalMergedPRs: user.mergedPullRequests?.totalCount || 0,

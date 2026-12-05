@@ -8,6 +8,7 @@ export interface StudioExportConfig {
   columns: number;
   sortBy: BadgeSortBy;
   showLocked: boolean;
+  showStats: boolean;
   outputMode: 'grid' | 'individual';
   maxBadges: number | null;
   excludeBadges: string[];
@@ -30,6 +31,9 @@ export function generateWorkflowYaml(config: StudioExportConfig): string {
   }
   if (config.showLocked) {
     withLines.push(`          show_locked: 'true'`);
+  }
+  if (!config.showStats) {
+    withLines.push(`          show_stats: 'false'`);
   }
   if (config.outputMode === 'individual') {
     withLines.push(`          output_mode: 'individual'`);
@@ -141,6 +145,9 @@ export function generateCliCommand(config: StudioExportConfig): string {
   }
   if (config.showLocked) {
     args.push('--show-locked');
+  }
+  if (!config.showStats) {
+    args.push('--hide-stats');
   }
   if (config.outputMode === 'individual') {
     args.push('--output-mode individual --out badges');
