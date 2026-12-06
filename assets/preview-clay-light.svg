@@ -744,16 +744,16 @@
       <linearGradient id="crb-k0ut09-forkMagnet-mg" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fca5a5" />
     <stop offset="52%" stop-color="#ef4444" />
-    <stop offset="100%" stop-color="#991b1b" />
+    <stop offset="100%" stop-color="#881337" />
+  </linearGradient><linearGradient id="crb-k0ut09-forkMagnet-mghi" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#fecdd3" />
+    <stop offset="52%" stop-color="#f43f5e" />
+    <stop offset="100%" stop-color="#dc2626" />
   </linearGradient><linearGradient id="crb-k0ut09-forkMagnet-tp" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#ffffff" />
     <stop offset="52%" stop-color="#cbd5e1" />
     <stop offset="100%" stop-color="#64748b" />
-  </linearGradient><radialGradient id="crb-k0ut09-forkMagnet-nd" cx="32%" cy="26%" r="72%">
-    <stop offset="0%" stop-color="#67e8f9" />
-    <stop offset="55%" stop-color="#06b6d4" />
-    <stop offset="100%" stop-color="#155e75" />
-  </radialGradient>
+  </linearGradient>
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.14" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.16" />
@@ -777,7 +777,7 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
     <rect x="2.5" y="2.5" width="135" height="133" rx="33.5" fill="none" style="stroke: var(--t-bronze-border)" stroke-width="1.6" opacity="0.72" />
-    <g transform="translate(25, 8) scale(1.12)"><path d="M21 20v23a19 19 0 0 0 38 0V20" transform="translate(3,5)" fill="none" stroke="#090d16" stroke-width="14" stroke-linecap="round" opacity="0.26"/><path d="M21 20v23a19 19 0 0 0 38 0V20" fill="none" stroke="url(#crb-k0ut09-forkMagnet-mg)" stroke-width="13" stroke-linecap="butt"/><rect x="14.5" y="14" width="13" height="11" rx="3.5" fill="url(#crb-k0ut09-forkMagnet-tp)"/><rect x="52.5" y="14" width="13" height="11" rx="3.5" fill="url(#crb-k0ut09-forkMagnet-tp)"/><path d="M18 32v11c0 8 4 14 10 17" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/><circle cx="40" cy="24" r="7" transform="translate(2,3)" fill="#090d16" opacity="0.22"/><circle cx="40" cy="24" r="7" fill="url(#crb-k0ut09-forkMagnet-nd)"/><path d="M35 35l5-5 5 5" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(3,5)" opacity="0.26" fill="#090d16"><path d="M21.5 24V42a18.5 18.5 0 0 0 37 0V24" fill="none" stroke="#090d16" stroke-width="15.5" stroke-linecap="butt"/><rect x="13.75" y="13" width="15.5" height="13.5" rx="4"/><rect x="50.75" y="13" width="15.5" height="13.5" rx="4"/></g><path d="M21.5 24V42a18.5 18.5 0 0 0 37 0V24" fill="none" stroke="url(#crb-k0ut09-forkMagnet-mg)" stroke-width="15.5" stroke-linecap="butt"/><path d="M21 24.5V41.5a18.5 18.5 0 0 0 37 0V24.5" fill="none" stroke="url(#crb-k0ut09-forkMagnet-mghi)" stroke-width="9.5" stroke-linecap="butt" opacity="0.72"/><path d="M29.2 42a10.8 10.8 0 0 0 21.6 0" fill="none" stroke="#7f1d1d" stroke-width="2.2" opacity="0.32"/><path d="M17.2 29.5V42c0 9.6 5.2 16.8 13.8 19.6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.58"/><path d="M51.5 59.5c5.4-3.4 9.2-9 10.2-16.2" fill="none" stroke="#fecdd3" stroke-width="2.1" stroke-linecap="round" opacity="0.38"/><rect x="13.75" y="25" width="15.5" height="2" fill="#7f1d1d" opacity="0.4"/><rect x="50.75" y="25" width="15.5" height="2" fill="#7f1d1d" opacity="0.4"/><path d="M13.75 17a4 4 0 0 1 4-4h7.5a4 4 0 0 1 4 4v8.5h-15.5Z" fill="url(#crb-k0ut09-forkMagnet-tp)"/><path d="M50.75 17a4 4 0 0 1 4-4h7.5a4 4 0 0 1 4 4v8.5h-15.5Z" fill="url(#crb-k0ut09-forkMagnet-tp)"/><path d="M17.2 15.8h8.6M54.2 15.8h8.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M16.4 17.5v5.2M53.4 17.5v5.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.52"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title" style="fill: var(--t-bronze-text)">Fork Magnet</text>
       <text x="70" y="158" text-anchor="middle" class="badge-stat">140 total forks</text>
     </g>
@@ -1021,14 +1021,18 @@
     <stop offset="52%" stop-color="#f59e0b" />
     <stop offset="100%" stop-color="#92400e" />
   </linearGradient><linearGradient id="crb-k0ut09-necromancer-glass" x1="15%" y1="10%" x2="85%" y2="92%">
-    <stop offset="0%" stop-color="#e0f2fe" />
-    <stop offset="52%" stop-color="#7dd3fc" />
+    <stop offset="0%" stop-color="#f0f9ff" />
+    <stop offset="52%" stop-color="#bae6fd" />
     <stop offset="100%" stop-color="#0284c7" />
   </linearGradient><radialGradient id="crb-k0ut09-necromancer-sand" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fef9c3" />
     <stop offset="55%" stop-color="#facc15" />
     <stop offset="100%" stop-color="#d97706" />
-  </radialGradient>
+  </radialGradient><linearGradient id="crb-k0ut09-necromancer-stream" x1="15%" y1="10%" x2="85%" y2="92%">
+    <stop offset="0%" stop-color="#fef9c3" />
+    <stop offset="52%" stop-color="#fbbf24" />
+    <stop offset="100%" stop-color="#f59e0b" />
+  </linearGradient>
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.14" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.16" />
@@ -1045,7 +1049,7 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
     
-    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.26" fill="#090d16"><rect x="19" y="12" width="42" height="9" rx="4.5"/><rect x="19" y="59" width="42" height="9" rx="4.5"/><path d="M25 21h30c0 11-8 16-15 19 7 3 15 8 15 19H25c0-11 8-16 15-19-7-3-15-8-15-19Z"/></g><path d="M25 21h30c0 11-8 16-15 19 7 3 15 8 15 19H25c0-11 8-16 15-19-7-3-15-8-15-19Z" fill="url(#crb-k0ut09-necromancer-glass)"/><path d="M31 25h18c-1 6-5 9-9 11-4-2-8-5-9-11Z" fill="url(#crb-k0ut09-necromancer-sand)"/><path d="M29 58c2-7 7-10 11-10s9 3 11 10Z" fill="url(#crb-k0ut09-necromancer-sand)"/><rect x="19" y="12" width="42" height="9" rx="4.5" fill="url(#crb-k0ut09-necromancer-cap)"/><rect x="19" y="59" width="42" height="9" rx="4.5" fill="url(#crb-k0ut09-necromancer-cap)"/><path d="M24 15h18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/></g>
+    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(3,5)" opacity="0.26" fill="#090d16"><rect x="17" y="10" width="46" height="8.5" rx="4.25"/><rect x="17" y="61.5" width="46" height="8.5" rx="4.25"/><path d="M23 19.5h34c0 10.5-10.5 16.5-14.5 19.5-.8.6-.8 1.4 0 2 4 3 14.5 9 14.5 19.5H23c0-10.5 10.5-16.5 14.5-19.5.8-.6.8-1.4 0-2C33.5 36 23 30 23 19.5Z"/></g><path d="M23 19.5h34c0 10.5-10.5 16.5-14.5 19.5-.8.6-.8 1.4 0 2 4 3 14.5 9 14.5 19.5H23c0-10.5 10.5-16.5 14.5-19.5.8-.6.8-1.4 0-2C33.5 36 23 30 23 19.5Z" fill="url(#crb-k0ut09-necromancer-glass)" stroke="#e0f2fe" stroke-width="1.2" stroke-opacity="0.72"/><path d="M40 19.5h17c0 10.5-10.5 16.5-14.5 19.5-.8.6-.8 1.4 0 2 4 3 14.5 9 14.5 19.5H40Z" fill="#0369a1" opacity="0.14"/><path d="M27.8 25.5Q40 28.8 52.2 25.5C50.6 32.8 44.5 36.8 41.3 40H38.7C35.5 36.8 29.4 32.8 27.8 25.5Z" fill="url(#crb-k0ut09-necromancer-sand)"/><ellipse cx="40" cy="26.4" rx="8.8" ry="1.8" fill="#d97706" opacity="0.32"/><path d="M38.9 39h2.2l.4 10.6h-3Z" fill="url(#crb-k0ut09-necromancer-stream)"/><circle cx="38.2" cy="44.8" r="0.9" fill="#fef9c3" opacity="0.9"/><circle cx="41.8" cy="46.8" r="0.85" fill="#fef08a" opacity="0.85"/><path d="M25.2 59.5C28.4 53.6 35.4 48.2 40 47.4C44.6 48.2 51.6 53.6 54.8 59.5Z" fill="url(#crb-k0ut09-necromancer-sand)"/><path d="M40 47.4C44.6 48.2 51.6 53.6 54.8 59.5H40Z" fill="#b45309" opacity="0.24"/><ellipse cx="40" cy="48.4" rx="2.8" ry="1.1" fill="#fef9c3" opacity="0.85"/><path d="M26.6 22.8c.6 6.2 4 11.2 8.8 14.4" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity="0.72"/><path d="M34.6 43.4c-5 3.4-7.8 8-8 13.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.62"/><rect x="21" y="17.2" width="38" height="3.8" rx="1.9" fill="url(#crb-k0ut09-necromancer-cap)"/><rect x="17" y="10" width="46" height="8.5" rx="4.25" fill="url(#crb-k0ut09-necromancer-cap)"/><rect x="21" y="59" width="38" height="3.8" rx="1.9" fill="url(#crb-k0ut09-necromancer-cap)"/><rect x="17" y="61.5" width="46" height="8.5" rx="4.25" fill="url(#crb-k0ut09-necromancer-cap)"/><path d="M22.5 13h22M22.5 64.5h22" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.7"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Necromancer</text>
       <text x="70" y="158" text-anchor="middle" class="badge-stat">458d old issue</text>
     </g>

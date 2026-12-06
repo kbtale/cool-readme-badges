@@ -9,7 +9,13 @@ import {
   BADGES_START_MARKER,
   BADGES_END_MARKER,
 } from '../readme.js';
-import { buildBadgesMarkdown, generateIndividualSVGs } from '../../renderer/index.js';
+import {
+  buildBadgesMarkdown,
+  generateIndividualSVGs,
+  README_BADGES_COMMENT,
+  README_BADGES_REPO_URL,
+  README_BADGES_TITLE,
+} from '../../renderer/index.js';
 import { evaluateAllBadges } from '../../calculators/index.js';
 import { starMagnetProfile } from '../../__tests__/mocks/profiles.js';
 
@@ -22,8 +28,12 @@ describe('README Marker Injection & Individual SVG Output', () => {
     expect(result.foundMarkers).toBe(true);
     expect(result.appended).toBe(false);
     expect(result.updated).toBe(true);
+    expect(result.content).toContain(README_BADGES_COMMENT);
+    expect(result.content).toContain(`<a href="${README_BADGES_REPO_URL}" title="Cool Readme Badges">`);
+    expect(result.content).toContain(`alt="${README_BADGES_TITLE}"`);
+    expect(result.content).toContain('<img src="./badges.svg" alt="GitHub Achievement Badges" />');
     expect(result.content).toBe(
-      `# Profile\n\n${BADGES_START_MARKER}\n<p align="center">\n  <img src="./badges.svg" alt="GitHub Achievement Badges" />\n</p>\n${BADGES_END_MARKER}\n\nFooter`
+      `# Profile\n\n${BADGES_START_MARKER}\n${snippet}\n${BADGES_END_MARKER}\n\nFooter`
     );
 
     const secondPass = injectReadmeBadges(result.content, snippet);
@@ -83,7 +93,10 @@ describe('README Marker Injection & Individual SVG Output', () => {
     expect(files['starMagnet.svg']).toContain('--t-bronze-mid');
 
     const md = buildBadgesMarkdown('individual', 'badges', ['starMagnet']);
-    expect(md).toBe('<p align="center">\n  <img src="./badges/starMagnet.svg" alt="Star Magnet" />\n</p>');
+    expect(md).toContain(README_BADGES_COMMENT);
+    expect(md).toContain(`<a href="${README_BADGES_REPO_URL}" title="Cool Readme Badges">`);
+    expect(md).toContain(`alt="${README_BADGES_TITLE}"`);
+    expect(md).toContain('<p align="center">\n  <img src="./badges/starMagnet.svg" alt="Star Magnet" />\n</p>');
   });
 
   it('supports top and after-heading placement, embedded config parsing, replaceOnly, and clean removal', () => {
