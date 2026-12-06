@@ -189,10 +189,10 @@ describe('SVG Theme Renderer', () => {
       showTiers: false,
     });
 
-    expect(withBoth).toContain('viewBox="0 0 140 162"');
+    expect(withBoth).toContain('viewBox="0 0 140 164"');
     expect(withBoth).toContain('42% peak');
     expect(withBoth).toContain('-obs-irid');
-    expect(statsOnly).toContain('viewBox="0 0 140 162"');
+    expect(statsOnly).toContain('viewBox="0 0 140 164"');
     expect(statsOnly).toContain('42% peak');
     expect(statsOnly).not.toContain('-obs-irid');
     expect(tiersOnly).toContain('viewBox="0 0 140 140"');

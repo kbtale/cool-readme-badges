@@ -77,7 +77,7 @@ describe('README Marker Injection & Individual SVG Output', () => {
 
     expect(Object.keys(files)).toEqual(['starMagnet.svg']);
     expect(files['starMagnet.svg']).toContain('<svg');
-    expect(files['starMagnet.svg']).toContain('viewBox="0 0 140 162"');
+    expect(files['starMagnet.svg']).toContain('viewBox="0 0 140 164"');
     expect(files['starMagnet.svg']).toContain('Star Magnet');
     expect(files['starMagnet.svg']).toContain('101 total stars');
     expect(files['starMagnet.svg']).toContain('--t-bronze-mid');
