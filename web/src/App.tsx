@@ -14,9 +14,9 @@ import {
   LoaderCircle,
   LogOut,
   Moon,
-  Paintbrush,
   RefreshCw,
   RotateCcw,
+  Search,
   Settings,
   SlidersHorizontal,
   Star,
@@ -145,10 +145,14 @@ const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
   { value: 'graphql-only', label: 'App required (3)' },
 ];
 
+const QUICK_SAMPLE_USERS = ['sindresorhus', 'gaearon', 'torvalds'] as const;
+
 const TIER_STYLES: ReadonlyArray<{
   key: BadgeTier;
   label: string;
   finish: string;
+  barColor: string;
+  activeCell: string;
   lightChip: string;
   darkChip: string;
   activeRing: string;
@@ -157,6 +161,8 @@ const TIER_STYLES: ReadonlyArray<{
     key: 'base',
     label: 'Base',
     finish: 'Clean signature tile · First unlock',
+    barColor: 'bg-[#cfccc2]',
+    activeCell: 'bg-[#f4f2ec] text-[#111110]',
     lightChip: 'border-[#d6d3cb] bg-[#f7f6f2] text-[#3f3e39]',
     darkChip: 'border-[#334155] bg-[#1e2430] text-[#e2e8f0]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
@@ -165,6 +171,8 @@ const TIER_STYLES: ReadonlyArray<{
     key: 'bronze',
     label: 'Bronze',
     finish: 'Hand-forged architectural bronze',
+    barColor: 'bg-[#c27337]',
+    activeCell: 'bg-[#fdf1e3] text-[#351a07]',
     lightChip: 'border-[#ad6329]/50 bg-gradient-to-br from-[#fef5ea] via-[#efd0ad] to-[#d9a471] text-[#351a07]',
     darkChip: 'border-[#d48648]/65 bg-gradient-to-br from-[#61371e] via-[#381e0f] to-[#1b0d06] text-[#fef4e8]',
     activeRing: 'ring-1 ring-[#ad6329] shadow-xs',
@@ -173,6 +181,8 @@ const TIER_STYLES: ReadonlyArray<{
     key: 'silver',
     label: 'Silver',
     finish: 'Anisotropic brushed titanium',
+    barColor: 'bg-[#7d93b0]',
+    activeCell: 'bg-[#edf2f8] text-[#0b1728]',
     lightChip: 'border-[#687d99]/50 bg-gradient-to-br from-[#fdfeff] via-[#dfe8f3] to-[#becde0] text-[#0b1728]',
     darkChip: 'border-[#a5b9d4]/65 bg-gradient-to-br from-[#4a5970] via-[#293447] to-[#131924] text-[#f8fafc]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
@@ -181,6 +191,8 @@ const TIER_STYLES: ReadonlyArray<{
     key: 'gold',
     label: 'Gold',
     finish: '24K satin-milled sovereign bullion',
+    barColor: 'bg-[#d49b12]',
+    activeCell: 'bg-[#fef7d2] text-[#321e02]',
     lightChip: 'border-[#b07b08]/55 bg-gradient-to-br from-[#fffee6] via-[#f8dc7c] to-[#e2b338] text-[#321e02]',
     darkChip: 'border-[#f2bf1c]/70 bg-gradient-to-br from-[#6b4e14] via-[#3f2d08] to-[#1f1503] text-[#fefbe6]',
     activeRing: 'ring-1 ring-[#b07b08] shadow-xs',
@@ -189,6 +201,8 @@ const TIER_STYLES: ReadonlyArray<{
     key: 'obsidian',
     label: 'Obsidian',
     finish: 'Conchoidal volcanic dark-purple glass',
+    barColor: 'bg-[#6d28d9]',
+    activeCell: 'bg-[#eee5fc] text-[#13042a]',
     lightChip: 'border-[#551eb0]/55 bg-gradient-to-br from-[#e7dff5] via-[#bfa7e6] to-[#9575d4] text-[#13042a]',
     darkChip: 'border-[#a855f7]/75 bg-gradient-to-br from-[#3f1978] via-[#190836] to-[#090316] text-[#f6f3ff]',
     activeRing: 'ring-1 ring-[#551eb0] shadow-xs',
@@ -373,6 +387,8 @@ export function App() {
   const [dataSource, setDataSource] = useState<'demo' | 'rest' | 'graphql'>('demo');
   const [limitedNote, setLimitedNote] = useState<string | null>(null);
   const [guideCategory, setGuideCategory] = useState<BadgeGuideFilter>('all');
+  const [guideQuery, setGuideQuery] = useState('');
+  const [repoStars, setRepoStars] = useState<number | null>(null);
 
   const [usernameInput, setUsernameInput] = useState('');
   const [installUsername, setInstallUsername] = useState('');
@@ -530,19 +546,27 @@ export function App() {
   }, [theme, previewModeKey, customTheme, dataSource, evaluationsById, showTiers]);
 
   const visibleGuideEntries = useMemo(() => {
-    if (guideCategory === 'all') {
-      return BADGE_GUIDE_ENTRIES;
-    }
+    let entries = BADGE_GUIDE_ENTRIES;
     if (guideCategory === 'rest') {
-      return BADGE_GUIDE_ENTRIES.filter((entry) => badgeRegistry[entry.id]?.dataSource === 'rest');
+      entries = entries.filter((entry) => badgeRegistry[entry.id]?.dataSource === 'rest');
+    } else if (guideCategory === 'graphql-only') {
+      entries = entries.filter((entry) => badgeRegistry[entry.id]?.dataSource === 'graphql-only');
+    } else if (guideCategory !== 'all') {
+      entries = entries.filter((entry) => entry.category === guideCategory);
     }
-    if (guideCategory === 'graphql-only') {
-      return BADGE_GUIDE_ENTRIES.filter(
-        (entry) => badgeRegistry[entry.id]?.dataSource === 'graphql-only'
+
+    const q = guideQuery.trim().toLowerCase();
+    if (!q) return entries;
+    return entries.filter((entry) => {
+      const meta = badgeRegistry[entry.id];
+      return (
+        entry.id.toLowerCase().includes(q) ||
+        (meta?.title.toLowerCase().includes(q) ?? false) ||
+        entry.rule.toLowerCase().includes(q) ||
+        BADGE_CATEGORY_LABELS[entry.category].toLowerCase().includes(q)
       );
-    }
-    return BADGE_GUIDE_ENTRIES.filter((entry) => entry.category === guideCategory);
-  }, [guideCategory]);
+    });
+  }, [guideCategory, guideQuery]);
 
   const effectivePalette = useMemo(() => {
     const themeDef = themeRegistry[theme] ?? themeRegistry.clay!;
@@ -611,14 +635,15 @@ export function App() {
     [activeGithubUsername]
   );
 
-  const handleFetchUser = async (event?: React.FormEvent) => {
-    event?.preventDefault();
-    const targetUser = usernameInput.trim().replace(/^@/, '');
+  const fetchUserByHandle = async (rawHandle: string) => {
+    const targetUser = rawHandle.trim().replace(/^@/, '');
     if (!targetUser) {
       setFetchError('Type a GitHub username to preview live badges.');
       return;
     }
 
+    setUsernameInput(targetUser);
+    setInstallUsername(targetUser);
     setIsLoading(true);
     setFetchError(null);
 
@@ -659,6 +684,11 @@ export function App() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleFetchUser = async (event?: React.FormEvent) => {
+    event?.preventDefault();
+    await fetchUserByHandle(usernameInput);
   };
 
   const handleCopyText = async (text: string, label: string) => {
@@ -832,6 +862,15 @@ export function App() {
       })
       .catch(() => {});
 
+    fetch('https://api.github.com/repos/kbtale/cool-readme-badges')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((repoData: { stargazers_count?: number } | null) => {
+        if (!cancelled && typeof repoData?.stargazers_count === 'number') {
+          setRepoStars(repoData.stargazers_count);
+        }
+      })
+      .catch(() => {});
+
     return () => {
       cancelled = true;
     };
@@ -972,7 +1011,7 @@ export function App() {
     dataSource === 'demo' ? 'username/README.md' : `${profile.username}/README.md`;
 
   return (
-    <div className="min-h-screen bg-[#f7f6f2] text-[#111110]">
+    <div className="min-h-screen overflow-x-clip bg-[#f7f6f2] text-[#111110]">
       <ToastRegion>
         {() => (
           <Toast>
@@ -984,23 +1023,26 @@ export function App() {
 
       <header className="sticky top-0 z-30 border-b border-[#e4e2dc] bg-[#f7f6f2]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]">
+          <a
+            href="#"
+            className="flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+          >
             <img
               src="./favicon.svg"
               alt=""
               width={32}
               height={32}
-              className="h-8 w-8 rounded-lg shadow-xs"
+              className="h-8 w-8 shrink-0 rounded-lg shadow-xs"
             />
-            <span className="text-[15px] font-bold tracking-[-0.025em] text-[#111110]">
+            <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.025em] text-[#111110]">
               Cool Readme Badges
             </span>
           </a>
 
-          <nav className="flex items-center gap-2 sm:gap-4" aria-label="Primary">
+          <nav className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Primary">
             <a
               href="#badge-guide"
-              className="pressable inline-flex h-9 items-center rounded-lg px-2.5 text-xs font-medium text-[#454440] hover:bg-[#eceae3] hover:text-[#111110] sm:text-[13px]"
+              className="pressable hidden h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-[#454440] hover:bg-[#eceae3] hover:text-[#111110] sm:inline-flex sm:text-[13px]"
             >
               All 30 badges
             </a>
@@ -1015,13 +1057,18 @@ export function App() {
                 className="h-3.5 w-3.5 text-[#b8820c] transition-colors duration-150 group-hover:fill-[#f59e0b] group-hover:text-[#b8820c]"
                 aria-hidden="true"
               />
-              Star on GitHub
+              <span>Star on GitHub</span>
+              {repoStars !== null && repoStars > 0 && (
+                <span className="ml-0.5 border-l border-[#e4e2dc] pl-2 font-mono text-[11px] font-semibold text-[#5c5b57] tabular-nums">
+                  {repoStars >= 1000 ? `${(repoStars / 1000).toFixed(1)}k` : repoStars}
+                </span>
+              )}
             </a>
 
             {appStatus.connected && appStatus.login ? (
               <Button
                 onClick={() => setInstallDialogOpen(true)}
-                className="pressable inline-flex h-9 items-center gap-2 rounded-xl border border-[#0e7c66] bg-[#e7f5f1] px-3.5 text-xs font-semibold text-[#065f46] hover:bg-[#d6efe7] sm:text-[13px]"
+                className="pressable inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#0e7c66] bg-[#e7f5f1] px-3.5 text-xs font-semibold text-[#065f46] hover:bg-[#d6efe7] sm:text-[13px]"
               >
                 <GithubMark className="h-4 w-4 text-[#0e7c66]" />
                 @{appStatus.login}
@@ -1029,7 +1076,7 @@ export function App() {
             ) : (
               <Button
                 onClick={() => setInstallDialogOpen(true)}
-                className="cta-primary inline-flex h-9 items-center gap-2 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:text-[13px]"
+                className="cta-primary inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:px-4 sm:text-[13px]"
               >
                 <GithubMark className="h-4 w-4" />
                 Add to GitHub
@@ -1041,7 +1088,7 @@ export function App() {
 
       <main id="studio-top" className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8 lg:pt-12">
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start lg:gap-12">
-          <div className="hero-enter lg:pt-4">
+          <div className="hero-enter min-w-0 lg:pt-4">
             <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-[50px] sm:leading-[1.06]">
               Your GitHub activity, made{' '}
               <span className="text-[#0e7c66]">badge-worthy.</span>
@@ -1057,7 +1104,7 @@ export function App() {
               onSubmit={handleFetchUser}
               className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center"
             >
-              <div className="flex h-12 flex-1 items-center gap-2.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 shadow-[0_2px_8px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-150 focus-within:border-[#0e7c66] focus-within:ring-2 focus-within:ring-[#0e7c66]/15">
+              <div className="flex h-12 w-full items-center gap-2.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 shadow-[0_2px_8px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-150 focus-within:border-[#0e7c66] focus-within:ring-2 focus-within:ring-[#0e7c66]/15 sm:flex-1">
                 <GithubMark className="h-4.5 w-4.5 shrink-0 text-[#111110]" />
                 <Input
                   aria-label="GitHub username"
@@ -1093,7 +1140,7 @@ export function App() {
               </Button>
             </form>
 
-            <div className="mt-3 min-h-[24px]">
+            <div className="mt-3 min-h-[26px]">
               {fetchError ? (
                 <p
                   role="alert"
@@ -1102,19 +1149,29 @@ export function App() {
                   {fetchError}
                 </p>
               ) : (
-                <p className="text-xs leading-6 text-[#6e6c65]">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs leading-6 text-[#6e6c65]">
                   {dataSource === 'demo' ? (
-                    <span>
-                      <strong className="font-semibold text-[#454440]">Ready when you are!</strong>{' '}
-                      Enter a username to see your badges.
-                    </span>
+                    <>
+                      <span>Try a live profile:</span>
+                      {QUICK_SAMPLE_USERS.map((handle) => (
+                        <button
+                          key={handle}
+                          type="button"
+                          disabled={isLoading}
+                          onClick={() => void fetchUserByHandle(handle)}
+                          className="pressable rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#454440] hover:border-[#0e7c66]/50 hover:text-[#065f46] disabled:opacity-50"
+                        >
+                          @{handle}
+                        </button>
+                      ))}
+                    </>
                   ) : (
                     <span>
                       Showing live achievements for{' '}
                       <strong className="font-mono text-[#111110]">@{profile.username}</strong>.
                     </span>
                   )}
-                </p>
+                </div>
               )}
             </div>
 
@@ -1138,7 +1195,7 @@ export function App() {
                 )}
               </div>
 
-              <div className="mt-3 grid grid-cols-5 gap-2">
+              <div className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2">
                 {TIER_STYLES.map((tierStyle) => {
                   const isSelected = previewTierOverride === tierStyle.key;
                   return (
@@ -1169,7 +1226,7 @@ export function App() {
                 })}
               </div>
 
-              <div className="mt-3 flex h-9 items-center">
+              <div className="mt-3 flex min-h-[36px] items-center">
                 <p className="text-[11px] leading-[17px] text-[#5c5b57]">
                   {activeMaterialSpec ? (
                     <span>
@@ -1240,20 +1297,23 @@ export function App() {
 
           <div className="hero-enter-delay-1 min-w-0 space-y-4">
             <div className="overflow-hidden rounded-2xl border border-[#dfddd6] bg-white shadow-[0_1px_2px_rgba(17,17,16,0.04),0_20px_48px_-16px_rgba(17,17,16,0.1)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eceae3] px-4 py-3.5 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eceae3] bg-[#faf9f6] px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2.5">
                   <GithubMark className="h-4.5 w-4.5 text-[#111110]" />
-                  <span className="font-mono text-xs font-medium text-[#111110] sm:text-[13px]">
+                  <span className="font-mono text-xs font-semibold text-[#111110] sm:text-[13px]">
                     {previewHeaderLabel}
+                  </span>
+                  <span className="hidden rounded-md border border-[#e4e2dc] bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6e6c65] sm:inline-block">
+                    badges.svg
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xs font-medium text-[#5c5b57] tabular-nums">
-                    {unlockedTotal} of {TOTAL_BADGE_COUNT} earned
+                  <span className="font-mono text-[11px] font-semibold text-[#5c5b57] tabular-nums">
+                    {unlockedTotal}/{TOTAL_BADGE_COUNT} earned
                   </span>
                   <div
-                    className="h-1.5 w-20 overflow-hidden rounded-full bg-[#eceae3]"
+                    className="h-1.5 w-20 overflow-hidden rounded-full bg-[#e6e3da]"
                     aria-hidden="true"
                   >
                     <div
@@ -1286,7 +1346,7 @@ export function App() {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 pt-4 pb-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#eceae3] bg-white px-4 py-3 sm:px-5">
                 <SegmentedControl
                   aria-label="Color mode"
                   value={colorMode}
@@ -1323,86 +1383,52 @@ export function App() {
                   </SegmentedControlItem>
                 </SegmentedControl>
 
-                <SegmentedControl
-                  aria-label="Preview badge count"
-                  value={showAllBadges ? 'all' : 'top8'}
-                  onValueChange={(next) => {
-                    if (next === 'all') setShowAllBadges(true);
-                    if (next === 'top8') setShowAllBadges(false);
-                  }}
-                >
-                  <SegmentedControlIndicator />
-                  <SegmentedControlItem
-                    value="top8"
-                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
+                <div className="flex items-center gap-2">
+                  {previewTierOverride && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTierOverride(null)}
+                      className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#0e7c66]/35 bg-[#e7f5f1] px-2.5 text-[11px] font-semibold text-[#065f46] hover:bg-[#d6efe7]"
+                    >
+                      <span>{TIER_STYLES.find((t) => t.key === previewTierOverride)?.label} finish</span>
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  )}
+
+                  <SegmentedControl
+                    aria-label="Preview badge count"
+                    value={showAllBadges ? 'all' : 'top8'}
+                    onValueChange={(next) => {
+                      if (next === 'all') setShowAllBadges(true);
+                      if (next === 'top8') setShowAllBadges(false);
+                    }}
                   >
-                    Top 12
-                  </SegmentedControlItem>
-                  <SegmentedControlItem
-                    value="all"
-                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
-                  >
-                    All earned
-                  </SegmentedControlItem>
-                </SegmentedControl>
+                    <SegmentedControlIndicator />
+                    <SegmentedControlItem
+                      value="top8"
+                      className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
+                    >
+                      Top 12
+                    </SegmentedControlItem>
+                    <SegmentedControlItem
+                      value="all"
+                      className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
+                    >
+                      All earned
+                    </SegmentedControlItem>
+                  </SegmentedControl>
+                </div>
               </div>
 
-              <div className="px-4 pb-5 sm:px-5">
+              <div
+                className={`flex min-h-[340px] flex-col items-center justify-center px-4 py-7 transition-colors duration-200 sm:min-h-[388px] sm:px-7 sm:py-8 ${
+                  canvasBackdrop === 'dark' ? 'studio-dot-dark' : 'studio-dot-light'
+                }`}
+              >
                 <div
-                  className={`flex min-h-[340px] flex-col items-center justify-center rounded-2xl border p-4 transition-colors duration-200 sm:min-h-[396px] sm:p-6 ${
-                    canvasBackdrop === 'dark'
-                      ? 'studio-dot-dark border-[#21262d]'
-                      : 'studio-dot-light border-[#eceae3]'
-                  }`}
-                >
-                  <div
-                    className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
-                    dangerouslySetInnerHTML={{ __html: renderedSvg }}
-                  />
-                  {showTiers && (
-                    <div
-                      aria-label="Inspect rank tier material"
-                      className="mt-5 flex flex-wrap items-center justify-center gap-1.5"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setPreviewTierOverride(null)}
-                        aria-pressed={previewTierOverride === null}
-                        className={`pressable inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
-                          previewTierOverride === null
-                            ? canvasBackdrop === 'dark'
-                              ? 'border-[#10b981] bg-[#064e3b]/80 text-[#d1fae5]'
-                              : 'border-[#0e7c66] bg-[#e7f5f1] text-[#065f46]'
-                            : canvasBackdrop === 'dark'
-                              ? 'border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#f0f6fc]'
-                              : 'border-[#e4e2dc] bg-[#faf9f6] text-[#5c5b57] hover:text-[#111110]'
-                        }`}
-                      >
-                        Live ranks
-                      </button>
-                      {TIER_STYLES.map((tierStyle) => {
-                        const isSelected = previewTierOverride === tierStyle.key;
-                        return (
-                          <button
-                            key={tierStyle.key}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() =>
-                              setPreviewTierOverride((prev) =>
-                                prev === tierStyle.key ? null : tierStyle.key
-                              )
-                            }
-                            className={`pressable inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
-                              canvasBackdrop === 'dark' ? tierStyle.darkChip : tierStyle.lightChip
-                            } ${isSelected ? tierStyle.activeRing : 'opacity-85 hover:opacity-100'}`}
-                          >
-                            {tierStyle.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
+                  className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
+                  dangerouslySetInnerHTML={{ __html: renderedSvg }}
+                />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#eceae3] bg-[#faf9f6] px-4 py-3.5 sm:px-5">
@@ -2248,24 +2274,18 @@ export function App() {
 
             <section
               aria-label="Badge style"
-              className="rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_4px_20px_rgba(17,17,16,0.04)]"
+              className="rounded-2xl border border-[#dfddd6] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03),0_12px_28px_-14px_rgba(17,17,16,0.08)]"
             >
-              <div className="flex items-center gap-3">
-                <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e7f5f1] text-[#0e7c66]"
-                  aria-hidden="true"
-                >
-                  <Paintbrush className="h-4.5 w-4.5" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold tracking-[-0.015em] text-[#111110]">
-                    Badge Style
-                  </h2>
-                  <p className="text-xs text-[#6e6c65]">Choose how your badges look.</p>
-                </div>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c5b57]">
+                  Badge Style
+                </h2>
+                <span className="font-mono text-[11px] text-[#7b7971]">
+                  8 pure SVG themes
+                </span>
               </div>
 
-              <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
                 {THEME_GALLERY.map((item) => {
                   const isSelected = theme === item.id;
                   return (
@@ -2274,14 +2294,14 @@ export function App() {
                       type="button"
                       onClick={() => setTheme(item.id)}
                       aria-pressed={isSelected}
-                      className={`theme-tile pressable flex min-h-[118px] flex-col items-center rounded-xl border p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                      className={`theme-tile pressable flex min-h-[104px] flex-col items-center justify-start rounded-xl border p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
                         isSelected
                           ? 'border-[#0e7c66] bg-[#f8fdfb] ring-1 ring-[#0e7c66]'
                           : 'border-[#eceae3] bg-[#faf9f6] hover:border-[#d6d3cb] hover:bg-white'
                       }`}
                     >
                       <div
-                        className={`theme-thumb flex h-16 w-16 items-center justify-center rounded-lg ${
+                        className={`theme-thumb flex h-14 w-14 items-center justify-center rounded-lg ${
                           canvasBackdrop === 'dark' ? 'bg-[#0d1117]' : 'bg-white'
                         }`}
                         dangerouslySetInnerHTML={{ __html: themeThumbnails[item.id] ?? '' }}
@@ -2289,11 +2309,6 @@ export function App() {
                       <span className="mt-2 text-[11px] font-semibold leading-tight text-[#111110]">
                         {item.name}
                       </span>
-                      {item.isDefault && (
-                        <span className="mt-1 rounded-md bg-[#e7f5f1] px-1.5 py-0.5 text-[10px] font-semibold text-[#065f46]">
-                          Default
-                        </span>
-                      )}
                     </button>
                   );
                 })}
@@ -2307,17 +2322,44 @@ export function App() {
           aria-label="All 30 badges"
           className="mt-16 scroll-mt-24 border-t border-[#e4e2dc] pt-12"
         >
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110]">
-                All 30 badges
-              </h2>
-              <p className="mt-1 text-sm text-[#5c5b57]">
-                Every badge unlocks at clean Base and upgrades through Bronze, Silver, Gold, and volcanic Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
-              </p>
+          <div className="mb-6 space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110] sm:text-[28px]">
+                  All 30 badges
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm text-[#5c5b57]">
+                  Every badge unlocks in clean Base and levels up through Bronze, Silver, Gold, and volcanic Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
+                </p>
+              </div>
+
+              <div className="relative w-full sm:w-64">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#7b7971]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  aria-label="Filter badges by name or rule"
+                  value={guideQuery}
+                  onChange={(e) => setGuideQuery(e.target.value)}
+                  placeholder="Search badges..."
+                  className="h-9 w-full rounded-xl border border-[#dcdad2] bg-white pr-8 pl-8.5 text-xs text-[#111110] placeholder:text-[#8c8a82] transition-[border-color,box-shadow] duration-150 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/15 focus:outline-none"
+                />
+                {guideQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setGuideQuery('')}
+                    aria-label="Clear badge search"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-[#7b7971] hover:text-[#111110]"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="max-w-full overflow-x-auto pb-1">
               <SegmentedControl
                 aria-label="Filter badges by category"
                 value={guideCategory}
@@ -2350,95 +2392,131 @@ export function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-            {visibleGuideEntries.map((entry) => {
-              const meta = badgeRegistry[entry.id];
-              const evaluation = evaluationsById.get(entry.id);
-              const showLiveStatus = dataSource !== 'demo' && evaluation !== undefined;
-              const isGraphqlOnly = meta?.dataSource === 'graphql-only';
-              const isRestFull = meta?.dataSource === 'rest';
-              return (
-                <article
-                  key={entry.id}
-                  className="flex items-center gap-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-[#cfcbb8] hover:shadow-[0_10px_24px_-14px_rgba(17,17,16,0.14)]"
-                >
-                  <div
-                    className={`badge-guide-thumb flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-xl border ${
-                      canvasBackdrop === 'dark'
-                        ? 'border-[#21262d] bg-[#0d1117]'
-                        : 'border-[#eceae3] bg-[#faf9f6]'
-                    }`}
-                    dangerouslySetInnerHTML={{ __html: badgeGuideThumbnails[entry.id] ?? '' }}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <h3 className="text-sm font-bold tracking-[-0.015em] text-[#111110]">
-                        {meta?.title ?? entry.id}
-                      </h3>
-                      <span className="rounded-md bg-[#f2f1ec] px-2 py-0.5 text-[10px] font-semibold text-[#5c5b57]">
-                        {BADGE_CATEGORY_LABELS[entry.category]}
-                      </span>
-                      {isGraphqlOnly ? (
-                        <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
-                          GitHub App required
-                        </span>
-                      ) : isRestFull ? (
-                        <span className="rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[10px] font-semibold text-[#065f46]">
-                          Instant preview
-                        </span>
-                      ) : (
-                        <span className="rounded-md bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#5c5b57]">
-                          Full with App
-                        </span>
-                      )}
-                      {showLiveStatus && evaluation.unlocked && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[#0e7c66] px-2 py-0.5 text-[10px] font-semibold text-white">
-                          <Check className="h-2.5 w-2.5" aria-hidden="true" />
-                          Earned
-                        </span>
-                      )}
-                      {showLiveStatus && !evaluation.unlocked && !isGraphqlOnly && (
-                        <span className="rounded-md bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#7b7971]">
-                          Locked
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5c5b57]">{entry.rule}</p>
-                    {meta?.tiers && (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        {TIER_STYLES.map((tierStyle, index) => {
-                          const isCurrent = showLiveStatus && evaluation.tier === tierStyle.key;
-                          const isDimmed = showLiveStatus && evaluation.tier !== tierStyle.key;
-                          return (
+          {visibleGuideEntries.length === 0 ? (
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d6d3cb] bg-white/70 px-6 py-12 text-center">
+              <p className="text-sm font-semibold text-[#111110]">No matching badges</p>
+              <p className="mt-1 text-xs text-[#5c5b57]">
+                Try a different keyword or reset the category filter.
+              </p>
+              <Button
+                onClick={() => {
+                  setGuideQuery('');
+                  setGuideCategory('all');
+                }}
+                className="cta-secondary mt-4 inline-flex h-8 items-center rounded-lg px-3 text-xs font-semibold"
+              >
+                Reset filters
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              {visibleGuideEntries.map((entry) => {
+                const meta = badgeRegistry[entry.id];
+                const evaluation = evaluationsById.get(entry.id);
+                const showLiveStatus = dataSource !== 'demo' && evaluation !== undefined;
+                const isGraphqlOnly = meta?.dataSource === 'graphql-only';
+                const isRestFull = meta?.dataSource === 'rest';
+                const availabilityText = isGraphqlOnly
+                  ? 'GitHub App required'
+                  : isRestFull
+                    ? 'Instant preview'
+                    : 'Full with App';
+                return (
+                  <article
+                    key={entry.id}
+                    className="flex items-start gap-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-[#cfcbb8] hover:shadow-[0_10px_24px_-14px_rgba(17,17,16,0.14)]"
+                  >
+                    <div
+                      className={`badge-guide-thumb mt-0.5 flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl border ${
+                        canvasBackdrop === 'dark'
+                          ? 'border-[#21262d] bg-[#0d1117]'
+                          : 'border-[#eceae3] bg-[#faf9f6]'
+                      }`}
+                      dangerouslySetInnerHTML={{ __html: badgeGuideThumbnails[entry.id] ?? '' }}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-sm font-bold tracking-[-0.015em] text-[#111110]">
+                            {meta?.title ?? entry.id}
+                          </h3>
+                          <span className="text-[11px] font-medium text-[#7b7971]">
+                            {BADGE_CATEGORY_LABELS[entry.category]}
+                            {' · '}
                             <span
-                              key={tierStyle.key}
-                              className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold tabular-nums transition-opacity ${
-                                tierStyle.lightChip
-                              } ${isCurrent ? tierStyle.activeRing : ''} ${
-                                isDimmed ? 'opacity-55' : ''
-                              }`}
+                              className={
+                                isGraphqlOnly
+                                  ? 'font-semibold text-amber-800'
+                                  : isRestFull
+                                    ? 'font-semibold text-[#0e7c66]'
+                                    : 'text-[#6e6c65]'
+                              }
                             >
-                              {tierStyle.label} {meta.tiers[index]}
+                              {availabilityText}
                             </span>
-                          );
-                        })}
+                          </span>
+                        </div>
+                        {showLiveStatus && evaluation.unlocked && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[#0e7c66] px-2 py-0.5 text-[10px] font-semibold text-white">
+                            <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                            Earned
+                          </span>
+                        )}
+                        {showLiveStatus && !evaluation.unlocked && !isGraphqlOnly && (
+                          <span className="font-mono text-[10px] font-medium text-[#8c8a82]">
+                            Locked
+                          </span>
+                        )}
                       </div>
-                    )}
-                    {isGraphqlOnly && meta?.dataSourceNote && (
-                      <p className="mt-1.5 text-[11px] font-medium leading-snug text-amber-900">
-                        {meta.dataSourceNote}
-                      </p>
-                    )}
-                    {showLiveStatus && evaluation.statLabel && !(dataSource === 'rest' && isGraphqlOnly) && (
-                      <p className="mt-1 font-mono text-[11px] text-[#7b7971] tabular-nums">
-                        @{profile.username}: {evaluation.statLabel}
-                      </p>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#5c5b57]">{entry.rule}</p>
+                      {meta?.tiers && (
+                        <div
+                          aria-label="Tier thresholds"
+                          className="mt-2.5 grid grid-cols-5 divide-x divide-[#eceae3] overflow-hidden rounded-lg border border-[#e4e2dc] bg-[#faf9f6]"
+                        >
+                          {TIER_STYLES.map((tierStyle, index) => {
+                            const isCurrent = showLiveStatus && evaluation.tier === tierStyle.key;
+                            const isDimmed = showLiveStatus && evaluation.tier !== tierStyle.key;
+                            return (
+                              <div
+                                key={tierStyle.key}
+                                className={`flex flex-col items-center px-1 pb-1.5 text-center transition-opacity ${
+                                  isCurrent ? tierStyle.activeCell : 'bg-white/70 text-[#454440]'
+                                } ${isDimmed ? 'opacity-50' : ''}`}
+                              >
+                                <span
+                                  className={`mb-1 h-[3px] w-full ${tierStyle.barColor}`}
+                                  aria-hidden="true"
+                                />
+                                <span className="text-[9px] font-semibold tracking-tight text-[#7b7971]">
+                                  {tierStyle.label}
+                                </span>
+                                <span className="font-mono text-[10px] font-bold tracking-tight tabular-nums text-[#111110]">
+                                  {meta.tiers[index]}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                      {isGraphqlOnly && meta?.dataSourceNote && (
+                        <p className="mt-1.5 text-[11px] font-medium leading-snug text-amber-900">
+                          {meta.dataSourceNote}
+                        </p>
+                      )}
+                      {showLiveStatus &&
+                        evaluation.statLabel &&
+                        !(dataSource === 'rest' && isGraphqlOnly) && (
+                          <p className="mt-1.5 font-mono text-[11px] text-[#6e6c65] tabular-nums">
+                            @{profile.username}: {evaluation.statLabel}
+                          </p>
+                        )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </section>
       </main>
 
