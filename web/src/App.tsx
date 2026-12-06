@@ -381,6 +381,39 @@ interface GithubAppStatus {
 
 const ALL_BADGE_IDS = Object.keys(badgeRegistry);
 
+function StarOnGithubLink({
+  repoStars,
+  size = 'md',
+  hideOnMobile = false,
+}: {
+  repoStars: number | null;
+  size?: 'sm' | 'md';
+  hideOnMobile?: boolean;
+}) {
+  const displayClass = hideOnMobile ? 'hidden sm:inline-flex' : 'inline-flex';
+  const sizeClass =
+    size === 'sm' ? 'h-8 rounded-lg px-2.5 text-xs' : 'h-9 rounded-xl px-3 text-xs sm:text-[13px]';
+  return (
+    <a
+      href="https://github.com/kbtale/cool-readme-badges"
+      target="_blank"
+      rel="noreferrer"
+      className={`cta-secondary ${displayClass} items-center gap-1.5 whitespace-nowrap font-semibold ${sizeClass}`}
+    >
+      <Star
+        className="h-3.5 w-3.5 shrink-0 fill-[#f59e0b] text-[#b8820c]"
+        aria-hidden="true"
+      />
+      <span>Star on GitHub</span>
+      {repoStars !== null && repoStars > 0 && (
+        <span className="ml-0.5 border-l border-[#e4e2dc] pl-2 font-mono text-[11px] font-semibold text-[#5c5b57] tabular-nums">
+          {repoStars >= 1000 ? `${(repoStars / 1000).toFixed(1)}k` : repoStars}
+        </span>
+      )}
+    </a>
+  );
+}
+
 export function App() {
   const [profile, setProfile] = useState<DeveloperProfile>(DEMO_PROFILES.all.profile);
   const [dataSource, setDataSource] = useState<'demo' | 'rest' | 'graphql'>('demo');
@@ -1060,26 +1093,11 @@ export function App() {
               All 30 badges
             </a>
 
-            <a
-              href="https://github.com/kbtale/cool-readme-badges"
-              target="_blank"
-              rel="noreferrer"
-              className="cta-secondary group hidden h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold sm:inline-flex sm:text-[13px]"
-            >
-              <Star
-                className="h-3.5 w-3.5 text-[#b8820c] transition-colors duration-150 group-hover:fill-[#f59e0b] group-hover:text-[#b8820c]"
-                aria-hidden="true"
-              />
-              <span>Star on GitHub</span>
-              {repoStars !== null && repoStars > 0 && (
-                <span className="ml-0.5 border-l border-[#e4e2dc] pl-2 font-mono text-[11px] font-semibold text-[#5c5b57] tabular-nums">
-                  {repoStars >= 1000 ? `${(repoStars / 1000).toFixed(1)}k` : repoStars}
-                </span>
-              )}
-            </a>
+            <StarOnGithubLink repoStars={repoStars} hideOnMobile />
 
             {appStatus.connected && appStatus.login ? (
               <Button
+                key="connected"
                 onClick={() => setInstallDialogOpen(true)}
                 className="pressable inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#0e7c66] bg-[#e7f5f1] px-3.5 text-xs font-semibold text-[#065f46] hover:bg-[#d6efe7] sm:text-[13px]"
               >
@@ -1088,6 +1106,7 @@ export function App() {
               </Button>
             ) : (
               <Button
+                key="connect"
                 onClick={() => setInstallDialogOpen(true)}
                 className="cta-primary inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:px-4 sm:text-[13px]"
               >
@@ -1281,18 +1300,7 @@ export function App() {
                       </a>
                     )}
                     {appBanner.tone === 'success' && (
-                      <a
-                        href="https://github.com/kbtale/cool-readme-badges"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="pressable inline-flex items-center gap-1.5 rounded-lg border border-[#0e7c66]/30 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111110] shadow-xs hover:border-[#b8820c]/55 hover:bg-[#fffdf5]"
-                      >
-                        <Star
-                          className="h-3 w-3 fill-[#f59e0b] text-[#b8820c]"
-                          aria-hidden="true"
-                        />
-                        Star on GitHub
-                      </a>
+                      <StarOnGithubLink repoStars={repoStars} size="sm" />
                     )}
                   </div>
                 </div>
@@ -2063,18 +2071,7 @@ export function App() {
                                 <span className="font-medium text-[#5c5b57]">
                                   Like your new badges? Support the open-source repo.
                                 </span>
-                                <a
-                                  href="https://github.com/kbtale/cool-readme-badges"
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="cta-secondary inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
-                                >
-                                  <Star
-                                    className="h-3.5 w-3.5 fill-[#f59e0b] text-[#b8820c]"
-                                    aria-hidden="true"
-                                  />
-                                  Star on GitHub
-                                </a>
+                                <StarOnGithubLink repoStars={repoStars} size="sm" />
                               </div>
 
                               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eceae3] pt-4">

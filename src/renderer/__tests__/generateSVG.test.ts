@@ -148,7 +148,7 @@ describe('SVG Theme Renderer', () => {
     const svg = generateSVG(keys);
 
     expect(svg).toContain('viewBox="0 0 920 140"');
-    expect(svg).toContain('width="644" height="98"');
+    expect(svg).toContain('width="702" height="107"');
 
     const fullScale = generateSVG(keys, 'clay', 'dark', undefined, {
       badgeWidth: 140,
