@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Settings,
   SlidersHorizontal,
+  Star,
   Sun,
   Terminal,
   Trash2,
@@ -1008,10 +1009,13 @@ export function App() {
               href="https://github.com/kbtale/cool-readme-badges"
               target="_blank"
               rel="noreferrer"
-              className="pressable hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-[#454440] hover:bg-[#eceae3] hover:text-[#111110] sm:inline-flex"
+              className="cta-secondary group hidden h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold sm:inline-flex sm:text-[13px]"
             >
-              <GithubMark className="h-4 w-4 text-[#111110]" />
-              GitHub
+              <Star
+                className="h-3.5 w-3.5 text-[#b8820c] transition-colors duration-150 group-hover:fill-[#f59e0b] group-hover:text-[#b8820c]"
+                aria-hidden="true"
+              />
+              Star on GitHub
             </a>
 
             {appStatus.connected && appStatus.login ? (
@@ -1192,19 +1196,35 @@ export function App() {
                       : 'border-red-200 bg-red-50 text-red-900'
                 }`}
               >
-                <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="min-w-0 flex-1 space-y-2">
                   <p className="leading-relaxed">{appBanner.text}</p>
-                  {appBanner.linkHref && appBanner.linkLabel && (
-                    <a
-                      href={appBanner.linkHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
-                    >
-                      {appBanner.linkLabel}
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {appBanner.linkHref && appBanner.linkLabel && (
+                      <a
+                        href={appBanner.linkHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
+                      >
+                        {appBanner.linkLabel}
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
+                    {appBanner.tone === 'success' && (
+                      <a
+                        href="https://github.com/kbtale/cool-readme-badges"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="pressable inline-flex items-center gap-1.5 rounded-lg border border-[#0e7c66]/30 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111110] shadow-xs hover:border-[#b8820c]/55 hover:bg-[#fffdf5]"
+                      >
+                        <Star
+                          className="h-3 w-3 fill-[#f59e0b] text-[#b8820c]"
+                          aria-hidden="true"
+                        />
+                        Star on GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -1982,7 +2002,7 @@ export function App() {
                               <Button
                                 onClick={handleAppSync}
                                 disabled={isSyncingApp}
-                                className="pressable flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] disabled:opacity-60"
+                                className="cta-primary flex h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-60"
                               >
                                 {isSyncingApp ? (
                                   <>
@@ -1999,6 +2019,24 @@ export function App() {
                                   </>
                                 )}
                               </Button>
+
+                              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#eceae3] bg-[#faf9f6] px-3.5 py-2.5 text-xs">
+                                <span className="font-medium text-[#5c5b57]">
+                                  Like your new badges? Support the open-source repo.
+                                </span>
+                                <a
+                                  href="https://github.com/kbtale/cool-readme-badges"
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="cta-secondary inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
+                                >
+                                  <Star
+                                    className="h-3.5 w-3.5 fill-[#f59e0b] text-[#b8820c]"
+                                    aria-hidden="true"
+                                  />
+                                  Star on GitHub
+                                </a>
+                              </div>
 
                               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eceae3] pt-4">
                                 <Button
@@ -2037,7 +2075,7 @@ export function App() {
                             <div className="space-y-5">
                               <a
                                 href={appInstallHref}
-                                className="pressable flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#0e7c66] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
+                                className="cta-primary flex h-12 w-full items-center justify-center gap-2.5 rounded-xl px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66]"
                               >
                                 <GithubMark className="h-5 w-5" />
                                 Install GitHub App
