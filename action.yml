@@ -50,6 +50,10 @@ inputs:
     description: 'Render live key metric captions beneath each badge card (true or false)'
     required: false
     default: 'true'
+  show_tiers:
+    description: 'Render Bronze, Silver, Gold, and Obsidian tier badges (true or false)'
+    required: false
+    default: 'true'
   theme_config:
     description: 'Optional JSON string for custom hex colors (e.g. {"bgColor": "#0d1117"})'
     required: false

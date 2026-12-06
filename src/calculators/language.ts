@@ -14,7 +14,7 @@ const POLYGLOT_THRESHOLDS = [5, 7, 10, 15] as const;
 const OMNIGLOT_THRESHOLDS = [10, 12, 16, 20] as const;
 const WORDSMITH_THRESHOLDS = [25, 40, 60, 80] as const;
 const CODE_DIET_THRESHOLDS = [128, 300, 1000, 5000] as const;
-const STACK_SPECIALIST_THRESHOLDS = [5, 12, 25, 50] as const;
+const STACK_SPECIALIST_THRESHOLDS = [15, 30, 50, 80] as const;
 
 interface LanguageMetrics {
   significantLanguagesCount: number;

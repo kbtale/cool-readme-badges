@@ -229,7 +229,10 @@ export function mapRestDataToProfile(
     totalClosedIssues,
     totalReviews,
     totalContributions: events.length,
-    repositoryCount: user.public_repos || ownedRepos.length,
+    repositoryCount:
+      repos.length < 100 && repos.length > 0
+        ? ownedRepos.length
+        : Math.max(ownedRepos.length, user.public_repos || 0),
     totalStars,
     totalForks,
     followers: user.followers || 0,
@@ -462,6 +465,6 @@ export async function fetchPublicGithubProfile(
     hasProfileRepo: Boolean(profileRepo),
     profileRepoBranch: profileRepo?.default_branch || 'main',
     limitedDataNote:
-      'Public REST preview covers 18 of 30 badges accurately (plus 9 via recent public events). Necromancer, Team Player, and Solo Artist require GraphQL via the GitHub App or an in-memory token.',
+      'Quick preview checks 18 of 30 badges right away (plus 9 from recent public activity). Necromancer, Team Player, and Solo Artist require the GitHub App or a personal token.',
   };
 }

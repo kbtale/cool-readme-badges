@@ -1,6 +1,6 @@
 import { claySculptures } from '../../icons/clayIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+import { escapeSvgText, getProgressRatio, getTierColorVar, truncateText } from '../utils.js';
 
 function renderClayCard(ctx: BadgeRenderContext): string {
   const sculpture = claySculptures[ctx.id] ?? claySculptures.starMagnet!;
@@ -22,6 +22,11 @@ function renderClayCard(ctx: BadgeRenderContext): string {
       <rect x="30" y="99" width="${barWidth}" height="5" rx="2.5" fill="var(--badge-locked-text)" />
       <text x="70" y="121" text-anchor="middle" class="clay-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
+
+  const tierRim =
+    ctx.showTiers && ctx.tier
+      ? `<rect x="2.75" y="2.75" width="134.5" height="132.5" rx="33.25" fill="none" stroke="${getTierColorVar(ctx.tier)}" stroke-width="1.6" opacity="0.52" />`
+      : '';
 
   return `
     <defs>
@@ -57,6 +62,7 @@ function renderClayCard(ctx: BadgeRenderContext): string {
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
+    ${tierRim}
     <g transform="translate(25, 8) scale(1.12)">${sculpture.markup(p)}</g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">${safeTitle}</text>`;
 }

@@ -18,9 +18,9 @@ const TREND_SETTER_THRESHOLDS = [128, 300, 750, 2000] as const;
 const SOCIAL_BUTTERFLY_THRESHOLDS = [50, 150, 500, 1000] as const;
 const SOLO_ARTIST_THRESHOLDS = [500, 1500, 4000, 10000] as const;
 const ARCHIVIST_THRESHOLDS = [5, 10, 20, 40] as const;
-const GITHUB_VETERAN_THRESHOLDS = [2, 5, 8, 10] as const;
-const PROLIFIC_BUILDER_THRESHOLDS = [10, 25, 50, 100] as const;
-const FORK_MAGNET_THRESHOLDS = [5, 25, 100, 500] as const;
+const GITHUB_VETERAN_THRESHOLDS = [5, 8, 12, 15] as const;
+const PROLIFIC_BUILDER_THRESHOLDS = [25, 50, 100, 200] as const;
+const FORK_MAGNET_THRESHOLDS = [25, 100, 350, 1000] as const;
 
 interface MilestoneMetrics {
   totalStars: number;

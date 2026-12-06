@@ -1,10 +1,11 @@
 import { calculateGrid, DEFAULT_GRID_CONFIG, type GridConfig } from './calculateGrid.js';
 import { badgeRegistry } from './badgeInfo.js';
 import { themeRegistry, type BadgeRenderContext, type ThemePalette } from './themes/index.js';
-import { truncateText } from './themes/utils.js';
-import type { BadgeEvaluation } from '../calculators/types.js';
+import { formatTierLabel, getTierColorVar, truncateText } from './themes/utils.js';
+import type { BadgeEvaluation, BadgeTier } from '../calculators/types.js';
 
-const STAT_FOOTER_HEIGHT = 22;
+const STAT_FOOTER_HEIGHT = 20;
+const TIER_FOOTER_HEIGHT = 22;
 
 export interface ThemeConfig {
   bgColor?: string;
@@ -108,9 +109,10 @@ function computeScopeId(
   colorMode: string,
   overrides: ThemeConfig,
   idsKey: string,
-  showStats: boolean
+  showStats: boolean,
+  showTiers: boolean
 ): string {
-  const raw = `${themeName}-${colorMode}-${showStats ? 's' : 'n'}-${idsKey}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
+  const raw = `${themeName}-${colorMode}-${showStats ? 's' : 'n'}-${showTiers ? 't' : 'x'}-${idsKey}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
   let hash = 5381;
   for (let i = 0; i < raw.length; i++) {
     hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
@@ -119,13 +121,62 @@ function computeScopeId(
 }
 
 function buildStatStyleRule(scopeClass: string, themeName: string): string {
+  const tierBase =
+    themeName === 'retro-pixel' || themeName === 'blueprint'
+      ? `.${scopeClass} .badge-tier-text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; }`
+      : `.${scopeClass} .badge-tier-text { font-family: var(--font-family); font-size: 8.8px; font-weight: 800; letter-spacing: 0.08em; }`;
+
   if (themeName === 'retro-pixel' || themeName === 'blueprint') {
-    return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }`;
+    return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }\n    ${tierBase}`;
   }
   if (themeName === 'high-contrast') {
-    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }`;
+    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }\n    ${tierBase}`;
   }
-  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }`;
+  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }\n    ${tierBase}`;
+}
+
+function renderTierGlyph(tier: BadgeTier | null, cx: number, cy: number, fill: string): string {
+  if (!tier) {
+    return `<circle cx="${cx}" cy="${cy}" r="1.8" fill="none" stroke="${fill}" stroke-width="1.2" />`;
+  }
+  if (tier === 'bronze') {
+    return `<circle cx="${cx}" cy="${cy}" r="2.1" fill="${fill}" />`;
+  }
+  if (tier === 'silver') {
+    return `<polygon points="${cx},${cy - 2.6} ${cx + 2.6},${cy} ${cx},${cy + 2.6} ${cx - 2.6},${cy}" fill="${fill}" />`;
+  }
+  if (tier === 'gold') {
+    return `<path d="M${cx} ${cy - 3}l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="${fill}" />`;
+  }
+  return `<polygon points="${cx},${cy - 3} ${cx + 2.6},${cy - 1.3} ${cx + 2.6},${cy + 1.3} ${cx},${cy + 3} ${cx - 2.6},${cy + 1.3} ${cx - 2.6},${cy - 1.3}" fill="${fill}" />`;
+}
+
+function renderTierPill(
+  tier: BadgeTier | null,
+  unlocked: boolean,
+  themeName: string,
+  pillY: number
+): string {
+  const activeTier = unlocked ? tier : null;
+  const colorVar = getTierColorVar(activeTier);
+  const label = escapeXml(formatTierLabel(activeTier));
+  const pillWidth = activeTier === 'obsidian' ? 74 : 66;
+  const pillX = Math.round((140 - pillWidth) / 2);
+  const rx = themeName === 'retro-pixel' ? 0 : themeName === 'blueprint' ? 2 : 7.5;
+  const isHighContrast = themeName === 'high-contrast';
+  const fillOpacity = isHighContrast ? '0' : unlocked ? '0.14' : '0.08';
+  const strokeWidth = isHighContrast ? '1.5' : '1';
+  const strokeOpacity = isHighContrast ? '1' : unlocked ? '0.42' : '0.35';
+  const glyphX = pillX + 9.5;
+  const centerY = pillY + 7.5;
+  const textX = pillX + Math.round((pillWidth + 10) / 2);
+  const shapeAttr = themeName === 'retro-pixel' ? ' shape-rendering="crispEdges"' : '';
+
+  return `<g${shapeAttr}>
+        <rect x="${pillX}" y="${pillY}" width="${pillWidth}" height="15" rx="${rx}" fill="${colorVar}" fill-opacity="${fillOpacity}" stroke="${colorVar}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}" />
+        ${renderTierGlyph(activeTier, glyphX, centerY, colorVar)}
+        <text x="${textX}" y="${pillY + 10.6}" text-anchor="middle" class="badge-tier-text" fill="${colorVar}">${label}</text>
+      </g>`;
 }
 
 export function generateSVG(
@@ -137,18 +188,29 @@ export function generateSVG(
 ): string {
   const { ids, evaluationsById } = normalizeBadgeInputs(earnedBadges);
   const shouldShowStats = gridConfig?.showStats ?? evaluationsById.size > 0;
+  const shouldShowTiers = gridConfig?.showTiers ?? evaluationsById.size > 0;
   const baseGrid = gridConfig ?? DEFAULT_GRID_CONFIG;
-  const effectiveGrid: GridConfig = shouldShowStats
-    ? {
-        ...baseGrid,
-        badgeHeight: baseGrid.badgeHeight + STAT_FOOTER_HEIGHT,
-      }
-    : baseGrid;
+  const footerHeight =
+    (shouldShowStats ? STAT_FOOTER_HEIGHT : 0) + (shouldShowTiers ? TIER_FOOTER_HEIGHT : 0);
+  const effectiveGrid: GridConfig =
+    footerHeight > 0
+      ? {
+          ...baseGrid,
+          badgeHeight: baseGrid.badgeHeight + footerHeight,
+        }
+      : baseGrid;
 
   const matrix = calculateGrid(ids, effectiveGrid);
   const theme = themeRegistry[themeName] || themeRegistry['clay']!;
   const safeCustom = sanitizeThemeConfig(customTheme);
-  const scopeClass = computeScopeId(theme.name, colorMode, safeCustom, ids.join(','), shouldShowStats);
+  const scopeClass = computeScopeId(
+    theme.name,
+    colorMode,
+    safeCustom,
+    ids.join(','),
+    shouldShowStats,
+    shouldShowTiers
+  );
 
   const lightPalette = applyOverrides(theme.palettes.light, safeCustom);
   const darkPalette = applyOverrides(theme.palettes.dark, safeCustom);
@@ -209,6 +271,7 @@ export function generateSVG(
       unlocked: evaluation ? evaluation.unlocked : true,
       statLabel: evaluation ? evaluation.statLabel : meta.description,
       progress: evaluation ? evaluation.progress : { current: 1, target: 1 },
+      showTiers: shouldShowTiers,
     };
 
     const safeTitle = escapeXml(meta.title);
@@ -218,14 +281,18 @@ export function generateSVG(
     const safeStat = escapeXml(truncateText(rawStat, 21));
     const statFillAttr = ctx.unlocked ? '' : ' fill="var(--badge-locked-text)"';
     const statFooter = shouldShowStats
-      ? `\n      <text x="70" y="156" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
+      ? `\n      <text x="70" y="155" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
+      : '';
+    const tierPillY = shouldShowStats ? 162 : 145;
+    const tierFooter = shouldShowTiers
+      ? `\n      ${renderTierPill(ctx.tier, ctx.unlocked, theme.name, tierPillY)}`
       : '';
 
     return `
     <g transform="translate(${b.x}, ${b.y})" role="img" aria-labelledby="${ariaLabels}">
       <title id="title-${meta.id}">${safeTitle}</title>
       <desc id="desc-${meta.id}">${safeDesc}</desc>
-      ${theme.renderCard(ctx)}${statFooter}
+      ${theme.renderCard(ctx)}${statFooter}${tierFooter}
     </g>`;
   });
 

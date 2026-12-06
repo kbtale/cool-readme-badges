@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-1wxmoey" viewBox="0 0 608 340" width="608" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-sj4xna" viewBox="0 0 608 380" width="608" height="380">
   
   <style>
-    .crb-1wxmoey {
+    .crb-sj4xna {
       --badge-bg: #091f3d;
       --badge-surface: #143c6e;
       --badge-border: #38bdf8;
@@ -17,275 +17,316 @@
       --badge-locked-border: #1e3a5f;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-1wxmoey .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-1wxmoey .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .crb-1wxmoey .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }
+    .crb-sj4xna .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-sj4xna .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-sj4xna .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }
+    .crb-sj4xna .badge-tier-text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; }
     .bp-title { fill: var(--badge-text); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.8px; font-weight: 700; letter-spacing: 0.05em; }
   
   </style>
   
-    <g transform="translate(0, 0)" role="img" aria-labelledby="title-codeDiet desc-codeDiet">
-      <title id="title-codeDiet">Code Diet</title>
-      <desc id="desc-codeDiet">Popular repo under 50KB</desc>
-      
-    
-    <defs>
-      <radialGradient id="crb-1wxmoey-codeDiet-paper" cx="50%" cy="42%" r="72%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </radialGradient>
-      <pattern id="crb-1wxmoey-codeDiet-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
-      </pattern>
-      <pattern id="crb-1wxmoey-codeDiet-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
-        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
-      </pattern>
-      <pattern id="crb-1wxmoey-codeDiet-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
-        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
-      </pattern>
-    </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-codeDiet-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-codeDiet-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-codeDiet-grid-major)" />
-    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
-    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
-    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><line x1="15" y1="65" x2="65" y2="15" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.5"/><circle cx="40" cy="40" r="26" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.4"/><path d="M62 17C38 17 21 29 18 55l-3 10l10-3C51 59 62 41 62 17Z" fill="var(--badge-accent)" fill-opacity="0.12" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/><path d="M62 17C51 28 38 41 25 54l-10 11l10-3C51 59 62 41 62 17Z" fill="url(#crb-1wxmoey-codeDiet-hatch)" opacity="0.85"/><path d="M21 59L57 23" stroke="var(--badge-text)" stroke-width="1.5" stroke-linecap="round"/><path d="M31 49l-4-11M40 40l-3.5-10.5M49 31l-3-8.5M34 46l11 3.5M43 37l10 3" stroke="var(--badge-accent)" stroke-width="1" stroke-linecap="round" opacity="0.85"/></g>
-    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
-    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
-    <text x="70" y="124" text-anchor="middle" class="bp-title">CODE DIET</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">5.4K STARS IN 24KB</text>
-    </g>
-    <g transform="translate(156, 0)" role="img" aria-labelledby="title-explorer desc-explorer">
-      <title id="title-explorer">Explorer</title>
-      <desc id="desc-explorer">Contributed to 10+ unique external repos</desc>
-      
-    
-    <defs>
-      <radialGradient id="crb-1wxmoey-explorer-paper" cx="50%" cy="42%" r="72%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </radialGradient>
-      <pattern id="crb-1wxmoey-explorer-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
-      </pattern>
-      <pattern id="crb-1wxmoey-explorer-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
-        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
-      </pattern>
-      <pattern id="crb-1wxmoey-explorer-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
-        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
-      </pattern>
-    </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-explorer-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-explorer-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-explorer-grid-major)" />
-    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
-    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
-    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><circle cx="40" cy="13.5" r="4.2" fill="none" stroke="var(--badge-text)" stroke-width="1.6"/><circle cx="40" cy="43" r="24" fill="var(--badge-accent)" fill-opacity="0.1" stroke="var(--badge-text)" stroke-width="1.9"/><circle cx="40" cy="43" r="19.5" fill="none" stroke="var(--badge-accent)" stroke-width="0.95" opacity="0.85"/><circle cx="40" cy="43" r="14" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.5"/><path d="M40 24v4M40 58v4M21 43h4M55 43h4M26.5 29.5l2.5 2.5M51 54l2.5 2.5M53.5 29.5L51 32M29 54l-2.5 2.5" stroke="var(--badge-accent)" stroke-width="1" stroke-linecap="round"/><polygon points="40,26 45.5,43 40,60 34.5,43" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6" stroke-linejoin="round"/><polygon points="40,26 45.5,43 34.5,43" fill="url(#crb-1wxmoey-explorer-hatch)" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="40" cy="43" r="2.8" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.4"/></g>
-    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
-    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
-    <text x="70" y="124" text-anchor="middle" class="bp-title">EXPLORER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">52 EXTERNAL REPOS</text>
-    </g>
-    <g transform="translate(312, 0)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
-      <title id="title-forkMagnet">Fork Magnet</title>
-      <desc id="desc-forkMagnet">5+ total forks across owned repos</desc>
-      
-    
-    <defs>
-      <radialGradient id="crb-1wxmoey-forkMagnet-paper" cx="50%" cy="42%" r="72%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </radialGradient>
-      <pattern id="crb-1wxmoey-forkMagnet-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
-      </pattern>
-      <pattern id="crb-1wxmoey-forkMagnet-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
-        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
-      </pattern>
-      <pattern id="crb-1wxmoey-forkMagnet-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
-        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
-      </pattern>
-    </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-forkMagnet-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-forkMagnet-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-forkMagnet-grid-major)" />
-    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
-    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
-    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><circle cx="40" cy="42" r="24" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.5"/><path d="M15 15h12v27a13 13 0 0 0 26 0V15h12v27a25 25 0 0 1-50 0Z" fill="url(#crb-1wxmoey-forkMagnet-hatch)" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/><rect x="15" y="15" width="12" height="10" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/><rect x="53" y="15" width="12" height="10" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/><circle cx="40" cy="23" r="6.5" fill="var(--badge-accent)" fill-opacity="0.24" stroke="var(--badge-text)" stroke-width="1.6"/></g>
-    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
-    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
-    <text x="70" y="124" text-anchor="middle" class="bp-title">FORK MAGNET</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">2.1K TOTAL FORKS</text>
-    </g>
-    <g transform="translate(468, 0)" role="img" aria-labelledby="title-githubVeteran desc-githubVeteran">
-      <title id="title-githubVeteran">GitHub Veteran</title>
-      <desc id="desc-githubVeteran">2+ years on GitHub</desc>
-      
-    
-    <defs>
-      <radialGradient id="crb-1wxmoey-githubVeteran-paper" cx="50%" cy="42%" r="72%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </radialGradient>
-      <pattern id="crb-1wxmoey-githubVeteran-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
-      </pattern>
-      <pattern id="crb-1wxmoey-githubVeteran-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
-        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
-      </pattern>
-      <pattern id="crb-1wxmoey-githubVeteran-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
-        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
-      </pattern>
-    </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-githubVeteran-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-githubVeteran-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-githubVeteran-grid-major)" />
-    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
-    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
-    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/><path d="M26 45l-6 21 10-4.5 7 6.5 6-20M54 45l6 21-10-4.5-7 6.5-6-20" fill="var(--badge-accent)" fill-opacity="0.14" stroke="var(--badge-text)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="40" cy="33" r="21" fill="url(#crb-1wxmoey-githubVeteran-hatch)" stroke="var(--badge-text)" stroke-width="1.9"/><circle cx="40" cy="33" r="15" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.1"/><polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="var(--badge-accent)" fill-opacity="0.24" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/></g>
-    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
-    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
-    <text x="70" y="124" text-anchor="middle" class="bp-title">GITHUB VETERAN</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">12Y ON GITHUB</text>
-    </g>
-    <g transform="translate(0, 178)" role="img" aria-labelledby="title-longTermMaintainer desc-longTermMaintainer">
-      <title id="title-longTermMaintainer">Maintainer</title>
-      <desc id="desc-longTermMaintainer">Maintained a repository for 1+ year</desc>
-      
-    
-    <defs>
-      <radialGradient id="crb-1wxmoey-longTermMaintainer-paper" cx="50%" cy="42%" r="72%">
-        <stop offset="0%" style="stop-color: var(--badge-surface)" />
-        <stop offset="100%" style="stop-color: var(--badge-bg)" />
-      </radialGradient>
-      <pattern id="crb-1wxmoey-longTermMaintainer-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
-      </pattern>
-      <pattern id="crb-1wxmoey-longTermMaintainer-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
-        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
-      </pattern>
-      <pattern id="crb-1wxmoey-longTermMaintainer-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
-        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
-      </pattern>
-    </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-longTermMaintainer-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-longTermMaintainer-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-longTermMaintainer-grid-major)" />
-    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
-    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
-    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/><rect x="34" y="12" width="12" height="9" rx="2" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.7"/><circle cx="40" cy="44" r="22" fill="url(#crb-1wxmoey-longTermMaintainer-hatch)" stroke="var(--badge-text)" stroke-width="1.9"/><circle cx="40" cy="44" r="16" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.1"/><path d="M40 44V32M40 44l9 5" fill="none" stroke="var(--badge-text)" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="44" r="2.2" fill="var(--badge-accent)"/></g>
-    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
-    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
-    <text x="70" y="124" text-anchor="middle" class="bp-title">MAINTAINER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">8.9Y MAINTAINED</text>
-    </g>
-    <g transform="translate(156, 178)" role="img" aria-labelledby="title-marathoner desc-marathoner">
+    <g transform="translate(0, 0)" role="img" aria-labelledby="title-marathoner desc-marathoner">
       <title id="title-marathoner">Marathoner</title>
       <desc id="desc-marathoner">30+ day contribution streak</desc>
       
     
     <defs>
-      <radialGradient id="crb-1wxmoey-marathoner-paper" cx="50%" cy="42%" r="72%">
+      <radialGradient id="crb-sj4xna-marathoner-paper" cx="50%" cy="42%" r="72%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </radialGradient>
-      <pattern id="crb-1wxmoey-marathoner-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <pattern id="crb-sj4xna-marathoner-grid" width="10" height="10" patternUnits="userSpaceOnUse">
         <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
       </pattern>
-      <pattern id="crb-1wxmoey-marathoner-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+      <pattern id="crb-sj4xna-marathoner-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
         <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
       </pattern>
-      <pattern id="crb-1wxmoey-marathoner-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <pattern id="crb-sj4xna-marathoner-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
         <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
       </pattern>
     </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-marathoner-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-marathoner-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-marathoner-grid-major)" />
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-marathoner-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-marathoner-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-marathoner-grid-major)" />
     <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
     <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
     <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.5"/><circle cx="40" cy="49" r="19" fill="none" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="2.5 2.5" opacity="0.5"/><circle cx="40" cy="54" r="10" fill="none" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.5"/><path d="M42 12c2 10.5-7 15.5-7 24.5 0 4 2.8 6.8 6.5 6.8 4.8 0 7.5-4.8 6.5-10.5 7.8 4.8 12 12.2 12 20.7A20 20 0 0 1 20 53.5C20 39 30.5 28.5 42 12Z" fill="url(#crb-1wxmoey-marathoner-hatch)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/><path d="M40.5 36.5c4.5 4.8 8 9.2 8 15.5a8.5 8.5 0 0 1-17 0c0-5.8 4-11 9-15.5Z" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/><path d="M40.5 45c2 2.4 3.5 4.8 3.5 7.8a3.5 3.5 0 0 1-7 0c0-3 1.5-5.4 3.5-7.8Z" fill="var(--badge-accent)" fill-opacity="0.3" stroke="var(--badge-accent)" stroke-width="1"/><path d="M16 68h48M16 66v4M64 66v4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.65"/></g>
+    <g transform="translate(24, 11) scale(1.15)"><line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.5"/><circle cx="40" cy="49" r="19" fill="none" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="2.5 2.5" opacity="0.5"/><circle cx="40" cy="54" r="10" fill="none" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="2 2" opacity="0.5"/><path d="M42 12c2 10.5-7 15.5-7 24.5 0 4 2.8 6.8 6.5 6.8 4.8 0 7.5-4.8 6.5-10.5 7.8 4.8 12 12.2 12 20.7A20 20 0 0 1 20 53.5C20 39 30.5 28.5 42 12Z" fill="url(#crb-sj4xna-marathoner-hatch)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/><path d="M40.5 36.5c4.5 4.8 8 9.2 8 15.5a8.5 8.5 0 0 1-17 0c0-5.8 4-11 9-15.5Z" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/><path d="M40.5 45c2 2.4 3.5 4.8 3.5 7.8a3.5 3.5 0 0 1-7 0c0-3 1.5-5.4 3.5-7.8Z" fill="var(--badge-accent)" fill-opacity="0.3" stroke="var(--badge-accent)" stroke-width="1"/><path d="M16 68h48M16 66v4M64 66v4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.65"/></g>
     <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title">MARATHONER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">370D STREAK</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">370D STREAK</text>
+      <g>
+        <rect x="33" y="162" width="74" height="15" rx="2" fill="var(--tier-obsidian)" fill-opacity="0.14" stroke="var(--tier-obsidian)" stroke-opacity="0.42" stroke-width="1" />
+        <polygon points="42.5,166.5 45.1,168.2 45.1,170.8 42.5,172.5 39.9,170.8 39.9,168.2" fill="var(--tier-obsidian)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-obsidian)">OBSIDIAN</text>
+      </g>
     </g>
-    <g transform="translate(312, 178)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
-      <title id="title-mergeMaster">Merge Master</title>
-      <desc id="desc-mergeMaster">50+ merged PRs</desc>
+    <g transform="translate(156, 0)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
+      <title id="title-starMagnet">Star Magnet</title>
+      <desc id="desc-starMagnet">Over 100 total stars</desc>
       
     
     <defs>
-      <radialGradient id="crb-1wxmoey-mergeMaster-paper" cx="50%" cy="42%" r="72%">
+      <radialGradient id="crb-sj4xna-starMagnet-paper" cx="50%" cy="42%" r="72%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </radialGradient>
-      <pattern id="crb-1wxmoey-mergeMaster-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <pattern id="crb-sj4xna-starMagnet-grid" width="10" height="10" patternUnits="userSpaceOnUse">
         <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
       </pattern>
-      <pattern id="crb-1wxmoey-mergeMaster-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+      <pattern id="crb-sj4xna-starMagnet-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
         <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
       </pattern>
-      <pattern id="crb-1wxmoey-mergeMaster-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <pattern id="crb-sj4xna-starMagnet-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
         <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
       </pattern>
     </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-mergeMaster-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-mergeMaster-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-mergeMaster-grid-major)" />
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-starMagnet-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-starMagnet-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-starMagnet-grid-major)" />
     <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
     <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
     <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><line x1="25" y1="10" x2="25" y2="70" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.5"/><line x1="55" y1="22" x2="55" y2="66" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.45"/><circle cx="55" cy="24" r="24" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.35"/><path d="M25 27v26" stroke="var(--badge-text)" stroke-width="4.2"/><path d="M25 27v26" stroke="var(--badge-bg)" stroke-width="1.6"/><path d="M25 28c0 13 10 22 24 22" fill="none" stroke="var(--badge-text)" stroke-width="4.2"/><path d="M25 28c0 13 10 22 24 22" fill="none" stroke="var(--badge-bg)" stroke-width="1.6"/><circle cx="25" cy="20" r="7.5" fill="url(#crb-1wxmoey-mergeMaster-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/><circle cx="25" cy="20" r="2.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.2"/><circle cx="25" cy="60" r="7.5" fill="url(#crb-1wxmoey-mergeMaster-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/><circle cx="25" cy="60" r="2.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.2"/><circle cx="55" cy="50" r="7.5" fill="url(#crb-1wxmoey-mergeMaster-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/><circle cx="55" cy="50" r="2.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.2"/></g>
+    <g transform="translate(24, 11) scale(1.15)"><circle cx="40" cy="41" r="27" fill="none" stroke="var(--badge-accent)" stroke-width="0.7" stroke-dasharray="2.5 2.5" opacity="0.55"/><circle cx="40" cy="41" r="12" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.45"/><path d="M40 14l8 16.5L66.5 33L53 45.8L56.2 64L40 55.4L23.8 64L27 45.8L13.5 33L32 30.5Z" fill="var(--badge-accent)" fill-opacity="0.1" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/><polygon points="40,14 40,41 48,30.5" fill="url(#crb-sj4xna-starMagnet-hatch)"/><polygon points="66.5,33 40,41 53,45.8" fill="url(#crb-sj4xna-starMagnet-hatch)"/><polygon points="56.2,64 40,41 40,55.4" fill="url(#crb-sj4xna-starMagnet-hatch)"/><polygon points="23.8,64 40,41 27,45.8" fill="url(#crb-sj4xna-starMagnet-hatch)"/><polygon points="13.5,33 40,41 32,30.5" fill="url(#crb-sj4xna-starMagnet-hatch)"/><path d="M40 14v41.4M13.5 33L56.2 64M66.5 33L23.8 64M32 30.5L53 45.8M48 30.5L27 45.8" stroke="var(--badge-accent)" stroke-width="0.75" opacity="0.7"/><circle cx="40" cy="41" r="2" fill="var(--badge-text)"/></g>
     <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
-    <text x="70" y="124" text-anchor="middle" class="bp-title">MERGE MASTER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">1.1K MERGED PRS</text>
+    <text x="70" y="124" text-anchor="middle" class="bp-title">STAR MAGNET</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">14.2K TOTAL STARS</text>
+      <g>
+        <rect x="33" y="162" width="74" height="15" rx="2" fill="var(--tier-obsidian)" fill-opacity="0.14" stroke="var(--tier-obsidian)" stroke-opacity="0.42" stroke-width="1" />
+        <polygon points="42.5,166.5 45.1,168.2 45.1,170.8 42.5,172.5 39.9,170.8 39.9,168.2" fill="var(--tier-obsidian)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-obsidian)">OBSIDIAN</text>
+      </g>
     </g>
-    <g transform="translate(468, 178)" role="img" aria-labelledby="title-polyglot desc-polyglot">
+    <g transform="translate(312, 0)" role="img" aria-labelledby="title-polyglot desc-polyglot">
       <title id="title-polyglot">Polyglot</title>
       <desc id="desc-polyglot">Used 5+ languages &gt;1%</desc>
       
     
     <defs>
-      <radialGradient id="crb-1wxmoey-polyglot-paper" cx="50%" cy="42%" r="72%">
+      <radialGradient id="crb-sj4xna-polyglot-paper" cx="50%" cy="42%" r="72%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </radialGradient>
-      <pattern id="crb-1wxmoey-polyglot-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <pattern id="crb-sj4xna-polyglot-grid" width="10" height="10" patternUnits="userSpaceOnUse">
         <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
       </pattern>
-      <pattern id="crb-1wxmoey-polyglot-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+      <pattern id="crb-sj4xna-polyglot-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
         <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
       </pattern>
-      <pattern id="crb-1wxmoey-polyglot-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <pattern id="crb-sj4xna-polyglot-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
         <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
       </pattern>
     </defs>
-    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-1wxmoey-polyglot-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-polyglot-grid)" />
-    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-1wxmoey-polyglot-grid-major)" />
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-polyglot-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-polyglot-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-polyglot-grid-major)" />
     <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
     <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
     <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
-    <g transform="translate(24, 11) scale(1.15)"><line x1="8" y1="40" x2="72" y2="40" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.45"/><line x1="16" y1="22" x2="64" y2="22" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.4"/><line x1="16" y1="58" x2="64" y2="58" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.4"/><path d="M27 24L11 40l16 16l4-4L19 40l12-12Z" fill="url(#crb-1wxmoey-polyglot-hatch)" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/><path d="M53 24l16 16l-16 16l-4-4l12-12l-12-12Z" fill="url(#crb-1wxmoey-polyglot-hatch)" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/><path d="M43.5 18h5.5L36.5 62h-5.5Z" fill="var(--badge-accent)" fill-opacity="0.22" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11" cy="40" r="1.5" fill="var(--badge-accent)"/><circle cx="69" cy="40" r="1.5" fill="var(--badge-accent)"/></g>
+    <g transform="translate(24, 11) scale(1.15)"><line x1="8" y1="40" x2="72" y2="40" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.45"/><line x1="16" y1="22" x2="64" y2="22" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.4"/><line x1="16" y1="58" x2="64" y2="58" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.4"/><path d="M27 24L11 40l16 16l4-4L19 40l12-12Z" fill="url(#crb-sj4xna-polyglot-hatch)" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/><path d="M53 24l16 16l-16 16l-4-4l12-12l-12-12Z" fill="url(#crb-sj4xna-polyglot-hatch)" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/><path d="M43.5 18h5.5L36.5 62h-5.5Z" fill="var(--badge-accent)" fill-opacity="0.22" stroke="var(--badge-text)" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11" cy="40" r="1.5" fill="var(--badge-accent)"/><circle cx="69" cy="40" r="1.5" fill="var(--badge-accent)"/></g>
     <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title">POLYGLOT</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">15 LANGUAGES</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">10 LANGUAGES</text>
+      <g>
+        <rect x="37" y="162" width="66" height="15" rx="2" fill="var(--tier-gold)" fill-opacity="0.14" stroke="var(--tier-gold)" stroke-opacity="0.42" stroke-width="1" />
+        <path d="M46.5 166.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="var(--tier-gold)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-gold)">GOLD</text>
+      </g>
+    </g>
+    <g transform="translate(468, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
+      <title id="title-mergeMaster">Merge Master</title>
+      <desc id="desc-mergeMaster">50+ merged PRs</desc>
+      
+    
+    <defs>
+      <radialGradient id="crb-sj4xna-mergeMaster-paper" cx="50%" cy="42%" r="72%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </radialGradient>
+      <pattern id="crb-sj4xna-mergeMaster-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
+      </pattern>
+      <pattern id="crb-sj4xna-mergeMaster-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
+      </pattern>
+      <pattern id="crb-sj4xna-mergeMaster-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
+        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
+      </pattern>
+    </defs>
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-mergeMaster-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-mergeMaster-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-mergeMaster-grid-major)" />
+    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
+    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
+    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
+    <g transform="translate(24, 11) scale(1.15)"><line x1="25" y1="10" x2="25" y2="70" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.5"/><line x1="55" y1="22" x2="55" y2="66" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.45"/><circle cx="55" cy="24" r="24" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.35"/><path d="M25 27v26" stroke="var(--badge-text)" stroke-width="4.2"/><path d="M25 27v26" stroke="var(--badge-bg)" stroke-width="1.6"/><path d="M25 28c0 13 10 22 24 22" fill="none" stroke="var(--badge-text)" stroke-width="4.2"/><path d="M25 28c0 13 10 22 24 22" fill="none" stroke="var(--badge-bg)" stroke-width="1.6"/><circle cx="25" cy="20" r="7.5" fill="url(#crb-sj4xna-mergeMaster-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/><circle cx="25" cy="20" r="2.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.2"/><circle cx="25" cy="60" r="7.5" fill="url(#crb-sj4xna-mergeMaster-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/><circle cx="25" cy="60" r="2.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.2"/><circle cx="55" cy="50" r="7.5" fill="url(#crb-sj4xna-mergeMaster-hatch)" stroke="var(--badge-text)" stroke-width="1.8"/><circle cx="55" cy="50" r="2.5" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.2"/></g>
+    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
+    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
+    <text x="70" y="124" text-anchor="middle" class="bp-title">MERGE MASTER</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">450 MERGED PRS</text>
+      <g>
+        <rect x="37" y="162" width="66" height="15" rx="2" fill="var(--tier-gold)" fill-opacity="0.14" stroke="var(--tier-gold)" stroke-opacity="0.42" stroke-width="1" />
+        <path d="M46.5 166.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="var(--tier-gold)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-gold)">GOLD</text>
+      </g>
+    </g>
+    <g transform="translate(0, 198)" role="img" aria-labelledby="title-githubVeteran desc-githubVeteran">
+      <title id="title-githubVeteran">GitHub Veteran</title>
+      <desc id="desc-githubVeteran">5+ years on GitHub</desc>
+      
+    
+    <defs>
+      <radialGradient id="crb-sj4xna-githubVeteran-paper" cx="50%" cy="42%" r="72%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </radialGradient>
+      <pattern id="crb-sj4xna-githubVeteran-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
+      </pattern>
+      <pattern id="crb-sj4xna-githubVeteran-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
+      </pattern>
+      <pattern id="crb-sj4xna-githubVeteran-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
+        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
+      </pattern>
+    </defs>
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-githubVeteran-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-githubVeteran-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-githubVeteran-grid-major)" />
+    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
+    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
+    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
+    <g transform="translate(24, 11) scale(1.15)"><line x1="40" y1="8" x2="40" y2="71" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/><path d="M26 45l-6 21 10-4.5 7 6.5 6-20M54 45l6 21-10-4.5-7 6.5-6-20" fill="var(--badge-accent)" fill-opacity="0.14" stroke="var(--badge-text)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="40" cy="33" r="21" fill="url(#crb-sj4xna-githubVeteran-hatch)" stroke="var(--badge-text)" stroke-width="1.9"/><circle cx="40" cy="33" r="15" fill="var(--badge-bg)" stroke="var(--badge-accent)" stroke-width="1.1"/><polygon points="40,21 43.2,28.2 51,29 45.2,34.2 46.8,42 40,38 33.2,42 34.8,34.2 29,29 36.8,28.2" fill="var(--badge-accent)" fill-opacity="0.24" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/></g>
+    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
+    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
+    <text x="70" y="124" text-anchor="middle" class="bp-title">GITHUB VETERAN</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">9Y ON GITHUB</text>
+      <g>
+        <rect x="37" y="162" width="66" height="15" rx="2" fill="var(--tier-silver)" fill-opacity="0.14" stroke="var(--tier-silver)" stroke-opacity="0.42" stroke-width="1" />
+        <polygon points="46.5,166.9 49.1,169.5 46.5,172.1 43.9,169.5" fill="var(--tier-silver)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-silver)">SILVER</text>
+      </g>
+    </g>
+    <g transform="translate(156, 198)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
+      <title id="title-forkMagnet">Fork Magnet</title>
+      <desc id="desc-forkMagnet">25+ total forks across owned repos</desc>
+      
+    
+    <defs>
+      <radialGradient id="crb-sj4xna-forkMagnet-paper" cx="50%" cy="42%" r="72%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </radialGradient>
+      <pattern id="crb-sj4xna-forkMagnet-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
+      </pattern>
+      <pattern id="crb-sj4xna-forkMagnet-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
+      </pattern>
+      <pattern id="crb-sj4xna-forkMagnet-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
+        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
+      </pattern>
+    </defs>
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-forkMagnet-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-forkMagnet-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-forkMagnet-grid-major)" />
+    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
+    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
+    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
+    <g transform="translate(24, 11) scale(1.15)"><circle cx="40" cy="42" r="24" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.5"/><path d="M15 15h12v27a13 13 0 0 0 26 0V15h12v27a25 25 0 0 1-50 0Z" fill="url(#crb-sj4xna-forkMagnet-hatch)" stroke="var(--badge-text)" stroke-width="1.9" stroke-linejoin="round"/><rect x="15" y="15" width="12" height="10" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/><rect x="53" y="15" width="12" height="10" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/><circle cx="40" cy="23" r="6.5" fill="var(--badge-accent)" fill-opacity="0.24" stroke="var(--badge-text)" stroke-width="1.6"/></g>
+    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
+    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
+    <text x="70" y="124" text-anchor="middle" class="bp-title">FORK MAGNET</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">140 TOTAL FORKS</text>
+      <g>
+        <rect x="37" y="162" width="66" height="15" rx="2" fill="var(--tier-silver)" fill-opacity="0.14" stroke="var(--tier-silver)" stroke-opacity="0.42" stroke-width="1" />
+        <polygon points="46.5,166.9 49.1,169.5 46.5,172.1 43.9,169.5" fill="var(--tier-silver)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-silver)">SILVER</text>
+      </g>
+    </g>
+    <g transform="translate(312, 198)" role="img" aria-labelledby="title-weekendWarrior desc-weekendWarrior">
+      <title id="title-weekendWarrior">Weekend Warrior</title>
+      <desc id="desc-weekendWarrior">Over 50% commits on weekends</desc>
+      
+    
+    <defs>
+      <radialGradient id="crb-sj4xna-weekendWarrior-paper" cx="50%" cy="42%" r="72%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </radialGradient>
+      <pattern id="crb-sj4xna-weekendWarrior-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
+      </pattern>
+      <pattern id="crb-sj4xna-weekendWarrior-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
+      </pattern>
+      <pattern id="crb-sj4xna-weekendWarrior-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
+        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
+      </pattern>
+    </defs>
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-weekendWarrior-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-weekendWarrior-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-weekendWarrior-grid-major)" />
+    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
+    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
+    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
+    <g transform="translate(24, 11) scale(1.15)"><line x1="40" y1="8" x2="40" y2="73" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.5"/><line x1="12" y1="36" x2="68" y2="36" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity="0.4"/><path d="M40 12L63 20v17c0 15.5-9.5 25-23 30C26.5 62 17 52.5 17 37V20Z" fill="var(--badge-accent)" fill-opacity="0.1" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/><path d="M40 17L58 23.5v13.5c0 12-7.5 20-18 24.2Z" fill="url(#crb-sj4xna-weekendWarrior-hatch)" opacity="0.9"/><path d="M40 17L58 23.5v13.5c0 12-7.5 20-18 24.2C29.5 57 22 49 22 37V23.5Z" fill="none" stroke="var(--badge-accent)" stroke-width="1" stroke-linejoin="round"/><circle cx="24" cy="25" r="1.4" fill="var(--badge-accent)"/><circle cx="56" cy="25" r="1.4" fill="var(--badge-accent)"/><circle cx="40" cy="60.5" r="1.4" fill="var(--badge-accent)"/><path d="M30 40.5l7 7 14.5-15.5" fill="none" stroke="var(--badge-bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 40.5l7 7 14.5-15.5" fill="none" stroke="var(--badge-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 71h46M17 69v4M63 69v4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7"/></g>
+    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
+    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
+    <text x="70" y="124" text-anchor="middle" class="bp-title">WEEKEND WARRIOR</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">60% ON WEEKENDS</text>
+      <g>
+        <rect x="37" y="162" width="66" height="15" rx="2" fill="var(--tier-bronze)" fill-opacity="0.14" stroke="var(--tier-bronze)" stroke-opacity="0.42" stroke-width="1" />
+        <circle cx="46.5" cy="169.5" r="2.1" fill="var(--tier-bronze)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-bronze)">BRONZE</text>
+      </g>
+    </g>
+    <g transform="translate(468, 198)" role="img" aria-labelledby="title-earlyBird desc-earlyBird">
+      <title id="title-earlyBird">Early Bird</title>
+      <desc id="desc-earlyBird">20%+ commits between 05:00 and 08:00</desc>
+      
+    
+    <defs>
+      <radialGradient id="crb-sj4xna-earlyBird-paper" cx="50%" cy="42%" r="72%">
+        <stop offset="0%" style="stop-color: var(--badge-surface)" />
+        <stop offset="100%" style="stop-color: var(--badge-bg)" />
+      </radialGradient>
+      <pattern id="crb-sj4xna-earlyBird-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.22" />
+      </pattern>
+      <pattern id="crb-sj4xna-earlyBird-grid-major" width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--badge-border)" stroke-width="0.7" opacity="0.34" />
+      </pattern>
+      <pattern id="crb-sj4xna-earlyBird-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="var(--badge-accent)" fill-opacity="0.14" />
+        <line x1="0" y1="0" x2="0" y2="5" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.55" />
+      </pattern>
+    </defs>
+    <rect x="1" y="1" width="138" height="138" rx="4" fill="url(#crb-sj4xna-earlyBird-paper)" stroke="var(--badge-border)" stroke-width="1.4" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-earlyBird-grid)" />
+    <rect x="5" y="5" width="130" height="130" rx="2" fill="url(#crb-sj4xna-earlyBird-grid-major)" />
+    <rect x="5.5" y="5.5" width="129" height="129" rx="1.5" fill="none" stroke="var(--badge-border)" stroke-width="0.85" opacity="0.85" />
+    <path d="M5.5 13V5.5H13M134.5 13V5.5H127M5.5 127v7.5H13M134.5 127v7.5H127" fill="none" stroke="var(--badge-text)" stroke-width="1.4" />
+    <path d="M35 5.5v3M70 5.5v4M105 5.5v3M5.5 35h3M5.5 70h4M134.5 35h-3M134.5 70h-4" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7" />
+    <g transform="translate(24, 11) scale(1.15)"><line x1="8" y1="59" x2="72" y2="59" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.7"/><line x1="40" y1="9" x2="40" y2="66" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="4 2 1 2" opacity="0.45"/><circle cx="40" cy="39" r="22" fill="none" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="2.5 2.5" opacity="0.45"/><circle cx="40" cy="39" r="14" fill="url(#crb-sj4xna-earlyBird-hatch)" stroke="var(--badge-text)" stroke-width="1.7"/><circle cx="40" cy="39" r="9.5" fill="none" stroke="var(--badge-accent)" stroke-width="0.8" opacity="0.7"/><path d="M40 13v7M21.6 20.6l5 5M14 39h7M58.4 20.6l-5 5M66 39h-7M27.5 16l2.5 5.5M52.5 16l-2.5 5.5" stroke="var(--badge-text)" stroke-width="1.4" stroke-linecap="round"/><circle cx="29" cy="48" r="9" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="1.5 2" opacity="0.5"/><circle cx="43" cy="45" r="11" fill="none" stroke="var(--badge-accent)" stroke-width="0.6" stroke-dasharray="1.5 2" opacity="0.5"/><path d="M18 59h44a9 9 0 0 0-1.5-17.8A12 12 0 0 0 37.5 39A10 10 0 0 0 18 59Z" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 55.5h36" stroke="var(--badge-accent)" stroke-width="0.85" opacity="0.65"/><path d="M12 57v4M68 57v4" stroke="var(--badge-accent)" stroke-width="0.9"/></g>
+    <line x1="5.5" y1="106" x2="134.5" y2="106" stroke="var(--badge-border)" stroke-width="0.9" opacity="0.85" />
+    <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" stroke="var(--badge-border)" stroke-width="0.45" opacity="0.45" />
+    <text x="70" y="124" text-anchor="middle" class="bp-title">EARLY BIRD</text>
+      <text x="70" y="155" text-anchor="middle" class="badge-stat">30% EARLY MORNING</text>
+      <g>
+        <rect x="37" y="162" width="66" height="15" rx="2" fill="var(--tier-bronze)" fill-opacity="0.14" stroke="var(--tier-bronze)" stroke-opacity="0.42" stroke-width="1" />
+        <circle cx="46.5" cy="169.5" r="2.1" fill="var(--tier-bronze)" />
+        <text x="75" y="172.6" text-anchor="middle" class="badge-tier-text" fill="var(--tier-bronze)">BRONZE</text>
+      </g>
     </g>
 </svg>

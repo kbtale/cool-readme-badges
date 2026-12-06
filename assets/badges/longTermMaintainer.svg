@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-kpqzw" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-oybesx" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-kpqzw {
+    .crb-oybesx {
       --badge-bg: #f2ede4;
       --badge-surface: #ffffff;
       --badge-border: #e5dfd2;
@@ -17,40 +17,41 @@
       --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-kpqzw .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-kpqzw .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .crb-kpqzw .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-oybesx .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-oybesx .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-oybesx .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-oybesx .badge-tier-text { font-family: var(--font-family); font-size: 8.8px; font-weight: 800; letter-spacing: 0.08em; }
     .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
   
     <g transform="translate(0, 0)" role="img" aria-labelledby="title-longTermMaintainer desc-longTermMaintainer">
       <title id="title-longTermMaintainer">Maintainer</title>
-      <desc id="desc-longTermMaintainer">Maintained a repository for 1+ year</desc>
+      <desc id="desc-longTermMaintainer">Maintained a 5+ star repo for 2+ years</desc>
       
     <defs>
-      <radialGradient id="crb-kpqzw-longTermMaintainer-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-oybesx-longTermMaintainer-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-kpqzw-longTermMaintainer-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-oybesx-longTermMaintainer-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-kpqzw-longTermMaintainer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-oybesx-longTermMaintainer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-kpqzw-longTermMaintainer-clip">
+      <clipPath id="crb-oybesx-longTermMaintainer-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <radialGradient id="crb-kpqzw-longTermMaintainer-cs" cx="32%" cy="26%" r="72%">
+      <radialGradient id="crb-oybesx-longTermMaintainer-cs" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fef08a" />
     <stop offset="55%" stop-color="#f59e0b" />
     <stop offset="100%" stop-color="#92400e" />
-  </radialGradient><radialGradient id="crb-kpqzw-longTermMaintainer-fc" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-oybesx-longTermMaintainer-fc" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#ffffff" />
     <stop offset="55%" stop-color="#f8fafc" />
     <stop offset="100%" stop-color="#cbd5e1" />
@@ -58,10 +59,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-kpqzw-longTermMaintainer-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-kpqzw-longTermMaintainer-glow)" />
-    <g clip-path="url(#crb-kpqzw-longTermMaintainer-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-kpqzw-longTermMaintainer-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-oybesx-longTermMaintainer-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-oybesx-longTermMaintainer-glow)" />
+    <g clip-path="url(#crb-oybesx-longTermMaintainer-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-oybesx-longTermMaintainer-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -69,7 +70,8 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="44" r="23" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><rect x="34" y="11" width="12" height="9" rx="4" fill="url(#crb-kpqzw-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="23" fill="url(#crb-kpqzw-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="17" fill="url(#crb-kpqzw-longTermMaintainer-fc)"/><path d="M40 44V32M40 44l9 5" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="44" r="3" fill="#d97706"/><path d="M24 32c3-5 9-8 15-8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/></g>
+    
+    <g transform="translate(25, 8) scale(1.12)"><circle cx="40" cy="44" r="23" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><rect x="34" y="11" width="12" height="9" rx="4" fill="url(#crb-oybesx-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="23" fill="url(#crb-oybesx-longTermMaintainer-cs)"/><circle cx="40" cy="44" r="17" fill="url(#crb-oybesx-longTermMaintainer-fc)"/><path d="M40 44V32M40 44l9 5" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="44" r="3" fill="#d97706"/><path d="M24 32c3-5 9-8 15-8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Maintainer</text>
     </g>
 </svg>

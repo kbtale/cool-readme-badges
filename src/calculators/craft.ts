@@ -10,40 +10,50 @@ export interface CraftBadgeResult {
   topicTagger: boolean;
 }
 
-const LIVE_SHIPPER_THRESHOLDS = [2, 5, 12, 25] as const;
-const OPEN_SOURCE_CITIZEN_THRESHOLDS = [5, 15, 30, 60] as const;
-const LONG_TERM_MAINTAINER_THRESHOLDS = [1, 2, 4, 6] as const;
-const ACTIVE_FLEET_THRESHOLDS = [3, 6, 12, 20] as const;
-const TOPIC_TAGGER_THRESHOLDS = [5, 15, 30, 60] as const;
+const LIVE_SHIPPER_THRESHOLDS = [5, 12, 25, 50] as const;
+const OPEN_SOURCE_CITIZEN_THRESHOLDS = [5, 12, 25, 50] as const;
+const LONG_TERM_MAINTAINER_THRESHOLDS = [2, 4, 6, 10] as const;
+const ACTIVE_FLEET_THRESHOLDS = [6, 12, 20, 35] as const;
+const TOPIC_TAGGER_THRESHOLDS = [15, 35, 60, 100] as const;
+
+const MIN_STARS_FOR_QUALITY_REPO = 5;
+const MIN_TAGGED_REPOS_FOR_TOPICS = 5;
 
 interface CraftMetrics {
   liveSiteCount: number;
-  licensedRepoCount: number;
+  starredLicensedRepoCount: number;
   longestMaintainedYears: number;
   activeRecentCount: number;
   uniqueTopicCount: number;
+  taggedRepoCount: number;
 }
 
 function measureCraftMetrics(profile: DeveloperProfile): CraftMetrics {
   const nowMs = Date.now();
-  const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
+  const sixtyDaysMs = 60 * 24 * 60 * 60 * 1000;
   const yearMs = 365.25 * 24 * 60 * 60 * 1000;
 
   let liveSiteCount = 0;
-  let licensedRepoCount = 0;
+  let starredLicensedRepoCount = 0;
   let longestMaintainedYears = 0;
   let activeRecentCount = 0;
+  let taggedRepoCount = 0;
   const uniqueTopics = new Set<string>();
 
   for (const repo of profile.repositories) {
-    if (repo.homepage && /^https?:\/\//i.test(repo.homepage.trim())) {
-      liveSiteCount++;
-    } else if (repo.homepage && repo.homepage.trim().includes('.')) {
-      liveSiteCount++;
+    if (!repo.isArchived && repo.homepage) {
+      const trimmed = repo.homepage.trim();
+      if (/^https?:\/\//i.test(trimmed) || trimmed.includes('.')) {
+        liveSiteCount++;
+      }
     }
 
-    if (repo.licenseSpdxId && repo.licenseSpdxId !== 'NOASSERTION') {
-      licensedRepoCount++;
+    if (
+      repo.licenseSpdxId &&
+      repo.licenseSpdxId !== 'NOASSERTION' &&
+      repo.stars >= MIN_STARS_FOR_QUALITY_REPO
+    ) {
+      starredLicensedRepoCount++;
     }
 
     if (repo.pushedAt) {
@@ -51,10 +61,14 @@ function measureCraftMetrics(profile: DeveloperProfile): CraftMetrics {
       const createdMs = new Date(repo.createdAt).getTime();
 
       if (!Number.isNaN(pushedMs)) {
-        if (nowMs - pushedMs <= ninetyDaysMs) {
+        if (!repo.isArchived && nowMs - pushedMs <= sixtyDaysMs) {
           activeRecentCount++;
         }
-        if (!Number.isNaN(createdMs) && pushedMs > createdMs) {
+        if (
+          repo.stars >= MIN_STARS_FOR_QUALITY_REPO &&
+          !Number.isNaN(createdMs) &&
+          pushedMs > createdMs
+        ) {
           const spanYears = (pushedMs - createdMs) / yearMs;
           if (spanYears > longestMaintainedYears) {
             longestMaintainedYears = spanYears;
@@ -64,21 +78,27 @@ function measureCraftMetrics(profile: DeveloperProfile): CraftMetrics {
     }
 
     if (Array.isArray(repo.topics)) {
+      let repoHasTopic = false;
       for (const topic of repo.topics) {
         const clean = topic.trim().toLowerCase();
         if (clean) {
           uniqueTopics.add(clean);
+          repoHasTopic = true;
         }
+      }
+      if (repoHasTopic) {
+        taggedRepoCount++;
       }
     }
   }
 
   return {
     liveSiteCount,
-    licensedRepoCount,
+    starredLicensedRepoCount,
     longestMaintainedYears,
     activeRecentCount,
     uniqueTopicCount: uniqueTopics.size,
+    taggedRepoCount,
   };
 }
 
@@ -88,8 +108,11 @@ export function evaluateCraftBadges(profile: DeveloperProfile): BadgeEvaluation[
   const liveTier = resolveTier(metrics.liveSiteCount, LIVE_SHIPPER_THRESHOLDS);
   const liveProgress = buildProgress(metrics.liveSiteCount, LIVE_SHIPPER_THRESHOLDS);
 
-  const licenseTier = resolveTier(metrics.licensedRepoCount, OPEN_SOURCE_CITIZEN_THRESHOLDS);
-  const licenseProgress = buildProgress(metrics.licensedRepoCount, OPEN_SOURCE_CITIZEN_THRESHOLDS);
+  const licenseTier = resolveTier(metrics.starredLicensedRepoCount, OPEN_SOURCE_CITIZEN_THRESHOLDS);
+  const licenseProgress = buildProgress(
+    metrics.starredLicensedRepoCount,
+    OPEN_SOURCE_CITIZEN_THRESHOLDS
+  );
 
   const maintainerTier = resolveTier(metrics.longestMaintainedYears, LONG_TERM_MAINTAINER_THRESHOLDS);
   const maintainerProgress = buildProgress(
@@ -100,8 +123,10 @@ export function evaluateCraftBadges(profile: DeveloperProfile): BadgeEvaluation[
   const fleetTier = resolveTier(metrics.activeRecentCount, ACTIVE_FLEET_THRESHOLDS);
   const fleetProgress = buildProgress(metrics.activeRecentCount, ACTIVE_FLEET_THRESHOLDS);
 
-  const topicTier = resolveTier(metrics.uniqueTopicCount, TOPIC_TAGGER_THRESHOLDS);
-  const topicProgress = buildProgress(metrics.uniqueTopicCount, TOPIC_TAGGER_THRESHOLDS);
+  const qualifiedTopics =
+    metrics.taggedRepoCount >= MIN_TAGGED_REPOS_FOR_TOPICS ? metrics.uniqueTopicCount : 0;
+  const topicTier = resolveTier(qualifiedTopics, TOPIC_TAGGER_THRESHOLDS);
+  const topicProgress = buildProgress(qualifiedTopics, TOPIC_TAGGER_THRESHOLDS);
 
   const formattedYears =
     metrics.longestMaintainedYears >= 10
@@ -123,7 +148,7 @@ export function evaluateCraftBadges(profile: DeveloperProfile): BadgeEvaluation[
       category: 'craft',
       unlocked: licenseTier !== null,
       tier: licenseTier,
-      statLabel: `${metrics.licensedRepoCount} licensed repos`,
+      statLabel: `${metrics.starredLicensedRepoCount} licensed repos`,
       progress: licenseProgress,
       score: computeTierScore(licenseTier, licenseProgress),
     },
@@ -159,12 +184,15 @@ export function evaluateCraftBadges(profile: DeveloperProfile): BadgeEvaluation[
 
 export function calculateCraftBadges(profile: DeveloperProfile): CraftBadgeResult {
   const metrics = measureCraftMetrics(profile);
+  const qualifiedTopics =
+    metrics.taggedRepoCount >= MIN_TAGGED_REPOS_FOR_TOPICS ? metrics.uniqueTopicCount : 0;
   return {
     liveShipper: resolveTier(metrics.liveSiteCount, LIVE_SHIPPER_THRESHOLDS) !== null,
-    openSourceCitizen: resolveTier(metrics.licensedRepoCount, OPEN_SOURCE_CITIZEN_THRESHOLDS) !== null,
+    openSourceCitizen:
+      resolveTier(metrics.starredLicensedRepoCount, OPEN_SOURCE_CITIZEN_THRESHOLDS) !== null,
     longTermMaintainer:
       resolveTier(metrics.longestMaintainedYears, LONG_TERM_MAINTAINER_THRESHOLDS) !== null,
     activeFleet: resolveTier(metrics.activeRecentCount, ACTIVE_FLEET_THRESHOLDS) !== null,
-    topicTagger: resolveTier(metrics.uniqueTopicCount, TOPIC_TAGGER_THRESHOLDS) !== null,
+    topicTagger: resolveTier(qualifiedTopics, TOPIC_TAGGER_THRESHOLDS) !== null,
   };
 }
