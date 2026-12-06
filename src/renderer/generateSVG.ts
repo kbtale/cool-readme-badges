@@ -10,6 +10,7 @@ import { truncateText } from './themes/utils.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
 
 const STAT_FOOTER_HEIGHT = 22;
+export const DEFAULT_SVG_SCALE = 0.56;
 
 export interface ThemeConfig {
   bgColor?: string;
@@ -132,9 +133,9 @@ function buildStatStyleRule(scopeClass: string, themeName: string): string {
     return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }`;
   }
   if (themeName === 'high-contrast') {
-    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }`;
+    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }`;
   }
-  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }`;
+  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }`;
 }
 
 export function generateSVG(
@@ -250,7 +251,12 @@ export function generateSVG(
     </g>`;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 ${matrix.width} ${matrix.height}" width="${matrix.width}" height="${matrix.height}">
+  const rawScale = gridConfig?.scale ?? DEFAULT_SVG_SCALE;
+  const effectiveScale = Number.isFinite(rawScale) && rawScale > 0 ? rawScale : DEFAULT_SVG_SCALE;
+  const displayWidth = Math.max(1, Math.round(matrix.width * effectiveScale));
+  const displayHeight = Math.max(1, Math.round(matrix.height * effectiveScale));
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 ${matrix.width} ${matrix.height}" width="${displayWidth}" height="${displayHeight}">
   ${styleBlock}
   ${groupStrings.join('')}
 </svg>`;
@@ -289,18 +295,20 @@ export function buildBadgesMarkdown(
   const normalizedPath = relativeOutputPath.replace(/\\/g, '/').replace(/^\.\//, '');
 
   if (outputMode === 'grid') {
-    return `![GitHub Achievement Badges](./${normalizedPath})`;
+    return `<p align="center">\n  <img src="./${normalizedPath}" alt="GitHub Achievement Badges" />\n</p>`;
   }
 
   const cleanDir = normalizedPath.replace(/\/+$/, '');
   if (badgeIds.length === 0) {
-    return `![GitHub Achievement Badges](./${cleanDir}/empty.svg)`;
+    return `<p align="center">\n  <img src="./${cleanDir}/empty.svg" alt="GitHub Achievement Badges" />\n</p>`;
   }
 
-  return badgeIds
+  const imgs = badgeIds
     .map((id) => {
       const title = badgeRegistry[id]?.title ?? id;
-      return `<img src="./${cleanDir}/${id}.svg" alt="${escapeXml(title)}" />`;
+      return `  <img src="./${cleanDir}/${id}.svg" alt="${escapeXml(title)}" />`;
     })
-    .join(' ');
+    .join('\n');
+
+  return `<p align="center">\n${imgs}\n</p>`;
 }
