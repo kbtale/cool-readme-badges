@@ -479,6 +479,17 @@ export function App() {
     return map;
   }, [previewModeKey]);
 
+  const darkMaterialSwatches = useMemo<Record<BadgeTier, string>>(
+    () => ({
+      base: renderMaterialSwatchSvg('base', 'dark'),
+      bronze: renderMaterialSwatchSvg('bronze', 'dark'),
+      silver: renderMaterialSwatchSvg('silver', 'dark'),
+      gold: renderMaterialSwatchSvg('gold', 'dark'),
+      obsidian: renderMaterialSwatchSvg('obsidian', 'dark'),
+    }),
+    []
+  );
+
   const activeMaterialSpec = useMemo(() => {
     const target = hoveredMaterial ?? previewTierOverride;
     if (!target) return null;
@@ -1001,7 +1012,7 @@ export function App() {
             ) : (
               <Button
                 onClick={() => setInstallDialogOpen(true)}
-                className="pressable inline-flex h-9 items-center gap-2 rounded-xl bg-[#0e7c66] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:text-[13px]"
+                className="cta-primary inline-flex h-9 items-center gap-2 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] sm:text-[13px]"
               >
                 <GithubMark className="h-4 w-4" />
                 Add to GitHub
@@ -1011,14 +1022,12 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8 lg:pt-12">
+      <main id="studio-top" className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8 lg:pt-12">
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start lg:gap-12">
           <div className="hero-enter lg:pt-4">
-            <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-[52px] sm:leading-[1.04]">
+            <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-[50px] sm:leading-[1.06]">
               Your GitHub activity, made{' '}
-              <span className="font-editorial font-normal italic tracking-[-0.015em] text-[#0e7c66]">
-                badge-worthy.
-              </span>
+              <span className="text-[#0e7c66]">badge-worthy.</span>
             </h1>
 
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#5c5b57]">
@@ -1031,7 +1040,7 @@ export function App() {
               onSubmit={handleFetchUser}
               className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center"
             >
-              <div className="flex h-12 flex-1 items-center gap-2.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 shadow-[0_2px_8px_rgba(17,17,16,0.03)] focus-within:border-[#0e7c66] focus-within:ring-2 focus-within:ring-[#0e7c66]/15">
+              <div className="flex h-12 flex-1 items-center gap-2.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 shadow-[0_2px_8px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-150 focus-within:border-[#0e7c66] focus-within:ring-2 focus-within:ring-[#0e7c66]/15">
                 <GithubMark className="h-4.5 w-4.5 shrink-0 text-[#111110]" />
                 <Input
                   aria-label="GitHub username"
@@ -1048,7 +1057,7 @@ export function App() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="pressable inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0e7c66] px-5 text-sm font-semibold text-white shadow-xs hover:bg-[#0b6654] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] disabled:opacity-60"
+                className="cta-primary group inline-flex h-12 min-w-[126px] shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] disabled:opacity-60"
               >
                 {isLoading ? (
                   <>
@@ -1058,61 +1067,42 @@ export function App() {
                 ) : (
                   <>
                     Preview
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </>
                 )}
               </Button>
             </form>
 
-            {fetchError ? (
-              <p
-                role="alert"
-                className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800"
-              >
-                {fetchError}
-              </p>
-            ) : (
-              <p className="mt-3 text-xs text-[#6e6c65]">
-                {dataSource === 'demo' ? (
-                  <span>
-                    <strong className="font-medium text-[#454440]">Ready when you are!</strong> Enter
-                    a username to see your badges.
-                  </span>
-                ) : (
-                  <span>
-                    Showing live achievements for{' '}
-                    <strong className="font-mono text-[#111110]">@{profile.username}</strong>.
-                  </span>
-                )}
-              </p>
-            )}
-
-            <div className="mt-8 border-t border-[#e4e2dc] pt-5">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[#5c5b57]">
-                <GithubMark className="h-5 w-5 text-[#111110]" />
-                <span className="inline-flex items-center gap-1.5 text-[#065f46]">
-                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
-                  GitHub App
-                </span>
-                <span className="text-[#d6d3cb]" aria-hidden="true">
-                  /
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#065f46]">
-                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
-                  No YAML
-                </span>
-                <span className="text-[#d6d3cb]" aria-hidden="true">
-                  /
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#065f46]">
-                  <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
-                  Daily refresh
-                </span>
-              </div>
+            <div className="mt-3 min-h-[24px]">
+              {fetchError ? (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800"
+                >
+                  {fetchError}
+                </p>
+              ) : (
+                <p className="text-xs leading-6 text-[#6e6c65]">
+                  {dataSource === 'demo' ? (
+                    <span>
+                      <strong className="font-semibold text-[#454440]">Ready when you are!</strong>{' '}
+                      Enter a username to see your badges.
+                    </span>
+                  ) : (
+                    <span>
+                      Showing live achievements for{' '}
+                      <strong className="font-mono text-[#111110]">@{profile.username}</strong>.
+                    </span>
+                  )}
+                </p>
+              )}
             </div>
 
-            <div className="hero-enter-delay-1 mt-7 rounded-2xl border border-[#e4e2dc] bg-white/85 p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03),0_12px_28px_-14px_rgba(17,17,16,0.08)] backdrop-blur-sm">
-              <div className="flex items-center justify-between gap-2">
+            <div className="hero-enter-delay-1 mt-6 rounded-2xl border border-[#e4e2dc] bg-white/90 p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03),0_12px_28px_-14px_rgba(17,17,16,0.08)]">
+              <div className="flex h-6 items-center justify-between gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c5b57]">
                   Material Finishes
                 </span>
@@ -1120,12 +1110,14 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setPreviewTierOverride(null)}
-                    className="pressable rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[11px] font-semibold text-[#065f46] hover:bg-[#d6efe7]"
+                    className="pressable inline-flex h-6 items-center rounded-md bg-[#e7f5f1] px-2 text-[11px] font-semibold text-[#065f46] hover:bg-[#d6efe7]"
                   >
                     Reset to live ranks
                   </button>
                 ) : (
-                  <span className="text-[11px] text-[#7b7971]">Click a finish to inspect</span>
+                  <span className="inline-flex h-6 items-center text-[11px] text-[#7b7971]">
+                    Click a finish to inspect
+                  </span>
                 )}
               </div>
 
@@ -1164,18 +1156,20 @@ export function App() {
                 })}
               </div>
 
-              <p className="mt-3 min-h-[18px] text-[11px] leading-snug text-[#5c5b57]">
-                {activeMaterialSpec ? (
-                  <span>
-                    <strong className="font-semibold text-[#111110]">
-                      {activeMaterialSpec.label}:
-                    </strong>{' '}
-                    {activeMaterialSpec.finish}
-                  </span>
-                ) : (
-                  'Badges unlock in clean Base and forge into metallic and volcanic finishes as your stats climb.'
-                )}
-              </p>
+              <div className="mt-3 flex h-9 items-center">
+                <p className="text-[11px] leading-[17px] text-[#5c5b57]">
+                  {activeMaterialSpec ? (
+                    <span>
+                      <strong className="font-semibold text-[#111110]">
+                        {activeMaterialSpec.label}:
+                      </strong>{' '}
+                      {activeMaterialSpec.finish}
+                    </span>
+                  ) : (
+                    'Badges unlock in clean Base and forge into metallic and volcanic finishes as your stats climb.'
+                  )}
+                </p>
+              </div>
             </div>
 
             {appBanner && (
@@ -1279,21 +1273,21 @@ export function App() {
                   <SegmentedControlIndicator />
                   <SegmentedControlItem
                     value="dark"
-                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
                     <Moon className="h-3.5 w-3.5" aria-hidden="true" />
                     Dark
                   </SegmentedControlItem>
                   <SegmentedControlItem
                     value="light"
-                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
                     <Sun className="h-3.5 w-3.5" aria-hidden="true" />
                     Light
                   </SegmentedControlItem>
                   <SegmentedControlItem
                     value="auto"
-                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
                     <Contrast className="h-3.5 w-3.5" aria-hidden="true" />
                     Auto
@@ -1311,13 +1305,13 @@ export function App() {
                   <SegmentedControlIndicator />
                   <SegmentedControlItem
                     value="top8"
-                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
                     Top 8
                   </SegmentedControlItem>
                   <SegmentedControlItem
                     value="all"
-                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                    className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
                     All earned
                   </SegmentedControlItem>
@@ -1326,15 +1320,14 @@ export function App() {
 
               <div className="px-4 pb-5 sm:px-5">
                 <div
-                  className={`flex min-h-[280px] flex-col items-center justify-center rounded-2xl border p-4 transition-colors duration-200 sm:min-h-[310px] sm:p-6 ${
+                  className={`flex min-h-[340px] flex-col items-center justify-center rounded-2xl border p-4 transition-colors duration-200 sm:min-h-[396px] sm:p-6 ${
                     canvasBackdrop === 'dark'
                       ? 'studio-dot-dark border-[#21262d]'
                       : 'studio-dot-light border-[#eceae3]'
                   }`}
                 >
                   <div
-                    key={`${theme}-${previewModeKey}-${previewTierOverride ?? 'live'}`}
-                    className="studio-svg-stage stage-settle w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
+                    className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
                     dangerouslySetInnerHTML={{ __html: renderedSvg }}
                   />
                   {showTiers && (
@@ -1386,7 +1379,7 @@ export function App() {
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#eceae3] bg-[#faf9f6] px-4 py-3.5 sm:px-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Drawer side="right">
-                    <DrawerTrigger className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]">
+                    <DrawerTrigger className="cta-secondary inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold">
                       <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                       Customize
                     </DrawerTrigger>
@@ -1427,7 +1420,7 @@ export function App() {
                               <SegmentedControlItem
                                 key={col}
                                 value={col}
-                                className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] tabular-nums data-checked:font-semibold data-checked:text-[#065f46]"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold text-[#5c5b57] tabular-nums transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                               >
                                 {col}
                               </SegmentedControlItem>
@@ -1458,7 +1451,7 @@ export function App() {
                               <SegmentedControlItem
                                 key={option.value}
                                 value={option.value}
-                                className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                               >
                                 {option.label}
                               </SegmentedControlItem>
@@ -1483,13 +1476,13 @@ export function App() {
                             <SegmentedControlIndicator />
                             <SegmentedControlItem
                               value="grid"
-                              className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                              className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                             >
                               Single Grid SVG
                             </SegmentedControlItem>
                             <SegmentedControlItem
                               value="individual"
-                              className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                              className="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                             >
                               Individual Files
                             </SegmentedControlItem>
@@ -1818,7 +1811,7 @@ export function App() {
 
                   <Button
                     onClick={handleDownloadSvg}
-                    className="pressable inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dcdad2] bg-white px-3.5 text-xs font-medium text-[#111110] hover:bg-[#f2f1ec]"
+                    className="cta-secondary inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     Download SVG
@@ -1847,10 +1840,8 @@ export function App() {
 
                 <Dialog open={installDialogOpen} onOpenChange={setInstallDialogOpen}>
                   <DialogTrigger
-                    className={`pressable inline-flex h-9 items-center gap-2 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
-                      appStatus.connected
-                        ? 'border border-[#dcdad2] bg-white text-[#111110] hover:bg-[#f2f1ec]'
-                        : 'bg-[#0e7c66] text-white shadow-xs hover:bg-[#0b6654]'
+                    className={`inline-flex h-9 items-center gap-2 rounded-xl px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                      appStatus.connected ? 'cta-secondary' : 'cta-primary'
                     }`}
                   >
                     <GithubMark className="h-4 w-4" />
@@ -1892,7 +1883,7 @@ export function App() {
                         {appStatus.configured && (
                           <TabsTab
                             value="app"
-                            className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:font-semibold data-selected:text-[#065f46]"
+                            className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-semibold text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:text-[#065f46]"
                           >
                             <GithubMark className="h-4 w-4" />
                             GitHub App
@@ -1900,14 +1891,14 @@ export function App() {
                         )}
                         <TabsTab
                           value="github"
-                          className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:font-semibold data-selected:text-[#065f46]"
+                          className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-semibold text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:text-[#065f46]"
                         >
                           <Settings className="h-4 w-4" aria-hidden="true" />
                           GitHub Action
                         </TabsTab>
                         <TabsTab
                           value="cli"
-                          className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-medium text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:font-semibold data-selected:text-[#065f46]"
+                          className="pressable flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e4e2dc] bg-white px-3 text-xs font-semibold text-[#111110] hover:bg-[#f7f6f2] data-selected:border-[#0e7c66] data-selected:bg-[#e7f5f1] data-selected:text-[#065f46]"
                         >
                           <Terminal className="h-4 w-4" aria-hidden="true" />
                           Local CLI
@@ -1937,21 +1928,21 @@ export function App() {
                               <SegmentedControlIndicator />
                               <SegmentedControlItem
                                 value="top"
-                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                               >
                                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                                 Top
                               </SegmentedControlItem>
                               <SegmentedControlItem
                                 value="after-heading"
-                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                               >
                                 <AlignLeft className="h-3.5 w-3.5" aria-hidden="true" />
                                 After heading
                               </SegmentedControlItem>
                               <SegmentedControlItem
                                 value="bottom"
-                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                                className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                               >
                                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                                 Bottom
@@ -2236,7 +2227,7 @@ export function App() {
                       type="button"
                       onClick={() => setTheme(item.id)}
                       aria-pressed={isSelected}
-                      className={`theme-tile pressable flex flex-col items-center rounded-xl border p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                      className={`theme-tile pressable flex min-h-[118px] flex-col items-center rounded-xl border p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
                         isSelected
                           ? 'border-[#0e7c66] bg-[#f8fdfb] ring-1 ring-[#0e7c66]'
                           : 'border-[#eceae3] bg-[#faf9f6] hover:border-[#d6d3cb] hover:bg-white'
@@ -2303,7 +2294,7 @@ export function App() {
                   <SegmentedControlItem
                     key={filter.value}
                     value={filter.value}
-                    className="inline-flex h-8 cursor-pointer items-center whitespace-nowrap rounded-lg px-3 text-xs font-medium text-[#5c5b57] data-checked:font-semibold data-checked:text-[#065f46]"
+                    className="inline-flex h-8 cursor-pointer items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
                     {filter.label}
                   </SegmentedControlItem>
@@ -2404,26 +2395,102 @@ export function App() {
         </section>
       </main>
 
-      <footer className="border-t border-[#e4e2dc] bg-[#f7f6f2]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-[#6e6c65] sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <img src="./favicon.svg" alt="" width={20} height={20} className="h-5 w-5 rounded" />
-            <span className="font-semibold text-[#111110]">Cool Readme Badges</span>
-            <span>Open-source GPL-3.0</span>
+      <footer className="footer-obsidian border-t border-white/10 text-[#f7f6f2]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center">
+            <div>
+              <h2 className="text-3xl font-extrabold tracking-[-0.035em] text-white sm:text-4xl">
+                Forge your GitHub profile.
+              </h2>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#a8a69e]">
+                30 tiered developer achievements across 8 handcrafted SVG themes, refreshed automatically in your profile README every day.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Button
+                  onClick={() => setInstallDialogOpen(true)}
+                  className="cta-primary group inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10b981]"
+                >
+                  <GithubMark className="h-4 w-4" />
+                  {appStatus.connected ? 'Manage GitHub App' : 'Add to my GitHub Repo'}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Button>
+                <a
+                  href="#studio-top"
+                  className="cta-ghost-dark inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+                >
+                  <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                  Back to studio
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#a8a69e]">
+                  Five Material Tiers
+                </span>
+                <span className="font-mono text-[11px] text-[#7c7a72]">
+                  Pure SVG · Zero Hosting
+                </span>
+              </div>
+              <div className="mt-4 grid grid-cols-5 gap-2.5">
+                {TIER_STYLES.map((tierStyle) => (
+                  <a
+                    key={tierStyle.key}
+                    href="#studio-top"
+                    onClick={() => setPreviewTierOverride(tierStyle.key)}
+                    className="material-specimen pressable group flex flex-col items-center rounded-xl border border-white/10 bg-white/[0.03] p-2 text-center hover:border-white/25 hover:bg-white/[0.07]"
+                  >
+                    <span
+                      className="swatch-svg block aspect-square w-full max-w-[54px] overflow-hidden rounded-[10px]"
+                      dangerouslySetInnerHTML={{ __html: darkMaterialSwatches[tierStyle.key] }}
+                    />
+                    <span className="mt-2 text-[10px] font-semibold tracking-wide text-[#e5e3dc] group-hover:text-white">
+                      {tierStyle.label}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <a href="#badge-guide" className="hover:text-[#111110]">
-              All 30 badges
-            </a>
-            <a
-              href="https://github.com/kbtale/cool-readme-badges"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[#111110]"
-            >
-              GitHub
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#8f8d85]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <img src="./favicon.svg" alt="" width={20} height={20} className="h-5 w-5 rounded" />
+              <span className="font-semibold text-[#f7f6f2]">Cool Readme Badges</span>
+              <span className="text-white/25" aria-hidden="true">
+                /
+              </span>
+              <span>Open-source GPL-3.0</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-5 font-medium">
+              <a href="#studio-top" className="transition-colors hover:text-white">
+                Studio
+              </a>
+              <a href="#badge-guide" className="transition-colors hover:text-white">
+                All 30 badges
+              </a>
+              <a
+                href="https://github.com/kbtale/cool-readme-badges"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 transition-colors hover:text-white"
+              >
+                GitHub
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/kbtale/cool-readme-badges/issues"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                Issues
+              </a>
+            </div>
           </div>
         </div>
       </footer>

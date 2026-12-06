@@ -6,7 +6,6 @@
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   color-scheme: light;
 }
@@ -16,6 +15,7 @@ html {
   color: #111110;
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -28,10 +28,6 @@ body {
     radial-gradient(ellipse 55% 40% at 14% 12%, rgba(168, 120, 62, 0.04), transparent 62%);
   background-repeat: no-repeat;
   color: #111110;
-}
-
-.font-editorial {
-  font-family: var(--font-editorial);
 }
 
 .font-mono {
@@ -69,6 +65,90 @@ button:disabled,
   background-size: 100% 100%, 20px 20px;
 }
 
+.cta-primary {
+  background-image: linear-gradient(180deg, #118c74 0%, #0b6b57 100%);
+  color: #ffffff;
+  border: 1px solid #095c4b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(4, 47, 38, 0.35),
+    0 1px 2px rgba(6, 78, 59, 0.28),
+    0 8px 18px -6px rgba(14, 124, 102, 0.44);
+  transition:
+    transform 150ms var(--ease-snappy),
+    box-shadow 180ms var(--ease-snappy),
+    filter 150ms ease;
+}
+
+.cta-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(4, 47, 38, 0.35),
+    0 2px 4px rgba(6, 78, 59, 0.32),
+    0 12px 24px -6px rgba(14, 124, 102, 0.52);
+}
+
+.cta-primary:active:not(:disabled) {
+  transform: scale(0.98);
+  filter: brightness(0.97);
+  box-shadow:
+    inset 0 1px 2px rgba(4, 47, 38, 0.35),
+    0 1px 2px rgba(6, 78, 59, 0.25);
+}
+
+.cta-secondary {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f6f5f0 100%);
+  color: #111110;
+  border: 1px solid #d6d3cb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(17, 17, 16, 0.06);
+  transition:
+    transform 150ms var(--ease-snappy),
+    border-color 150ms ease,
+    box-shadow 180ms var(--ease-snappy),
+    background-color 150ms ease;
+}
+
+.cta-secondary:hover:not(:disabled) {
+  border-color: #b8b4a8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 12px -4px rgba(17, 17, 16, 0.14);
+}
+
+.cta-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.cta-ghost-dark {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f6f2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 150ms var(--ease-snappy),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.cta-ghost-dark:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.cta-ghost-dark:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.footer-obsidian {
+  background-color: #111110;
+  background-image:
+    radial-gradient(ellipse 55% 65% at 18% 0%, rgba(14, 124, 102, 0.18), transparent 70%),
+    radial-gradient(ellipse 52% 72% at 84% 0%, rgba(124, 58, 237, 0.16), transparent 72%);
+}
+
 .pressable {
   transition:
     transform 140ms var(--ease-snappy),
@@ -85,7 +165,7 @@ button:disabled,
 @keyframes heroReveal {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -93,34 +173,23 @@ button:disabled,
   }
 }
 
-@keyframes stageSettle {
-  from {
-    opacity: 0.72;
-    transform: scale(0.992);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 .hero-enter {
-  animation: heroReveal 440ms var(--ease-snappy) both;
+  animation: heroReveal 400ms var(--ease-snappy) both;
 }
 
 .hero-enter-delay-1 {
-  animation: heroReveal 440ms var(--ease-snappy) 65ms both;
-}
-
-.hero-enter-delay-2 {
-  animation: heroReveal 440ms var(--ease-snappy) 130ms both;
-}
-
-.stage-settle {
-  animation: stageSettle 220ms var(--ease-snappy) both;
+  animation: heroReveal 400ms var(--ease-snappy) 60ms both;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .cta-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .cta-secondary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
   .theme-tile:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px -10px rgba(17, 17, 16, 0.16);
@@ -376,12 +445,13 @@ button:disabled,
   }
 
   .hero-enter,
-  .hero-enter-delay-1,
-  .hero-enter-delay-2,
-  .stage-settle {
+  .hero-enter-delay-1 {
     animation: none;
   }
 
+  .cta-primary,
+  .cta-secondary,
+  .cta-ghost-dark,
   .pressable,
   .theme-tile,
   .material-specimen,
