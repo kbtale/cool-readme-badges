@@ -14,7 +14,7 @@ export const DEFAULT_GRID_CONFIG: GridConfig = {
   badgeWidth: 140,
   badgeHeight: 140,
   gap: 16,
-  columns: 4,
+  columns: 6,
 };
 
 export interface PositionedBadge {

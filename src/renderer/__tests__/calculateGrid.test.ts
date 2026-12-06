@@ -22,14 +22,28 @@ describe('Grid Calculation Engine', () => {
     expect(result.height).toBe(140);
   });
 
-  it('centers the second row if it is incomplete (e.g., 6 items total)', () => {
-    const keys = ['nightOwl', 'earlyBird', 'weekendWarrior', 'marathoner', 'sprinter', 'polyglot'];
+  it('centers the second row if it is incomplete (e.g., 11 items at default 6 columns -> 6-5)', () => {
+    const keys = [
+      'nightOwl',
+      'earlyBird',
+      'weekendWarrior',
+      'marathoner',
+      'sprinter',
+      'polyglot',
+      'omniglot',
+      'wordsmith',
+      'codeDiet',
+      'mergeMaster',
+      'hawkEye',
+    ];
     const result = calculateGrid(keys);
 
-    expect(result.badges.length).toBe(6);
-    expect(result.badges[4]!.x).toBe(156);
-    expect(result.badges[4]!.y).toBe(156);
-    expect(result.width).toBe(608);
+    expect(result.badges.length).toBe(11);
+    expect(result.badges[5]!.x).toBe(780);
+    expect(result.badges[5]!.y).toBe(0);
+    expect(result.badges[6]!.x).toBe(78);
+    expect(result.badges[6]!.y).toBe(156);
+    expect(result.width).toBe(920);
     expect(result.height).toBe(296);
   });
 

@@ -28,7 +28,7 @@ inputs:
   columns:
     description: 'Number of badge columns in the SVG grid'
     required: false
-    default: '4'
+    default: '6'
   include_badges:
     description: 'Optional comma-separated list of badge IDs to include'
     required: false

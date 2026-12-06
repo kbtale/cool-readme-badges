@@ -101,8 +101,8 @@ export function normalizeSyncConfig(input?: SavedBadgeConfig | null): Normalized
     ? (rawColorMode as 'dark' | 'light' | 'auto')
     : 'dark';
 
-  const parsedCols = typeof input?.columns === 'number' ? Math.round(input.columns) : 4;
-  const columns = Number.isFinite(parsedCols) && parsedCols >= 1 && parsedCols <= 8 ? parsedCols : 4;
+  const parsedCols = typeof input?.columns === 'number' ? Math.round(input.columns) : 6;
+  const columns = Number.isFinite(parsedCols) && parsedCols >= 1 && parsedCols <= 8 ? parsedCols : 6;
 
   const rawSort = input?.sortBy ?? 'tier';
   const sortBy = VALID_SORT_BY.has(rawSort) ? rawSort : 'tier';
@@ -169,7 +169,7 @@ export function toCompactSavedConfig(config: NormalizedBadgeSyncConfig): SavedBa
     placement: config.placement,
   };
 
-  if (config.columns !== 4) compact.columns = config.columns;
+  if (config.columns !== 6) compact.columns = config.columns;
   if (config.sortBy !== 'tier') compact.sortBy = config.sortBy;
   if (config.showLocked) compact.showLocked = true;
   if (!config.showStats) compact.showStats = false;
@@ -197,13 +197,13 @@ export function parseConfigFromSearchParams(params: URLSearchParams): Normalized
     .map((item) => item.trim())
     .filter(Boolean);
 
-  const columnsRaw = Number.parseInt(params.get('columns') ?? '4', 10);
+  const columnsRaw = Number.parseInt(params.get('columns') ?? '6', 10);
   const maxRaw = params.get('maxBadges') ? Number.parseInt(params.get('maxBadges')!, 10) : null;
 
   return normalizeSyncConfig({
     theme: params.get('theme') ?? 'clay',
     colorMode: (params.get('colorMode') ?? 'dark') as 'dark' | 'light' | 'auto',
-    columns: Number.isFinite(columnsRaw) ? columnsRaw : 4,
+    columns: Number.isFinite(columnsRaw) ? columnsRaw : 6,
     sortBy: (params.get('sortBy') ?? 'tier') as BadgeSortBy,
     showLocked: params.get('showLocked') === 'true',
     showStats: params.get('showStats') !== 'false',

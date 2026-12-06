@@ -95,7 +95,7 @@ export async function run(): Promise<void> {
     const outputPathInput = core.getInput('output_path') || 'badges.svg';
     const rawTheme = core.getInput('theme') || 'clay';
     const rawColorMode = core.getInput('color_mode') || 'dark';
-    const rawColumns = core.getInput('columns') || '4';
+    const rawColumns = core.getInput('columns') || '6';
     const themeConfigJson = core.getInput('theme_config');
     const includeBadgesInput = core.getInput('include_badges');
     const excludeBadgesInput = core.getInput('exclude_badges');

@@ -10,7 +10,7 @@ import { truncateText } from './themes/utils.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
 
 const STAT_FOOTER_HEIGHT = 22;
-export const DEFAULT_SVG_SCALE = 0.56;
+export const DEFAULT_SVG_SCALE = 0.7;
 
 export interface ThemeConfig {
   bgColor?: string;
