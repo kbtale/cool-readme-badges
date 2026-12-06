@@ -506,8 +506,14 @@ export const characterArtworks: Record<string, CharacterArtwork> = {
       `<circle cx="32.5" cy="36" r="2.8" fill="#0f172a"/><circle cx="47.5" cy="36" r="2.8" fill="#0f172a"/>` +
       `<circle cx="33.4" cy="35" r="1" fill="#ffffff"/><circle cx="48.4" cy="35" r="1" fill="#ffffff"/>` +
       `<ellipse cx="40" cy="41.5" rx="4.5" ry="6" fill="#1e293b"/>` +
-      `<polygon points="24,57 54,48 57,56 27,65" fill="url(#${p}-tb)"/>` +
-      `<polygon points="62,15 64,20 69,20.5 65.2,23.8 66.4,28.5 62,26 57.6,28.5 58.8,23.8 55,20.5 60,20" fill="#fef08a"/>`,
+      `<g transform="translate(41,56) rotate(-18)">` +
+      `<rect x="-15" y="-3" width="6" height="6" rx="1.5" fill="#475569"/>` +
+      `<path d="M-10-3.6L11-5.4V5.4L-10 3.6Z" fill="url(#${p}-tb)"/>` +
+      `<rect x="9.5" y="-5.8" width="5.5" height="11.6" rx="1.6" fill="#d97706"/>` +
+      `<ellipse cx="15" cy="0" rx="1.6" ry="5" fill="#38bdf8"/>` +
+      `<path d="M-8-2.2L9-3.6" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>` +
+      `</g>` +
+      `<polygon points="63,14 65,19 70,19.5 66.2,22.8 67.4,27.5 63,25 58.6,27.5 59.8,22.8 56,19.5 61,19" fill="#fef08a"/>`,
   },
   stackSpecialist: {
     bgStops: ['#bae6fd', '#0284c7', '#0c4a6e'],
