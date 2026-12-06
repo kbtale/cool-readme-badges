@@ -4,4 +4,4 @@ Gamifying repository activity using Rust, serverless architecture, and GitHub we
 
 | Username | Class | Level | XP | Last Active |
 | --- | --- | --- | --- | --- |
-| @kbtale | Frontend Artisan: JavaScript Sculptor | 17 | 5156 | 2026-12-06T13:54:48Z |
+| @kbtale | Frontend Artisan: TypeScript Sculptor | 17 | 5166 | 2026-12-06T14:25:53Z |
