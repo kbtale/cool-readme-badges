@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { USER_DATA_QUERY, parseGithubData } from '../index.js';
+import { describe, it, expect, vi } from 'vitest';
+import { USER_DATA_QUERY, fetchUserData, parseGithubData } from '../index.js';
 import type { RawGithubResponse } from '../types.js';
 
 describe('GitHub Fetcher & Parser', () => {
@@ -117,5 +117,50 @@ describe('GitHub Fetcher & Parser', () => {
     expect(profile.repositories[0]?.isArchived).toBe(true);
     expect(profile.repositories[0]?.totalCommits).toBe(620);
     expect(profile.repositories[0]?.collaboratorCount).toBe(1);
+  });
+
+  it('returns partial user data when GraphQL includes field-level integration errors', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          data: {
+            user: {
+              followers: { totalCount: 5 },
+              following: { totalCount: 3 },
+              location: null,
+              contributionsCollection: {
+                totalCommitContributions: 10,
+                totalIssueContributions: 0,
+                totalPullRequestContributions: 0,
+                totalPullRequestReviewContributions: 0,
+                contributionCalendar: { totalContributions: 10, weeks: [] },
+                commitContributionsByRepository: [],
+              },
+              pullRequests: { totalCount: 0 },
+              mergedPullRequests: { totalCount: 0 },
+              issues: { totalCount: 0 },
+              closedIssues: { totalCount: 0 },
+              latestIssues: { nodes: [] },
+              repositoriesContributedTo: { nodes: [] },
+              repositories: { totalCount: 0, nodes: [] },
+            },
+          },
+          errors: [
+            {
+              type: 'FORBIDDEN',
+              message: 'Resource not accessible by integration',
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      )
+    );
+
+    try {
+      const result = await fetchUserData('ghs_mock_token', 'devuser');
+      expect(result.user?.followers.totalCount).toBe(5);
+    } finally {
+      fetchMock.mockRestore();
+    }
   });
 });

@@ -409,7 +409,6 @@ export function App() {
   const [showStats, setShowStats] = useState<boolean>(true);
   const [showTiers, setShowTiers] = useState<boolean>(true);
   const [previewTierOverride, setPreviewTierOverride] = useState<BadgeTier | null>(null);
-  const [hoveredMaterial, setHoveredMaterial] = useState<BadgeTier | null>(null);
   const [injectReadme, setInjectReadme] = useState<boolean>(true);
   const [showAllBadges, setShowAllBadges] = useState<boolean>(false);
   const [excludedBadges, setExcludedBadges] = useState<string[]>([]);
@@ -491,10 +490,9 @@ export function App() {
   );
 
   const activeMaterialSpec = useMemo(() => {
-    const target = hoveredMaterial ?? previewTierOverride;
-    if (!target) return null;
-    return TIER_STYLES.find((t) => t.key === target) ?? null;
-  }, [hoveredMaterial, previewTierOverride]);
+    if (!previewTierOverride) return null;
+    return TIER_STYLES.find((t) => t.key === previewTierOverride) ?? null;
+  }, [previewTierOverride]);
 
   const themeThumbnails = useMemo(() => {
     const map: Record<string, string> = {};
@@ -740,9 +738,21 @@ export function App() {
     } else if (statusParam === 'connected' && userParam) {
       toast(`Connected as @${userParam}`);
     } else if (errorParam) {
+      const errorMessages: Record<string, string> = {
+        access_denied: 'GitHub authorization was cancelled. Click Add to GitHub anytime to try again.',
+        installation_not_found:
+          'GitHub App installation was not found for your account. Select your profile repository and try again.',
+        sync_failed:
+          'Connected to GitHub, but could not write to your profile repository yet. Click Update my README to retry.',
+        missing_oauth_code:
+          'GitHub did not return an authorization code. Try installing again or use the GitHub Action tab.',
+        not_configured: 'GitHub App is not configured on this deployment. Use the GitHub Action tab instead.',
+      };
       setAppBanner({
         tone: 'error',
-        text: 'Could not complete GitHub App connection. Try again or use the GitHub Action tab.',
+        text:
+          errorMessages[errorParam] ??
+          'Could not complete GitHub App connection. Try again or use the GitHub Action tab.',
       });
     }
 
@@ -1129,10 +1139,6 @@ export function App() {
                       key={tierStyle.key}
                       type="button"
                       aria-pressed={isSelected}
-                      onMouseEnter={() => setHoveredMaterial(tierStyle.key)}
-                      onMouseLeave={() => setHoveredMaterial(null)}
-                      onFocus={() => setHoveredMaterial(tierStyle.key)}
-                      onBlur={() => setHoveredMaterial(null)}
                       onClick={() =>
                         setPreviewTierOverride((prev) =>
                           prev === tierStyle.key ? null : tierStyle.key
@@ -1175,7 +1181,7 @@ export function App() {
             {appBanner && (
               <div
                 role="status"
-                className={`mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs font-medium ${
+                className={`mt-5 flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-xs font-medium ${
                   appBanner.tone === 'success'
                     ? 'border-[#0e7c66]/30 bg-[#e7f5f1] text-[#065f46]'
                     : appBanner.tone === 'warning'
@@ -1183,8 +1189,8 @@ export function App() {
                       : 'border-red-200 bg-red-50 text-red-900'
                 }`}
               >
-                <span>{appBanner.text}</span>
-                <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <p className="leading-relaxed">{appBanner.text}</p>
                   {appBanner.linkHref && appBanner.linkLabel && (
                     <a
                       href={appBanner.linkHref}
@@ -1196,15 +1202,15 @@ export function App() {
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setAppBanner(null)}
-                    aria-label="Dismiss status message"
-                    className="rounded p-0.5 opacity-70 hover:opacity-100"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setAppBanner(null)}
+                  aria-label="Dismiss status message"
+                  className="shrink-0 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
               </div>
             )}
           </div>

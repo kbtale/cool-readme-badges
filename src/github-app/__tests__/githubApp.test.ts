@@ -1,6 +1,8 @@
 import { createHmac, createVerify, generateKeyPairSync } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
+import { GET as handleCallback } from '../../../api/github/callback.js';
 import {
+  PENDING_INSTALL_COOKIE_NAME,
   createAppJwt,
   getGithubAppEnv,
   normalizePrivateKey,
@@ -124,6 +126,44 @@ describe('GitHub App Auth & Config', () => {
 
       process.env.GITHUB_APP_SLUG = 'cool-readme-badges/';
       expect(getGithubAppEnv()?.appSlug).toBe('cool-readme-badges');
+    } finally {
+      for (const [key, val] of Object.entries(prev)) {
+        if (val === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = val;
+        }
+      }
+    }
+  });
+
+  it('redirects seamlessly to OAuth authorize when installation_id arrives without code', async () => {
+    const prev = {
+      GITHUB_APP_ID: process.env.GITHUB_APP_ID,
+      GITHUB_APP_SLUG: process.env.GITHUB_APP_SLUG,
+      GITHUB_APP_PRIVATE_KEY: process.env.GITHUB_APP_PRIVATE_KEY,
+      GITHUB_APP_CLIENT_ID: process.env.GITHUB_APP_CLIENT_ID,
+      GITHUB_APP_CLIENT_SECRET: process.env.GITHUB_APP_CLIENT_SECRET,
+      GITHUB_APP_WEBHOOK_SECRET: process.env.GITHUB_APP_WEBHOOK_SECRET,
+    };
+
+    try {
+      process.env.GITHUB_APP_ID = '12345';
+      process.env.GITHUB_APP_SLUG = 'cool-readme-badges';
+      process.env.GITHUB_APP_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\nABC\n-----END PRIVATE KEY-----';
+      process.env.GITHUB_APP_CLIENT_ID = 'Iv1.testclient';
+      process.env.GITHUB_APP_CLIENT_SECRET = 'secret-test';
+      process.env.GITHUB_APP_WEBHOOK_SECRET = 'whsec-test';
+
+      const req = new Request(
+        'https://badges.carlosblog.com/api/github/callback?installation_id=777&setup_action=install'
+      );
+      const res = await handleCallback(req);
+      expect(res.status).toBe(302);
+      const location = res.headers.get('location') ?? '';
+      expect(location).toContain('https://github.com/login/oauth/authorize');
+      expect(location).toContain('client_id=Iv1.testclient');
+      expect(res.headers.get('set-cookie') ?? '').toContain(PENDING_INSTALL_COOKIE_NAME);
     } finally {
       for (const [key, val] of Object.entries(prev)) {
         if (val === undefined) {

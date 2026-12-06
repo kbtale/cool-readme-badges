@@ -76,6 +76,23 @@ export async function listAppInstallations(appJwt: string): Promise<GithubInstal
   return results;
 }
 
+export async function getAppInstallation(
+  appJwt: string,
+  installationId: number
+): Promise<GithubInstallationSummary | null> {
+  const response = await fetch(`${GITHUB_API_BASE}/app/installations/${installationId}`, {
+    headers: githubHeaders(appJwt),
+  });
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    const bodyText = await response.text().catch(() => '');
+    throw new Error(`GitHub API ${response.status} on installation lookup: ${bodyText.slice(0, 200)}`);
+  }
+  return (await response.json()) as GithubInstallationSummary;
+}
+
 export async function createInstallationToken(
   appJwt: string,
   installationId: number

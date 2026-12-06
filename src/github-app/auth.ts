@@ -8,6 +8,7 @@ export interface AppSessionPayload {
 
 export const SESSION_COOKIE_NAME = 'crb_session';
 export const PENDING_CONFIG_COOKIE_NAME = 'crb_pending';
+export const PENDING_INSTALL_COOKIE_NAME = 'crb_pending_install';
 
 function toBase64Url(input: Buffer | string): string {
   const buffer = typeof input === 'string' ? Buffer.from(input, 'utf-8') : input;
