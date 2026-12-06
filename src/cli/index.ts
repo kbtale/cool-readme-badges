@@ -42,7 +42,7 @@ Options:
   --token <pat>           GitHub token (defaults to GITHUB_TOKEN env var)
   --theme <name>          SVG theme (basic | minimal | retro-pixel | high-contrast | clay | characters | blueprint | sticker)
   --mode <mode>           Color mode (dark | light | auto)
-  --columns <n>           Grid column count (default: 4)
+  --columns <n>           Grid column count (default: 6)
   --show-locked           Include locked badges with progress bars
   --hide-stats            Hide key metric captions below each badge card
   --hide-tiers            Hide Bronze, Silver, Gold, and Obsidian tier pills
@@ -81,7 +81,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     theme: 'clay',
     mode: 'dark',
-    columns: 4,
+    columns: 6,
     showLocked: false,
     showStats: true,
     showTiers: true,

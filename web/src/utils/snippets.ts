@@ -24,7 +24,7 @@ export function generateWorkflowYaml(config: StudioExportConfig): string {
     `          color_mode: '${config.colorMode}'`,
   ];
 
-  if (config.columns !== 4) {
+  if (config.columns !== 6) {
     withLines.push(`          columns: '${config.columns}'`);
   }
   if (config.sortBy !== 'default') {
@@ -143,7 +143,7 @@ export function generateCliCommand(config: StudioExportConfig): string {
     `--mode ${config.colorMode}`,
   ];
 
-  if (config.columns !== 4) {
+  if (config.columns !== 6) {
     args.push(`--columns ${config.columns}`);
   }
   if (config.sortBy !== 'default') {

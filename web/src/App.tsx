@@ -402,7 +402,7 @@ export function App() {
   const [colorMode, setColorMode] = useState<'dark' | 'light' | 'auto'>('light');
   const [canvasBackdrop, setCanvasBackdrop] = useState<'dark' | 'light'>('light');
   const [placement, setPlacement] = useState<ReadmePlacement>('top');
-  const [columns, setColumns] = useState<number>(4);
+  const [columns, setColumns] = useState<number>(6);
   const [sortBy, setSortBy] = useState<BadgeSortBy>('tier');
   const [outputMode, setOutputMode] = useState<'grid' | 'individual'>('grid');
   const [showLocked, setShowLocked] = useState<boolean>(false);
@@ -431,7 +431,7 @@ export function App() {
     [allEvaluations]
   );
 
-  const previewMaxBadges = showAllBadges ? undefined : 8;
+  const previewMaxBadges = showAllBadges ? undefined : 12;
 
   const selectedBadges = useMemo(
     () =>
@@ -700,7 +700,7 @@ export function App() {
   };
 
   const handleResetCustomizations = () => {
-    setColumns(4);
+    setColumns(6);
     setSortBy('tier');
     setOutputMode('grid');
     setPlacement('top');
@@ -1316,7 +1316,7 @@ export function App() {
                     value="top8"
                     className="inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
                   >
-                    Top 8
+                    Top 12
                   </SegmentedControlItem>
                   <SegmentedControlItem
                     value="all"
@@ -1425,7 +1425,7 @@ export function App() {
                             className="w-full"
                           >
                             <SegmentedControlIndicator />
-                            {['2', '3', '4', '5', '6'].map((col) => (
+                            {['2', '3', '4', '5', '6', '8'].map((col) => (
                               <SegmentedControlItem
                                 key={col}
                                 value={col}

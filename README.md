@@ -205,7 +205,7 @@ Common flags:
 - `--user <username>` and `--token <pat>`: Fetch live GitHub GraphQL data.
 - `--theme <clay|sticker|basic|minimal|retro-pixel|high-contrast|characters|blueprint>`: Visual theme (default: `clay`).
 - `--mode <dark|light|auto>`: Color mode.
-- `--columns <n>`: Number of grid columns (default: `4`).
+- `--columns <n>`: Number of grid columns (default: `6`).
 - `--show-locked`: Include muted locked badges.
 - `--hide-stats`: Hide key metric captions below each badge card.
 - `--hide-tiers`: Disable Bronze, Silver, Gold, and Obsidian card material textures (render all badges in clean Base finish).
@@ -225,7 +225,7 @@ Common flags:
 | `output_mode` | `grid` | `grid` (single SVG) or `individual` (one SVG file per badge). |
 | `theme` | `clay` | Visual theme: `clay`, `sticker`, `basic`, `minimal`, `retro-pixel`, `high-contrast`, `characters`, or `blueprint`. |
 | `color_mode` | `dark` | Color mode: `dark`, `light`, or `auto` (`prefers-color-scheme`). |
-| `columns` | `4` | Grid column count. |
+| `columns` | `6` | Grid column count. |
 | `include_badges` | *(all)* | Optional comma-separated list of badge IDs to include. |
 | `exclude_badges` | *(none)* | Optional comma-separated list of badge IDs to exclude. |
 | `max_badges` | *(unlimited)* | Optional maximum number of badges to render. |

@@ -147,8 +147,8 @@ describe('SVG Theme Renderer', () => {
     const keys = ['nightOwl', 'earlyBird', 'weekendWarrior', 'marathoner', 'sprinter', 'polyglot'];
     const svg = generateSVG(keys);
 
-    expect(svg).toContain('viewBox="0 0 608 296"');
-    expect(svg).toContain('width="340" height="166"');
+    expect(svg).toContain('viewBox="0 0 920 140"');
+    expect(svg).toContain('width="644" height="98"');
 
     const fullScale = generateSVG(keys, 'clay', 'dark', undefined, {
       badgeWidth: 140,
@@ -157,6 +157,7 @@ describe('SVG Theme Renderer', () => {
       columns: 4,
       scale: 1,
     });
+    expect(fullScale).toContain('viewBox="0 0 608 296"');
     expect(fullScale).toContain('width="608" height="296"');
   });
 
