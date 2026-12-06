@@ -216,16 +216,32 @@ export const claySculptures: Record<string, ClaySculpture> = {
     deepColor: '#b45309',
     defs: (p) =>
       linearGrad(`${p}-cap`, '#fef3c7', '#f59e0b', '#92400e') +
-      linearGrad(`${p}-glass`, '#e0f2fe', '#7dd3fc', '#0284c7') +
-      sphereGrad(`${p}-sand`, '#fef9c3', '#facc15', '#d97706'),
+      linearGrad(`${p}-glass`, '#f0f9ff', '#bae6fd', '#0284c7') +
+      sphereGrad(`${p}-sand`, '#fef9c3', '#facc15', '#d97706') +
+      linearGrad(`${p}-stream`, '#fef9c3', '#fbbf24', '#f59e0b'),
     markup: (p) =>
-      `<g transform="translate(2,4)" opacity="0.26" fill="#090d16"><rect x="19" y="12" width="42" height="9" rx="4.5"/><rect x="19" y="59" width="42" height="9" rx="4.5"/><path d="M25 21h30c0 11-8 16-15 19 7 3 15 8 15 19H25c0-11 8-16 15-19-7-3-15-8-15-19Z"/></g>` +
-      `<path d="M25 21h30c0 11-8 16-15 19 7 3 15 8 15 19H25c0-11 8-16 15-19-7-3-15-8-15-19Z" fill="url(#${p}-glass)"/>` +
-      `<path d="M31 25h18c-1 6-5 9-9 11-4-2-8-5-9-11Z" fill="url(#${p}-sand)"/>` +
-      `<path d="M29 58c2-7 7-10 11-10s9 3 11 10Z" fill="url(#${p}-sand)"/>` +
-      `<rect x="19" y="12" width="42" height="9" rx="4.5" fill="url(#${p}-cap)"/>` +
-      `<rect x="19" y="59" width="42" height="9" rx="4.5" fill="url(#${p}-cap)"/>` +
-      `<path d="M24 15h18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>`,
+      `<g transform="translate(3,5)" opacity="0.26" fill="#090d16">` +
+      `<rect x="17" y="10" width="46" height="8.5" rx="4.25"/>` +
+      `<rect x="17" y="61.5" width="46" height="8.5" rx="4.25"/>` +
+      `<path d="M23 19.5h34c0 10.5-10.5 16.5-14.5 19.5-.8.6-.8 1.4 0 2 4 3 14.5 9 14.5 19.5H23c0-10.5 10.5-16.5 14.5-19.5.8-.6.8-1.4 0-2C33.5 36 23 30 23 19.5Z"/>` +
+      `</g>` +
+      `<path d="M23 19.5h34c0 10.5-10.5 16.5-14.5 19.5-.8.6-.8 1.4 0 2 4 3 14.5 9 14.5 19.5H23c0-10.5 10.5-16.5 14.5-19.5.8-.6.8-1.4 0-2C33.5 36 23 30 23 19.5Z" fill="url(#${p}-glass)" stroke="#e0f2fe" stroke-width="1.2" stroke-opacity="0.72"/>` +
+      `<path d="M40 19.5h17c0 10.5-10.5 16.5-14.5 19.5-.8.6-.8 1.4 0 2 4 3 14.5 9 14.5 19.5H40Z" fill="#0369a1" opacity="0.14"/>` +
+      `<path d="M27.8 25.5Q40 28.8 52.2 25.5C50.6 32.8 44.5 36.8 41.3 40H38.7C35.5 36.8 29.4 32.8 27.8 25.5Z" fill="url(#${p}-sand)"/>` +
+      `<ellipse cx="40" cy="26.4" rx="8.8" ry="1.8" fill="#d97706" opacity="0.32"/>` +
+      `<path d="M38.9 39h2.2l.4 10.6h-3Z" fill="url(#${p}-stream)"/>` +
+      `<circle cx="38.2" cy="44.8" r="0.9" fill="#fef9c3" opacity="0.9"/>` +
+      `<circle cx="41.8" cy="46.8" r="0.85" fill="#fef08a" opacity="0.85"/>` +
+      `<path d="M25.2 59.5C28.4 53.6 35.4 48.2 40 47.4C44.6 48.2 51.6 53.6 54.8 59.5Z" fill="url(#${p}-sand)"/>` +
+      `<path d="M40 47.4C44.6 48.2 51.6 53.6 54.8 59.5H40Z" fill="#b45309" opacity="0.24"/>` +
+      `<ellipse cx="40" cy="48.4" rx="2.8" ry="1.1" fill="#fef9c3" opacity="0.85"/>` +
+      `<path d="M26.6 22.8c.6 6.2 4 11.2 8.8 14.4" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity="0.72"/>` +
+      `<path d="M34.6 43.4c-5 3.4-7.8 8-8 13.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.62"/>` +
+      `<rect x="21" y="17.2" width="38" height="3.8" rx="1.9" fill="url(#${p}-cap)"/>` +
+      `<rect x="17" y="10" width="46" height="8.5" rx="4.25" fill="url(#${p}-cap)"/>` +
+      `<rect x="21" y="59" width="38" height="3.8" rx="1.9" fill="url(#${p}-cap)"/>` +
+      `<rect x="17" y="61.5" width="46" height="8.5" rx="4.25" fill="url(#${p}-cap)"/>` +
+      `<path d="M22.5 13h22M22.5 64.5h22" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.7"/>`,
   },
   teamPlayer: {
     topColor: '#93c5fd',
@@ -283,15 +299,27 @@ export const claySculptures: Record<string, ClaySculpture> = {
       linearGrad(`${p}-b1`, '#99f6e4', '#14b8a6', '#0f766e') +
       linearGrad(`${p}-b2`, '#bae6fd', '#38bdf8', '#0369a1') +
       linearGrad(`${p}-b3`, '#fef08a', '#f59e0b', '#b45309') +
-      linearGrad(`${p}-arr`, '#fbcfe8', '#ec4899', '#9d174d'),
+      linearGrad(`${p}-arr`, '#fbcfe8', '#f43f5e', '#be123c'),
     markup: (p) =>
-      `<g transform="translate(2,4)" opacity="0.25" fill="#090d16"><rect x="14" y="45" width="13" height="20" rx="5"/><rect x="33" y="34" width="13" height="31" rx="5"/><rect x="52" y="23" width="13" height="42" rx="5"/></g>` +
-      `<rect x="14" y="45" width="13" height="20" rx="5" fill="url(#${p}-b1)"/>` +
-      `<rect x="33" y="34" width="13" height="31" rx="5" fill="url(#${p}-b2)"/>` +
-      `<rect x="52" y="23" width="13" height="42" rx="5" fill="url(#${p}-b3)"/>` +
-      `<path d="M16 34l18-13 11 7 16-14" fill="none" stroke="url(#${p}-arr)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `<path d="M51 14h10v10" fill="none" stroke="url(#${p}-arr)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `<path d="M18 48h5M37 37h5M56 26h5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>`,
+      `<g transform="translate(2.5,4.5)" opacity="0.25" fill="#090d16">` +
+      `<rect x="12" y="48" width="14" height="18" rx="5"/>` +
+      `<rect x="33" y="38" width="14" height="28" rx="5"/>` +
+      `<rect x="54" y="28" width="14" height="38" rx="5"/>` +
+      `</g>` +
+      `<rect x="12" y="48" width="14" height="18" rx="5" fill="url(#${p}-b1)"/>` +
+      `<rect x="33" y="38" width="14" height="28" rx="5" fill="url(#${p}-b2)"/>` +
+      `<rect x="54" y="28" width="14" height="38" rx="5" fill="url(#${p}-b3)"/>` +
+      `<path d="M16 51.5v7M37 41.5v11M58 31.5v15" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.52"/>` +
+      `<g transform="translate(2,4)" opacity="0.24">` +
+      `<path d="M13 38C28 36 42 29 57 16" fill="none" stroke="#090d16" stroke-width="6.4" stroke-linecap="round"/>` +
+      `<g transform="translate(57,16) rotate(-41)"><path d="M-2.5-7.4L10.8 0L-2.5 7.4Q0 0-2.5-7.4Z" fill="#090d16" stroke="#090d16" stroke-width="2.4" stroke-linejoin="round"/></g>` +
+      `</g>` +
+      `<path d="M13 38C28 36 42 29 57 16" fill="none" stroke="url(#${p}-arr)" stroke-width="6.4" stroke-linecap="round"/>` +
+      `<g transform="translate(57,16) rotate(-41)">` +
+      `<path d="M-2.5-7.4L10.8 0L-2.5 7.4Q0 0-2.5-7.4Z" fill="url(#${p}-arr)" stroke="url(#${p}-arr)" stroke-width="2.4" stroke-linejoin="round"/>` +
+      `<path d="M-0.4-3.6L6.4-0.3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>` +
+      `</g>` +
+      `<path d="M15.2 36.2C29.2 34.2 42.4 27.6 55.2 15.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>`,
   },
   socialButterfly: {
     topColor: '#fda4af',
@@ -318,15 +346,27 @@ export const claySculptures: Record<string, ClaySculpture> = {
     deepColor: '#475569',
     defs: (p) =>
       linearGrad(`${p}-m1`, '#cbd5e1', '#64748b', '#1e293b') +
-      linearGrad(`${p}-m2`, '#ffffff', '#e2e8f0', '#94a3b8') +
-      sphereGrad(`${p}-crown`, '#fef08a', '#f59e0b', '#b45309'),
+      linearGrad(`${p}-m2`, '#ffffff', '#e0f2fe', '#93c5fd') +
+      linearGrad(`${p}-cr`, '#fef9c3', '#f59e0b', '#b45309') +
+      sphereGrad(`${p}-orb`, '#fef9c3', '#facc15', '#b45309') +
+      sphereGrad(`${p}-gem`, '#fda4af', '#f43f5e', '#9f1239'),
     markup: (p) =>
-      `<path d="M14 61L36 25l10 17 8-11 12 30Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
-      `<path d="M14 61L36 25l10 17 8-11 12 30Z" fill="url(#${p}-m1)" stroke="url(#${p}-m1)" stroke-width="8" stroke-linejoin="round"/>` +
-      `<path d="M27 39l9-14 8 13-5 3-4-4-4 4Z" fill="url(#${p}-m2)" stroke="url(#${p}-m2)" stroke-width="3" stroke-linejoin="round"/>` +
-      `<polygon points="24,23 26,11 33,17 39,9 45,17 52,11 54,23" transform="translate(2,3)" fill="#090d16" opacity="0.22"/>` +
-      `<polygon points="24,23 26,11 33,17 39,9 45,17 52,11 54,23" fill="url(#${p}-crown)" stroke="url(#${p}-crown)" stroke-width="3" stroke-linejoin="round"/>` +
-      `<circle cx="39" cy="8.5" r="2.6" fill="#fef9c3"/>`,
+      `<path d="M11 63L23 44.5c1.5-2.3 3.9-2.3 5.4 0l2.1 3.1L37.6 29.8c1.1-2.7 3.7-2.7 4.8 0l7.1 17.8 2.1-3.1c1.5-2.3 3.9-2.3 5.4 0L69 63c1 1.6-.1 3-2 3H13c-1.9 0-3-1.4-2-3Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/>` +
+      `<path d="M11 63L23 44.5c1.5-2.3 3.9-2.3 5.4 0l2.1 3.1L37.6 29.8c1.1-2.7 3.7-2.7 4.8 0l7.1 17.8 2.1-3.1c1.5-2.3 3.9-2.3 5.4 0L69 63c1 1.6-.1 3-2 3H13c-1.9 0-3-1.4-2-3Z" fill="url(#${p}-m1)"/>` +
+      `<path d="M40 28c1.1 0 1.9.7 2.4 1.8l7.1 17.8 2.1-3.1c1.5-2.3 3.9-2.3 5.4 0L69 63c1 1.6-.1 3-2 3H43.5L40 28Z" fill="#0f172a" opacity="0.34"/>` +
+      `<path d="M33.2 40.6l4.4-10.8c1.1-2.7 3.7-2.7 4.8 0l4.4 10.8-3.4-2.2-3.4 3.2-3.4-3.2Z" fill="url(#${p}-m2)"/>` +
+      `<path d="M40 28c1.1 0 1.9.7 2.4 1.8l4.4 10.8-3.4-2.2-3.4 3.2Z" fill="#64748b" opacity="0.2"/>` +
+      `<path d="M23.5 48.5L16.5 60" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.35"/>` +
+      `<g transform="translate(1.8,2.8)" opacity="0.22" fill="#090d16">` +
+      `<path d="M30.5 21.8Q40 23.6 49.5 21.8L51.2 12.6L44.8 16.6L40 10.6L35.2 16.6L28.8 12.6Z" stroke="#090d16" stroke-width="2" stroke-linejoin="round"/>` +
+      `</g>` +
+      `<path d="M30.5 21.8Q40 23.6 49.5 21.8L51.2 12.6L44.8 16.6L40 10.6L35.2 16.6L28.8 12.6Z" fill="url(#${p}-cr)" stroke="url(#${p}-cr)" stroke-width="2" stroke-linejoin="round"/>` +
+      `<path d="M30.8 20.4Q40 22.1 49.2 20.4" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>` +
+      `<circle cx="28.6" cy="11.8" r="1.9" fill="url(#${p}-orb)"/>` +
+      `<circle cx="40" cy="9.6" r="2.3" fill="url(#${p}-orb)"/>` +
+      `<circle cx="51.4" cy="11.8" r="1.9" fill="url(#${p}-orb)"/>` +
+      `<circle cx="40" cy="18.3" r="1.7" fill="url(#${p}-gem)"/>` +
+      `<circle cx="39.5" cy="17.8" r="0.6" fill="#ffffff" opacity="0.85"/>`,
   },
   archivist: {
     topColor: '#fcd34d',
@@ -383,34 +423,72 @@ export const claySculptures: Record<string, ClaySculpture> = {
     midColor: '#ef4444',
     deepColor: '#991b1b',
     defs: (p) =>
-      linearGrad(`${p}-mg`, '#fca5a5', '#ef4444', '#991b1b') +
-      linearGrad(`${p}-tp`, '#ffffff', '#cbd5e1', '#64748b') +
-      sphereGrad(`${p}-nd`, '#67e8f9', '#06b6d4', '#155e75'),
+      linearGrad(`${p}-mg`, '#fca5a5', '#ef4444', '#881337') +
+      linearGrad(`${p}-mghi`, '#fecdd3', '#f43f5e', '#dc2626') +
+      linearGrad(`${p}-tp`, '#ffffff', '#cbd5e1', '#64748b'),
     markup: (p) =>
-      `<path d="M21 20v23a19 19 0 0 0 38 0V20" transform="translate(3,5)" fill="none" stroke="#090d16" stroke-width="14" stroke-linecap="round" opacity="0.26"/>` +
-      `<path d="M21 20v23a19 19 0 0 0 38 0V20" fill="none" stroke="url(#${p}-mg)" stroke-width="13" stroke-linecap="butt"/>` +
-      `<rect x="14.5" y="14" width="13" height="11" rx="3.5" fill="url(#${p}-tp)"/>` +
-      `<rect x="52.5" y="14" width="13" height="11" rx="3.5" fill="url(#${p}-tp)"/>` +
-      `<path d="M18 32v11c0 8 4 14 10 17" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>` +
-      `<circle cx="40" cy="24" r="7" transform="translate(2,3)" fill="#090d16" opacity="0.22"/>` +
-      `<circle cx="40" cy="24" r="7" fill="url(#${p}-nd)"/>` +
-      `<path d="M35 35l5-5 5 5" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<g transform="translate(3,5)" opacity="0.26" fill="#090d16">` +
+      `<path d="M21.5 24V42a18.5 18.5 0 0 0 37 0V24" fill="none" stroke="#090d16" stroke-width="15.5" stroke-linecap="butt"/>` +
+      `<rect x="13.75" y="13" width="15.5" height="13.5" rx="4"/>` +
+      `<rect x="50.75" y="13" width="15.5" height="13.5" rx="4"/>` +
+      `</g>` +
+      `<path d="M21.5 24V42a18.5 18.5 0 0 0 37 0V24" fill="none" stroke="url(#${p}-mg)" stroke-width="15.5" stroke-linecap="butt"/>` +
+      `<path d="M21 24.5V41.5a18.5 18.5 0 0 0 37 0V24.5" fill="none" stroke="url(#${p}-mghi)" stroke-width="9.5" stroke-linecap="butt" opacity="0.72"/>` +
+      `<path d="M29.2 42a10.8 10.8 0 0 0 21.6 0" fill="none" stroke="#7f1d1d" stroke-width="2.2" opacity="0.32"/>` +
+      `<path d="M17.2 29.5V42c0 9.6 5.2 16.8 13.8 19.6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.58"/>` +
+      `<path d="M51.5 59.5c5.4-3.4 9.2-9 10.2-16.2" fill="none" stroke="#fecdd3" stroke-width="2.1" stroke-linecap="round" opacity="0.38"/>` +
+      `<rect x="13.75" y="25" width="15.5" height="2" fill="#7f1d1d" opacity="0.4"/>` +
+      `<rect x="50.75" y="25" width="15.5" height="2" fill="#7f1d1d" opacity="0.4"/>` +
+      `<path d="M13.75 17a4 4 0 0 1 4-4h7.5a4 4 0 0 1 4 4v8.5h-15.5Z" fill="url(#${p}-tp)"/>` +
+      `<path d="M50.75 17a4 4 0 0 1 4-4h7.5a4 4 0 0 1 4 4v8.5h-15.5Z" fill="url(#${p}-tp)"/>` +
+      `<path d="M17.2 15.8h8.6M54.2 15.8h8.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>` +
+      `<path d="M16.4 17.5v5.2M53.4 17.5v5.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.52"/>`,
   },
   stargazer: {
     topColor: '#93c5fd',
     midColor: '#6366f1',
     deepColor: '#312e81',
     defs: (p) =>
-      linearGrad(`${p}-tb`, '#a5b4fc', '#4f46e5', '#1e1b4b') +
-      linearGrad(`${p}-br`, '#fef08a', '#f59e0b', '#92400e') +
+      `<linearGradient id="${p}-tb" x1="0%" y1="0%" x2="0%" y2="100%">` +
+      `<stop offset="0%" stop-color="#c7d2fe"/>` +
+      `<stop offset="46%" stop-color="#6366f1"/>` +
+      `<stop offset="100%" stop-color="#1e1b4b"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="${p}-br" x1="0%" y1="0%" x2="0%" y2="100%">` +
+      `<stop offset="0%" stop-color="#fef9c3"/>` +
+      `<stop offset="48%" stop-color="#f59e0b"/>` +
+      `<stop offset="100%" stop-color="#78350f"/>` +
+      `</linearGradient>` +
+      linearGrad(`${p}-leg`, '#fde68a', '#d97706', '#78350f') +
+      sphereGrad(`${p}-lens`, '#bae6fd', '#0284c7', '#1e3a8a') +
       sphereGrad(`${p}-st`, '#fef9c3', '#facc15', '#d97706'),
     markup: (p) =>
-      `<g transform="translate(3,5)" fill="#090d16" opacity="0.26"><path d="M16 48l34-22 9 14-34 22Z"/><path d="M34 50l-8 17M42 50l8 17" stroke="#090d16" stroke-width="5" stroke-linecap="round"/></g>` +
-      `<path d="M35 48l-9 18M43 48l9 18" stroke="url(#${p}-br)" stroke-width="5.2" stroke-linecap="round"/>` +
-      `<polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-tb)" stroke="url(#${p}-tb)" stroke-width="3" stroke-linejoin="round"/>` +
-      `<polygon points="43,23 53,16 64,33 54,40" fill="url(#${p}-br)" stroke="url(#${p}-br)" stroke-width="2.5" stroke-linejoin="round"/>` +
-      `<path d="M22 47l20-13" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>` +
-      `<polygon points="62,10 64.4,15.5 70.4,16 65.8,20 67.2,26 62,22.8 56.8,26 58.2,20 53.6,16 59.6,15.5" fill="url(#${p}-st)"/>`,
+      `<g transform="translate(2.5,4.5)" opacity="0.24">` +
+      `<path d="M31 48L20 67M33 48L44 67M32 48V65" stroke="#090d16" stroke-width="4.4" stroke-linecap="round"/>` +
+      `<g transform="translate(32,46) rotate(-38)">` +
+      `<rect x="-22" y="-4" width="12" height="8" rx="2" fill="#090d16"/>` +
+      `<path d="M-12-5.4L9-7.4V7.4L-12 5.4Z" fill="#090d16"/>` +
+      `<path d="M8.5-7.8L20.5-9.2V9.2L8.5 7.8Z" fill="#090d16"/>` +
+      `</g>` +
+      `</g>` +
+      `<path d="M32 48V65" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/>` +
+      `<path d="M31 48L20 67M33 48L44 67" stroke="url(#${p}-leg)" stroke-width="4.4" stroke-linecap="round"/>` +
+      `<circle cx="32" cy="48" r="4.4" fill="url(#${p}-leg)"/>` +
+      `<g transform="translate(32,46) rotate(-38)">` +
+      `<rect x="-20" y="-3.3" width="9.5" height="6.6" rx="1.6" fill="url(#${p}-br)"/>` +
+      `<rect x="-22.4" y="-4.3" width="4" height="8.6" rx="1.8" fill="#312e81"/>` +
+      `<path d="M-12-5.4L9.2-7.3V7.3L-12 5.4Z" fill="url(#${p}-tb)"/>` +
+      `<rect x="-2.8" y="-6.9" width="5.2" height="13.8" rx="1.8" fill="url(#${p}-br)"/>` +
+      `<path d="M8.6-7.7L20.6-9.1V9.1L8.6 7.7Z" fill="url(#${p}-br)"/>` +
+      `<ellipse cx="20.6" cy="0" rx="2.6" ry="8.4" fill="url(#${p}-lens)" stroke="#fde68a" stroke-width="1"/>` +
+      `<path d="M19.8-5.4a5.5 5.5 0 0 1 1.4 3.4" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>` +
+      `<path d="M-9.5-3.6L7.2-5.2M10.4-5.9L18.4-6.9" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" opacity="0.66"/>` +
+      `</g>` +
+      `<polygon points="64.5,8.5 67.2,14.4 73.6,15.1 68.8,19.4 70.1,25.7 64.5,22.4 58.9,25.7 60.2,19.4 55.4,15.1 61.8,14.4" transform="translate(1.8,2.8)" fill="#090d16" opacity="0.2"/>` +
+      `<polygon points="64.5,8.5 67.2,14.4 73.6,15.1 68.8,19.4 70.1,25.7 64.5,22.4 58.9,25.7 60.2,19.4 55.4,15.1 61.8,14.4" fill="url(#${p}-st)" stroke="url(#${p}-st)" stroke-width="2.2" stroke-linejoin="round"/>` +
+      `<circle cx="62.8" cy="15.2" r="1.8" fill="#ffffff" opacity="0.65"/>` +
+      `<circle cx="48.5" cy="12.5" r="1.7" fill="#fef08a" opacity="0.88"/>` +
+      `<circle cx="70.5" cy="31.5" r="1.4" fill="#e0f2fe" opacity="0.78"/>`,
   },
   stackSpecialist: {
     topColor: '#7dd3fc',

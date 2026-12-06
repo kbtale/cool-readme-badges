@@ -287,20 +287,46 @@ export function generateIndividualSVGs(
   return result;
 }
 
+export const README_BADGES_REPO_URL = 'https://github.com/kbtale/cool-readme-badges';
+export const README_BADGES_TITLE = 'My Awesome Readme Badges';
+export const README_BADGES_COMMENT =
+  '<!-- These badges correspond to Cool Readme Badges. Visit https://github.com/kbtale/cool-readme-badges for more information. -->';
+
+const README_TITLE_DARK_URL =
+  'https://raw.githubusercontent.com/kbtale/cool-readme-badges/main/assets/readme-title-dark.svg';
+const README_TITLE_LIGHT_URL =
+  'https://raw.githubusercontent.com/kbtale/cool-readme-badges/main/assets/readme-title-light.svg';
+
+function buildReadmeHeaderBlock(): string {
+  return [
+    README_BADGES_COMMENT,
+    '<p align="center">',
+    `  <a href="${README_BADGES_REPO_URL}" title="Cool Readme Badges">`,
+    '    <picture>',
+    `      <source media="(prefers-color-scheme: dark)" srcset="${README_TITLE_DARK_URL}" />`,
+    `      <source media="(prefers-color-scheme: light)" srcset="${README_TITLE_LIGHT_URL}" />`,
+    `      <img src="${README_TITLE_LIGHT_URL}" alt="${README_BADGES_TITLE}" width="320" height="32" />`,
+    '    </picture>',
+    '  </a>',
+    '</p>',
+  ].join('\n');
+}
+
 export function buildBadgesMarkdown(
   outputMode: 'grid' | 'individual',
   relativeOutputPath: string,
   badgeIds: string[]
 ): string {
   const normalizedPath = relativeOutputPath.replace(/\\/g, '/').replace(/^\.\//, '');
+  const header = buildReadmeHeaderBlock();
 
   if (outputMode === 'grid') {
-    return `<p align="center">\n  <img src="./${normalizedPath}" alt="GitHub Achievement Badges" />\n</p>`;
+    return `${header}\n<p align="center">\n  <img src="./${normalizedPath}" alt="GitHub Achievement Badges" />\n</p>`;
   }
 
   const cleanDir = normalizedPath.replace(/\/+$/, '');
   if (badgeIds.length === 0) {
-    return `<p align="center">\n  <img src="./${cleanDir}/empty.svg" alt="GitHub Achievement Badges" />\n</p>`;
+    return `${header}\n<p align="center">\n  <img src="./${cleanDir}/empty.svg" alt="GitHub Achievement Badges" />\n</p>`;
   }
 
   const imgs = badgeIds
@@ -310,5 +336,5 @@ export function buildBadgesMarkdown(
     })
     .join('\n');
 
-  return `<p align="center">\n${imgs}\n</p>`;
+  return `${header}\n<p align="center">\n${imgs}\n</p>`;
 }

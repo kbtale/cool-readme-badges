@@ -1,5 +1,5 @@
 import type { BadgeSortBy } from '@engine/calculators/types.js';
-import type { ThemeConfig } from '@engine/renderer/index.js';
+import { buildBadgesMarkdown, type ThemeConfig } from '@engine/renderer/index.js';
 
 export interface StudioExportConfig {
   username: string;
@@ -124,15 +124,10 @@ export function generateReadmeSnippet(config: StudioExportConfig): string {
   }
 
   if (config.outputMode === 'individual') {
-    return `<p align="center">
-  <img src="./badges/starMagnet.svg" alt="Star Magnet" />
-  <img src="./badges/mergeMaster.svg" alt="Merge Master" />
-</p>`;
+    return buildBadgesMarkdown('individual', 'badges', ['starMagnet', 'mergeMaster']);
   }
 
-  return `<p align="center">
-  <img src="./badges.svg" alt="GitHub Achievement Badges" />
-</p>`;
+  return buildBadgesMarkdown('grid', 'badges.svg', []);
 }
 
 export function generateCliCommand(config: StudioExportConfig): string {
