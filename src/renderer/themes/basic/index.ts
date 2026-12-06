@@ -1,5 +1,6 @@
 import { basicIcons } from '../../icons/basicIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
+import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderBasicCard(ctx: BadgeRenderContext): string {
@@ -23,18 +24,29 @@ function renderBasicCard(ctx: BadgeRenderContext): string {
       <text x="70" y="123" text-anchor="middle" class="badge-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
+  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const cardFill = activeTier ? `url(#${p}-tbg)` : `url(#${p}-card)`;
+  const borderStyle = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
+  const wellFill = activeTier ? `style="fill: var(--t-${activeTier}-hi); stroke: var(--t-${activeTier}-border)" fill-opacity="0.55" stroke-opacity="0.35"` : 'fill="var(--badge-bg)" stroke="var(--badge-border)"';
+  const titleStyle = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';
+
   return `
     <defs>
       <linearGradient id="${p}-card" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
+      <clipPath id="${p}-clip">
+        <rect x="0.5" y="0.5" width="139" height="139" rx="18" />
+      </clipPath>
+      ${activeTier ? renderTierMaterialDefs(p, activeTier) : ''}
       ${artwork.defs(p)}
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="url(#${p}-card)" stroke="var(--badge-border)" stroke-width="1" />
-    <rect x="29" y="16" width="82" height="80" rx="22" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="${cardFill}" ${borderStyle} stroke-width="1.25" />
+    ${activeTier ? renderTierTextureOverlay(p, activeTier, `${p}-clip`) : ''}
+    <rect x="29" y="16" width="82" height="80" rx="22" ${wellFill} stroke-width="1" />
     <g transform="translate(26, 13) scale(1.1)">${artwork.markup(p)}</g>
-    <text x="70" y="121" text-anchor="middle" class="badge-title">${safeTitle}</text>`;
+    <text x="70" y="121" text-anchor="middle" class="badge-title"${titleStyle}>${safeTitle}</text>`;
 }
 
 export const basicTheme: BadgeTheme = {
@@ -50,7 +62,7 @@ export const basicTheme: BadgeTheme = {
       bronze: '#d98c4a',
       silver: '#b0bac5',
       gold: '#e3b341',
-      obsidian: '#2dd4bf',
+      obsidian: '#a855f7',
       lockedBg: '#0d1117',
       lockedText: '#6e7681',
       lockedBorder: '#21262d',
@@ -65,7 +77,7 @@ export const basicTheme: BadgeTheme = {
       bronze: '#9a5216',
       silver: '#4b5563',
       gold: '#9a6700',
-      obsidian: '#0f766e',
+      obsidian: '#6d28d9',
       lockedBg: '#f6f8fa',
       lockedText: '#6e7781',
       lockedBorder: '#d8dee4',

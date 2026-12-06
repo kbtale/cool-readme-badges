@@ -10,6 +10,7 @@ export interface BadgeRenderContext {
   statLabel: string;
   progress: BadgeProgress;
   showTiers?: boolean;
+  hasCustomBg?: boolean;
 }
 
 export interface ThemePalette {

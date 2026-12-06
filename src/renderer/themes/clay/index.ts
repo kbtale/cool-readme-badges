@@ -1,6 +1,7 @@
 import { claySculptures } from '../../icons/clayIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { escapeSvgText, getProgressRatio, getTierColorVar, truncateText } from '../utils.js';
+import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderClayCard(ctx: BadgeRenderContext): string {
   const sculpture = claySculptures[ctx.id] ?? claySculptures.starMagnet!;
@@ -23,10 +24,15 @@ function renderClayCard(ctx: BadgeRenderContext): string {
       <text x="70" y="121" text-anchor="middle" class="clay-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const tierRim =
-    ctx.showTiers && ctx.tier
-      ? `<rect x="2.75" y="2.75" width="134.5" height="132.5" rx="33.25" fill="none" stroke="${getTierColorVar(ctx.tier)}" stroke-width="1.6" opacity="0.52" />`
-      : '';
+  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const tileFill = activeTier ? `url(#${p}-trbg)` : `url(#${p}-tile)`;
+  const titleFillAttr = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';
+  const tierDefs = activeTier ? renderTierMaterialDefs(p, activeTier) : '';
+  const tierTexture = activeTier ? renderTierTextureOverlay(p, activeTier, `${p}-clip`) : '';
+  const tierRim = activeTier
+    ? `<rect x="2.5" y="2.5" width="135" height="133" rx="33.5" fill="none" style="stroke: var(--t-${activeTier}-border)" stroke-width="1.6" opacity="0.72" />`
+    : '';
+  const glowOpacity = activeTier ? '0.18' : '0.28';
 
   return `
     <defs>
@@ -36,22 +42,24 @@ function renderClayCard(ctx: BadgeRenderContext): string {
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
       <radialGradient id="${p}-glow" cx="34%" cy="28%" r="74%">
-        <stop offset="0%" stop-color="${sculpture.topColor}" stop-opacity="0.28" />
-        <stop offset="65%" stop-color="${sculpture.midColor}" stop-opacity="0.08" />
+        <stop offset="0%" stop-color="${sculpture.topColor}" stop-opacity="${glowOpacity}" />
+        <stop offset="65%" stop-color="${sculpture.midColor}" stop-opacity="0.06" />
         <stop offset="100%" stop-color="${sculpture.deepColor}" stop-opacity="0" />
       </radialGradient>
       <linearGradient id="${p}-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
       <clipPath id="${p}-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
+      ${tierDefs}
       ${sculpture.defs(p)}
     </defs>
-    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
-    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#${p}-tile)" />
+    <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.14" />
+    <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.16" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="${tileFill}" />
+    ${tierTexture}
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#${p}-glow)" />
     <g clip-path="url(#${p}-clip)">
       <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#${p}-sheen)" />
@@ -64,7 +72,7 @@ function renderClayCard(ctx: BadgeRenderContext): string {
     </g>
     ${tierRim}
     <g transform="translate(25, 8) scale(1.12)">${sculpture.markup(p)}</g>
-    <text x="70" y="120" text-anchor="middle" class="clay-title">${safeTitle}</text>`;
+    <text x="70" y="120" text-anchor="middle" class="clay-title"${titleFillAttr}>${safeTitle}</text>`;
 }
 
 export const clayTheme: BadgeTheme = {
@@ -80,7 +88,7 @@ export const clayTheme: BadgeTheme = {
       bronze: '#d98c4a',
       silver: '#cbd5e1',
       gold: '#facc15',
-      obsidian: '#2dd4bf',
+      obsidian: '#a855f7',
       lockedBg: '#161b26',
       lockedText: '#64748b',
       lockedBorder: '#2f374a',
@@ -95,7 +103,7 @@ export const clayTheme: BadgeTheme = {
       bronze: '#9a5216',
       silver: '#475569',
       gold: '#a16207',
-      obsidian: '#0f766e',
+      obsidian: '#6d28d9',
       lockedBg: '#ddd6c7',
       lockedText: '#64748b',
       lockedBorder: '#cfc7b7',

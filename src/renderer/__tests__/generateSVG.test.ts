@@ -24,7 +24,7 @@ describe('SVG Theme Renderer', () => {
     expect(svg).toContain('viewBox="0 0 240 100"');
   });
 
-  it('renders cards across all 8 themes with tier pills and stat labels without placeholder circles', () => {
+  it('renders cards across all 8 themes with material tier surfaces and stat labels without floating tier pills', () => {
     expect(THEME_NAMES).toEqual([
       'basic',
       'minimal',
@@ -44,9 +44,12 @@ describe('SVG Theme Renderer', () => {
       expect(svg).toContain('<svg');
       expect(svg).not.toContain('<circle cx="50" cy="50" r="40"');
       expect(svg).not.toContain('<script');
-      expect(svg).toContain('OBSIDIAN');
+      expect(svg).not.toContain('OBSIDIAN');
+      expect(svg).not.toContain('GOLD');
+      expect(svg).not.toContain('SILVER');
+      expect(svg).not.toContain('BRONZE');
+      expect(svg).toContain('--t-obsidian-mid: #221044');
       expect(svg).toContain('class="badge-stat"');
-      expect(svg).toContain('class="badge-tier-text"');
 
       for (const id of ALL_BADGE_IDS) {
         expect(svg).toContain(`id="title-${id}"`);
@@ -146,7 +149,7 @@ describe('SVG Theme Renderer', () => {
     expect(svg).toContain('viewBox="0 0 608 296"');
   });
 
-  it('toggles key metric captions and rank tier pills via showStats and showTiers options', () => {
+  it('toggles key metric captions and material tier surfaces via showStats and showTiers options', () => {
     const evals = [makeEvaluation('archivist', true)];
     const withBoth = generateSVG(evals, 'clay', 'light');
     const statsOnly = generateSVG(evals, 'clay', 'light', undefined, {
@@ -174,18 +177,18 @@ describe('SVG Theme Renderer', () => {
       showTiers: false,
     });
 
-    expect(withBoth).toContain('viewBox="0 0 140 182"');
+    expect(withBoth).toContain('viewBox="0 0 140 162"');
     expect(withBoth).toContain('42% peak');
-    expect(withBoth).toContain('OBSIDIAN');
-    expect(statsOnly).toContain('viewBox="0 0 140 160"');
+    expect(withBoth).toContain('-ttex');
+    expect(statsOnly).toContain('viewBox="0 0 140 162"');
     expect(statsOnly).toContain('42% peak');
-    expect(statsOnly).not.toContain('OBSIDIAN');
-    expect(tiersOnly).toContain('viewBox="0 0 140 162"');
+    expect(statsOnly).not.toContain('-ttex');
+    expect(tiersOnly).toContain('viewBox="0 0 140 140"');
     expect(tiersOnly).not.toContain('42% peak');
-    expect(tiersOnly).toContain('OBSIDIAN');
+    expect(tiersOnly).toContain('-ttex');
     expect(neither).toContain('viewBox="0 0 140 140"');
     expect(neither).not.toContain('42% peak');
-    expect(neither).not.toContain('OBSIDIAN');
+    expect(neither).not.toContain('-ttex');
   });
 
   it('tracks explicit dataSource metadata across all 30 badges', () => {

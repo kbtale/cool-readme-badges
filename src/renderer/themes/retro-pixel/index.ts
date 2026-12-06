@@ -8,7 +8,8 @@ function renderPixelCardFrame(
   borderFill: string,
   hiFill: string,
   loFill: string,
-  ditherFill: string
+  ditherFill: string,
+  ditherStyle: string = ''
 ): string {
   return `
     <g shape-rendering="crispEdges">
@@ -23,6 +24,7 @@ function renderPixelCardFrame(
       <rect x="128" y="8" width="4" height="4" fill="${ditherFill}" />
       <rect x="8" y="128" width="4" height="4" fill="${ditherFill}" />
       <rect x="128" y="128" width="4" height="4" fill="${ditherFill}" />
+      ${ditherStyle}
       <rect x="16" y="12" width="108" height="4" fill="${loFill}" />
       <rect x="16" y="12" width="4" height="84" fill="${loFill}" />
       <rect x="20" y="92" width="104" height="4" fill="${hiFill}" />
@@ -62,6 +64,29 @@ function renderRetroPixelCard(ctx: BadgeRenderContext): string {
   }
 
   const sprite = renderPixelIcon(ctx.id, 4, false);
+  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+
+  if (activeTier) {
+    const extraDither =
+      activeTier === 'obsidian'
+        ? `<rect x="12" y="12" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" /><rect x="12" y="124" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" /><rect x="124" y="124" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" />`
+        : activeTier === 'gold'
+          ? `<rect x="12" y="8" width="4" height="4" fill="#ffffff" opacity="0.5" /><rect x="8" y="12" width="4" height="4" fill="#ffffff" opacity="0.5" />`
+          : '';
+
+    return `
+      ${renderPixelCardFrame(
+        `var(--t-${activeTier}-mid)`,
+        `var(--t-${activeTier}-hi)`,
+        `var(--t-${activeTier}-border)`,
+        `var(--t-${activeTier}-hi)`,
+        `var(--t-${activeTier}-lo)`,
+        `var(--t-${activeTier}-tex)`,
+        extraDither
+      )}
+      <g transform="translate(36, 20)" shape-rendering="crispEdges">${sprite}</g>
+      <text x="70" y="118" text-anchor="middle" class="pixel-title" style="fill: var(--t-${activeTier}-text)">${safeTitle}</text>`;
+  }
 
   return `
     ${renderPixelCardFrame(
@@ -89,7 +114,7 @@ export const retroPixelTheme: BadgeTheme = {
       bronze: '#141224',
       silver: '#4b557a',
       gold: '#fee761',
-      obsidian: '#384166',
+      obsidian: '#a855f7',
       lockedBg: '#1b1f33',
       lockedText: '#667594',
       lockedBorder: '#2c324f',
@@ -104,7 +129,7 @@ export const retroPixelTheme: BadgeTheme = {
       bronze: '#bfb296',
       silver: '#fffdf7',
       gold: '#b45309',
-      obsidian: '#d5c9af',
+      obsidian: '#6d28d9',
       lockedBg: '#e2d8c0',
       lockedText: '#6d6558',
       lockedBorder: '#b5aa94',

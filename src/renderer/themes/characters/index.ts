@@ -1,6 +1,7 @@
 import { characterArtworks } from '../../icons/characterIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { escapeSvgText, getProgressRatio, getTierColorVar, truncateText } from '../utils.js';
+import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderCharacterCard(ctx: BadgeRenderContext): string {
   const art = characterArtworks[ctx.id] ?? characterArtworks.starMagnet!;
@@ -29,6 +30,11 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
       <text x="70" y="124" text-anchor="middle" class="char-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
+  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const cardFill = activeTier ? `url(#${p}-tbg)` : 'var(--badge-bg)';
+  const cardStroke = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
+  const titleStyle = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';
+
   return `
     <defs>
       <linearGradient id="${p}-bg" x1="14%" y1="6%" x2="86%" y2="94%">
@@ -49,12 +55,17 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
       <filter id="${p}-drop" x="-16%" y="-14%" width="132%" height="134%">
         <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#090d16" flood-opacity="0.34" />
       </filter>
+      <clipPath id="${p}-cardclip">
+        <rect x="0.5" y="0.5" width="139" height="139" rx="18" />
+      </clipPath>
       <clipPath id="${p}-med">
         <circle cx="70" cy="54" r="45.5" />
       </clipPath>
+      ${activeTier ? renderTierMaterialDefs(p, activeTier) : ''}
       ${art.defs(p)}
     </defs>
-    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="139" height="139" rx="18" fill="${cardFill}" ${cardStroke} stroke-width="1.4" />
+    ${activeTier ? renderTierTextureOverlay(p, activeTier, `${p}-cardclip`) : ''}
     <circle cx="70" cy="56.5" r="46" fill="#090d16" opacity="0.2" />
     <g clip-path="url(#${p}-med)">
       <circle cx="70" cy="54" r="45.5" fill="url(#${p}-bg)" />
@@ -62,8 +73,8 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
       <g filter="url(#${p}-drop)" transform="translate(22.5, 7.5) scale(1.185)">${art.markup(p)}</g>
       <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#${p}-rim)" stroke-width="2.4" />
     </g>
-    ${ctx.showTiers && ctx.tier ? `<circle cx="70" cy="54" r="45.8" fill="none" stroke="${getTierColorVar(ctx.tier)}" stroke-width="2.2" opacity="0.72" />` : ''}
-    <text x="70" y="123" text-anchor="middle" class="char-title">${safeTitle}</text>`;
+    ${activeTier ? `<circle cx="70" cy="54" r="46" fill="none" style="stroke: var(--t-${activeTier}-border)" stroke-width="2.2" opacity="0.82" />` : ''}
+    <text x="70" y="123" text-anchor="middle" class="char-title"${titleStyle}>${safeTitle}</text>`;
 }
 
 export const charactersTheme: BadgeTheme = {
@@ -79,7 +90,7 @@ export const charactersTheme: BadgeTheme = {
       bronze: '#d98c4a',
       silver: '#cbd5e1',
       gold: '#facc15',
-      obsidian: '#2dd4bf',
+      obsidian: '#a855f7',
       lockedBg: '#111520',
       lockedText: '#64748b',
       lockedBorder: '#283044',
@@ -94,7 +105,7 @@ export const charactersTheme: BadgeTheme = {
       bronze: '#9a5216',
       silver: '#475569',
       gold: '#a16207',
-      obsidian: '#0f766e',
+      obsidian: '#6d28d9',
       lockedBg: '#f8fafc',
       lockedText: '#64748b',
       lockedBorder: '#cbd5e1',
