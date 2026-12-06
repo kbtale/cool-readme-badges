@@ -13,6 +13,7 @@ export interface SavedBadgeConfig {
   sortBy?: BadgeSortBy;
   showLocked?: boolean;
   showStats?: boolean;
+  showTiers?: boolean;
   outputMode?: 'grid' | 'individual';
   maxBadges?: number | null;
   excludeBadges?: string[];

@@ -18,7 +18,7 @@ const BUG_HUNTER_THRESHOLDS = [50, 150, 400, 1000] as const;
 const NECROMANCER_THRESHOLDS = [365, 730, 1095, 1825] as const;
 const TEAM_PLAYER_THRESHOLDS = [10, 25, 50, 100] as const;
 const EXPLORER_THRESHOLDS = [10, 20, 35, 50] as const;
-const STARGAZER_THRESHOLDS = [25, 100, 300, 1000] as const;
+const STARGAZER_THRESHOLDS = [100, 300, 750, 2000] as const;
 
 interface CollaborationMetrics {
   totalMergedPRs: number;

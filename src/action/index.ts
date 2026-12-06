@@ -103,6 +103,7 @@ export async function run(): Promise<void> {
     const rawSortBy = core.getInput('sort_by') || 'default';
     const showLockedInput = core.getInput('show_locked') || 'false';
     const showStatsInput = core.getInput('show_stats') || 'true';
+    const showTiersInput = core.getInput('show_tiers') || 'true';
     const rawOutputMode = core.getInput('output_mode') || 'grid';
     const readmePathInput = core.getInput('readme_path');
     const commitChangesInput = core.getInput('commit_changes') || 'true';
@@ -162,6 +163,7 @@ export async function run(): Promise<void> {
     const excludeBadges = parseBadgeIdList(excludeBadgesInput);
     const showLocked = showLockedInput.trim().toLowerCase() === 'true';
     const showStats = showStatsInput.trim().toLowerCase() !== 'false';
+    const showTiers = showTiersInput.trim().toLowerCase() !== 'false';
     const customTheme = parseCustomTheme(themeConfigJson);
 
     core.info(`Fetching data for ${username || 'repository owner'}...`);
@@ -194,6 +196,7 @@ export async function run(): Promise<void> {
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
         showStats,
+        showTiers,
       });
 
       const entries = Object.entries(individualSvgs);
@@ -216,6 +219,7 @@ export async function run(): Promise<void> {
         ...DEFAULT_GRID_CONFIG,
         columns,
         showStats,
+        showTiers,
       });
 
       const dir = path.dirname(absoluteOutputPath);

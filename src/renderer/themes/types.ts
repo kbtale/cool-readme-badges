@@ -9,6 +9,7 @@ export interface BadgeRenderContext {
   unlocked: boolean;
   statLabel: string;
   progress: BadgeProgress;
+  showTiers?: boolean;
 }
 
 export interface ThemePalette {

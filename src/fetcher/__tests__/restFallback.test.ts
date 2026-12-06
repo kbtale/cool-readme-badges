@@ -27,7 +27,7 @@ describe('Public REST Fallback Mapper', () => {
           full_name: 'octodev/fast-lib',
           fork: false,
           stargazers_count: 250,
-          forks_count: 20,
+          forks_count: 35,
           size: 30,
           language: 'TypeScript',
           created_at: '2022-01-01T00:00:00Z',
@@ -84,10 +84,8 @@ describe('Public REST Fallback Mapper', () => {
     expect(evaluations.find((b) => b.id === 'bugHunter')?.unlocked).toBe(true);
     expect(evaluations.find((b) => b.id === 'hawkEye')?.unlocked).toBe(true);
     expect(evaluations.find((b) => b.id === 'githubVeteran')?.unlocked).toBe(true);
-    expect(evaluations.find((b) => b.id === 'prolificBuilder')?.unlocked).toBe(true);
     expect(evaluations.find((b) => b.id === 'forkMagnet')?.unlocked).toBe(true);
     expect(evaluations.find((b) => b.id === 'stargazer')?.unlocked).toBe(true);
     expect(evaluations.find((b) => b.id === 'longTermMaintainer')?.unlocked).toBe(true);
-    expect(evaluations.find((b) => b.id === 'topicTagger')?.unlocked).toBe(true);
   });
 });

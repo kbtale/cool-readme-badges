@@ -24,6 +24,7 @@ export interface CliOptions {
   columns: number;
   showLocked: boolean;
   showStats: boolean;
+  showTiers: boolean;
   outputMode: 'grid' | 'individual';
   include?: string[];
   exclude?: string[];
@@ -44,6 +45,7 @@ Options:
   --columns <n>           Grid column count (default: 4)
   --show-locked           Include locked badges with progress bars
   --hide-stats            Hide key metric captions below each badge card
+  --hide-tiers            Hide Bronze, Silver, Gold, and Obsidian tier pills
   --output-mode <mode>    Output mode (grid | individual)
   --include <ids>         Comma-separated badge IDs to include
   --exclude <ids>         Comma-separated badge IDs to exclude
@@ -82,6 +84,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     columns: 4,
     showLocked: false,
     showStats: true,
+    showTiers: true,
     outputMode: 'grid',
     sort: 'default',
     help: false,
@@ -99,6 +102,10 @@ export function parseCliArgs(argv: string[]): CliOptions {
     }
     if (arg === '--hide-stats') {
       options.showStats = false;
+      continue;
+    }
+    if (arg === '--hide-tiers') {
+      options.showTiers = false;
       continue;
     }
 
@@ -237,6 +244,7 @@ export async function runCli(argv: string[]): Promise<number> {
       ...DEFAULT_GRID_CONFIG,
       columns: 1,
       showStats: options.showStats,
+      showTiers: options.showTiers,
     });
     const entries = Object.entries(svgs);
     for (const [filename, content] of entries) {
@@ -252,6 +260,7 @@ export async function runCli(argv: string[]): Promise<number> {
       ...DEFAULT_GRID_CONFIG,
       columns: options.columns,
       showStats: options.showStats,
+      showTiers: options.showTiers,
     });
     fs.writeFileSync(targetPath, svg, 'utf-8');
     process.stdout.write(`Generated ${selected.length} badges (${options.theme}/${options.mode}) at ${targetPath}\n`);

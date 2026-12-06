@@ -133,14 +133,21 @@ const BADGE_CATEGORY_LABELS: Record<BadgeCategory, string> = {
 
 const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
   { value: 'all', label: 'All (30)' },
-  { value: 'rest', label: 'Public REST (18)' },
+  { value: 'rest', label: 'Instant preview (18)' },
   { value: 'craft', label: 'Craft' },
   { value: 'milestones', label: 'Milestones' },
   { value: 'collaboration', label: 'Collaboration' },
   { value: 'language', label: 'Language' },
   { value: 'temporal', label: 'Temporal' },
-  { value: 'graphql-only', label: 'GraphQL only (3)' },
+  { value: 'graphql-only', label: 'App required (3)' },
 ];
+
+const TIER_STYLES = [
+  { key: 'bronze', label: 'Bronze', dot: 'bg-[#b45309]', active: 'border-[#b45309]/40 bg-[#fef3c7] text-[#92400e]' },
+  { key: 'silver', label: 'Silver', dot: 'bg-[#64748b]', active: 'border-[#64748b]/40 bg-[#f1f5f9] text-[#334155]' },
+  { key: 'gold', label: 'Gold', dot: 'bg-[#ca8a04]', active: 'border-[#ca8a04]/45 bg-[#fef9c3] text-[#854d0e]' },
+  { key: 'obsidian', label: 'Obsidian', dot: 'bg-[#0e7c66]', active: 'border-[#0e7c66]/45 bg-[#e7f5f1] text-[#065f46]' },
+] as const;
 
 const BADGE_GUIDE_ENTRIES: Array<{
   id: string;
@@ -195,7 +202,7 @@ const BADGE_GUIDE_ENTRIES: Array<{
   {
     id: 'stackSpecialist',
     category: 'language',
-    rule: 'Own 5+ original repositories built with your top primary language.',
+    rule: 'Own 15+ original repositories built with your top primary language.',
   },
   {
     id: 'mergeMaster',
@@ -230,7 +237,7 @@ const BADGE_GUIDE_ENTRIES: Array<{
   {
     id: 'stargazer',
     category: 'collaboration',
-    rule: 'Starred 25+ repositories across GitHub.',
+    rule: 'Starred 100+ repositories across GitHub.',
   },
   {
     id: 'starMagnet',
@@ -260,42 +267,42 @@ const BADGE_GUIDE_ENTRIES: Array<{
   {
     id: 'githubVeteran',
     category: 'milestones',
-    rule: 'Active GitHub account for 2+ years.',
+    rule: 'Active GitHub account for 5+ years.',
   },
   {
     id: 'prolificBuilder',
     category: 'milestones',
-    rule: 'Published 10+ public repositories.',
+    rule: 'Published 25+ original public repositories.',
   },
   {
     id: 'forkMagnet',
     category: 'milestones',
-    rule: '5+ total forks across your owned original repositories.',
+    rule: '25+ total forks across your owned original repositories.',
   },
   {
     id: 'liveShipper',
     category: 'craft',
-    rule: 'Own 2+ repositories with a live homepage URL.',
+    rule: 'Own 5+ active original repositories with a live homepage URL.',
   },
   {
     id: 'openSourceCitizen',
     category: 'craft',
-    rule: 'Own 5+ original repositories with an open-source license.',
+    rule: 'Own 5+ licensed original repositories with at least 5 stars each.',
   },
   {
     id: 'longTermMaintainer',
     category: 'craft',
-    rule: 'Maintained a repository with pushes spanning 1+ year.',
+    rule: 'Maintained a 5+ star repository with pushes spanning 2+ years.',
   },
   {
     id: 'activeFleet',
     category: 'craft',
-    rule: 'Pushed to 3+ owned repositories within the last 90 days.',
+    rule: 'Pushed to 6+ active original repositories within the last 60 days.',
   },
   {
     id: 'topicTagger',
     category: 'craft',
-    rule: 'Tagged owned repositories with 5+ unique GitHub topics.',
+    rule: 'Tagged 5+ owned repositories with at least 15 unique GitHub topics.',
   },
 ];
 
@@ -355,6 +362,7 @@ export function App() {
   const [outputMode, setOutputMode] = useState<'grid' | 'individual'>('grid');
   const [showLocked, setShowLocked] = useState<boolean>(false);
   const [showStats, setShowStats] = useState<boolean>(true);
+  const [showTiers, setShowTiers] = useState<boolean>(true);
   const [injectReadme, setInjectReadme] = useState<boolean>(true);
   const [showAllBadges, setShowAllBadges] = useState<boolean>(false);
   const [excludedBadges, setExcludedBadges] = useState<string[]>([]);
@@ -396,8 +404,9 @@ export function App() {
         ...DEFAULT_GRID_CONFIG,
         columns,
         showStats,
+        showTiers,
       }),
-    [selectedBadges, theme, colorMode, customTheme, columns, showStats]
+    [selectedBadges, theme, colorMode, customTheme, columns, showStats, showTiers]
   );
 
   const previewModeKey =
@@ -479,6 +488,7 @@ export function App() {
       sortBy,
       showLocked,
       showStats,
+      showTiers,
       outputMode,
       maxBadges: null,
       excludeBadges: excludedBadges,
@@ -493,6 +503,7 @@ export function App() {
       sortBy,
       showLocked,
       showStats,
+      showTiers,
       outputMode,
       excludedBadges,
       customTheme,
@@ -540,7 +551,7 @@ export function App() {
             setInstallUsername(previewData.profile.username);
             setDataSource('graphql');
             setLimitedNote(null);
-            toast(`Loaded full GraphQL badges for @${previewData.profile.username}`);
+            toast(`Loaded full badges for @${previewData.profile.username}`);
             return;
           }
         }
@@ -581,7 +592,7 @@ export function App() {
       theme,
       colorMode,
       customTheme,
-      { ...DEFAULT_GRID_CONFIG, columns, showStats }
+      { ...DEFAULT_GRID_CONFIG, columns, showStats, showTiers }
     );
     const blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -608,6 +619,7 @@ export function App() {
     setPlacement('top');
     setShowLocked(false);
     setShowStats(true);
+    setShowTiers(true);
     setInjectReadme(true);
     setExcludedBadges([]);
     setCustomBg('');
@@ -693,6 +705,7 @@ export function App() {
             }
             if (typeof saved.showLocked === 'boolean') setShowLocked(saved.showLocked);
             if (typeof saved.showStats === 'boolean') setShowStats(saved.showStats);
+            if (typeof saved.showTiers === 'boolean') setShowTiers(saved.showTiers);
             if (saved.outputMode === 'grid' || saved.outputMode === 'individual') {
               setOutputMode(saved.outputMode);
             }
@@ -733,6 +746,7 @@ export function App() {
       outputMode,
       showLocked: String(showLocked),
       showStats: String(showStats),
+      showTiers: String(showTiers),
     });
     if (excludedBadges.length > 0) params.set('exclude', excludedBadges.join(','));
     if (customTheme.bgColor) params.set('bgColor', customTheme.bgColor);
@@ -748,6 +762,7 @@ export function App() {
     outputMode,
     showLocked,
     showStats,
+    showTiers,
     excludedBadges,
     customTheme,
   ]);
@@ -768,6 +783,7 @@ export function App() {
           outputMode,
           showLocked,
           showStats,
+          showTiers,
           excludeBadges: excludedBadges,
           customTheme,
         }),
@@ -1097,7 +1113,7 @@ export function App() {
               {dataSource === 'graphql' && !limitedNote && (
                 <div className="flex items-center gap-2 border-b border-[#0e7c66]/20 bg-[#e7f5f1]/70 px-5 py-2 text-xs font-medium text-[#065f46]">
                   <Check className="h-3.5 w-3.5 text-[#0e7c66]" aria-hidden="true" />
-                  <span>Full 365-day GraphQL preview active across all 30 badges.</span>
+                  <span>Full 365-day preview active across all 30 badges.</span>
                 </div>
               )}
 
@@ -1192,7 +1208,7 @@ export function App() {
                             Customize badges
                           </DrawerTitle>
                           <DrawerDescription className="mt-1 text-xs text-[#5c5b57]">
-                            Fine-tune layout, custom hex colors, curation, and GraphQL token.
+                            Fine-tune layout, tiers, custom colors, curation, and optional token.
                           </DrawerDescription>
                         </div>
                         <DrawerClose
@@ -1336,6 +1352,20 @@ export function App() {
                           </label>
 
                           <label className="flex cursor-pointer items-start gap-3">
+                            <Switch checked={showTiers} onCheckedChange={setShowTiers}>
+                              <SwitchThumb />
+                            </Switch>
+                            <div>
+                              <div className="text-xs font-semibold text-[#111110]">
+                                Show rank tiers
+                              </div>
+                              <div className="mt-0.5 text-[11px] leading-snug text-[#6e6c65]">
+                                Display Bronze, Silver, Gold, and Obsidian tiers.
+                              </div>
+                            </div>
+                          </label>
+
+                          <label className="flex cursor-pointer items-start gap-3">
                             <Switch checked={showLocked} onCheckedChange={setShowLocked}>
                               <SwitchThumb />
                             </Switch>
@@ -1349,7 +1379,7 @@ export function App() {
                             </div>
                           </label>
 
-                          <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
+                          <label className="flex cursor-pointer items-start gap-3">
                             <Switch checked={injectReadme} onCheckedChange={setInjectReadme}>
                               <SwitchThumb />
                             </Switch>
@@ -1529,7 +1559,7 @@ export function App() {
                                   <span className="truncate">{meta?.title ?? badgeId}</span>
                                   {isGraphqlOnly && (
                                     <span className="shrink-0 rounded bg-amber-100 px-1 py-0.5 text-[9px] font-bold text-amber-900">
-                                      GQL
+                                      App
                                     </span>
                                   )}
                                 </button>
@@ -1578,7 +1608,7 @@ export function App() {
                               )}
                             </div>
                             <span className="text-[11px] leading-snug text-[#6e6c65] sm:max-w-[180px]">
-                              Enables full GraphQL stats (in-memory only, never saved).
+                              Unlocks full 365-day preview stats without signing in (in-memory only, never saved).
                             </span>
                           </div>
                         </div>
@@ -2055,7 +2085,7 @@ export function App() {
                 All 30 badges
               </h2>
               <p className="mt-1 text-sm text-[#5c5b57]">
-                18 work with instant Public REST preview, 9 gain full 365-day accuracy via GraphQL, and 3 require GraphQL via the GitHub App or token.
+                Every badge levels up from Bronze to Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
               </p>
             </div>
 
@@ -2122,15 +2152,15 @@ export function App() {
                       </span>
                       {isGraphqlOnly ? (
                         <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
-                          GraphQL / App only
+                          GitHub App required
                         </span>
                       ) : isRestFull ? (
                         <span className="rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[10px] font-semibold text-[#065f46]">
-                          Public REST
+                          Instant preview
                         </span>
                       ) : (
                         <span className="rounded-md bg-[#f5f4f0] px-2 py-0.5 text-[10px] font-medium text-[#5c5b57]">
-                          Full via App
+                          Full with App
                         </span>
                       )}
                       {showLiveStatus && evaluation.unlocked && (
@@ -2146,8 +2176,31 @@ export function App() {
                       )}
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-[#5c5b57]">{entry.rule}</p>
+                    {meta?.tiers && (
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        {TIER_STYLES.map((tierStyle, index) => {
+                          const isCurrent = showLiveStatus && evaluation.tier === tierStyle.key;
+                          return (
+                            <span
+                              key={tierStyle.key}
+                              className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums ${
+                                isCurrent
+                                  ? `${tierStyle.active} font-semibold`
+                                  : 'border-[#eceae3] bg-[#faf9f6] text-[#6e6c65]'
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${tierStyle.dot}`}
+                                aria-hidden="true"
+                              />
+                              {tierStyle.label} {meta.tiers[index]}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
                     {isGraphqlOnly && meta?.dataSourceNote && (
-                      <p className="mt-1 text-[11px] font-medium leading-snug text-amber-900">
+                      <p className="mt-1.5 text-[11px] font-medium leading-snug text-amber-900">
                         {meta.dataSourceNote}
                       </p>
                     )}

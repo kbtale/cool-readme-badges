@@ -1,6 +1,6 @@
 import { characterArtworks } from '../../icons/characterIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+import { escapeSvgText, getProgressRatio, getTierColorVar, truncateText } from '../utils.js';
 
 function renderCharacterCard(ctx: BadgeRenderContext): string {
   const art = characterArtworks[ctx.id] ?? characterArtworks.starMagnet!;
@@ -62,6 +62,7 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
       <g filter="url(#${p}-drop)" transform="translate(22.5, 7.5) scale(1.185)">${art.markup(p)}</g>
       <circle cx="70" cy="54" r="44.2" fill="none" stroke="url(#${p}-rim)" stroke-width="2.4" />
     </g>
+    ${ctx.showTiers && ctx.tier ? `<circle cx="70" cy="54" r="45.8" fill="none" stroke="${getTierColorVar(ctx.tier)}" stroke-width="2.2" opacity="0.72" />` : ''}
     <text x="70" y="123" text-anchor="middle" class="char-title">${safeTitle}</text>`;
 }
 

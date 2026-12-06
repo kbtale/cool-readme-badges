@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-fmkdj1" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-89w2q" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-fmkdj1 {
+    .crb-89w2q {
       --badge-bg: #f2ede4;
       --badge-surface: #ffffff;
       --badge-border: #e5dfd2;
@@ -17,9 +17,10 @@
       --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-fmkdj1 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-fmkdj1 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .crb-fmkdj1 .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-89w2q .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-89w2q .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-89w2q .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-89w2q .badge-tier-text { font-family: var(--font-family); font-size: 8.8px; font-weight: 800; letter-spacing: 0.08em; }
     .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
@@ -29,28 +30,28 @@
       <desc id="desc-wordsmith">Over 25% of code is Markdown/Text</desc>
       
     <defs>
-      <radialGradient id="crb-fmkdj1-wordsmith-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-89w2q-wordsmith-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-fmkdj1-wordsmith-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-89w2q-wordsmith-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#3b82f6" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-fmkdj1-wordsmith-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-89w2q-wordsmith-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-fmkdj1-wordsmith-clip">
+      <clipPath id="crb-89w2q-wordsmith-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <linearGradient id="crb-fmkdj1-wordsmith-page" x1="15%" y1="10%" x2="85%" y2="92%">
+      <linearGradient id="crb-89w2q-wordsmith-page" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#ffffff" />
     <stop offset="52%" stop-color="#e2ecf8" />
     <stop offset="100%" stop-color="#a3b9d4" />
-  </linearGradient><linearGradient id="crb-fmkdj1-wordsmith-pen" x1="15%" y1="10%" x2="85%" y2="92%">
+  </linearGradient><linearGradient id="crb-89w2q-wordsmith-pen" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="52%" stop-color="#0284c7" />
     <stop offset="100%" stop-color="#1e3a8a" />
@@ -58,10 +59,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-fmkdj1-wordsmith-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-fmkdj1-wordsmith-glow)" />
-    <g clip-path="url(#crb-fmkdj1-wordsmith-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-fmkdj1-wordsmith-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-89w2q-wordsmith-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-89w2q-wordsmith-glow)" />
+    <g clip-path="url(#crb-89w2q-wordsmith-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-89w2q-wordsmith-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -69,7 +70,8 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><rect x="14" y="14" width="43" height="51" rx="12" transform="translate(3,5)" fill="#090d16" opacity="0.26"/><rect x="14" y="14" width="43" height="51" rx="12" fill="url(#crb-fmkdj1-wordsmith-page)"/><rect x="22" y="25" width="24" height="5.5" rx="2.75" fill="#64748b"/><rect x="22" y="36" width="20" height="5.5" rx="2.75" fill="#94a3b8"/><rect x="22" y="47" width="16" height="5.5" rx="2.75" fill="#94a3b8"/><path d="M42 44l23-26c6 7 3 20-8 28l-15 8Z" transform="translate(2,4)" fill="#090d16" opacity="0.26"/><path d="M42 44l23-26c6 7 3 20-8 28l-15 8Z" fill="url(#crb-fmkdj1-wordsmith-pen)"/><path d="M46 44l16-19" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.68"/></g>
+    
+    <g transform="translate(25, 8) scale(1.12)"><rect x="14" y="14" width="43" height="51" rx="12" transform="translate(3,5)" fill="#090d16" opacity="0.26"/><rect x="14" y="14" width="43" height="51" rx="12" fill="url(#crb-89w2q-wordsmith-page)"/><rect x="22" y="25" width="24" height="5.5" rx="2.75" fill="#64748b"/><rect x="22" y="36" width="20" height="5.5" rx="2.75" fill="#94a3b8"/><rect x="22" y="47" width="16" height="5.5" rx="2.75" fill="#94a3b8"/><path d="M42 44l23-26c6 7 3 20-8 28l-15 8Z" transform="translate(2,4)" fill="#090d16" opacity="0.26"/><path d="M42 44l23-26c6 7 3 20-8 28l-15 8Z" fill="url(#crb-89w2q-wordsmith-pen)"/><path d="M46 44l16-19" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.68"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Wordsmith</text>
     </g>
 </svg>

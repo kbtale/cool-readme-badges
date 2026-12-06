@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-11m3rz9" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-161s6ga" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-11m3rz9 {
+    .crb-161s6ga {
       --badge-bg: #f2ede4;
       --badge-surface: #ffffff;
       --badge-border: #e5dfd2;
@@ -17,9 +17,10 @@
       --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-11m3rz9 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-11m3rz9 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .crb-11m3rz9 .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-161s6ga .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-161s6ga .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-161s6ga .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-161s6ga .badge-tier-text { font-family: var(--font-family); font-size: 8.8px; font-weight: 800; letter-spacing: 0.08em; }
     .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
@@ -29,32 +30,32 @@
       <desc id="desc-weekendWarrior">Over 50% commits on weekends</desc>
       
     <defs>
-      <radialGradient id="crb-11m3rz9-weekendWarrior-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-161s6ga-weekendWarrior-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-11m3rz9-weekendWarrior-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-161s6ga-weekendWarrior-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#fca5a5" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#ef4444" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#b91c1c" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-11m3rz9-weekendWarrior-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-161s6ga-weekendWarrior-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-11m3rz9-weekendWarrior-clip">
+      <clipPath id="crb-161s6ga-weekendWarrior-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <linearGradient id="crb-11m3rz9-weekendWarrior-shield" x1="15%" y1="10%" x2="85%" y2="92%">
+      <linearGradient id="crb-161s6ga-weekendWarrior-shield" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fda4af" />
     <stop offset="52%" stop-color="#ef4444" />
     <stop offset="100%" stop-color="#991b1b" />
-  </linearGradient><linearGradient id="crb-11m3rz9-weekendWarrior-rim" x1="15%" y1="10%" x2="85%" y2="92%">
+  </linearGradient><linearGradient id="crb-161s6ga-weekendWarrior-rim" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fef3c7" />
     <stop offset="52%" stop-color="#f59e0b" />
     <stop offset="100%" stop-color="#b45309" />
-  </linearGradient><radialGradient id="crb-11m3rz9-weekendWarrior-chk" cx="32%" cy="26%" r="72%">
+  </linearGradient><radialGradient id="crb-161s6ga-weekendWarrior-chk" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#ffffff" />
     <stop offset="55%" stop-color="#fef3c7" />
     <stop offset="100%" stop-color="#fde68a" />
@@ -62,10 +63,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-11m3rz9-weekendWarrior-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-11m3rz9-weekendWarrior-glow)" />
-    <g clip-path="url(#crb-11m3rz9-weekendWarrior-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-11m3rz9-weekendWarrior-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-161s6ga-weekendWarrior-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-161s6ga-weekendWarrior-glow)" />
+    <g clip-path="url(#crb-161s6ga-weekendWarrior-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-161s6ga-weekendWarrior-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -73,7 +74,8 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><path d="M40 12l24 9v17c0 16-10 26-24 31-14-5-24-15-24-31V21l24-9Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M40 12l24 9v17c0 16-10 26-24 31-14-5-24-15-24-31V21l24-9Z" fill="url(#crb-11m3rz9-weekendWarrior-rim)"/><path d="M40 17l19 7v14c0 13-8 21-19 25-11-4-19-12-19-25V24l19-7Z" fill="url(#crb-11m3rz9-weekendWarrior-shield)"/><path d="M25 27c5-2 10-4 15-6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.5"/><path d="M30 41l7 7 14-15" fill="none" stroke="#090d16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" transform="translate(1,2)"/><path d="M30 41l7 7 14-15" fill="none" stroke="url(#crb-11m3rz9-weekendWarrior-chk)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <g transform="translate(25, 8) scale(1.12)"><path d="M40 12l24 9v17c0 16-10 26-24 31-14-5-24-15-24-31V21l24-9Z" transform="translate(3,5)" fill="#090d16" opacity="0.28"/><path d="M40 12l24 9v17c0 16-10 26-24 31-14-5-24-15-24-31V21l24-9Z" fill="url(#crb-161s6ga-weekendWarrior-rim)"/><path d="M40 17l19 7v14c0 13-8 21-19 25-11-4-19-12-19-25V24l19-7Z" fill="url(#crb-161s6ga-weekendWarrior-shield)"/><path d="M25 27c5-2 10-4 15-6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.5"/><path d="M30 41l7 7 14-15" fill="none" stroke="#090d16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" transform="translate(1,2)"/><path d="M30 41l7 7 14-15" fill="none" stroke="url(#crb-161s6ga-weekendWarrior-chk)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Weekend Warrior</text>
     </g>
 </svg>

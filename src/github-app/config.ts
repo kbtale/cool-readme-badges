@@ -25,6 +25,7 @@ export interface NormalizedBadgeSyncConfig {
   sortBy: BadgeSortBy;
   showLocked: boolean;
   showStats: boolean;
+  showTiers: boolean;
   outputMode: 'grid' | 'individual';
   maxBadges: number | null;
   excludeBadges: string[];
@@ -108,6 +109,7 @@ export function normalizeSyncConfig(input?: SavedBadgeConfig | null): Normalized
 
   const showLocked = Boolean(input?.showLocked);
   const showStats = input?.showStats !== false;
+  const showTiers = input?.showTiers !== false;
 
   const rawOutput = input?.outputMode ?? 'grid';
   const outputMode = VALID_OUTPUT_MODES.has(rawOutput)
@@ -151,6 +153,7 @@ export function normalizeSyncConfig(input?: SavedBadgeConfig | null): Normalized
     sortBy,
     showLocked,
     showStats,
+    showTiers,
     outputMode,
     maxBadges,
     excludeBadges,
@@ -170,6 +173,7 @@ export function toCompactSavedConfig(config: NormalizedBadgeSyncConfig): SavedBa
   if (config.sortBy !== 'tier') compact.sortBy = config.sortBy;
   if (config.showLocked) compact.showLocked = true;
   if (!config.showStats) compact.showStats = false;
+  if (!config.showTiers) compact.showTiers = false;
   if (config.outputMode !== 'grid') compact.outputMode = config.outputMode;
   if (config.maxBadges !== null) compact.maxBadges = config.maxBadges;
   if (config.excludeBadges.length > 0) compact.excludeBadges = config.excludeBadges;
@@ -203,6 +207,7 @@ export function parseConfigFromSearchParams(params: URLSearchParams): Normalized
     sortBy: (params.get('sortBy') ?? 'tier') as BadgeSortBy,
     showLocked: params.get('showLocked') === 'true',
     showStats: params.get('showStats') !== 'false',
+    showTiers: params.get('showTiers') !== 'false',
     outputMode: (params.get('outputMode') ?? 'grid') as 'grid' | 'individual',
     maxBadges: maxRaw !== null && Number.isFinite(maxRaw) ? maxRaw : null,
     excludeBadges,

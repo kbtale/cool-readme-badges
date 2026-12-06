@@ -6,6 +6,7 @@ export interface GridConfig {
   gap: number;
   columns: number;
   showStats?: boolean;
+  showTiers?: boolean;
 }
 
 export const DEFAULT_GRID_CONFIG: GridConfig = {

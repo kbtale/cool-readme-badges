@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-1ucxzbk" viewBox="0 0 140 140" width="140" height="140">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-1jh4d79" viewBox="0 0 140 140" width="140" height="140">
   
   <style>
-    .crb-1ucxzbk {
+    .crb-1jh4d79 {
       --badge-bg: #f2ede4;
       --badge-surface: #ffffff;
       --badge-border: #e5dfd2;
@@ -17,9 +17,10 @@
       --badge-locked-border: #cfc7b7;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    .crb-1ucxzbk .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .crb-1ucxzbk .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .crb-1ucxzbk .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-1jh4d79 .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .crb-1jh4d79 .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    .crb-1jh4d79 .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .crb-1jh4d79 .badge-tier-text { font-family: var(--font-family); font-size: 8.8px; font-weight: 800; letter-spacing: 0.08em; }
     .clay-title { fill: var(--badge-text); font-family: var(--font-family); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
   
   </style>
@@ -29,32 +30,32 @@
       <desc id="desc-teamPlayer">Contributed to repo with 10+ active members</desc>
       
     <defs>
-      <radialGradient id="crb-1ucxzbk-teamPlayer-tile" cx="30%" cy="22%" r="85%">
+      <radialGradient id="crb-1jh4d79-teamPlayer-tile" cx="30%" cy="22%" r="85%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="58%" style="stop-color: var(--badge-bg)" />
         <stop offset="100%" style="stop-color: var(--badge-locked-bg)" />
       </radialGradient>
-      <radialGradient id="crb-1ucxzbk-teamPlayer-glow" cx="34%" cy="28%" r="74%">
+      <radialGradient id="crb-1jh4d79-teamPlayer-glow" cx="34%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.28" />
         <stop offset="65%" stop-color="#3b82f6" stop-opacity="0.08" />
         <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
       </radialGradient>
-      <linearGradient id="crb-1ucxzbk-teamPlayer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <linearGradient id="crb-1jh4d79-teamPlayer-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
-      <clipPath id="crb-1ucxzbk-teamPlayer-clip">
+      <clipPath id="crb-1jh4d79-teamPlayer-clip">
         <rect x="2" y="2" width="136" height="134" rx="34" />
       </clipPath>
-      <radialGradient id="crb-1ucxzbk-teamPlayer-a" cx="32%" cy="26%" r="72%">
+      <radialGradient id="crb-1jh4d79-teamPlayer-a" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fda4af" />
     <stop offset="55%" stop-color="#fb7185" />
     <stop offset="100%" stop-color="#be123c" />
-  </radialGradient><radialGradient id="crb-1ucxzbk-teamPlayer-b" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-1jh4d79-teamPlayer-b" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#a7f3d0" />
     <stop offset="55%" stop-color="#34d399" />
     <stop offset="100%" stop-color="#047857" />
-  </radialGradient><radialGradient id="crb-1ucxzbk-teamPlayer-c" cx="32%" cy="26%" r="72%">
+  </radialGradient><radialGradient id="crb-1jh4d79-teamPlayer-c" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#bae6fd" />
     <stop offset="55%" stop-color="#38bdf8" />
     <stop offset="100%" stop-color="#0369a1" />
@@ -62,10 +63,10 @@
     </defs>
     <rect x="5" y="9" width="130" height="128" rx="34" fill="#090d16" opacity="0.12" />
     <rect x="4" y="6" width="132" height="130" rx="34" fill="#090d16" opacity="0.14" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1ucxzbk-teamPlayer-tile)" />
-    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1ucxzbk-teamPlayer-glow)" />
-    <g clip-path="url(#crb-1ucxzbk-teamPlayer-clip)">
-      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-1ucxzbk-teamPlayer-sheen)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1jh4d79-teamPlayer-tile)" />
+    <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-1jh4d79-teamPlayer-glow)" />
+    <g clip-path="url(#crb-1jh4d79-teamPlayer-clip)">
+      <ellipse cx="52" cy="18" rx="44" ry="14" fill="url(#crb-1jh4d79-teamPlayer-sheen)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.09" transform="translate(5, 5)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.18" transform="translate(3, 3)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.34" transform="translate(2, 2)" />
@@ -73,7 +74,8 @@
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="8" opacity="0.12" transform="translate(-3, -4)" />
       <rect x="0" y="0" width="140" height="138" rx="36" fill="none" stroke="#090d16" stroke-width="3" opacity="0.18" transform="translate(-1, -2)" />
     </g>
-    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.24" fill="#090d16"><circle cx="22" cy="31" r="9"/><path d="M10 56c0-9 5-14 12-14s12 5 12 14Z"/><circle cx="58" cy="31" r="9"/><path d="M46 56c0-9 5-14 12-14s12 5 12 14Z"/></g><circle cx="22" cy="31" r="9" fill="url(#crb-1ucxzbk-teamPlayer-a)"/><path d="M10 56c0-9 5-14 12-14s12 5 12 14Z" fill="url(#crb-1ucxzbk-teamPlayer-a)"/><circle cx="58" cy="31" r="9" fill="url(#crb-1ucxzbk-teamPlayer-b)"/><path d="M46 56c0-9 5-14 12-14s12 5 12 14Z" fill="url(#crb-1ucxzbk-teamPlayer-b)"/><circle cx="40" cy="28" r="11.5" transform="translate(2,3)" fill="#090d16" opacity="0.24"/><path d="M23 62c0-11 7-17 17-17s17 6 17 17Z" transform="translate(2,3)" fill="#090d16" opacity="0.24"/><circle cx="40" cy="28" r="11.5" fill="url(#crb-1ucxzbk-teamPlayer-c)"/><path d="M23 62c0-11 7-17 17-17s17 6 17 17Z" fill="url(#crb-1ucxzbk-teamPlayer-c)"/><circle cx="36" cy="24" r="3" fill="#ffffff" opacity="0.65"/></g>
+    
+    <g transform="translate(25, 8) scale(1.12)"><g transform="translate(2,4)" opacity="0.24" fill="#090d16"><circle cx="22" cy="31" r="9"/><path d="M10 56c0-9 5-14 12-14s12 5 12 14Z"/><circle cx="58" cy="31" r="9"/><path d="M46 56c0-9 5-14 12-14s12 5 12 14Z"/></g><circle cx="22" cy="31" r="9" fill="url(#crb-1jh4d79-teamPlayer-a)"/><path d="M10 56c0-9 5-14 12-14s12 5 12 14Z" fill="url(#crb-1jh4d79-teamPlayer-a)"/><circle cx="58" cy="31" r="9" fill="url(#crb-1jh4d79-teamPlayer-b)"/><path d="M46 56c0-9 5-14 12-14s12 5 12 14Z" fill="url(#crb-1jh4d79-teamPlayer-b)"/><circle cx="40" cy="28" r="11.5" transform="translate(2,3)" fill="#090d16" opacity="0.24"/><path d="M23 62c0-11 7-17 17-17s17 6 17 17Z" transform="translate(2,3)" fill="#090d16" opacity="0.24"/><circle cx="40" cy="28" r="11.5" fill="url(#crb-1jh4d79-teamPlayer-c)"/><path d="M23 62c0-11 7-17 17-17s17 6 17 17Z" fill="url(#crb-1jh4d79-teamPlayer-c)"/><circle cx="36" cy="24" r="3" fill="#ffffff" opacity="0.65"/></g>
     <text x="70" y="120" text-anchor="middle" class="clay-title">Team Player</text>
     </g>
 </svg>
