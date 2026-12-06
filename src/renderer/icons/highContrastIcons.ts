@@ -125,10 +125,13 @@ export const highContrastIcons: Record<string, string> = {
     `<rect x="53" y="14" width="13" height="10" fill="var(--badge-accent)"/>` +
     `<circle cx="40" cy="23" r="7.5" fill="var(--badge-accent)"/>`,
   stargazer:
-    `<path d="M35 48l-9 18M43 48l9 18" stroke="var(--badge-text)" stroke-width="5.5" stroke-linecap="round"/>` +
-    `<polygon points="14,47 47,25 56,39 23,61" fill="var(--badge-text)"/>` +
-    `<polygon points="44,23 54,16 64,32 54,39" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2"/>` +
-    `<polygon points="62,10 64.5,15.5 70.5,16 66,20 67.2,26 62,22.8 56.8,26 58,20 53.5,16 59.5,15.5" fill="var(--badge-accent)"/>`,
+    `<path d="M32 48V65M31 48L20 67M33 48L44 67" stroke="var(--badge-text)" stroke-width="4.8" stroke-linecap="round"/>` +
+    `<g transform="translate(32,46) rotate(-38)">` +
+    `<rect x="-21.5" y="-3.8" width="10" height="7.6" rx="1.5" fill="var(--badge-text)"/>` +
+    `<path d="M-12-5.4L9-7.3V7.3L-12 5.4Z" fill="var(--badge-text)"/>` +
+    `<path d="M9.5-7.8L21-9.2V9.2L9.5 7.8Z" fill="var(--badge-accent)" stroke="var(--badge-bg)" stroke-width="2" stroke-linejoin="round"/>` +
+    `</g>` +
+    `<polygon points="64.5,9 67,14.5 73,15.1 68.5,19.2 69.8,25.2 64.5,22 59.2,25.2 60.5,19.2 56,15.1 62,14.5" fill="var(--badge-accent)"/>`,
   stackSpecialist:
     `<polygon points="23,17 57,17 69,35 40,67 11,35" fill="var(--badge-text)"/>` +
     `<polygon points="25,20 55,20 48,34 32,34" fill="var(--badge-accent)"/>` +

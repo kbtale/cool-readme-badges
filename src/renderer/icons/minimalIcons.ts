@@ -194,10 +194,13 @@ export const minimalIcons: Record<string, MinimalArtwork> = {
   stargazer: {
     accent: '#4f46e5',
     markup:
-      `<path d="M35 48l-8 17M43 48l8 17" stroke="var(--badge-text)" stroke-width="4" stroke-linecap="square"/>` +
-      `<polygon points="15,47 47,25 56,39 24,61" fill="var(--badge-text)"/>` +
-      `<polygon points="45,23 54,17 63,31 54,37" fill="#4f46e5"/>` +
-      `<polygon points="62,11 64.2,16 69.5,16.5 65.5,20 66.8,25.2 62,22.4 57.2,25.2 58.5,20 54.5,16.5 59.8,16" fill="#4f46e5"/>`,
+      `<path d="M32 48V65M31 48L20 67M33 48L44 67" stroke="var(--badge-text)" stroke-width="3.6" stroke-linecap="square"/>` +
+      `<g transform="translate(32,46) rotate(-38)">` +
+      `<rect x="-21" y="-3.4" width="9.5" height="6.8" fill="var(--badge-text)"/>` +
+      `<path d="M-11.5-5.2L8.5-7.1V7.1L-11.5 5.2Z" fill="var(--badge-text)"/>` +
+      `<path d="M10.5-7.5L20.5-8.9V8.9L10.5 7.5Z" fill="#4f46e5"/>` +
+      `</g>` +
+      `<polygon points="64.5,9.5 66.8,14.8 72.5,15.3 68.2,19.1 69.5,24.8 64.5,21.8 59.5,24.8 60.8,19.1 56.5,15.3 62.2,14.8" fill="#4f46e5"/>`,
   },
   stackSpecialist: {
     accent: '#0284c7',

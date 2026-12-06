@@ -274,11 +274,18 @@ export const blueprintIcons: Record<string, BlueprintArtwork> = {
   },
   stargazer: {
     markup: (p) =>
-      `<line x1="14" y1="54" x2="64" y2="20" stroke="var(--badge-accent)" stroke-width="0.65" stroke-dasharray="4 2 1 2" opacity="0.55"/>` +
-      `<path d="M35 48l-9 18M43 48l9 18" stroke="var(--badge-text)" stroke-width="2" stroke-linecap="round"/>` +
-      `<polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/>` +
-      `<polygon points="44,23 54,16 64,32 54,39" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/>` +
-      `<path d="M62 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="var(--badge-accent)" fill-opacity="0.25" stroke="var(--badge-text)" stroke-width="1.4"/>`,
+      `<path d="M32 48V65M31 48L20 67M33 48L44 67" stroke="var(--badge-text)" stroke-width="1.9" stroke-linecap="round"/>` +
+      `<circle cx="32" cy="48" r="3.4" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<g transform="translate(32,46) rotate(-38)">` +
+      `<line x1="-26" y1="0" x2="36" y2="0" stroke="var(--badge-accent)" stroke-width="0.7" stroke-dasharray="4 2 1 2" opacity="0.65"/>` +
+      `<rect x="-20" y="-3.2" width="8.5" height="6.4" rx="1" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<rect x="-22.4" y="-4.2" width="3.4" height="8.4" rx="1" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.6"/>` +
+      `<path d="M-11.5-5.2L9.2-7.1V7.1L-11.5 5.2Z" fill="url(#${p}-hatch)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/>` +
+      `<rect x="-2.4" y="-6.8" width="4.8" height="13.6" rx="1" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.5"/>` +
+      `<path d="M9.2-7.6L20.4-9V9L9.2 7.6Z" fill="var(--badge-bg)" stroke="var(--badge-text)" stroke-width="1.8" stroke-linejoin="round"/>` +
+      `<ellipse cx="20.4" cy="0" rx="2" ry="8.4" fill="var(--badge-accent)" fill-opacity="0.22" stroke="var(--badge-text)" stroke-width="1.4"/>` +
+      `</g>` +
+      `<path d="M64.5 10l2.1 5.4 5.4 2.1-5.4 2.1-2.1 5.4-2.1-5.4-5.4-2.1 5.4-2.1Z" fill="var(--badge-accent)" fill-opacity="0.28" stroke="var(--badge-text)" stroke-width="1.5" stroke-linejoin="round"/>`,
   },
   stackSpecialist: {
     markup: (p) =>

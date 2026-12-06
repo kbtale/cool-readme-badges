@@ -336,13 +336,24 @@ export const basicIcons: Record<string, BasicArtwork> = {
     accent: '#6366f1',
     glow: '#4f46e5',
     defs: (p) =>
-      lg(`${p}-tb`, '0%', '0%', '100%', '100%', '#818cf8', '#312e81') +
-      lg(`${p}-br`, '0%', '0%', '100%', '100%', '#fef08a', '#b45309'),
+      lg(`${p}-tb`, '0%', '0%', '0%', '100%', '#a5b4fc', '#312e81') +
+      lg(`${p}-br`, '0%', '0%', '0%', '100%', '#fef08a', '#b45309') +
+      lg(`${p}-lg`, '0%', '0%', '100%', '100%', '#fde68a', '#92400e'),
     markup: (p) =>
-      `<path d="M35 48l-9 18M43 48l9 18" stroke="url(#${p}-br)" stroke-width="4.5" stroke-linecap="round"/>` +
-      `<polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-tb)"/>` +
-      `<polygon points="44,23 54,16 64,32 54,39" fill="url(#${p}-br)"/>` +
-      `<polygon points="62,10 64.4,15.5 70.4,16 65.8,20 67.2,26 62,22.8 56.8,26 58.2,20 53.6,16 59.6,15.5" fill="#fde047"/>`,
+      `<path d="M32 48V65" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>` +
+      `<path d="M31 48L20 67M33 48L44 67" stroke="url(#${p}-lg)" stroke-width="4.2" stroke-linecap="round"/>` +
+      `<circle cx="32" cy="48" r="4" fill="url(#${p}-lg)"/>` +
+      `<g transform="translate(32,46) rotate(-38)">` +
+      `<rect x="-20" y="-3.2" width="9.5" height="6.4" rx="1.5" fill="url(#${p}-br)"/>` +
+      `<rect x="-22.2" y="-4.1" width="3.8" height="8.2" rx="1.6" fill="#312e81"/>` +
+      `<path d="M-12-5.2L9.2-7.1V7.1L-12 5.2Z" fill="url(#${p}-tb)"/>` +
+      `<rect x="-2.6" y="-6.8" width="5" height="13.6" rx="1.6" fill="url(#${p}-br)"/>` +
+      `<path d="M8.6-7.6L20.4-9V9L8.6 7.6Z" fill="url(#${p}-br)"/>` +
+      `<ellipse cx="20.4" cy="0" rx="2.3" ry="8.3" fill="#38bdf8" stroke="#fde68a" stroke-width="1"/>` +
+      `<path d="M-9.5-3.4L7.2-5M10.4-5.7L18.2-6.7" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>` +
+      `</g>` +
+      `<polygon points="64.5,9 67,14.5 73,15.1 68.5,19.2 69.8,25.2 64.5,22 59.2,25.2 60.5,19.2 56,15.1 62,14.5" fill="#fde047"/>` +
+      `<circle cx="48.5" cy="12.5" r="1.6" fill="#fef08a" opacity="0.85"/>`,
   },
   stackSpecialist: {
     accent: '#0ea5e9',

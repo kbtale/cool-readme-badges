@@ -118,8 +118,34 @@ export const stickerIcons: Record<string, StickerArtwork> = {
     markup: (p) => `<g transform="translate(0 3) rotate(-2 40 40)"><path d="M15 15h12v27a13 13 0 0 0 26 0V15h12v27a25 25 0 0 1-50 0Z" fill="#0f172a" opacity="0.16" transform="translate(1.5 2.5)"/><path d="M15 15h12v27a13 13 0 0 0 26 0V15h12v27a25 25 0 0 1-50 0ZM40 16a7 7 0 1 1 0 14a7 7 0 1 1 0-14Z" fill="#f8fafc" stroke="#f8fafc" stroke-width="9" stroke-linejoin="round"/><path d="M15 24h12v18a13 13 0 0 0 26 0V24h12v18a25 25 0 0 1-50 0Z" fill="url(#${p}-g0)" stroke="#7F1D1D" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="15" width="12" height="10" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="2"/><rect x="53" y="15" width="12" height="10" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="2"/><circle cx="40" cy="23" r="6.8" fill="url(#${p}-g1)" stroke="#0C4A6E" stroke-width="2"/></g>`,
   },
   stargazer: {
-    defs: (p) => `<linearGradient id="${p}-g0" x1="16" x2="58" y1="54" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#818CF8" offset="0"/><stop stop-color="#4338CA" offset="1"/></linearGradient><linearGradient id="${p}-g1" x1="42" x2="64" y1="16" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#FEF08A" offset="0"/><stop stop-color="#D97706" offset="1"/></linearGradient>`,
-    markup: (p) => `<g transform="translate(0 3) rotate(-1.5 40 40)"><path d="M14 48l38-26 11 16-38 26ZM35 49l-9 18M43 49l9 18" fill="#0f172a" opacity="0.16" transform="translate(1.5 2.5)"/><path d="M14 48l38-26 11 16-38 26ZM35 49l-9 18M43 49l9 18" fill="#f8fafc" stroke="#f8fafc" stroke-width="9" stroke-linejoin="round"/><path d="M35 48l-9 18M43 48l9 18" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/><polygon points="15,47 47,25 56,39 24,61" fill="url(#${p}-g0)" stroke="#1E1B4B" stroke-width="2.2" stroke-linejoin="round"/><polygon points="44,23 54,16 64,32 54,39" fill="url(#${p}-g1)" stroke="#78350F" stroke-width="2.2" stroke-linejoin="round"/><polygon points="62,10 64.4,15.5 70.4,16 65.8,20 67.2,26 62,22.8 56.8,26 58.2,20 53.6,16 59.6,15.5" fill="#FDE047" stroke="#92400E" stroke-width="1.6" stroke-linejoin="round"/></g>`,
+    defs: (p) =>
+      `<linearGradient id="${p}-g0" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#A5B4FC" offset="0"/><stop stop-color="#4F46E5" offset="0.55"/><stop stop-color="#1E1B4B" offset="1"/></linearGradient>` +
+      `<linearGradient id="${p}-g1" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FEF08A" offset="0"/><stop stop-color="#F59E0B" offset="0.55"/><stop stop-color="#92400E" offset="1"/></linearGradient>`,
+    markup: (p) =>
+      `<g transform="translate(0 2) rotate(-1 40 40)">` +
+      `<g transform="translate(1.5 2.5)" opacity="0.16">` +
+      `<path d="M31 48L20 67M33 48L44 67M32 48V65" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>` +
+      `<g transform="translate(32,46) rotate(-38)"><path d="M-22-4.2H-11L20.5-9.2V9.2L-11 5.4H-22Z" fill="#0f172a" stroke="#0f172a" stroke-width="8" stroke-linejoin="round"/></g>` +
+      `</g>` +
+      `<g>` +
+      `<path d="M31 48L20 67M33 48L44 67M32 48V65" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>` +
+      `<g transform="translate(32,46) rotate(-38)"><path d="M-22-4.2H-11L20.5-9.2V9.2L-11 5.4H-22Z" fill="#f8fafc" stroke="#f8fafc" stroke-width="9" stroke-linejoin="round"/></g>` +
+      `<polygon points="64.5,9 67,14.5 73,15.1 68.5,19.2 69.8,25.2 64.5,22 59.2,25.2 60.5,19.2 56,15.1 62,14.5" fill="#f8fafc" stroke="#f8fafc" stroke-width="7" stroke-linejoin="round"/>` +
+      `</g>` +
+      `<path d="M32 48V65" stroke="#78350F" stroke-width="3.6" stroke-linecap="round"/>` +
+      `<path d="M31 48L20 67M33 48L44 67" stroke="#B45309" stroke-width="4.4" stroke-linecap="round"/>` +
+      `<circle cx="32" cy="48" r="4" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/>` +
+      `<g transform="translate(32,46) rotate(-38)">` +
+      `<rect x="-20" y="-3.2" width="9.5" height="6.4" rx="1.4" fill="url(#${p}-g1)" stroke="#78350F" stroke-width="1.8"/>` +
+      `<rect x="-22.2" y="-4.1" width="3.8" height="8.2" rx="1.4" fill="#312E81" stroke="#1E1B4B" stroke-width="1.6"/>` +
+      `<path d="M-12-5.2L9.2-7.1V7.1L-12 5.2Z" fill="url(#${p}-g0)" stroke="#1E1B4B" stroke-width="2" stroke-linejoin="round"/>` +
+      `<rect x="-2.6" y="-6.8" width="5" height="13.6" rx="1.4" fill="url(#${p}-g1)" stroke="#78350F" stroke-width="1.6"/>` +
+      `<path d="M8.6-7.6L20.4-9V9L8.6 7.6Z" fill="url(#${p}-g1)" stroke="#78350F" stroke-width="2" stroke-linejoin="round"/>` +
+      `<ellipse cx="20.4" cy="0" rx="2.2" ry="8.2" fill="#38BDF8" stroke="#78350F" stroke-width="1.4"/>` +
+      `<path d="M-9.5-3.4L7.2-5M10.4-5.7L18.2-6.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>` +
+      `</g>` +
+      `<polygon points="64.5,9 67,14.5 73,15.1 68.5,19.2 69.8,25.2 64.5,22 59.2,25.2 60.5,19.2 56,15.1 62,14.5" fill="#FDE047" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/>` +
+      `</g>`,
   },
   stackSpecialist: {
     defs: (p) => `<linearGradient id="${p}-g0" x1="14" x2="66" y1="18" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#7DD3FC" offset="0"/><stop stop-color="#0284C7" offset="0.55"/><stop stop-color="#1E3A8A" offset="1"/></linearGradient>`,
