@@ -5,13 +5,16 @@
 :root {
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   color-scheme: light;
 }
 
 html {
   background-color: #f7f6f2;
   color: #111110;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -20,7 +23,19 @@ html {
 body {
   margin: 0;
   background-color: #f7f6f2;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 72% -8%, rgba(14, 124, 102, 0.055), transparent 64%),
+    radial-gradient(ellipse 55% 40% at 14% 12%, rgba(168, 120, 62, 0.04), transparent 62%);
+  background-repeat: no-repeat;
   color: #111110;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 button:not(:disabled),
@@ -40,14 +55,18 @@ button:disabled,
 
 .studio-dot-dark {
   background-color: #0d1117;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(139, 92, 246, 0.08), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
 }
 
 .studio-dot-light {
   background-color: #ffffff;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image:
+    radial-gradient(ellipse 72% 52% at 50% 0%, rgba(14, 124, 102, 0.03), transparent 70%),
+    radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
 }
 
 .pressable {
@@ -56,22 +75,79 @@ button:disabled,
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease,
-    box-shadow 150ms ease;
+    box-shadow 180ms var(--ease-snappy);
 }
 
 .pressable:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.975);
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageSettle {
+  from {
+    opacity: 0.72;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-enter {
+  animation: heroReveal 440ms var(--ease-snappy) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroReveal 440ms var(--ease-snappy) 65ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroReveal 440ms var(--ease-snappy) 130ms both;
+}
+
+.stage-settle {
+  animation: stageSettle 220ms var(--ease-snappy) both;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .theme-tile:hover {
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px rgba(17, 17, 16, 0.16);
+  }
+
+  .material-specimen:hover {
+    transform: translateY(-2px);
+  }
+
+  .studio-svg-stage svg > g[role="img"] {
+    transition: filter 180ms var(--ease-snappy);
+  }
+
+  .studio-svg-stage svg > g[role="img"]:hover {
+    filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.18));
   }
 }
 
 .studio-svg-stage svg {
   max-width: 100%;
   height: auto;
+  display: block;
+}
+
+.swatch-svg svg {
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
@@ -299,8 +375,17 @@ button:disabled,
     scroll-behavior: auto;
   }
 
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .stage-settle {
+    animation: none;
+  }
+
   .pressable,
   .theme-tile,
+  .material-specimen,
+  .studio-svg-stage svg > g[role="img"],
   [data-slot="segmented-control-indicator"],
   [data-slot="switch"],
   [data-slot="switch-thumb"],

@@ -67,6 +67,7 @@ import {
   filterAndSortBadges,
   type BadgeCategory,
   type BadgeSortBy,
+  type BadgeTier,
 } from '@engine/calculators/index.js';
 import { DEMO_PROFILES } from '@engine/fetcher/demoProfiles.js';
 import { fetchPublicGithubProfile } from '@engine/fetcher/restFallback.js';
@@ -76,6 +77,7 @@ import {
   badgeRegistry,
   generateSVG,
   isValidHexColor,
+  renderMaterialSwatchSvg,
   themeRegistry,
   type ReadmePlacement,
   type SavedBadgeConfig,
@@ -142,10 +144,18 @@ const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
   { value: 'graphql-only', label: 'App required (3)' },
 ];
 
-const TIER_STYLES = [
+const TIER_STYLES: ReadonlyArray<{
+  key: BadgeTier;
+  label: string;
+  finish: string;
+  lightChip: string;
+  darkChip: string;
+  activeRing: string;
+}> = [
   {
     key: 'base',
     label: 'Base',
+    finish: 'Clean signature tile · First unlock',
     lightChip: 'border-[#d6d3cb] bg-[#f7f6f2] text-[#3f3e39]',
     darkChip: 'border-[#334155] bg-[#1e2430] text-[#e2e8f0]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
@@ -153,32 +163,36 @@ const TIER_STYLES = [
   {
     key: 'bronze',
     label: 'Bronze',
-    lightChip: 'border-[#b56c32]/50 bg-gradient-to-br from-[#fef4e8] via-[#f0d3b2] to-[#dfa976] text-[#381c09]',
-    darkChip: 'border-[#cf8246]/65 bg-gradient-to-br from-[#5a341d] via-[#371e10] to-[#1d0f08] text-[#fef3e6]',
-    activeRing: 'ring-1 ring-[#b56c32] shadow-xs',
+    finish: 'Hand-forged architectural bronze',
+    lightChip: 'border-[#ad6329]/50 bg-gradient-to-br from-[#fef5ea] via-[#efd0ad] to-[#d9a471] text-[#351a07]',
+    darkChip: 'border-[#d48648]/65 bg-gradient-to-br from-[#61371e] via-[#381e0f] to-[#1b0d06] text-[#fef4e8]',
+    activeRing: 'ring-1 ring-[#ad6329] shadow-xs',
   },
   {
     key: 'silver',
     label: 'Silver',
-    lightChip: 'border-[#7185a1]/50 bg-gradient-to-br from-[#fcfdff] via-[#e1e9f4] to-[#c4d3e6] text-[#0c192b]',
-    darkChip: 'border-[#9fb3cf]/65 bg-gradient-to-br from-[#455369] via-[#293345] to-[#151b26] text-[#f8fafc]',
+    finish: 'Anisotropic brushed titanium',
+    lightChip: 'border-[#687d99]/50 bg-gradient-to-br from-[#fdfeff] via-[#dfe8f3] to-[#becde0] text-[#0b1728]',
+    darkChip: 'border-[#a5b9d4]/65 bg-gradient-to-br from-[#4a5970] via-[#293447] to-[#131924] text-[#f8fafc]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
   },
   {
     key: 'gold',
     label: 'Gold',
-    lightChip: 'border-[#b8820c]/55 bg-gradient-to-br from-[#fffde3] via-[#f9df86] to-[#e6b942] text-[#352002]',
-    darkChip: 'border-[#f0bc1a]/70 bg-gradient-to-br from-[#644914] via-[#3d2c09] to-[#211604] text-[#fefae0]',
-    activeRing: 'ring-1 ring-[#b8820c] shadow-xs',
+    finish: '24K satin-milled sovereign bullion',
+    lightChip: 'border-[#b07b08]/55 bg-gradient-to-br from-[#fffee6] via-[#f8dc7c] to-[#e2b338] text-[#321e02]',
+    darkChip: 'border-[#f2bf1c]/70 bg-gradient-to-br from-[#6b4e14] via-[#3f2d08] to-[#1f1503] text-[#fefbe6]',
+    activeRing: 'ring-1 ring-[#b07b08] shadow-xs',
   },
   {
     key: 'obsidian',
     label: 'Obsidian',
-    lightChip: 'border-[#5b21b6]/55 bg-gradient-to-br from-[#ebe4f7] via-[#c6b0ea] to-[#a184db] text-[#14042c]',
-    darkChip: 'border-[#a855f7]/75 bg-gradient-to-br from-[#3c1970] via-[#1c0b3a] to-[#0b0419] text-[#f5f3ff]',
-    activeRing: 'ring-1 ring-[#5b21b6] shadow-xs',
+    finish: 'Conchoidal volcanic dark-purple glass',
+    lightChip: 'border-[#551eb0]/55 bg-gradient-to-br from-[#e7dff5] via-[#bfa7e6] to-[#9575d4] text-[#13042a]',
+    darkChip: 'border-[#a855f7]/75 bg-gradient-to-br from-[#3f1978] via-[#190836] to-[#090316] text-[#f6f3ff]',
+    activeRing: 'ring-1 ring-[#551eb0] shadow-xs',
   },
-] as const;
+];
 
 const BADGE_GUIDE_ENTRIES: Array<{
   id: string;
@@ -394,6 +408,8 @@ export function App() {
   const [showLocked, setShowLocked] = useState<boolean>(false);
   const [showStats, setShowStats] = useState<boolean>(true);
   const [showTiers, setShowTiers] = useState<boolean>(true);
+  const [previewTierOverride, setPreviewTierOverride] = useState<BadgeTier | null>(null);
+  const [hoveredMaterial, setHoveredMaterial] = useState<BadgeTier | null>(null);
   const [injectReadme, setInjectReadme] = useState<boolean>(true);
   const [showAllBadges, setShowAllBadges] = useState<boolean>(false);
   const [excludedBadges, setExcludedBadges] = useState<string[]>([]);
@@ -429,21 +445,45 @@ export function App() {
     [allEvaluations, sortBy, showLocked, excludedBadges, previewMaxBadges]
   );
 
+  const stageBadges = useMemo(() => {
+    if (!previewTierOverride) return selectedBadges;
+    return selectedBadges.map((badge) =>
+      badge.unlocked ? { ...badge, tier: previewTierOverride } : badge
+    );
+  }, [selectedBadges, previewTierOverride]);
+
   const renderedSvg = useMemo(
     () =>
-      generateSVG(selectedBadges, theme, colorMode, customTheme, {
+      generateSVG(stageBadges, theme, colorMode, customTheme, {
         ...DEFAULT_GRID_CONFIG,
         columns,
         showStats,
-        showTiers,
+        showTiers: showTiers || previewTierOverride !== null,
       }),
-    [selectedBadges, theme, colorMode, customTheme, columns, showStats, showTiers]
+    [stageBadges, theme, colorMode, customTheme, columns, showStats, showTiers, previewTierOverride]
   );
 
   const previewModeKey =
     colorMode === 'light' || (colorMode === 'auto' && canvasBackdrop === 'light')
       ? 'light'
       : 'dark';
+
+  const materialSwatches = useMemo(() => {
+    const map: Record<BadgeTier, string> = {
+      base: renderMaterialSwatchSvg('base', previewModeKey),
+      bronze: renderMaterialSwatchSvg('bronze', previewModeKey),
+      silver: renderMaterialSwatchSvg('silver', previewModeKey),
+      gold: renderMaterialSwatchSvg('gold', previewModeKey),
+      obsidian: renderMaterialSwatchSvg('obsidian', previewModeKey),
+    };
+    return map;
+  }, [previewModeKey]);
+
+  const activeMaterialSpec = useMemo(() => {
+    const target = hoveredMaterial ?? previewTierOverride;
+    if (!target) return null;
+    return TIER_STYLES.find((t) => t.key === target) ?? null;
+  }, [hoveredMaterial, previewTierOverride]);
 
   const themeThumbnails = useMemo(() => {
     const map: Record<string, string> = {};
@@ -655,6 +695,7 @@ export function App() {
     setShowLocked(false);
     setShowStats(true);
     setShowTiers(true);
+    setPreviewTierOverride(null);
     setInjectReadme(true);
     setExcludedBadges([]);
     setCustomBg('');
@@ -972,9 +1013,12 @@ export function App() {
 
       <main className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8 lg:pt-12">
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:items-start lg:gap-12">
-          <div className="lg:pt-6">
-            <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-5xl sm:leading-[1.06]">
-              Your GitHub activity, made badge-worthy.
+          <div className="hero-enter lg:pt-4">
+            <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-[52px] sm:leading-[1.04]">
+              Your GitHub activity, made{' '}
+              <span className="font-editorial font-normal italic tracking-[-0.015em] text-[#0e7c66]">
+                badge-worthy.
+              </span>
             </h1>
 
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#5c5b57]">
@@ -1067,6 +1111,73 @@ export function App() {
               </div>
             </div>
 
+            <div className="hero-enter-delay-1 mt-7 rounded-2xl border border-[#e4e2dc] bg-white/85 p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03),0_12px_28px_-14px_rgba(17,17,16,0.08)] backdrop-blur-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c5b57]">
+                  Material Finishes
+                </span>
+                {previewTierOverride ? (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewTierOverride(null)}
+                    className="pressable rounded-md bg-[#e7f5f1] px-2 py-0.5 text-[11px] font-semibold text-[#065f46] hover:bg-[#d6efe7]"
+                  >
+                    Reset to live ranks
+                  </button>
+                ) : (
+                  <span className="text-[11px] text-[#7b7971]">Click a finish to inspect</span>
+                )}
+              </div>
+
+              <div className="mt-3 grid grid-cols-5 gap-2">
+                {TIER_STYLES.map((tierStyle) => {
+                  const isSelected = previewTierOverride === tierStyle.key;
+                  return (
+                    <button
+                      key={tierStyle.key}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onMouseEnter={() => setHoveredMaterial(tierStyle.key)}
+                      onMouseLeave={() => setHoveredMaterial(null)}
+                      onFocus={() => setHoveredMaterial(tierStyle.key)}
+                      onBlur={() => setHoveredMaterial(null)}
+                      onClick={() =>
+                        setPreviewTierOverride((prev) =>
+                          prev === tierStyle.key ? null : tierStyle.key
+                        )
+                      }
+                      className={`material-specimen pressable flex flex-col items-center rounded-xl border p-1.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                        isSelected
+                          ? 'border-[#0e7c66] bg-[#f8fdfb] ring-1 ring-[#0e7c66]'
+                          : 'border-[#eceae3] bg-[#faf9f6] hover:border-[#d6d3cb] hover:bg-white'
+                      }`}
+                    >
+                      <span
+                        className="swatch-svg block aspect-square w-full max-w-[46px] overflow-hidden rounded-[9px]"
+                        dangerouslySetInnerHTML={{ __html: materialSwatches[tierStyle.key] }}
+                      />
+                      <span className="mt-1.5 text-[10px] font-semibold tracking-tight text-[#111110]">
+                        {tierStyle.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mt-3 min-h-[18px] text-[11px] leading-snug text-[#5c5b57]">
+                {activeMaterialSpec ? (
+                  <span>
+                    <strong className="font-semibold text-[#111110]">
+                      {activeMaterialSpec.label}:
+                    </strong>{' '}
+                    {activeMaterialSpec.finish}
+                  </span>
+                ) : (
+                  'Badges unlock in clean Base and forge into metallic and volcanic finishes as your stats climb.'
+                )}
+              </p>
+            </div>
+
             {appBanner && (
               <div
                 role="status"
@@ -1104,8 +1215,8 @@ export function App() {
             )}
           </div>
 
-          <div className="min-w-0 space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-[#e4e2dc] bg-white shadow-[0_8px_32px_rgba(17,17,16,0.05)]">
+          <div className="hero-enter-delay-1 min-w-0 space-y-4">
+            <div className="overflow-hidden rounded-2xl border border-[#dfddd6] bg-white shadow-[0_1px_2px_rgba(17,17,16,0.04),0_20px_48px_-16px_rgba(17,17,16,0.1)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eceae3] px-4 py-3.5 sm:px-5">
                 <div className="flex items-center gap-2.5">
                   <GithubMark className="h-4.5 w-4.5 text-[#111110]" />
@@ -1222,24 +1333,51 @@ export function App() {
                   }`}
                 >
                   <div
-                    className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
+                    key={`${theme}-${previewModeKey}-${previewTierOverride ?? 'live'}`}
+                    className="studio-svg-stage stage-settle w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
                     dangerouslySetInnerHTML={{ __html: renderedSvg }}
                   />
                   {showTiers && (
                     <div
-                      aria-label="Rank tier materials"
-                      className="mt-5 flex flex-wrap items-center justify-center gap-2"
+                      aria-label="Inspect rank tier material"
+                      className="mt-5 flex flex-wrap items-center justify-center gap-1.5"
                     >
-                      {TIER_STYLES.map((tierStyle) => (
-                        <span
-                          key={tierStyle.key}
-                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
-                            canvasBackdrop === 'dark' ? tierStyle.darkChip : tierStyle.lightChip
-                          }`}
-                        >
-                          {tierStyle.label}
-                        </span>
-                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setPreviewTierOverride(null)}
+                        aria-pressed={previewTierOverride === null}
+                        className={`pressable inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
+                          previewTierOverride === null
+                            ? canvasBackdrop === 'dark'
+                              ? 'border-[#10b981] bg-[#064e3b]/80 text-[#d1fae5]'
+                              : 'border-[#0e7c66] bg-[#e7f5f1] text-[#065f46]'
+                            : canvasBackdrop === 'dark'
+                              ? 'border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#f0f6fc]'
+                              : 'border-[#e4e2dc] bg-[#faf9f6] text-[#5c5b57] hover:text-[#111110]'
+                        }`}
+                      >
+                        Live ranks
+                      </button>
+                      {TIER_STYLES.map((tierStyle) => {
+                        const isSelected = previewTierOverride === tierStyle.key;
+                        return (
+                          <button
+                            key={tierStyle.key}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() =>
+                              setPreviewTierOverride((prev) =>
+                                prev === tierStyle.key ? null : tierStyle.key
+                              )
+                            }
+                            className={`pressable inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
+                              canvasBackdrop === 'dark' ? tierStyle.darkChip : tierStyle.lightChip
+                            } ${isSelected ? tierStyle.activeRing : 'opacity-85 hover:opacity-100'}`}
+                          >
+                            {tierStyle.label}
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -2184,7 +2322,7 @@ export function App() {
               return (
                 <article
                   key={entry.id}
-                  className="flex items-center gap-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_2px_10px_rgba(17,17,16,0.03)]"
+                  className="flex items-center gap-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-[#cfcbb8] hover:shadow-[0_10px_24px_-14px_rgba(17,17,16,0.14)]"
                 >
                   <div
                     className={`badge-guide-thumb flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-xl border ${

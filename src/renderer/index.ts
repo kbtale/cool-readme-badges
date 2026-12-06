@@ -37,3 +37,4 @@ export {
   type BadgeRenderContext,
   type ThemePalette,
 } from './themes/index.js';
+export { renderMaterialSwatchSvg } from './themes/tierMaterials.js';
