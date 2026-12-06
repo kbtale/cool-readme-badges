@@ -1,5 +1,6 @@
 import { stickerIcons } from '../../icons/stickerIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
+import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderStickerCard(ctx: BadgeRenderContext): string {
@@ -23,18 +24,28 @@ function renderStickerCard(ctx: BadgeRenderContext): string {
       <text x="70" y="121" text-anchor="middle" class="sticker-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
+  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const matFill = activeTier ? `url(#${p}-tbg)` : `url(#${p}-mat)`;
+  const borderStyle = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
+  const titleStyle = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';
+
   return `
     <defs>
       <linearGradient id="${p}-mat" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" style="stop-color: var(--badge-surface)" />
         <stop offset="100%" style="stop-color: var(--badge-bg)" />
       </linearGradient>
+      <clipPath id="${p}-clip">
+        <rect x="2" y="2" width="136" height="134" rx="26" />
+      </clipPath>
+      ${activeTier ? renderTierMaterialDefs(p, activeTier) : ''}
       ${artwork.defs(p)}
     </defs>
     <rect x="5" y="7" width="132" height="130" rx="26" fill="#090d16" opacity="0.22" />
-    <rect x="2" y="2" width="136" height="134" rx="26" fill="url(#${p}-mat)" stroke="var(--badge-border)" stroke-width="1.5" />
+    <rect x="2" y="2" width="136" height="134" rx="26" fill="${matFill}" ${borderStyle} stroke-width="1.6" />
+    ${activeTier ? renderTierTextureOverlay(p, activeTier, `${p}-clip`) : ''}
     <g transform="translate(23, 12) scale(1.18)">${artwork.markup(p)}</g>
-    <text x="70" y="122" text-anchor="middle" class="sticker-title">${safeTitle}</text>`;
+    <text x="70" y="122" text-anchor="middle" class="sticker-title"${titleStyle}>${safeTitle}</text>`;
 }
 
 export const stickerTheme: BadgeTheme = {
@@ -50,7 +61,7 @@ export const stickerTheme: BadgeTheme = {
       bronze: '#d98c4a',
       silver: '#cbd5e1',
       gold: '#facc15',
-      obsidian: '#2dd4bf',
+      obsidian: '#a855f7',
       lockedBg: '#15171e',
       lockedText: '#64748b',
       lockedBorder: '#2c3140',
@@ -65,7 +76,7 @@ export const stickerTheme: BadgeTheme = {
       bronze: '#9a5216',
       silver: '#475569',
       gold: '#a16207',
-      obsidian: '#0f766e',
+      obsidian: '#6d28d9',
       lockedBg: '#e2e8f0',
       lockedText: '#64748b',
       lockedBorder: '#cbd5e1',

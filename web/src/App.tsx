@@ -143,10 +143,34 @@ const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
 ];
 
 const TIER_STYLES = [
-  { key: 'bronze', label: 'Bronze', dot: 'bg-[#b45309]', active: 'border-[#b45309]/40 bg-[#fef3c7] text-[#92400e]' },
-  { key: 'silver', label: 'Silver', dot: 'bg-[#64748b]', active: 'border-[#64748b]/40 bg-[#f1f5f9] text-[#334155]' },
-  { key: 'gold', label: 'Gold', dot: 'bg-[#ca8a04]', active: 'border-[#ca8a04]/45 bg-[#fef9c3] text-[#854d0e]' },
-  { key: 'obsidian', label: 'Obsidian', dot: 'bg-[#0e7c66]', active: 'border-[#0e7c66]/45 bg-[#e7f5f1] text-[#065f46]' },
+  {
+    key: 'bronze',
+    label: 'Bronze',
+    lightChip: 'border-[#b8733b]/45 bg-gradient-to-br from-[#fdf3e7] to-[#ebd0b0] text-[#3b1f0b]',
+    darkChip: 'border-[#c27840]/60 bg-gradient-to-br from-[#4c2e1c] to-[#23130b] text-[#fdf3e7]',
+    activeRing: 'ring-1 ring-[#b8733b] shadow-xs',
+  },
+  {
+    key: 'silver',
+    label: 'Silver',
+    lightChip: 'border-[#7c8fa8]/45 bg-gradient-to-br from-[#fafcfe] to-[#d6e1ef] text-[#0f1c2e]',
+    darkChip: 'border-[#94a8c4]/60 bg-gradient-to-br from-[#3a4659] to-[#1a202e] text-[#f8fafc]',
+    activeRing: 'ring-1 ring-[#64748b] shadow-xs',
+  },
+  {
+    key: 'gold',
+    label: 'Gold',
+    lightChip: 'border-[#be8b14]/50 bg-gradient-to-br from-[#fffce6] to-[#f4d77a] text-[#3a2503]',
+    darkChip: 'border-[#eab308]/65 bg-gradient-to-br from-[#523e13] to-[#261b06] text-[#fef9c3]',
+    activeRing: 'ring-1 ring-[#be8b14] shadow-xs',
+  },
+  {
+    key: 'obsidian',
+    label: 'Obsidian',
+    lightChip: 'border-[#6d28d9]/45 bg-gradient-to-br from-[#efe6ff] to-[#ccb4fa] text-[#1d093d]',
+    darkChip: 'border-[#a855f7]/65 bg-gradient-to-br from-[#3a1d6b] to-[#14092a] text-[#f5f3ff]',
+    activeRing: 'ring-1 ring-[#6d28d9] shadow-xs',
+  },
 ] as const;
 
 const BADGE_GUIDE_ENTRIES: Array<{
@@ -425,21 +449,25 @@ export function App() {
     return map;
   }, [previewModeKey]);
 
-  const badgeGuideThumbnails = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const entry of BADGE_GUIDE_ENTRIES) {
-      map[entry.id] = generateSVG([entry.id], theme, previewModeKey, customTheme, {
-        ...DEFAULT_GRID_CONFIG,
-        columns: 1,
-      });
-    }
-    return map;
-  }, [theme, previewModeKey, customTheme]);
-
   const evaluationsById = useMemo(
     () => new Map(allEvaluations.map((evaluation) => [evaluation.id, evaluation])),
     [allEvaluations]
   );
+
+  const badgeGuideThumbnails = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const entry of BADGE_GUIDE_ENTRIES) {
+      const liveEval = dataSource !== 'demo' ? evaluationsById.get(entry.id) : undefined;
+      const input = liveEval && liveEval.unlocked ? liveEval : entry.id;
+      map[entry.id] = generateSVG([input], theme, previewModeKey, customTheme, {
+        ...DEFAULT_GRID_CONFIG,
+        columns: 1,
+        showStats: false,
+        showTiers: Boolean(liveEval && liveEval.unlocked && showTiers),
+      });
+    }
+    return map;
+  }, [theme, previewModeKey, customTheme, dataSource, evaluationsById, showTiers]);
 
   const visibleGuideEntries = useMemo(() => {
     if (guideCategory === 'all') {
@@ -1180,7 +1208,7 @@ export function App() {
 
               <div className="px-4 pb-5 sm:px-5">
                 <div
-                  className={`flex min-h-[280px] items-center justify-center rounded-2xl border p-4 transition-colors duration-200 sm:min-h-[310px] sm:p-6 ${
+                  className={`flex min-h-[280px] flex-col items-center justify-center rounded-2xl border p-4 transition-colors duration-200 sm:min-h-[310px] sm:p-6 ${
                     canvasBackdrop === 'dark'
                       ? 'studio-dot-dark border-[#21262d]'
                       : 'studio-dot-light border-[#eceae3]'
@@ -1190,6 +1218,23 @@ export function App() {
                     className="studio-svg-stage w-full min-w-0 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:max-w-full"
                     dangerouslySetInnerHTML={{ __html: renderedSvg }}
                   />
+                  {showTiers && (
+                    <div
+                      aria-label="Rank tier materials"
+                      className="mt-5 flex flex-wrap items-center justify-center gap-2"
+                    >
+                      {TIER_STYLES.map((tierStyle) => (
+                        <span
+                          key={tierStyle.key}
+                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
+                            canvasBackdrop === 'dark' ? tierStyle.darkChip : tierStyle.lightChip
+                          }`}
+                        >
+                          {tierStyle.label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -1357,10 +1402,10 @@ export function App() {
                             </Switch>
                             <div>
                               <div className="text-xs font-semibold text-[#111110]">
-                                Show rank tiers
+                                Tier materials
                               </div>
                               <div className="mt-0.5 text-[11px] leading-snug text-[#6e6c65]">
-                                Display Bronze, Silver, Gold, and Obsidian tiers.
+                                Tint and texture badge backgrounds by Bronze, Silver, Gold, or Obsidian rank.
                               </div>
                             </div>
                           </label>
@@ -2180,19 +2225,16 @@ export function App() {
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
                         {TIER_STYLES.map((tierStyle, index) => {
                           const isCurrent = showLiveStatus && evaluation.tier === tierStyle.key;
+                          const isDimmed = showLiveStatus && evaluation.tier !== tierStyle.key;
                           return (
                             <span
                               key={tierStyle.key}
-                              className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums ${
-                                isCurrent
-                                  ? `${tierStyle.active} font-semibold`
-                                  : 'border-[#eceae3] bg-[#faf9f6] text-[#6e6c65]'
+                              className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold tabular-nums transition-opacity ${
+                                tierStyle.lightChip
+                              } ${isCurrent ? tierStyle.activeRing : ''} ${
+                                isDimmed ? 'opacity-55' : ''
                               }`}
                             >
-                              <span
-                                className={`h-1.5 w-1.5 rounded-full ${tierStyle.dot}`}
-                                aria-hidden="true"
-                              />
                               {tierStyle.label} {meta.tiers[index]}
                             </span>
                           );

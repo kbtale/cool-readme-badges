@@ -77,10 +77,10 @@ describe('README Marker Injection & Individual SVG Output', () => {
 
     expect(Object.keys(files)).toEqual(['starMagnet.svg']);
     expect(files['starMagnet.svg']).toContain('<svg');
-    expect(files['starMagnet.svg']).toContain('viewBox="0 0 140 182"');
+    expect(files['starMagnet.svg']).toContain('viewBox="0 0 140 162"');
     expect(files['starMagnet.svg']).toContain('Star Magnet');
     expect(files['starMagnet.svg']).toContain('101 total stars');
-    expect(files['starMagnet.svg']).toContain('BRONZE');
+    expect(files['starMagnet.svg']).toContain('--t-bronze-mid');
 
     const md = buildBadgesMarkdown('individual', 'badges', ['starMagnet']);
     expect(md).toBe('<img src="./badges/starMagnet.svg" alt="Star Magnet" />');
