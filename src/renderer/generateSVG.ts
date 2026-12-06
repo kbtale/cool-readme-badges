@@ -10,7 +10,7 @@ import { truncateText } from './themes/utils.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
 
 const STAT_FOOTER_HEIGHT = 24;
-export const DEFAULT_SVG_SCALE = 0.7;
+export const DEFAULT_SVG_SCALE = 0.763;
 
 export interface ThemeConfig {
   bgColor?: string;
@@ -288,7 +288,7 @@ export function generateIndividualSVGs(
 }
 
 export const README_BADGES_REPO_URL = 'https://github.com/kbtale/cool-readme-badges';
-export const README_BADGES_TITLE = 'My Awesome Readme Badges';
+export const README_BADGES_TITLE = 'My Cool Badges';
 export const README_BADGES_COMMENT =
   '<!-- These badges correspond to Cool Readme Badges. Visit https://github.com/kbtale/cool-readme-badges for more information. -->';
 
@@ -300,15 +300,15 @@ const README_TITLE_LIGHT_URL =
 function buildReadmeHeaderBlock(): string {
   return [
     README_BADGES_COMMENT,
-    '<p align="center">',
+    '<h2 align="center">',
     `  <a href="${README_BADGES_REPO_URL}" title="Cool Readme Badges">`,
     '    <picture>',
     `      <source media="(prefers-color-scheme: dark)" srcset="${README_TITLE_DARK_URL}" />`,
     `      <source media="(prefers-color-scheme: light)" srcset="${README_TITLE_LIGHT_URL}" />`,
-    `      <img src="${README_TITLE_LIGHT_URL}" alt="${README_BADGES_TITLE}" width="320" height="32" />`,
+    `      <img src="${README_TITLE_LIGHT_URL}" alt="${README_BADGES_TITLE}" width="210" height="34" />`,
     '    </picture>',
     '  </a>',
-    '</p>',
+    '</h2>',
   ].join('\n');
 }
 

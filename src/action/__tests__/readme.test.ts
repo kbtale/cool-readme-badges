@@ -29,6 +29,7 @@ describe('README Marker Injection & Individual SVG Output', () => {
     expect(result.appended).toBe(false);
     expect(result.updated).toBe(true);
     expect(result.content).toContain(README_BADGES_COMMENT);
+    expect(result.content).toContain('<h2 align="center">');
     expect(result.content).toContain(`<a href="${README_BADGES_REPO_URL}" title="Cool Readme Badges">`);
     expect(result.content).toContain(`alt="${README_BADGES_TITLE}"`);
     expect(result.content).toContain('<img src="./badges.svg" alt="GitHub Achievement Badges" />');
