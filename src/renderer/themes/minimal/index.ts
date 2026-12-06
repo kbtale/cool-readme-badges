@@ -1,6 +1,10 @@
 import { minimalIcons } from '../../icons/minimalIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import {
+  isMetallicTier,
+  renderTierMaterialDefs,
+  renderTierTextureOverlay,
+} from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderMinimalCard(ctx: BadgeRenderContext): string {
@@ -20,7 +24,8 @@ function renderMinimalCard(ctx: BadgeRenderContext): string {
       <text x="70" y="122" text-anchor="middle" class="minimal-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
   if (!activeTier) {
     return `
       <rect x="0.5" y="0.5" width="139" height="139" rx="6" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />

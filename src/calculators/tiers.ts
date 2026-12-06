@@ -6,13 +6,14 @@ import type {
   BadgeTier,
 } from './types.js';
 
-export type TierThresholds = readonly [number, number, number, number];
+export type TierThresholds = readonly [number, number, number, number, number];
 
 export const TIER_ORDER: Record<BadgeTier, number> = {
-  bronze: 1,
-  silver: 2,
-  gold: 3,
-  obsidian: 4,
+  base: 1,
+  bronze: 2,
+  silver: 3,
+  gold: 4,
+  obsidian: 5,
 };
 
 export const CATEGORY_ORDER: Record<BadgeCategory, number> = {
@@ -26,27 +27,31 @@ export const CATEGORY_ORDER: Record<BadgeCategory, number> = {
 export function resolveTier(
   value: number,
   thresholds: TierThresholds,
-  strictBronze: boolean = false
+  strictBase: boolean = false
 ): BadgeTier | null {
-  const [bronze, silver, gold, obsidian] = thresholds;
+  const [base, bronze, silver, gold, obsidian] = thresholds;
   if (value >= obsidian) return 'obsidian';
   if (value >= gold) return 'gold';
   if (value >= silver) return 'silver';
-  if (strictBronze ? value > bronze : value >= bronze) return 'bronze';
+  if (value >= bronze) return 'bronze';
+  if (strictBase ? value > base : value >= base) return 'base';
   return null;
 }
 
 export function buildProgress(
   value: number,
   thresholds: TierThresholds,
-  strictBronze: boolean = false
+  strictBase: boolean = false
 ): BadgeProgress {
-  const [bronze, silver, gold, obsidian] = thresholds;
+  const [base, bronze, silver, gold, obsidian] = thresholds;
   const clampedCurrent = Math.max(0, Math.round(value));
-  const tier = resolveTier(value, thresholds, strictBronze);
+  const tier = resolveTier(value, thresholds, strictBase);
 
   if (!tier) {
-    return { current: clampedCurrent, target: strictBronze ? bronze + 1 : bronze };
+    return { current: clampedCurrent, target: strictBase ? base + 1 : base };
+  }
+  if (tier === 'base') {
+    return { current: clampedCurrent, target: bronze };
   }
   if (tier === 'bronze') {
     return { current: clampedCurrent, target: silver };

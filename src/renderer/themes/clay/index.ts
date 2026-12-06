@@ -1,6 +1,10 @@
 import { claySculptures } from '../../icons/clayIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import {
+  isMetallicTier,
+  renderTierMaterialDefs,
+  renderTierTextureOverlay,
+} from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderClayCard(ctx: BadgeRenderContext): string {
@@ -24,7 +28,8 @@ function renderClayCard(ctx: BadgeRenderContext): string {
       <text x="70" y="121" text-anchor="middle" class="clay-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
   const tileFill = activeTier ? `url(#${p}-trbg)` : `url(#${p}-tile)`;
   const titleFillAttr = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';
   const tierDefs = activeTier ? renderTierMaterialDefs(p, activeTier) : '';

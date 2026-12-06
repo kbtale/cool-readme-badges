@@ -10,11 +10,11 @@ export interface LanguageBadgeResult {
   stackSpecialist: boolean;
 }
 
-const POLYGLOT_THRESHOLDS = [5, 7, 10, 15] as const;
-const OMNIGLOT_THRESHOLDS = [10, 12, 16, 20] as const;
-const WORDSMITH_THRESHOLDS = [25, 40, 60, 80] as const;
-const CODE_DIET_THRESHOLDS = [128, 300, 1000, 5000] as const;
-const STACK_SPECIALIST_THRESHOLDS = [15, 30, 50, 80] as const;
+const POLYGLOT_THRESHOLDS = [5, 7, 10, 13, 16] as const;
+const OMNIGLOT_THRESHOLDS = [10, 12, 15, 18, 22] as const;
+const WORDSMITH_THRESHOLDS = [25, 35, 50, 65, 80] as const;
+const CODE_DIET_THRESHOLDS = [128, 300, 750, 2000, 5000] as const;
+const STACK_SPECIALIST_THRESHOLDS = [15, 25, 40, 65, 100] as const;
 
 interface LanguageMetrics {
   significantLanguagesCount: number;

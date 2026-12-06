@@ -48,7 +48,7 @@ describe('SVG Theme Renderer', () => {
       expect(svg).not.toContain('GOLD');
       expect(svg).not.toContain('SILVER');
       expect(svg).not.toContain('BRONZE');
-      expect(svg).toContain('--t-obsidian-mid: #221044');
+      expect(svg).toContain('--t-obsidian-mid: #1c0b3a');
       expect(svg).toContain('class="badge-stat"');
 
       for (const id of ALL_BADGE_IDS) {
@@ -179,16 +179,25 @@ describe('SVG Theme Renderer', () => {
 
     expect(withBoth).toContain('viewBox="0 0 140 162"');
     expect(withBoth).toContain('42% peak');
-    expect(withBoth).toContain('-ttex');
+    expect(withBoth).toContain('-obs-irid');
     expect(statsOnly).toContain('viewBox="0 0 140 162"');
     expect(statsOnly).toContain('42% peak');
-    expect(statsOnly).not.toContain('-ttex');
+    expect(statsOnly).not.toContain('-obs-irid');
     expect(tiersOnly).toContain('viewBox="0 0 140 140"');
     expect(tiersOnly).not.toContain('42% peak');
-    expect(tiersOnly).toContain('-ttex');
+    expect(tiersOnly).toContain('-obs-irid');
     expect(neither).toContain('viewBox="0 0 140 140"');
     expect(neither).not.toContain('42% peak');
-    expect(neither).not.toContain('-ttex');
+    expect(neither).not.toContain('-obs-irid');
+
+    const baseEval: BadgeEvaluation = {
+      ...makeEvaluation('archivist', true),
+      tier: 'base',
+    };
+    const baseSvg = generateSVG([baseEval], 'clay', 'light');
+    expect(baseSvg).not.toContain('-obs-irid');
+    expect(baseSvg).not.toContain('-ttex');
+    expect(baseSvg).not.toContain('-trbg');
   });
 
   it('tracks explicit dataSource metadata across all 30 badges', () => {

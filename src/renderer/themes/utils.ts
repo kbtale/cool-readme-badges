@@ -18,6 +18,7 @@ export function truncateText(value: string, maxChars: number): string {
 
 export function getTierColorVar(tier: BadgeTier | null): string {
   if (!tier) return 'var(--badge-locked-text)';
+  if (tier === 'base') return 'var(--badge-muted)';
   return `var(--tier-${tier})`;
 }
 

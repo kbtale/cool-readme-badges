@@ -25,7 +25,7 @@ Automated SVG developer achievement badges for your GitHub profile README. Power
 ## Why Cool Readme Badges?
 
 - **GitHub App or self-hosted Action:** Install directly from [badges.carlosblog.com](https://badges.carlosblog.com/) with zero YAML files, or run it yourself via GitHub Actions. Either way, static self-contained SVG files are committed directly to your profile repository.
-- **30 tiered developer achievements with live metrics:** Every badge levels up across Bronze, Silver, Gold, and Obsidian tiers with personal stat captions beneath each badge.
+- **30 tiered developer achievements with live metrics:** Every badge unlocks at clean Base and levels up through Bronze, Silver, Gold, and volcanic Obsidian card materials with personal stat captions beneath each badge.
 - **8 GitHub-Camo-safe themes:** Handcrafted pure SVG themes (`clay`, `sticker`, `characters`, `retro-pixel`, `blueprint`, `basic`, `minimal`, `high-contrast`) supporting `dark`, `light`, and `auto` (`prefers-color-scheme`) color modes.
 - **Interactive Web Badge Studio:** Preview any GitHub profile live in your browser (18 badges in instant preview, all 30 with full 365-day accuracy via the GitHub App), test custom hex palettes with WCAG contrast checks, curate badges, download SVGs, and manage your README badges at [badges.carlosblog.com](https://badges.carlosblog.com/).
 
@@ -79,7 +79,7 @@ Everything else is automatic:
 
 ## Badge Glossary
 
-All 30 achievements evaluated from your GitHub profile, each with Bronze, Silver, Gold, and Obsidian tiers. Installing the GitHub App or GitHub Action automatically tracks all 30 badges with full 365-day accuracy; in unauthenticated Web Studio preview, 18 badges work in instant preview, 9 use recent public activity, and 3 (`necromancer`, `teamPlayer`, `soloArtist`) require the GitHub App.
+All 30 achievements evaluated from your GitHub profile, unlocking at Base and leveling up through Bronze, Silver, Gold, and Obsidian material finishes. Installing the GitHub App or GitHub Action automatically tracks all 30 badges with full 365-day accuracy; in unauthenticated Web Studio preview, 18 badges work in instant preview, 9 use recent public activity, and 3 (`necromancer`, `teamPlayer`, `soloArtist`) require the GitHub App.
 
 ### Temporal
 
@@ -208,7 +208,7 @@ Common flags:
 - `--columns <n>`: Number of grid columns (default: `4`).
 - `--show-locked`: Include muted locked badges.
 - `--hide-stats`: Hide key metric captions below each badge card.
-- `--hide-tiers`: Hide Bronze, Silver, Gold, and Obsidian tier pills.
+- `--hide-tiers`: Disable Bronze, Silver, Gold, and Obsidian card material textures (render all badges in clean Base finish).
 - `--output-mode <grid|individual>`: Single grid SVG or one SVG per badge.
 - `--include <ids>`, `--exclude <ids>`, `--max <n>`, `--sort <default|tier|category>`: Curate and order badges.
 - `--out <path>`: Output file path (grid) or directory (individual).
@@ -232,7 +232,7 @@ Common flags:
 | `sort_by` | `default` | Sort order: `default`, `tier`, or `category`. |
 | `show_locked` | `false` | Render locked badges with progress indicators (`true` or `false`). |
 | `show_stats` | `true` | Render live key metric captions beneath each badge card (`true` or `false`). |
-| `show_tiers` | `true` | Render Bronze, Silver, Gold, and Obsidian tier pills (`true` or `false`). |
+| `show_tiers` | `true` | Apply Bronze, Silver, Gold, and Obsidian card material textures above Base tier (`true` or `false`). |
 | `theme_config` | *(none)* | Optional JSON string of hex overrides (`bgColor`, `textColor`, `accentColor`, `borderColor`, `mutedColor`). |
 | `readme_path` | *(none)* | Optional README path for automatic marker injection. |
 | `commit_changes` | `true` | Commit and push generated files back to the repository. |

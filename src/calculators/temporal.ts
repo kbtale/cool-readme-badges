@@ -13,11 +13,11 @@ export interface TemporalBadgeResult {
   timezone: string;
 }
 
-const NIGHT_OWL_THRESHOLDS = [20, 35, 50, 70] as const;
-const EARLY_BIRD_THRESHOLDS = [20, 35, 50, 70] as const;
-const WEEKEND_WARRIOR_THRESHOLDS = [50, 65, 80, 90] as const;
-const MARATHONER_THRESHOLDS = [30, 60, 120, 365] as const;
-const SPRINTER_THRESHOLDS = [50, 100, 200, 400] as const;
+const NIGHT_OWL_THRESHOLDS = [20, 30, 45, 60, 75] as const;
+const EARLY_BIRD_THRESHOLDS = [20, 30, 45, 60, 75] as const;
+const WEEKEND_WARRIOR_THRESHOLDS = [50, 60, 72, 82, 90] as const;
+const MARATHONER_THRESHOLDS = [30, 60, 100, 200, 365] as const;
+const SPRINTER_THRESHOLDS = [50, 100, 175, 300, 500] as const;
 
 function isValidTimezone(tz: string): boolean {
   try {

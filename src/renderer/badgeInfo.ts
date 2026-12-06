@@ -7,7 +7,7 @@ export interface BadgeMetadata {
   category: BadgeCategory;
   dataSource: BadgeDataSource;
   dataSourceNote: string;
-  tiers: readonly [string, string, string, string];
+  tiers: readonly [string, string, string, string, string];
 }
 
 export const badgeRegistry: Record<string, BadgeMetadata> = {
@@ -18,7 +18,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'temporal',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview uses recent public pushes; full 365-day commit history unlocks with the GitHub App.',
-    tiers: ['20%', '35%', '50%', '70%'],
+    tiers: ['20%', '30%', '45%', '60%', '75%'],
   },
   earlyBird: {
     id: 'earlyBird',
@@ -27,7 +27,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'temporal',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview uses recent public pushes; full 365-day commit history unlocks with the GitHub App.',
-    tiers: ['20%', '35%', '50%', '70%'],
+    tiers: ['20%', '30%', '45%', '60%', '75%'],
   },
   weekendWarrior: {
     id: 'weekendWarrior',
@@ -36,7 +36,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'temporal',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview uses recent public pushes; full 365-day commit history unlocks with the GitHub App.',
-    tiers: ['50%', '65%', '80%', '90%'],
+    tiers: ['50%', '60%', '72%', '82%', '90%'],
   },
   marathoner: {
     id: 'marathoner',
@@ -45,7 +45,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'temporal',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview only checks recent public events; full 365-day streaks unlock with the GitHub App.',
-    tiers: ['30d', '60d', '120d', '365d'],
+    tiers: ['30d', '60d', '100d', '200d', '365d'],
   },
   sprinter: {
     id: 'sprinter',
@@ -54,7 +54,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'temporal',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview only checks recent public events; full 365-day daily counts unlock with the GitHub App.',
-    tiers: ['50/d', '100/d', '200/d', '400/d'],
+    tiers: ['50/d', '100/d', '175/d', '300/d', '500/d'],
   },
 
   polyglot: {
@@ -64,7 +64,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'language',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview estimates from primary repo languages; exact language bytes unlock with the GitHub App.',
-    tiers: ['5', '7', '10', '15'],
+    tiers: ['5', '7', '10', '13', '16'],
   },
   omniglot: {
     id: 'omniglot',
@@ -73,7 +73,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'language',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview estimates from primary repo languages; exact language bytes unlock with the GitHub App.',
-    tiers: ['10', '12', '16', '20'],
+    tiers: ['10', '12', '15', '18', '22'],
   },
   wordsmith: {
     id: 'wordsmith',
@@ -82,7 +82,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'language',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview estimates from primary repo languages; exact Markdown share unlocks with the GitHub App.',
-    tiers: ['25%', '40%', '60%', '80%'],
+    tiers: ['25%', '35%', '50%', '65%', '80%'],
   },
   codeDiet: {
     id: 'codeDiet',
@@ -91,7 +91,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'language',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['128★', '300★', '1k★', '5k★'],
+    tiers: ['128★', '300★', '750★', '2k★', '5k★'],
   },
   stackSpecialist: {
     id: 'stackSpecialist',
@@ -100,7 +100,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'language',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['15', '30', '50', '80'],
+    tiers: ['15', '25', '40', '65', '100'],
   },
 
   mergeMaster: {
@@ -110,7 +110,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview for public PRs; includes private repos with the GitHub App.',
-    tiers: ['50', '150', '400', '1k'],
+    tiers: ['50', '125', '300', '750', '1.5k'],
   },
   hawkEye: {
     id: 'hawkEye',
@@ -119,7 +119,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview for public reviews; includes private repos with the GitHub App.',
-    tiers: ['50', '150', '400', '1k'],
+    tiers: ['50', '125', '300', '750', '1.5k'],
   },
   bugHunter: {
     id: 'bugHunter',
@@ -128,7 +128,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview for public issues; includes private repos with the GitHub App.',
-    tiers: ['50', '150', '400', '1k'],
+    tiers: ['50', '125', '300', '750', '1.5k'],
   },
   necromancer: {
     id: 'necromancer',
@@ -137,7 +137,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'graphql-only',
     dataSourceNote: 'Requires GitHub App: GitHub does not share issue close history in quick preview.',
-    tiers: ['1y', '2y', '3y', '5y'],
+    tiers: ['1y', '1.5y', '2y', '3y', '5y'],
   },
   teamPlayer: {
     id: 'teamPlayer',
@@ -146,7 +146,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'graphql-only',
     dataSourceNote: 'Requires GitHub App: GitHub does not share repository member counts in quick preview.',
-    tiers: ['10', '25', '50', '100'],
+    tiers: ['10', '20', '40', '75', '150'],
   },
   explorer: {
     id: 'explorer',
@@ -155,7 +155,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'rest-partial',
     dataSourceNote: 'Quick preview checks recent public activity; full history unlocks with the GitHub App.',
-    tiers: ['10', '20', '35', '50'],
+    tiers: ['10', '20', '35', '60', '100'],
   },
   stargazer: {
     id: 'stargazer',
@@ -164,7 +164,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'collaboration',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['100', '300', '750', '2k'],
+    tiers: ['100', '250', '600', '1.5k', '3k'],
   },
 
   starMagnet: {
@@ -174,7 +174,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['100', '500', '2k', '10k'],
+    tiers: ['100', '500', '1.5k', '5k', '15k'],
   },
   trendSetter: {
     id: 'trendSetter',
@@ -183,7 +183,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['128/mo', '300/mo', '750/mo', '2k/mo'],
+    tiers: ['128/mo', '250/mo', '500/mo', '1.2k/mo', '2.5k/mo'],
   },
   socialButterfly: {
     id: 'socialButterfly',
@@ -192,7 +192,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['50', '150', '500', '1k'],
+    tiers: ['50', '125', '300', '750', '1.5k'],
   },
   soloArtist: {
     id: 'soloArtist',
@@ -201,7 +201,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'graphql-only',
     dataSourceNote: 'Requires GitHub App: GitHub does not share per-repository commit counts in quick preview.',
-    tiers: ['500', '1.5k', '4k', '10k'],
+    tiers: ['500', '1.2k', '3k', '6k', '12k'],
   },
   archivist: {
     id: 'archivist',
@@ -210,7 +210,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['5', '10', '20', '40'],
+    tiers: ['5', '10', '20', '35', '60'],
   },
   githubVeteran: {
     id: 'githubVeteran',
@@ -219,7 +219,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['5y', '8y', '12y', '15y'],
+    tiers: ['5y', '7y', '10y', '13y', '16y'],
   },
   prolificBuilder: {
     id: 'prolificBuilder',
@@ -228,7 +228,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['25', '50', '100', '200'],
+    tiers: ['25', '50', '90', '150', '250'],
   },
   forkMagnet: {
     id: 'forkMagnet',
@@ -237,7 +237,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'milestones',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['25', '100', '350', '1k'],
+    tiers: ['25', '75', '250', '750', '2k'],
   },
 
   liveShipper: {
@@ -247,7 +247,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'craft',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['5', '12', '25', '50'],
+    tiers: ['5', '10', '20', '35', '60'],
   },
   openSourceCitizen: {
     id: 'openSourceCitizen',
@@ -256,7 +256,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'craft',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['5', '12', '25', '50'],
+    tiers: ['5', '10', '20', '35', '60'],
   },
   longTermMaintainer: {
     id: 'longTermMaintainer',
@@ -265,7 +265,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'craft',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['2y', '4y', '6y', '10y'],
+    tiers: ['2y', '4y', '6y', '8y', '12y'],
   },
   activeFleet: {
     id: 'activeFleet',
@@ -274,7 +274,7 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'craft',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['6', '12', '20', '35'],
+    tiers: ['6', '10', '18', '28', '45'],
   },
   topicTagger: {
     id: 'topicTagger',
@@ -283,6 +283,6 @@ export const badgeRegistry: Record<string, BadgeMetadata> = {
     category: 'craft',
     dataSource: 'rest',
     dataSourceNote: 'Works in instant preview and with the GitHub App.',
-    tiers: ['15', '35', '60', '100'],
+    tiers: ['15', '30', '55', '85', '120'],
   },
 };

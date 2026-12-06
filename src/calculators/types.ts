@@ -2,7 +2,7 @@ export type BadgeCategory = 'temporal' | 'language' | 'collaboration' | 'milesto
 
 export type BadgeDataSource = 'rest' | 'rest-partial' | 'graphql-only';
 
-export type BadgeTier = 'bronze' | 'silver' | 'gold' | 'obsidian';
+export type BadgeTier = 'base' | 'bronze' | 'silver' | 'gold' | 'obsidian';
 
 export type BadgeSortBy = 'default' | 'tier' | 'category';
 
