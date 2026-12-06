@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="crb-do8p3j" viewBox="0 0 920 340" width="644" height="238">
+<svg xmlns="http://www.w3.org/2000/svg" class="crb-do8p3j" viewBox="0 0 920 344" width="644" height="241">
   
   <style>
     .crb-do8p3j {
@@ -55,7 +55,7 @@
     }
     .crb-do8p3j .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
     .crb-do8p3j .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    .crb-do8p3j .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }
+    .crb-do8p3j .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
     .bp-title { fill: var(--badge-text); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.8px; font-weight: 700; letter-spacing: 0.05em; }
   
   </style>
@@ -174,7 +174,7 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-obsidian-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-obsidian-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-obsidian-text)">MARATHONER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">370D STREAK</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">370D STREAK</text>
     </g>
     <g transform="translate(156, 0)" role="img" aria-labelledby="title-starMagnet desc-starMagnet">
       <title id="title-starMagnet">Star Magnet</title>
@@ -290,7 +290,7 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-obsidian-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-obsidian-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-obsidian-text)">STAR MAGNET</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">16.4K TOTAL STARS</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">16.4K TOTAL STARS</text>
     </g>
     <g transform="translate(312, 0)" role="img" aria-labelledby="title-sprinter desc-sprinter">
       <title id="title-sprinter">Sprinter</title>
@@ -368,7 +368,7 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-gold-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-gold-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-gold-text)">SPRINTER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">320/DAY PEAK</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">320/DAY PEAK</text>
     </g>
     <g transform="translate(468, 0)" role="img" aria-labelledby="title-mergeMaster desc-mergeMaster">
       <title id="title-mergeMaster">Merge Master</title>
@@ -446,7 +446,7 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-gold-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-gold-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-gold-text)">MERGE MASTER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">820 MERGED PRS</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">820 MERGED PRS</text>
     </g>
     <g transform="translate(624, 0)" role="img" aria-labelledby="title-githubVeteran desc-githubVeteran">
       <title id="title-githubVeteran">GitHub Veteran</title>
@@ -519,7 +519,7 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-silver-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-silver-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-silver-text)">GITHUB VETERAN</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">11Y ON GITHUB</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">11Y ON GITHUB</text>
     </g>
     <g transform="translate(780, 0)" role="img" aria-labelledby="title-polyglot desc-polyglot">
       <title id="title-polyglot">Polyglot</title>
@@ -592,9 +592,9 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-silver-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-silver-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-silver-text)">POLYGLOT</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">11 LANGUAGES</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">11 LANGUAGES</text>
     </g>
-    <g transform="translate(0, 178)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
+    <g transform="translate(0, 180)" role="img" aria-labelledby="title-forkMagnet desc-forkMagnet">
       <title id="title-forkMagnet">Fork Magnet</title>
       <desc id="desc-forkMagnet">25+ total forks across owned repos</desc>
       
@@ -669,9 +669,9 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--t-bronze-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--t-bronze-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--t-bronze-text)">FORK MAGNET</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">140 TOTAL FORKS</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">140 TOTAL FORKS</text>
     </g>
-    <g transform="translate(156, 178)" role="img" aria-labelledby="title-weekendWarrior desc-weekendWarrior">
+    <g transform="translate(156, 180)" role="img" aria-labelledby="title-weekendWarrior desc-weekendWarrior">
       <title id="title-weekendWarrior">Weekend Warrior</title>
       <desc id="desc-weekendWarrior">Over 50% commits on weekends</desc>
       
@@ -707,9 +707,9 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--badge-text)">WEEKEND WARRIOR</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">58% ON WEEKENDS</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">58% ON WEEKENDS</text>
     </g>
-    <g transform="translate(312, 178)" role="img" aria-labelledby="title-omniglot desc-omniglot">
+    <g transform="translate(312, 180)" role="img" aria-labelledby="title-omniglot desc-omniglot">
       <title id="title-omniglot">Omniglot</title>
       <desc id="desc-omniglot">Used 10+ languages &gt;1%</desc>
       
@@ -745,9 +745,9 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--badge-text)">OMNIGLOT</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">11 LANGUAGES</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">11 LANGUAGES</text>
     </g>
-    <g transform="translate(468, 178)" role="img" aria-labelledby="title-wordsmith desc-wordsmith">
+    <g transform="translate(468, 180)" role="img" aria-labelledby="title-wordsmith desc-wordsmith">
       <title id="title-wordsmith">Wordsmith</title>
       <desc id="desc-wordsmith">Over 25% of code is Markdown/Text</desc>
       
@@ -783,9 +783,9 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--badge-text)">WORDSMITH</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">32% MARKDOWN</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">32% MARKDOWN</text>
     </g>
-    <g transform="translate(624, 178)" role="img" aria-labelledby="title-topicTagger desc-topicTagger">
+    <g transform="translate(624, 180)" role="img" aria-labelledby="title-topicTagger desc-topicTagger">
       <title id="title-topicTagger">Topic Tagger</title>
       <desc id="desc-topicTagger">15+ unique GitHub topics across 5+ repos</desc>
       
@@ -821,9 +821,9 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--badge-text)">TOPIC TAGGER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">26 TOPICS</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">26 TOPICS</text>
     </g>
-    <g transform="translate(780, 178)" role="img" aria-labelledby="title-necromancer desc-necromancer">
+    <g transform="translate(780, 180)" role="img" aria-labelledby="title-necromancer desc-necromancer">
       <title id="title-necromancer">Necromancer</title>
       <desc id="desc-necromancer">Resolved 365+ day old issue</desc>
       
@@ -859,6 +859,6 @@
     <line x1="5.5" y1="106" x2="134.5" y2="106" style="stroke: var(--badge-border)" stroke-width="0.9" opacity="0.85" />
     <line x1="5.5" y1="108.5" x2="134.5" y2="108.5" style="stroke: var(--badge-border)" stroke-width="0.45" opacity="0.45" />
     <text x="70" y="124" text-anchor="middle" class="bp-title" style="fill: var(--badge-text)">NECROMANCER</text>
-      <text x="70" y="156" text-anchor="middle" class="badge-stat">458D OLD ISSUE</text>
+      <text x="70" y="158" text-anchor="middle" class="badge-stat">458D OLD ISSUE</text>
     </g>
 </svg>

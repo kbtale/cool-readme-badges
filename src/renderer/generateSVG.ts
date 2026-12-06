@@ -9,7 +9,7 @@ import {
 import { truncateText } from './themes/utils.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
 
-const STAT_FOOTER_HEIGHT = 22;
+const STAT_FOOTER_HEIGHT = 24;
 export const DEFAULT_SVG_SCALE = 0.7;
 
 export interface ThemeConfig {
@@ -130,12 +130,12 @@ function computeScopeId(
 
 function buildStatStyleRule(scopeClass: string, themeName: string): string {
   if (themeName === 'retro-pixel' || themeName === 'blueprint') {
-    return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }`;
+    return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }`;
   }
   if (themeName === 'high-contrast') {
-    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }`;
+    return `.${scopeClass} .badge-stat { fill: var(--badge-text); font-family: var(--font-family); font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }`;
   }
-  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }`;
+  return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }`;
 }
 
 export function generateSVG(
@@ -237,10 +237,10 @@ export function generateSVG(
     const safeDesc = escapeXml(meta.description);
     const ariaLabels = `title-${meta.id} desc-${meta.id}`;
     const rawStat = isMonospaceTheme ? ctx.statLabel.toUpperCase() : ctx.statLabel;
-    const safeStat = escapeXml(truncateText(rawStat, 21));
+    const safeStat = escapeXml(truncateText(rawStat, 20));
     const statFillAttr = ctx.unlocked ? '' : ' fill="var(--badge-locked-text)"';
     const statFooter = shouldShowStats
-      ? `\n      <text x="70" y="156" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
+      ? `\n      <text x="70" y="158" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
       : '';
 
     return `

@@ -151,60 +151,59 @@ const TIER_STYLES: ReadonlyArray<{
   key: BadgeTier;
   label: string;
   finish: string;
-  barColor: string;
-  activeCell: string;
-  lightChip: string;
-  darkChip: string;
+  stepSurface: string;
+  stepValue: string;
+  stepLabel: string;
   activeRing: string;
 }> = [
   {
     key: 'base',
     label: 'Base',
     finish: 'Clean signature tile · First unlock',
-    barColor: 'bg-[#cfccc2]',
-    activeCell: 'bg-[#f4f2ec] text-[#111110]',
-    lightChip: 'border-[#d6d3cb] bg-[#f7f6f2] text-[#3f3e39]',
-    darkChip: 'border-[#334155] bg-[#1e2430] text-[#e2e8f0]',
+    stepSurface:
+      'border-[#e2dfd6] bg-white hover:border-[#c9c5b8]',
+    stepValue: 'text-[#1c1b18]',
+    stepLabel: 'text-[#78766d]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
   },
   {
     key: 'bronze',
     label: 'Bronze',
     finish: 'Hand-forged architectural bronze',
-    barColor: 'bg-[#c27337]',
-    activeCell: 'bg-[#fdf1e3] text-[#351a07]',
-    lightChip: 'border-[#ad6329]/50 bg-gradient-to-br from-[#fef5ea] via-[#efd0ad] to-[#d9a471] text-[#351a07]',
-    darkChip: 'border-[#d48648]/65 bg-gradient-to-br from-[#61371e] via-[#381e0f] to-[#1b0d06] text-[#fef4e8]',
+    stepSurface:
+      'border-[#d9a87a]/55 bg-gradient-to-b from-[#fefaf5] to-[#f6e4ce] hover:border-[#b56c32]/70',
+    stepValue: 'text-[#3a1c08]',
+    stepLabel: 'text-[#8c4f1e]',
     activeRing: 'ring-1 ring-[#ad6329] shadow-xs',
   },
   {
     key: 'silver',
     label: 'Silver',
     finish: 'Anisotropic brushed titanium',
-    barColor: 'bg-[#7d93b0]',
-    activeCell: 'bg-[#edf2f8] text-[#0b1728]',
-    lightChip: 'border-[#687d99]/50 bg-gradient-to-br from-[#fdfeff] via-[#dfe8f3] to-[#becde0] text-[#0b1728]',
-    darkChip: 'border-[#a5b9d4]/65 bg-gradient-to-br from-[#4a5970] via-[#293447] to-[#131924] text-[#f8fafc]',
+    stepSurface:
+      'border-[#a8bacf]/60 bg-gradient-to-b from-[#fbfdff] to-[#e4ecf6] hover:border-[#687d99]/75',
+    stepValue: 'text-[#0e1c2f]',
+    stepLabel: 'text-[#4c607a]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
   },
   {
     key: 'gold',
     label: 'Gold',
     finish: '24K satin-milled sovereign bullion',
-    barColor: 'bg-[#d49b12]',
-    activeCell: 'bg-[#fef7d2] text-[#321e02]',
-    lightChip: 'border-[#b07b08]/55 bg-gradient-to-br from-[#fffee6] via-[#f8dc7c] to-[#e2b338] text-[#321e02]',
-    darkChip: 'border-[#f2bf1c]/70 bg-gradient-to-br from-[#6b4e14] via-[#3f2d08] to-[#1f1503] text-[#fefbe6]',
+    stepSurface:
+      'border-[#dbb035]/60 bg-gradient-to-b from-[#fffef5] to-[#faeba8] hover:border-[#b07b08]/80',
+    stepValue: 'text-[#362103]',
+    stepLabel: 'text-[#8c6106]',
     activeRing: 'ring-1 ring-[#b07b08] shadow-xs',
   },
   {
     key: 'obsidian',
     label: 'Obsidian',
     finish: 'Conchoidal volcanic dark-purple glass',
-    barColor: 'bg-[#6d28d9]',
-    activeCell: 'bg-[#eee5fc] text-[#13042a]',
-    lightChip: 'border-[#551eb0]/55 bg-gradient-to-br from-[#e7dff5] via-[#bfa7e6] to-[#9575d4] text-[#13042a]',
-    darkChip: 'border-[#a855f7]/75 bg-gradient-to-br from-[#3f1978] via-[#190836] to-[#090316] text-[#f6f3ff]',
+    stepSurface:
+      'border-[#9f75e8]/55 bg-gradient-to-b from-[#f7f2fe] to-[#e4d2fa] hover:border-[#6d28d9]/75',
+    stepValue: 'text-[#180533]',
+    stepLabel: 'text-[#5b21b6]',
     activeRing: 'ring-1 ring-[#551eb0] shadow-xs',
   },
 ];
@@ -388,6 +387,7 @@ export function App() {
   const [limitedNote, setLimitedNote] = useState<string | null>(null);
   const [guideCategory, setGuideCategory] = useState<BadgeGuideFilter>('all');
   const [guideQuery, setGuideQuery] = useState('');
+  const [guideTierOverrides, setGuideTierOverrides] = useState<Record<string, BadgeTier>>({});
   const [repoStars, setRepoStars] = useState<number | null>(null);
 
   const [usernameInput, setUsernameInput] = useState('');
@@ -532,18 +532,31 @@ export function App() {
   const badgeGuideThumbnails = useMemo(() => {
     const map: Record<string, string> = {};
     for (const entry of BADGE_GUIDE_ENTRIES) {
+      const overrideTier = guideTierOverrides[entry.id];
       const liveEval = dataSource !== 'demo' ? evaluationsById.get(entry.id) : undefined;
-      const input = liveEval && liveEval.unlocked ? liveEval : entry.id;
+      const input = overrideTier
+        ? {
+            id: entry.id,
+            category: entry.category,
+            unlocked: true,
+            tier: overrideTier,
+            statLabel: '',
+            progress: { current: 1, target: 1 },
+            score: 1,
+          }
+        : liveEval && liveEval.unlocked
+          ? liveEval
+          : entry.id;
       map[entry.id] = generateSVG([input], theme, previewModeKey, customTheme, {
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
         showStats: false,
-        showTiers: Boolean(liveEval && liveEval.unlocked && showTiers),
+        showTiers: Boolean(overrideTier || (liveEval && liveEval.unlocked && showTiers)),
         scale: 1,
       });
     }
     return map;
-  }, [theme, previewModeKey, customTheme, dataSource, evaluationsById, showTiers]);
+  }, [theme, previewModeKey, customTheme, dataSource, evaluationsById, showTiers, guideTierOverrides]);
 
   const visibleGuideEntries = useMemo(() => {
     let entries = BADGE_GUIDE_ENTRIES;
@@ -2424,17 +2437,17 @@ export function App() {
                 return (
                   <article
                     key={entry.id}
-                    className="flex items-start gap-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-[#cfcbb8] hover:shadow-[0_10px_24px_-14px_rgba(17,17,16,0.14)]"
+                    className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-x-4 rounded-2xl border border-[#e4e2dc] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-[#cfcbb8] hover:shadow-[0_10px_24px_-14px_rgba(17,17,16,0.14)]"
                   >
                     <div
-                      className={`badge-guide-thumb mt-0.5 flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl border ${
+                      className={`badge-guide-thumb mt-0.5 flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-xl border sm:row-span-2 ${
                         canvasBackdrop === 'dark'
                           ? 'border-[#21262d] bg-[#0d1117]'
                           : 'border-[#eceae3] bg-[#faf9f6]'
                       }`}
                       dangerouslySetInnerHTML={{ __html: badgeGuideThumbnails[entry.id] ?? '' }}
                     />
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-sm font-bold tracking-[-0.015em] text-[#111110]">
@@ -2469,32 +2482,58 @@ export function App() {
                         )}
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-[#5c5b57]">{entry.rule}</p>
+                    </div>
+                    <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
                       {meta?.tiers && (
                         <div
                           aria-label="Tier thresholds"
-                          className="mt-2.5 grid grid-cols-5 divide-x divide-[#eceae3] overflow-hidden rounded-lg border border-[#e4e2dc] bg-[#faf9f6]"
+                          className="mt-3 grid grid-cols-5 gap-1 rounded-xl border border-[#e8e5dc] bg-[#f6f5f0] p-1"
                         >
                           {TIER_STYLES.map((tierStyle, index) => {
-                            const isCurrent = showLiveStatus && evaluation.tier === tierStyle.key;
-                            const isDimmed = showLiveStatus && evaluation.tier !== tierStyle.key;
+                            const selectedOverride = guideTierOverrides[entry.id];
+                            const isPreviewed = selectedOverride === tierStyle.key;
+                            const isEarnedTier =
+                              !selectedOverride &&
+                              showLiveStatus &&
+                              evaluation.tier === tierStyle.key;
+                            const isActive = isPreviewed || isEarnedTier;
+                            const isDimmed =
+                              !selectedOverride &&
+                              showLiveStatus &&
+                              evaluation.tier !== tierStyle.key;
                             return (
-                              <div
+                              <button
                                 key={tierStyle.key}
-                                className={`flex flex-col items-center px-1 pb-1.5 text-center transition-opacity ${
-                                  isCurrent ? tierStyle.activeCell : 'bg-white/70 text-[#454440]'
-                                } ${isDimmed ? 'opacity-50' : ''}`}
+                                type="button"
+                                aria-pressed={isPreviewed}
+                                title={`Preview ${meta.title} in ${tierStyle.label} finish`}
+                                onClick={() =>
+                                  setGuideTierOverrides((prev) => {
+                                    if (prev[entry.id] === tierStyle.key) {
+                                      const next = { ...prev };
+                                      delete next[entry.id];
+                                      return next;
+                                    }
+                                    return { ...prev, [entry.id]: tierStyle.key };
+                                  })
+                                }
+                                className={`pressable flex min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-1.5 text-center transition-[border-color,box-shadow,opacity,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e7c66] ${
+                                  tierStyle.stepSurface
+                                } ${isActive ? tierStyle.activeRing : ''} ${
+                                  isDimmed ? 'opacity-55 hover:opacity-100' : ''
+                                }`}
                               >
                                 <span
-                                  className={`mb-1 h-[3px] w-full ${tierStyle.barColor}`}
-                                  aria-hidden="true"
-                                />
-                                <span className="text-[9px] font-semibold tracking-tight text-[#7b7971]">
-                                  {tierStyle.label}
-                                </span>
-                                <span className="font-mono text-[10px] font-bold tracking-tight tabular-nums text-[#111110]">
+                                  className={`whitespace-nowrap font-mono text-[10.5px] font-bold leading-tight tracking-tight tabular-nums sm:text-[11px] ${tierStyle.stepValue}`}
+                                >
                                   {meta.tiers[index]}
                                 </span>
-                              </div>
+                                <span
+                                  className={`mt-0.5 whitespace-nowrap text-[9.5px] font-semibold leading-none tracking-[0.01em] ${tierStyle.stepLabel}`}
+                                >
+                                  {tierStyle.label}
+                                </span>
+                              </button>
                             );
                           })}
                         </div>
