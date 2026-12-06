@@ -15,42 +15,42 @@
       --badge-locked-bg: #ddd6c7;
       --badge-locked-text: #64748b;
       --badge-locked-border: #cfc7b7;
-      --t-bronze-hi: #fef4e8;
-      --t-bronze-mid: #f0d3b2;
-      --t-bronze-lo: #d8a574;
-      --t-bronze-border: #b56c32;
-      --t-bronze-text: #381c09;
-      --t-bronze-tex: #9e531d;
-      --t-bronze-deep: #7c3910;
-      --t-bronze-sheen-a: #fff8ef;
-      --t-bronze-sheen-b: #e59a54;
-      --t-silver-hi: #fcfdff;
-      --t-silver-mid: #e1e9f4;
-      --t-silver-lo: #c0cfe2;
-      --t-silver-border: #7185a1;
-      --t-silver-text: #0c192b;
-      --t-silver-tex: #4e6380;
-      --t-silver-deep: #334155;
+      --t-bronze-hi: #fef5ea;
+      --t-bronze-mid: #efd0ad;
+      --t-bronze-lo: #d39b66;
+      --t-bronze-border: #ad6329;
+      --t-bronze-text: #351a07;
+      --t-bronze-tex: #964b17;
+      --t-bronze-deep: #6e300a;
+      --t-bronze-sheen-a: #fffaf3;
+      --t-bronze-sheen-b: #dd8e47;
+      --t-silver-hi: #fdfeff;
+      --t-silver-mid: #dfe8f3;
+      --t-silver-lo: #b8c8dd;
+      --t-silver-border: #687d99;
+      --t-silver-text: #0b1728;
+      --t-silver-tex: #475c78;
+      --t-silver-deep: #2c3a4f;
       --t-silver-sheen-a: #ffffff;
-      --t-silver-sheen-b: #94a3b8;
-      --t-gold-hi: #fffde3;
-      --t-gold-mid: #f9df86;
-      --t-gold-lo: #e2b33b;
-      --t-gold-border: #b8820c;
-      --t-gold-text: #352002;
-      --t-gold-tex: #996406;
-      --t-gold-deep: #713f12;
-      --t-gold-sheen-a: #fffef2;
-      --t-gold-sheen-b: #f59e0b;
-      --t-obsidian-hi: #ebe4f7;
-      --t-obsidian-mid: #c6b0ea;
-      --t-obsidian-lo: #a184db;
-      --t-obsidian-border: #5b21b6;
-      --t-obsidian-text: #14042c;
-      --t-obsidian-tex: #4c1d95;
-      --t-obsidian-deep: #24074d;
-      --t-obsidian-sheen-a: #c026d3;
-      --t-obsidian-sheen-b: #4f46e5;
+      --t-silver-sheen-b: #8ca0ba;
+      --t-gold-hi: #fffee6;
+      --t-gold-mid: #f8dc7c;
+      --t-gold-lo: #dcaa2e;
+      --t-gold-border: #b07b08;
+      --t-gold-text: #321e02;
+      --t-gold-tex: #8f5c04;
+      --t-gold-deep: #66380a;
+      --t-gold-sheen-a: #fffff2;
+      --t-gold-sheen-b: #eb9608;
+      --t-obsidian-hi: #e7dff5;
+      --t-obsidian-mid: #bfa7e6;
+      --t-obsidian-lo: #9575d4;
+      --t-obsidian-border: #551eb0;
+      --t-obsidian-text: #13042a;
+      --t-obsidian-tex: #481b91;
+      --t-obsidian-deep: #200547;
+      --t-obsidian-sheen-a: #be26d3;
+      --t-obsidian-sheen-b: #4742e6;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
     .crb-f4swrd .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
@@ -85,56 +85,61 @@
       
     <linearGradient id="crb-f4swrd-marathoner-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-obsidian-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-obsidian-mid)" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-marathoner-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-marathoner-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-obsidian-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-obsidian-mid)" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-marathoner-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-marathoner-obs-aura" cx="22%" cy="18%" r="74%">
+    <radialGradient id="crb-f4swrd-marathoner-obs-aura" cx="20%" cy="16%" r="76%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.26" />
-      <stop offset="48%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.12" />
+      <stop offset="46%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.14" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="crb-f4swrd-marathoner-obs-indigo" cx="84%" cy="84%" r="68%">
-      <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.28" />
-      <stop offset="55%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.14" />
+    <radialGradient id="crb-f4swrd-marathoner-obs-indigo" cx="84%" cy="86%" r="72%">
+      <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.32" />
+      <stop offset="52%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.18" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-marathoner-obs-irid" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0" />
-      <stop offset="30%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.22" />
-      <stop offset="50%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.32" />
-      <stop offset="68%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.26" />
+      <stop offset="26%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.24" />
+      <stop offset="48%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.36" />
+      <stop offset="68%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.3" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="crb-f4swrd-marathoner-obs-plane-hi" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
-      <stop offset="58%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.08" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="52%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.1" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="crb-f4swrd-marathoner-obs-plane-lo" x1="100%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.46" />
-      <stop offset="52%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.16" />
+      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.54" />
+      <stop offset="50%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.18" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="crb-f4swrd-marathoner-obs-vein" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.22" />
-      <stop offset="48%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.14" />
+    <linearGradient id="crb-f4swrd-marathoner-obs-vein" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.34" />
+      <stop offset="54%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.16" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="crb-f4swrd-marathoner-obs-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62" />
-      <stop offset="48%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.44" />
-      <stop offset="100%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.12" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68" />
+      <stop offset="48%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.46" />
+      <stop offset="100%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="crb-f4swrd-marathoner-obs-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="55%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
       <radialGradient id="crb-f4swrd-marathoner-outer" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fed7aa" />
@@ -153,21 +158,22 @@
     <g clip-path="url(#crb-f4swrd-marathoner-clip)">
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-marathoner-obs-aura)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-marathoner-obs-indigo)" />
-      <path d="M-4,-4 L94,-4 C74,26 48,46 18,62 L-4,72 Z" fill="url(#crb-f4swrd-marathoner-obs-plane-hi)" />
-      <path d="M98,-4 L144,-4 L144,44 C126,28 112,14 98,-4 Z" fill="url(#crb-f4swrd-marathoner-obs-vein)" />
-      <path d="M144,44 C118,60 94,82 76,112 L58,144 L144,144 Z" fill="url(#crb-f4swrd-marathoner-obs-plane-lo)" />
-      <path d="M-6,98 C24,84 54,62 82,34 C102,14 122,2 144,-4 L144,24 C120,38 96,58 72,84 C48,110 22,128 -6,142 Z" fill="url(#crb-f4swrd-marathoner-obs-irid)" />
-      <path d="M-4,56 C26,44 54,24 78,-4" fill="none" stroke="url(#crb-f4swrd-marathoner-obs-edge)" stroke-width="1.1" />
-      <path d="M-4,66 C28,54 58,34 86,2" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.28" />
-      <path d="M-4,77 C26,67 54,48 80,22" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="0.6" opacity="0.24" />
-      <path d="M52,144 C72,114 98,86 144,54" fill="none" stroke="url(#crb-f4swrd-marathoner-obs-edge)" stroke-width="1.05" opacity="0.78" />
-      <path d="M68,144 C88,118 110,94 144,70" fill="none" style="stroke: var(--t-obsidian-sheen-a)" stroke-width="0.6" opacity="0.38" />
+      <path d="M-4,-4 L96,-4 C76,26 48,48 16,64 L-4,74 Z" fill="url(#crb-f4swrd-marathoner-obs-plane-hi)" />
+      <path d="M92,-4 L144,-4 L144,48 C124,32 108,16 92,-4 Z" fill="url(#crb-f4swrd-marathoner-obs-vein)" />
+      <path d="M144,42 C116,58 92,82 74,114 L54,144 L144,144 Z" fill="url(#crb-f4swrd-marathoner-obs-plane-lo)" />
+      <path d="M-6,102 C24,86 56,64 84,34 C104,14 122,2 144,-4 L144,28 C120,42 96,62 72,88 C48,112 22,130 -6,144 Z" fill="url(#crb-f4swrd-marathoner-obs-irid)" />
+      <path d="M-4,54 C26,42 54,22 76,-4" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="1.8" opacity="0.34" />
+      <path d="M-4,56 C26,44 54,24 78,-4" fill="none" stroke="url(#crb-f4swrd-marathoner-obs-edge)" stroke-width="1.15" />
+      <path d="M-4,66 C28,54 58,34 86,2" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="1.1" opacity="0.22" />
+      <path d="M-4,67.5 C28,55.5 58,35.5 87.5,3.5" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.3" />
+      <path d="M-4,79 C26,68 54,50 82,22" fill="none" style="stroke: var(--t-obsidian-tex)" stroke-width="0.55" opacity="0.26" />
+      <path d="M50,144 C70,112 96,84 144,52" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="2" opacity="0.38" />
+      <path d="M52,144 C72,114 98,86 144,54" fill="none" stroke="url(#crb-f4swrd-marathoner-obs-edge)" stroke-width="1.1" opacity="0.82" />
+      <path d="M67,144 C87,118 110,94 144,69" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="1.1" opacity="0.24" />
+      <path d="M68.5,144 C88.5,118.5 111.5,95 144,70.5" fill="none" style="stroke: var(--t-obsidian-sheen-a)" stroke-width="0.65" opacity="0.42" />
       <path d="M84,144 C102,124 120,106 144,88" fill="none" stroke="#ffffff" stroke-width="0.55" opacity="0.24" />
-      <path d="M18,22 L19.5,26.5 L24,28 L19.5,29.5 L18,34 L16.5,29.5 L12,28 L16.5,26.5 Z" fill="#ffffff" opacity="0.52" />
-      <path d="M122,18 L123,21 L126,22 L123,23 L122,26 L121,23 L118,22 L121,21 Z" style="fill: var(--t-obsidian-sheen-a)" opacity="0.58" />
-      <circle cx="116" cy="96" r="1.2" fill="#ffffff" opacity="0.4" />
-      <circle cx="26" cy="96" r="1" style="fill: var(--t-obsidian-sheen-b)" opacity="0.48" />
-      <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-marathoner-tsheen)" opacity="0.52" />
+      <path d="M12,3.5 L94,3.5" fill="none" stroke="url(#crb-f4swrd-marathoner-obs-rim)" stroke-width="1.2" />
+      <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-marathoner-tsheen)" opacity="0.46" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-marathoner-glow)" />
     <g clip-path="url(#crb-f4swrd-marathoner-clip)">
@@ -209,56 +215,61 @@
       
     <linearGradient id="crb-f4swrd-starMagnet-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-obsidian-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-obsidian-mid)" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-starMagnet-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-starMagnet-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-obsidian-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-obsidian-mid)" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-starMagnet-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-starMagnet-obs-aura" cx="22%" cy="18%" r="74%">
+    <radialGradient id="crb-f4swrd-starMagnet-obs-aura" cx="20%" cy="16%" r="76%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.26" />
-      <stop offset="48%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.12" />
+      <stop offset="46%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.14" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="crb-f4swrd-starMagnet-obs-indigo" cx="84%" cy="84%" r="68%">
-      <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.28" />
-      <stop offset="55%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.14" />
+    <radialGradient id="crb-f4swrd-starMagnet-obs-indigo" cx="84%" cy="86%" r="72%">
+      <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.32" />
+      <stop offset="52%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.18" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-starMagnet-obs-irid" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0" />
-      <stop offset="30%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.22" />
-      <stop offset="50%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.32" />
-      <stop offset="68%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.26" />
+      <stop offset="26%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.24" />
+      <stop offset="48%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.36" />
+      <stop offset="68%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.3" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="crb-f4swrd-starMagnet-obs-plane-hi" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
-      <stop offset="58%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.08" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="52%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.1" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="crb-f4swrd-starMagnet-obs-plane-lo" x1="100%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.46" />
-      <stop offset="52%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.16" />
+      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.54" />
+      <stop offset="50%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.18" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="crb-f4swrd-starMagnet-obs-vein" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.22" />
-      <stop offset="48%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.14" />
+    <linearGradient id="crb-f4swrd-starMagnet-obs-vein" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0.34" />
+      <stop offset="54%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.16" />
       <stop offset="100%" style="stop-color: var(--t-obsidian-deep)" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="crb-f4swrd-starMagnet-obs-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62" />
-      <stop offset="48%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.44" />
-      <stop offset="100%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.12" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68" />
+      <stop offset="48%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.46" />
+      <stop offset="100%" style="stop-color: var(--t-obsidian-sheen-b)" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="crb-f4swrd-starMagnet-obs-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="55%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
       <radialGradient id="crb-f4swrd-starMagnet-star" cx="32%" cy="26%" r="72%">
     <stop offset="0%" stop-color="#fef9c3" />
@@ -273,21 +284,22 @@
     <g clip-path="url(#crb-f4swrd-starMagnet-clip)">
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-starMagnet-obs-aura)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-starMagnet-obs-indigo)" />
-      <path d="M-4,-4 L94,-4 C74,26 48,46 18,62 L-4,72 Z" fill="url(#crb-f4swrd-starMagnet-obs-plane-hi)" />
-      <path d="M98,-4 L144,-4 L144,44 C126,28 112,14 98,-4 Z" fill="url(#crb-f4swrd-starMagnet-obs-vein)" />
-      <path d="M144,44 C118,60 94,82 76,112 L58,144 L144,144 Z" fill="url(#crb-f4swrd-starMagnet-obs-plane-lo)" />
-      <path d="M-6,98 C24,84 54,62 82,34 C102,14 122,2 144,-4 L144,24 C120,38 96,58 72,84 C48,110 22,128 -6,142 Z" fill="url(#crb-f4swrd-starMagnet-obs-irid)" />
-      <path d="M-4,56 C26,44 54,24 78,-4" fill="none" stroke="url(#crb-f4swrd-starMagnet-obs-edge)" stroke-width="1.1" />
-      <path d="M-4,66 C28,54 58,34 86,2" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.28" />
-      <path d="M-4,77 C26,67 54,48 80,22" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="0.6" opacity="0.24" />
-      <path d="M52,144 C72,114 98,86 144,54" fill="none" stroke="url(#crb-f4swrd-starMagnet-obs-edge)" stroke-width="1.05" opacity="0.78" />
-      <path d="M68,144 C88,118 110,94 144,70" fill="none" style="stroke: var(--t-obsidian-sheen-a)" stroke-width="0.6" opacity="0.38" />
+      <path d="M-4,-4 L96,-4 C76,26 48,48 16,64 L-4,74 Z" fill="url(#crb-f4swrd-starMagnet-obs-plane-hi)" />
+      <path d="M92,-4 L144,-4 L144,48 C124,32 108,16 92,-4 Z" fill="url(#crb-f4swrd-starMagnet-obs-vein)" />
+      <path d="M144,42 C116,58 92,82 74,114 L54,144 L144,144 Z" fill="url(#crb-f4swrd-starMagnet-obs-plane-lo)" />
+      <path d="M-6,102 C24,86 56,64 84,34 C104,14 122,2 144,-4 L144,28 C120,42 96,62 72,88 C48,112 22,130 -6,144 Z" fill="url(#crb-f4swrd-starMagnet-obs-irid)" />
+      <path d="M-4,54 C26,42 54,22 76,-4" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="1.8" opacity="0.34" />
+      <path d="M-4,56 C26,44 54,24 78,-4" fill="none" stroke="url(#crb-f4swrd-starMagnet-obs-edge)" stroke-width="1.15" />
+      <path d="M-4,66 C28,54 58,34 86,2" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="1.1" opacity="0.22" />
+      <path d="M-4,67.5 C28,55.5 58,35.5 87.5,3.5" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.3" />
+      <path d="M-4,79 C26,68 54,50 82,22" fill="none" style="stroke: var(--t-obsidian-tex)" stroke-width="0.55" opacity="0.26" />
+      <path d="M50,144 C70,112 96,84 144,52" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="2" opacity="0.38" />
+      <path d="M52,144 C72,114 98,86 144,54" fill="none" stroke="url(#crb-f4swrd-starMagnet-obs-edge)" stroke-width="1.1" opacity="0.82" />
+      <path d="M67,144 C87,118 110,94 144,69" fill="none" style="stroke: var(--t-obsidian-deep)" stroke-width="1.1" opacity="0.24" />
+      <path d="M68.5,144 C88.5,118.5 111.5,95 144,70.5" fill="none" style="stroke: var(--t-obsidian-sheen-a)" stroke-width="0.65" opacity="0.42" />
       <path d="M84,144 C102,124 120,106 144,88" fill="none" stroke="#ffffff" stroke-width="0.55" opacity="0.24" />
-      <path d="M18,22 L19.5,26.5 L24,28 L19.5,29.5 L18,34 L16.5,29.5 L12,28 L16.5,26.5 Z" fill="#ffffff" opacity="0.52" />
-      <path d="M122,18 L123,21 L126,22 L123,23 L122,26 L121,23 L118,22 L121,21 Z" style="fill: var(--t-obsidian-sheen-a)" opacity="0.58" />
-      <circle cx="116" cy="96" r="1.2" fill="#ffffff" opacity="0.4" />
-      <circle cx="26" cy="96" r="1" style="fill: var(--t-obsidian-sheen-b)" opacity="0.48" />
-      <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-starMagnet-tsheen)" opacity="0.52" />
+      <path d="M12,3.5 L94,3.5" fill="none" stroke="url(#crb-f4swrd-starMagnet-obs-rim)" stroke-width="1.2" />
+      <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-starMagnet-tsheen)" opacity="0.46" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-starMagnet-glow)" />
     <g clip-path="url(#crb-f4swrd-starMagnet-clip)">
@@ -329,34 +341,35 @@
       
     <linearGradient id="crb-f4swrd-sprinter-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-gold-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-gold-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-gold-mid)" />
       <stop offset="100%" style="stop-color: var(--t-gold-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-sprinter-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-sprinter-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-gold-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-gold-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-gold-mid)" />
       <stop offset="100%" style="stop-color: var(--t-gold-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-sprinter-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <linearGradient id="crb-f4swrd-sprinter-tbullion" x1="0%" y1="8%" x2="100%" y2="92%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
-      <stop offset="26%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.38" />
-      <stop offset="48%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.14" />
-      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.24" />
-      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.14" />
+    <linearGradient id="crb-f4swrd-sprinter-tbullion" x1="0%" y1="6%" x2="100%" y2="94%">
+      <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.1" />
+      <stop offset="22%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.42" />
+      <stop offset="40%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.13" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="80%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.12" />
+      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-sprinter-tcore" cx="50%" cy="38%" r="54%">
-      <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.26" />
+    <radialGradient id="crb-f4swrd-sprinter-tcore" cx="46%" cy="32%" r="58%">
+      <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.3" />
       <stop offset="100%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0" />
     </radialGradient>
-    <pattern id="crb-f4swrd-sprinter-ttex" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
-      <line x1="0" y1="4" x2="16" y2="4" style="stroke: var(--t-gold-tex)" stroke-width="0.55" opacity="0.11" />
-      <line x1="8" y1="0" x2="8" y2="16" stroke="#ffffff" stroke-width="0.5" opacity="0.16" />
+    <pattern id="crb-f4swrd-sprinter-ttex" width="16" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <line x1="0" y1="1.8" x2="16" y2="1.8" style="stroke: var(--t-gold-tex)" stroke-width="0.5" opacity="0.12" />
+      <line x1="0" y1="4.4" x2="16" y2="4.4" stroke="#ffffff" stroke-width="0.45" opacity="0.18" />
     </pattern>
       <linearGradient id="crb-f4swrd-sprinter-bolt" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fef08a" />
@@ -372,10 +385,9 @@
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-sprinter-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-sprinter-tcore)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-sprinter-tbullion)" />
-      <path d="M-14,98 L98,-14 L126,-14 L14,98 Z" fill="#ffffff" opacity="0.18" />
-      <path d="M36,144 L144,36 L156,36 L48,144 Z" fill="#ffffff" opacity="0.1" />
-      <path d="M22,18 L23.2,21.8 L27,23 L23.2,24.2 L22,28 L20.8,24.2 L17,23 L20.8,21.8 Z" fill="#ffffff" opacity="0.48" />
-      <circle cx="118" cy="24" r="1.1" fill="#ffffff" opacity="0.38" />
+      <path d="M-16,96 L96,-16 L124,-16 L12,96 Z" fill="#ffffff" opacity="0.2" />
+      <path d="M36,144 L144,36 L156,36 L48,144 Z" fill="#ffffff" opacity="0.11" />
+      <path d="M10,4 C44,1.5 84,1.5 126,5" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.34" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-sprinter-glow)" />
     <g clip-path="url(#crb-f4swrd-sprinter-clip)">
@@ -417,34 +429,35 @@
       
     <linearGradient id="crb-f4swrd-mergeMaster-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-gold-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-gold-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-gold-mid)" />
       <stop offset="100%" style="stop-color: var(--t-gold-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-mergeMaster-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-mergeMaster-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-gold-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-gold-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-gold-mid)" />
       <stop offset="100%" style="stop-color: var(--t-gold-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-mergeMaster-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <linearGradient id="crb-f4swrd-mergeMaster-tbullion" x1="0%" y1="8%" x2="100%" y2="92%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
-      <stop offset="26%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.38" />
-      <stop offset="48%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.14" />
-      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.24" />
-      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.14" />
+    <linearGradient id="crb-f4swrd-mergeMaster-tbullion" x1="0%" y1="6%" x2="100%" y2="94%">
+      <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.1" />
+      <stop offset="22%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.42" />
+      <stop offset="40%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.13" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="80%" style="stop-color: var(--t-gold-sheen-b)" stop-opacity="0.12" />
+      <stop offset="100%" style="stop-color: var(--t-gold-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-mergeMaster-tcore" cx="50%" cy="38%" r="54%">
-      <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.26" />
+    <radialGradient id="crb-f4swrd-mergeMaster-tcore" cx="46%" cy="32%" r="58%">
+      <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.3" />
       <stop offset="100%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0" />
     </radialGradient>
-    <pattern id="crb-f4swrd-mergeMaster-ttex" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
-      <line x1="0" y1="4" x2="16" y2="4" style="stroke: var(--t-gold-tex)" stroke-width="0.55" opacity="0.11" />
-      <line x1="8" y1="0" x2="8" y2="16" stroke="#ffffff" stroke-width="0.5" opacity="0.16" />
+    <pattern id="crb-f4swrd-mergeMaster-ttex" width="16" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <line x1="0" y1="1.8" x2="16" y2="1.8" style="stroke: var(--t-gold-tex)" stroke-width="0.5" opacity="0.12" />
+      <line x1="0" y1="4.4" x2="16" y2="4.4" stroke="#ffffff" stroke-width="0.45" opacity="0.18" />
     </pattern>
       <linearGradient id="crb-f4swrd-mergeMaster-stem" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#bae6fd" />
@@ -472,10 +485,9 @@
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-mergeMaster-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-mergeMaster-tcore)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-mergeMaster-tbullion)" />
-      <path d="M-14,98 L98,-14 L126,-14 L14,98 Z" fill="#ffffff" opacity="0.18" />
-      <path d="M36,144 L144,36 L156,36 L48,144 Z" fill="#ffffff" opacity="0.1" />
-      <path d="M22,18 L23.2,21.8 L27,23 L23.2,24.2 L22,28 L20.8,24.2 L17,23 L20.8,21.8 Z" fill="#ffffff" opacity="0.48" />
-      <circle cx="118" cy="24" r="1.1" fill="#ffffff" opacity="0.38" />
+      <path d="M-16,96 L96,-16 L124,-16 L12,96 Z" fill="#ffffff" opacity="0.2" />
+      <path d="M36,144 L144,36 L156,36 L48,144 Z" fill="#ffffff" opacity="0.11" />
+      <path d="M10,4 C44,1.5 84,1.5 126,5" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.34" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-mergeMaster-glow)" />
     <g clip-path="url(#crb-f4swrd-mergeMaster-clip)">
@@ -517,30 +529,31 @@
       
     <linearGradient id="crb-f4swrd-githubVeteran-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-silver-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-silver-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-silver-mid)" />
       <stop offset="100%" style="stop-color: var(--t-silver-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-githubVeteran-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-githubVeteran-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-silver-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-silver-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-silver-mid)" />
       <stop offset="100%" style="stop-color: var(--t-silver-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-githubVeteran-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <linearGradient id="crb-f4swrd-githubVeteran-tluster" x1="0%" y1="16%" x2="100%" y2="84%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04" />
-      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.34" />
-      <stop offset="44%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.14" />
-      <stop offset="64%" stop-color="#ffffff" stop-opacity="0.22" />
-      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.12" />
+    <linearGradient id="crb-f4swrd-githubVeteran-tluster" x1="0%" y1="14%" x2="100%" y2="86%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.38" />
+      <stop offset="42%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.14" />
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="82%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.16" />
     </linearGradient>
-    <pattern id="crb-f4swrd-githubVeteran-ttex" width="18" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-      <line x1="0" y1="1.2" x2="18" y2="1.2" style="stroke: var(--t-silver-tex)" stroke-width="0.55" opacity="0.14" />
-      <line x1="0" y1="3.4" x2="18" y2="3.4" stroke="#ffffff" stroke-width="0.45" opacity="0.2" />
+    <pattern id="crb-f4swrd-githubVeteran-ttex" width="20" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <line x1="0" y1="1" x2="20" y2="1" style="stroke: var(--t-silver-tex)" stroke-width="0.5" opacity="0.14" />
+      <line x1="0" y1="2.8" x2="20" y2="2.8" stroke="#ffffff" stroke-width="0.45" opacity="0.22" />
     </pattern>
       <linearGradient id="crb-f4swrd-githubVeteran-rib" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fca5a5" />
@@ -563,9 +576,9 @@
     <g clip-path="url(#crb-f4swrd-githubVeteran-clip)">
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-githubVeteran-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-githubVeteran-tluster)" />
-      <path d="M-12,86 L86,-12 L110,-12 L12,86 Z" fill="#ffffff" opacity="0.22" />
-      <path d="M46,144 L144,46 L156,46 L58,144 Z" fill="#ffffff" opacity="0.11" />
-      <path d="M6,22 C36,8 78,6 134,14" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.28" />
+      <path d="M-14,84 L84,-14 L108,-14 L10,84 Z" fill="#ffffff" opacity="0.24" />
+      <path d="M46,144 L144,46 L156,46 L58,144 Z" fill="#ffffff" opacity="0.12" />
+      <path d="M8,16 C40,6 82,4 132,12" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.32" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-githubVeteran-glow)" />
     <g clip-path="url(#crb-f4swrd-githubVeteran-clip)">
@@ -607,30 +620,31 @@
       
     <linearGradient id="crb-f4swrd-polyglot-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-silver-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-silver-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-silver-mid)" />
       <stop offset="100%" style="stop-color: var(--t-silver-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-polyglot-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-polyglot-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-silver-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-silver-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-silver-mid)" />
       <stop offset="100%" style="stop-color: var(--t-silver-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-polyglot-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <linearGradient id="crb-f4swrd-polyglot-tluster" x1="0%" y1="16%" x2="100%" y2="84%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04" />
-      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.34" />
-      <stop offset="44%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.14" />
-      <stop offset="64%" stop-color="#ffffff" stop-opacity="0.22" />
-      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.12" />
+    <linearGradient id="crb-f4swrd-polyglot-tluster" x1="0%" y1="14%" x2="100%" y2="86%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.38" />
+      <stop offset="42%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.14" />
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="82%" style="stop-color: var(--t-silver-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-silver-deep)" stop-opacity="0.16" />
     </linearGradient>
-    <pattern id="crb-f4swrd-polyglot-ttex" width="18" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-      <line x1="0" y1="1.2" x2="18" y2="1.2" style="stroke: var(--t-silver-tex)" stroke-width="0.55" opacity="0.14" />
-      <line x1="0" y1="3.4" x2="18" y2="3.4" stroke="#ffffff" stroke-width="0.45" opacity="0.2" />
+    <pattern id="crb-f4swrd-polyglot-ttex" width="20" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <line x1="0" y1="1" x2="20" y2="1" style="stroke: var(--t-silver-tex)" stroke-width="0.5" opacity="0.14" />
+      <line x1="0" y1="2.8" x2="20" y2="2.8" stroke="#ffffff" stroke-width="0.45" opacity="0.22" />
     </pattern>
       <linearGradient id="crb-f4swrd-polyglot-left" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#99f6e4" />
@@ -653,9 +667,9 @@
     <g clip-path="url(#crb-f4swrd-polyglot-clip)">
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-polyglot-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-polyglot-tluster)" />
-      <path d="M-12,86 L86,-12 L110,-12 L12,86 Z" fill="#ffffff" opacity="0.22" />
-      <path d="M46,144 L144,46 L156,46 L58,144 Z" fill="#ffffff" opacity="0.11" />
-      <path d="M6,22 C36,8 78,6 134,14" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.28" />
+      <path d="M-14,84 L84,-14 L108,-14 L10,84 Z" fill="#ffffff" opacity="0.24" />
+      <path d="M46,144 L144,46 L156,46 L58,144 Z" fill="#ffffff" opacity="0.12" />
+      <path d="M8,16 C40,6 82,4 132,12" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.32" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-polyglot-glow)" />
     <g clip-path="url(#crb-f4swrd-polyglot-clip)">
@@ -697,30 +711,35 @@
       
     <linearGradient id="crb-f4swrd-forkMagnet-tbg" x1="8%" y1="4%" x2="92%" y2="96%">
       <stop offset="0%" style="stop-color: var(--t-bronze-hi)" />
-      <stop offset="52%" style="stop-color: var(--t-bronze-mid)" />
+      <stop offset="50%" style="stop-color: var(--t-bronze-mid)" />
       <stop offset="100%" style="stop-color: var(--t-bronze-lo)" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-forkMagnet-trbg" cx="26%" cy="18%" r="88%">
+    <radialGradient id="crb-f4swrd-forkMagnet-trbg" cx="24%" cy="16%" r="90%">
       <stop offset="0%" style="stop-color: var(--t-bronze-hi)" />
-      <stop offset="54%" style="stop-color: var(--t-bronze-mid)" />
+      <stop offset="52%" style="stop-color: var(--t-bronze-mid)" />
       <stop offset="100%" style="stop-color: var(--t-bronze-lo)" />
     </radialGradient>
     <linearGradient id="crb-f4swrd-forkMagnet-tsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="62%" style="stop-color: var(--t-bronze-sheen-b)" stop-opacity="0.1" />
-      <stop offset="100%" style="stop-color: var(--t-bronze-deep)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="64%" style="stop-color: var(--t-bronze-sheen-b)" stop-opacity="0.1" />
+      <stop offset="100%" style="stop-color: var(--t-bronze-deep)" stop-opacity="0.18" />
     </linearGradient>
-    <radialGradient id="crb-f4swrd-forkMagnet-tpatina" cx="24%" cy="18%" r="72%">
+    <linearGradient id="crb-f4swrd-forkMagnet-tforge" x1="0%" y1="12%" x2="100%" y2="88%">
       <stop offset="0%" style="stop-color: var(--t-bronze-sheen-a)" stop-opacity="0.28" />
-      <stop offset="58%" style="stop-color: var(--t-bronze-sheen-b)" stop-opacity="0.08" />
-      <stop offset="100%" style="stop-color: var(--t-bronze-deep)" stop-opacity="0.16" />
+      <stop offset="34%" style="stop-color: var(--t-bronze-sheen-b)" stop-opacity="0.08" />
+      <stop offset="52%" style="stop-color: var(--t-bronze-deep)" stop-opacity="0.12" />
+      <stop offset="76%" style="stop-color: var(--t-bronze-sheen-a)" stop-opacity="0.18" />
+      <stop offset="100%" style="stop-color: var(--t-bronze-deep)" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="crb-f4swrd-forkMagnet-tpatina" cx="22%" cy="18%" r="76%">
+      <stop offset="0%" style="stop-color: var(--t-bronze-sheen-a)" stop-opacity="0.3" />
+      <stop offset="56%" style="stop-color: var(--t-bronze-sheen-b)" stop-opacity="0.06" />
+      <stop offset="100%" style="stop-color: var(--t-bronze-deep)" stop-opacity="0.18" />
     </radialGradient>
-    <pattern id="crb-f4swrd-forkMagnet-ttex" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="3.5" cy="3.5" r="1.4" style="fill: var(--t-bronze-tex)" opacity="0.1" />
-      <circle cx="10.5" cy="10" r="1.8" style="fill: var(--t-bronze-deep)" opacity="0.07" />
-      <circle cx="9.8" cy="3.2" r="0.7" fill="#ffffff" opacity="0.16" />
-      <circle cx="3.2" cy="11" r="0.6" style="fill: var(--t-bronze-sheen-a)" opacity="0.14" />
+    <pattern id="crb-f4swrd-forkMagnet-ttex" width="22" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M0 3 Q11 1.5 22 3" fill="none" style="stroke: var(--t-bronze-tex)" stroke-width="0.6" opacity="0.13" />
+      <path d="M0 7.5 Q11 9 22 7.5" fill="none" stroke="#ffffff" stroke-width="0.45" opacity="0.16" />
     </pattern>
       <linearGradient id="crb-f4swrd-forkMagnet-mg" x1="15%" y1="10%" x2="85%" y2="92%">
     <stop offset="0%" stop-color="#fca5a5" />
@@ -743,9 +762,9 @@
     <g clip-path="url(#crb-f4swrd-forkMagnet-clip)">
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-forkMagnet-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-forkMagnet-tpatina)" />
-      <ellipse cx="32" cy="22" rx="54" ry="26" fill="#ffffff" opacity="0.14" />
-      <ellipse cx="114" cy="118" rx="48" ry="24" style="fill: var(--t-bronze-deep)" opacity="0.1" />
-      <path d="M-4,44 C34,24 72,12 124,6" fill="none" stroke="#ffffff" stroke-width="0.65" opacity="0.22" />
+      <rect x="0" y="0" width="140" height="140" fill="url(#crb-f4swrd-forkMagnet-tforge)" />
+      <path d="M-4,40 C34,20 74,10 128,4" fill="none" stroke="#ffffff" stroke-width="0.85" opacity="0.28" />
+      <path d="M14,136 C56,126 98,112 142,92" fill="none" style="stroke: var(--t-bronze-deep)" stroke-width="1.1" opacity="0.2" />
     </g>
     <rect x="2" y="2" width="136" height="134" rx="34" fill="url(#crb-f4swrd-forkMagnet-glow)" />
     <g clip-path="url(#crb-f4swrd-forkMagnet-clip)">

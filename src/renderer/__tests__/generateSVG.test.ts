@@ -48,8 +48,9 @@ describe('SVG Theme Renderer', () => {
       expect(svg).not.toContain('GOLD');
       expect(svg).not.toContain('SILVER');
       expect(svg).not.toContain('BRONZE');
-      expect(svg).toContain('--t-obsidian-mid: #1c0b3a');
+      expect(svg).toContain('--t-obsidian-mid: #190836');
       expect(svg).toContain('class="badge-stat"');
+      expect(svg).not.toContain('L19.5,26.5');
 
       for (const id of ALL_BADGE_IDS) {
         expect(svg).toContain(`id="title-${id}"`);
