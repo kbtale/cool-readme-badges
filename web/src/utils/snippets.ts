@@ -130,7 +130,9 @@ export function generateReadmeSnippet(config: StudioExportConfig): string {
 </p>`;
   }
 
-  return `![GitHub Achievement Badges](./badges.svg)`;
+  return `<p align="center">
+  <img src="./badges.svg" alt="GitHub Achievement Badges" />
+</p>`;
 }
 
 export function generateCliCommand(config: StudioExportConfig): string {

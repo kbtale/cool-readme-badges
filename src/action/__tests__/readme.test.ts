@@ -23,7 +23,7 @@ describe('README Marker Injection & Individual SVG Output', () => {
     expect(result.appended).toBe(false);
     expect(result.updated).toBe(true);
     expect(result.content).toBe(
-      `# Profile\n\n${BADGES_START_MARKER}\n![GitHub Achievement Badges](./badges.svg)\n${BADGES_END_MARKER}\n\nFooter`
+      `# Profile\n\n${BADGES_START_MARKER}\n<p align="center">\n  <img src="./badges.svg" alt="GitHub Achievement Badges" />\n</p>\n${BADGES_END_MARKER}\n\nFooter`
     );
 
     const secondPass = injectReadmeBadges(result.content, snippet);
@@ -83,7 +83,7 @@ describe('README Marker Injection & Individual SVG Output', () => {
     expect(files['starMagnet.svg']).toContain('--t-bronze-mid');
 
     const md = buildBadgesMarkdown('individual', 'badges', ['starMagnet']);
-    expect(md).toBe('<img src="./badges/starMagnet.svg" alt="Star Magnet" />');
+    expect(md).toBe('<p align="center">\n  <img src="./badges/starMagnet.svg" alt="Star Magnet" />\n</p>');
   });
 
   it('supports top and after-heading placement, embedded config parsing, replaceOnly, and clean removal', () => {

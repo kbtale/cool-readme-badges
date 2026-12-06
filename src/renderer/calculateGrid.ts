@@ -7,6 +7,7 @@ export interface GridConfig {
   columns: number;
   showStats?: boolean;
   showTiers?: boolean;
+  scale?: number;
 }
 
 export const DEFAULT_GRID_CONFIG: GridConfig = {

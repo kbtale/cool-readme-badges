@@ -143,11 +143,21 @@ describe('SVG Theme Renderer', () => {
     expect(darkClass).not.toBe(singleClass);
   });
 
-  it('calculates the root viewBox dynamically for a square 4-column grid', () => {
+  it('calculates the root viewBox dynamically and applies compact default display dimensions', () => {
     const keys = ['nightOwl', 'earlyBird', 'weekendWarrior', 'marathoner', 'sprinter', 'polyglot'];
     const svg = generateSVG(keys);
 
     expect(svg).toContain('viewBox="0 0 608 296"');
+    expect(svg).toContain('width="340" height="166"');
+
+    const fullScale = generateSVG(keys, 'clay', 'dark', undefined, {
+      badgeWidth: 140,
+      badgeHeight: 140,
+      gap: 16,
+      columns: 4,
+      scale: 1,
+    });
+    expect(fullScale).toContain('width="608" height="296"');
   });
 
   it('toggles key metric captions and material tier surfaces via showStats and showTiers options', () => {

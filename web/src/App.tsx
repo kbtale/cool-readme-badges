@@ -458,6 +458,7 @@ export function App() {
         columns,
         showStats,
         showTiers: showTiers || previewTierOverride !== null,
+        scale: 1,
       }),
     [stageBadges, theme, colorMode, customTheme, columns, showStats, showTiers, previewTierOverride]
   );
@@ -500,6 +501,7 @@ export function App() {
       map[item.id] = generateSVG([item.sampleBadge], item.id, previewModeKey, undefined, {
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
+        scale: 1,
       });
     }
     return map;
@@ -520,6 +522,7 @@ export function App() {
         columns: 1,
         showStats: false,
         showTiers: Boolean(liveEval && liveEval.unlocked && showTiers),
+        scale: 1,
       });
     }
     return map;
