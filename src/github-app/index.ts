@@ -18,10 +18,12 @@ export {
   isHttpsRequest,
   SESSION_COOKIE_NAME,
   PENDING_CONFIG_COOKIE_NAME,
+  PENDING_INSTALL_COOKIE_NAME,
   type AppSessionPayload,
 } from './auth.js';
 export {
   listAppInstallations,
+  getAppInstallation,
   createInstallationToken,
   exchangeOAuthCode,
   getAuthenticatedUser,

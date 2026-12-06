@@ -1,4 +1,4 @@
-import { gql, GraphQLClient } from 'graphql-request';
+import { gql } from 'graphql-request';
 import type { RawGithubResponse } from './types.js';
 
 export * from './types.js';
@@ -130,12 +130,38 @@ export const USER_DATA_QUERY = gql`
 `;
 
 export const fetchUserData = async (token: string, username: string): Promise<RawGithubResponse> => {
-  const client = new GraphQLClient(endpoint, {
+  const response = await fetch(endpoint, {
+    method: 'POST',
     headers: {
-      authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'cool-readme-badges',
     },
+    body: JSON.stringify({
+      query: USER_DATA_QUERY,
+      variables: { login: username },
+    }),
   });
 
-  const data = await client.request<RawGithubResponse>(USER_DATA_QUERY, { login: username });
-  return data;
+  if (!response.ok) {
+    const bodyText = await response.text().catch(() => '');
+    throw new Error(`GitHub GraphQL error (${response.status}): ${bodyText.slice(0, 200)}`);
+  }
+
+  const payload = (await response.json()) as {
+    data?: RawGithubResponse;
+    errors?: Array<{ message?: string }>;
+  };
+
+  if (payload.data?.user) {
+    return payload.data;
+  }
+
+  const firstError = payload.errors?.find((item) => item?.message)?.message;
+  if (firstError) {
+    throw new Error(firstError);
+  }
+
+  return payload.data ?? { user: null };
 };

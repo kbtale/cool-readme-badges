@@ -1,4 +1,6 @@
 import { fetchUserData, parseGithubData } from '../fetcher/index.js';
+import { fetchPublicGithubProfile } from '../fetcher/restFallback.js';
+import type { DeveloperProfile } from '../fetcher/types.js';
 import {
   evaluateAllBadges,
   filterAndSortBadges,
@@ -73,13 +75,38 @@ export async function inspectUserInstallation(
   };
 }
 
+async function loadProfileForSync(
+  username: string,
+  token: string,
+  dataToken?: string
+): Promise<DeveloperProfile> {
+  const candidates = [dataToken, token, process.env.GITHUB_PREVIEW_TOKEN?.trim()].filter(
+    (value, index, list): value is string => Boolean(value) && list.indexOf(value) === index
+  );
+
+  for (const candidateToken of candidates) {
+    try {
+      const rawData = await fetchUserData(candidateToken, username);
+      if (rawData.user) {
+        return parseGithubData(username, rawData);
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  const fallback = await fetchPublicGithubProfile(username);
+  return fallback.profile;
+}
+
 export async function syncUserBadges(options: {
   token: string;
+  dataToken?: string;
   username: string;
   config?: SavedBadgeConfig | null;
   mode: SyncMode;
 }): Promise<SyncUserBadgesResult> {
-  const { token, username, mode } = options;
+  const { token, dataToken, username, mode } = options;
   const repoUrl = `https://github.com/${username}/${username}`;
 
   const repo = await getRepoMetadata(token, username, username);
@@ -110,8 +137,7 @@ export async function syncUserBadges(options: {
     mode === 'cron' ? storedConfig : (options.config ?? storedConfig)
   );
 
-  const rawData = await fetchUserData(token, username);
-  const profile = parseGithubData(username, rawData);
+  const profile = await loadProfileForSync(username, token, dataToken);
   const allEvaluations = evaluateAllBadges(profile);
 
   const curationOptions: BadgeCurationOptions = {
