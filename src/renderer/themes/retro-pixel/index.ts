@@ -1,5 +1,6 @@
 import { renderPixelIcon } from '../../icons/pixelIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
+import { isMetallicTier } from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderPixelCardFrame(
@@ -64,14 +65,15 @@ function renderRetroPixelCard(ctx: BadgeRenderContext): string {
   }
 
   const sprite = renderPixelIcon(ctx.id, 4, false);
-  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
 
   if (activeTier) {
     const extraDither =
       activeTier === 'obsidian'
-        ? `<rect x="12" y="12" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" /><rect x="12" y="124" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" /><rect x="124" y="124" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.55" />`
+        ? `<rect x="12" y="12" width="4" height="4" style="fill: var(--t-obsidian-sheen-a)" opacity="0.72" /><rect x="16" y="8" width="4" height="4" fill="#ffffff" opacity="0.52" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-obsidian-sheen-b)" opacity="0.68" /><rect x="12" y="124" width="4" height="4" style="fill: var(--t-obsidian-sheen-b)" opacity="0.68" /><rect x="124" y="124" width="4" height="4" style="fill: var(--t-obsidian-sheen-a)" opacity="0.72" /><rect x="120" y="128" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.6" />`
         : activeTier === 'gold'
-          ? `<rect x="12" y="8" width="4" height="4" fill="#ffffff" opacity="0.5" /><rect x="8" y="12" width="4" height="4" fill="#ffffff" opacity="0.5" />`
+          ? `<rect x="12" y="8" width="4" height="4" fill="#ffffff" opacity="0.55" /><rect x="8" y="12" width="4" height="4" fill="#ffffff" opacity="0.55" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-gold-sheen-a)" opacity="0.5" />`
           : '';
 
     return `

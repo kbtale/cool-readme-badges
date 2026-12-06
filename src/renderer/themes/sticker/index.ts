@@ -1,6 +1,10 @@
 import { stickerIcons } from '../../icons/stickerIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import {
+  isMetallicTier,
+  renderTierMaterialDefs,
+  renderTierTextureOverlay,
+} from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderStickerCard(ctx: BadgeRenderContext): string {
@@ -24,7 +28,8 @@ function renderStickerCard(ctx: BadgeRenderContext): string {
       <text x="70" y="121" text-anchor="middle" class="sticker-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
   const matFill = activeTier ? `url(#${p}-tbg)` : `url(#${p}-mat)`;
   const borderStyle = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
   const titleStyle = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';

@@ -1,6 +1,10 @@
 import { highContrastIcons } from '../../icons/highContrastIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import {
+  isMetallicTier,
+  renderTierMaterialDefs,
+  renderTierTextureOverlay,
+} from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderHighContrastCard(ctx: BadgeRenderContext): string {
@@ -20,7 +24,8 @@ function renderHighContrastCard(ctx: BadgeRenderContext): string {
       <text x="70" y="124" text-anchor="middle" class="hc-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
   if (!activeTier) {
     return `
       <rect x="1.25" y="1.25" width="137.5" height="137.5" rx="10" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="2.5" />

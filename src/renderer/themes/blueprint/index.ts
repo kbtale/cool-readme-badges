@@ -1,13 +1,18 @@
 import { blueprintIcons } from '../../icons/blueprintIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import {
+  isMetallicTier,
+  renderTierMaterialDefs,
+  renderTierTextureOverlay,
+} from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderBlueprintCard(ctx: BadgeRenderContext): string {
   const artwork = blueprintIcons[ctx.id] ?? blueprintIcons.starMagnet!;
   const safeTitle = escapeSvgText(truncateText(ctx.title.toUpperCase(), 16));
   const p = `${ctx.scopeId}-${ctx.id}`;
-  const activeTier = ctx.showTiers && ctx.unlocked && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && ctx.unlocked && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
 
   const lineAccent = activeTier ? `var(--t-${activeTier}-border)` : 'var(--badge-border)';
   const textColor = activeTier ? `var(--t-${activeTier}-text)` : 'var(--badge-text)';

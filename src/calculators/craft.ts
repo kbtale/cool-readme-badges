@@ -10,11 +10,11 @@ export interface CraftBadgeResult {
   topicTagger: boolean;
 }
 
-const LIVE_SHIPPER_THRESHOLDS = [5, 12, 25, 50] as const;
-const OPEN_SOURCE_CITIZEN_THRESHOLDS = [5, 12, 25, 50] as const;
-const LONG_TERM_MAINTAINER_THRESHOLDS = [2, 4, 6, 10] as const;
-const ACTIVE_FLEET_THRESHOLDS = [6, 12, 20, 35] as const;
-const TOPIC_TAGGER_THRESHOLDS = [15, 35, 60, 100] as const;
+const LIVE_SHIPPER_THRESHOLDS = [5, 10, 20, 35, 60] as const;
+const OPEN_SOURCE_CITIZEN_THRESHOLDS = [5, 10, 20, 35, 60] as const;
+const LONG_TERM_MAINTAINER_THRESHOLDS = [2, 4, 6, 8, 12] as const;
+const ACTIVE_FLEET_THRESHOLDS = [6, 10, 18, 28, 45] as const;
+const TOPIC_TAGGER_THRESHOLDS = [15, 30, 55, 85, 120] as const;
 
 const MIN_STARS_FOR_QUALITY_REPO = 5;
 const MIN_TAGGED_REPOS_FOR_TOPICS = 5;

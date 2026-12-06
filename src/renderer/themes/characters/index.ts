@@ -1,6 +1,10 @@
 import { characterArtworks } from '../../icons/characterIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { renderTierMaterialDefs, renderTierTextureOverlay } from '../tierMaterials.js';
+import {
+  isMetallicTier,
+  renderTierMaterialDefs,
+  renderTierTextureOverlay,
+} from '../tierMaterials.js';
 import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
 
 function renderCharacterCard(ctx: BadgeRenderContext): string {
@@ -30,7 +34,8 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
       <text x="70" y="124" text-anchor="middle" class="char-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier = ctx.showTiers && ctx.tier && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier =
+    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
   const cardFill = activeTier ? `url(#${p}-tbg)` : 'var(--badge-bg)';
   const cardStroke = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
   const titleStyle = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';

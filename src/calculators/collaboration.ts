@@ -12,13 +12,13 @@ export interface CollaborationBadgeResult {
   stargazer: boolean;
 }
 
-const MERGE_MASTER_THRESHOLDS = [50, 150, 400, 1000] as const;
-const HAWK_EYE_THRESHOLDS = [50, 150, 400, 1000] as const;
-const BUG_HUNTER_THRESHOLDS = [50, 150, 400, 1000] as const;
-const NECROMANCER_THRESHOLDS = [365, 730, 1095, 1825] as const;
-const TEAM_PLAYER_THRESHOLDS = [10, 25, 50, 100] as const;
-const EXPLORER_THRESHOLDS = [10, 20, 35, 50] as const;
-const STARGAZER_THRESHOLDS = [100, 300, 750, 2000] as const;
+const MERGE_MASTER_THRESHOLDS = [50, 125, 300, 750, 1500] as const;
+const HAWK_EYE_THRESHOLDS = [50, 125, 300, 750, 1500] as const;
+const BUG_HUNTER_THRESHOLDS = [50, 125, 300, 750, 1500] as const;
+const NECROMANCER_THRESHOLDS = [365, 540, 730, 1095, 1825] as const;
+const TEAM_PLAYER_THRESHOLDS = [10, 20, 40, 75, 150] as const;
+const EXPLORER_THRESHOLDS = [10, 20, 35, 60, 100] as const;
+const STARGAZER_THRESHOLDS = [100, 250, 600, 1500, 3000] as const;
 
 interface CollaborationMetrics {
   totalMergedPRs: number;

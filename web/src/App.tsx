@@ -144,32 +144,39 @@ const BADGE_GUIDE_FILTERS: Array<{ value: BadgeGuideFilter; label: string }> = [
 
 const TIER_STYLES = [
   {
+    key: 'base',
+    label: 'Base',
+    lightChip: 'border-[#d6d3cb] bg-[#f7f6f2] text-[#3f3e39]',
+    darkChip: 'border-[#334155] bg-[#1e2430] text-[#e2e8f0]',
+    activeRing: 'ring-1 ring-[#64748b] shadow-xs',
+  },
+  {
     key: 'bronze',
     label: 'Bronze',
-    lightChip: 'border-[#b8733b]/45 bg-gradient-to-br from-[#fdf3e7] to-[#ebd0b0] text-[#3b1f0b]',
-    darkChip: 'border-[#c27840]/60 bg-gradient-to-br from-[#4c2e1c] to-[#23130b] text-[#fdf3e7]',
-    activeRing: 'ring-1 ring-[#b8733b] shadow-xs',
+    lightChip: 'border-[#b56c32]/50 bg-gradient-to-br from-[#fef4e8] via-[#f0d3b2] to-[#dfa976] text-[#381c09]',
+    darkChip: 'border-[#cf8246]/65 bg-gradient-to-br from-[#5a341d] via-[#371e10] to-[#1d0f08] text-[#fef3e6]',
+    activeRing: 'ring-1 ring-[#b56c32] shadow-xs',
   },
   {
     key: 'silver',
     label: 'Silver',
-    lightChip: 'border-[#7c8fa8]/45 bg-gradient-to-br from-[#fafcfe] to-[#d6e1ef] text-[#0f1c2e]',
-    darkChip: 'border-[#94a8c4]/60 bg-gradient-to-br from-[#3a4659] to-[#1a202e] text-[#f8fafc]',
+    lightChip: 'border-[#7185a1]/50 bg-gradient-to-br from-[#fcfdff] via-[#e1e9f4] to-[#c4d3e6] text-[#0c192b]',
+    darkChip: 'border-[#9fb3cf]/65 bg-gradient-to-br from-[#455369] via-[#293345] to-[#151b26] text-[#f8fafc]',
     activeRing: 'ring-1 ring-[#64748b] shadow-xs',
   },
   {
     key: 'gold',
     label: 'Gold',
-    lightChip: 'border-[#be8b14]/50 bg-gradient-to-br from-[#fffce6] to-[#f4d77a] text-[#3a2503]',
-    darkChip: 'border-[#eab308]/65 bg-gradient-to-br from-[#523e13] to-[#261b06] text-[#fef9c3]',
-    activeRing: 'ring-1 ring-[#be8b14] shadow-xs',
+    lightChip: 'border-[#b8820c]/55 bg-gradient-to-br from-[#fffde3] via-[#f9df86] to-[#e6b942] text-[#352002]',
+    darkChip: 'border-[#f0bc1a]/70 bg-gradient-to-br from-[#644914] via-[#3d2c09] to-[#211604] text-[#fefae0]',
+    activeRing: 'ring-1 ring-[#b8820c] shadow-xs',
   },
   {
     key: 'obsidian',
     label: 'Obsidian',
-    lightChip: 'border-[#6d28d9]/45 bg-gradient-to-br from-[#efe6ff] to-[#ccb4fa] text-[#1d093d]',
-    darkChip: 'border-[#a855f7]/65 bg-gradient-to-br from-[#3a1d6b] to-[#14092a] text-[#f5f3ff]',
-    activeRing: 'ring-1 ring-[#6d28d9] shadow-xs',
+    lightChip: 'border-[#5b21b6]/55 bg-gradient-to-br from-[#ebe4f7] via-[#c6b0ea] to-[#a184db] text-[#14042c]',
+    darkChip: 'border-[#a855f7]/75 bg-gradient-to-br from-[#3c1970] via-[#1c0b3a] to-[#0b0419] text-[#f5f3ff]',
+    activeRing: 'ring-1 ring-[#5b21b6] shadow-xs',
   },
 ] as const;
 
@@ -1405,7 +1412,7 @@ export function App() {
                                 Tier materials
                               </div>
                               <div className="mt-0.5 text-[11px] leading-snug text-[#6e6c65]">
-                                Tint and texture badge backgrounds by Bronze, Silver, Gold, or Obsidian rank.
+                                Upgrade card backgrounds from clean Base to Bronze, Silver, Gold, and Obsidian volcanic glass.
                               </div>
                             </div>
                           </label>
@@ -2130,7 +2137,7 @@ export function App() {
                 All 30 badges
               </h2>
               <p className="mt-1 text-sm text-[#5c5b57]">
-                Every badge levels up from Bronze to Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
+                Every badge unlocks at clean Base and upgrades through Bronze, Silver, Gold, and volcanic Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
               </p>
             </div>
 

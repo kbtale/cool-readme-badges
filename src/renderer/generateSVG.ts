@@ -224,7 +224,7 @@ export function generateSVG(
       scopeId: scopeClass,
       title: meta.title,
       description: meta.description,
-      tier: evaluation ? evaluation.tier : 'bronze',
+      tier: evaluation ? evaluation.tier : 'base',
       unlocked: evaluation ? evaluation.unlocked : true,
       statLabel: evaluation ? evaluation.statLabel : meta.description,
       progress: evaluation ? evaluation.progress : { current: 1, target: 1 },
