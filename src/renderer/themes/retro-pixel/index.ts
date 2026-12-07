@@ -1,17 +1,27 @@
 import { renderPixelIcon } from '../../icons/pixelIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
-import { isMetallicTier } from '../tierMaterials.js';
-import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+import type { MetallicTier } from '../tierMaterials.js';
+import { escapeSvgText, getProgressRatio, resolveActiveTier, truncateText } from '../utils.js';
 
-function renderPixelCardFrame(
-  bgFill: string,
-  surfaceFill: string,
-  borderFill: string,
-  hiFill: string,
-  loFill: string,
-  ditherFill: string,
-  ditherStyle: string = ''
-): string {
+interface PixelFramePalette {
+  bgFill: string;
+  surfaceFill: string;
+  borderFill: string;
+  hiFill: string;
+  loFill: string;
+  ditherFill: string;
+  ditherStyle?: string;
+}
+
+const TIER_EXTRA_DITHER: Partial<Record<MetallicTier, string>> = {
+  obsidian:
+    '<rect x="12" y="12" width="4" height="4" style="fill: var(--t-obsidian-sheen-a)" opacity="0.72" /><rect x="16" y="8" width="4" height="4" fill="#ffffff" opacity="0.52" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-obsidian-sheen-b)" opacity="0.68" /><rect x="12" y="124" width="4" height="4" style="fill: var(--t-obsidian-sheen-b)" opacity="0.68" /><rect x="124" y="124" width="4" height="4" style="fill: var(--t-obsidian-sheen-a)" opacity="0.72" /><rect x="120" y="128" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.6" />',
+  gold:
+    '<rect x="12" y="8" width="4" height="4" fill="#ffffff" opacity="0.55" /><rect x="8" y="12" width="4" height="4" fill="#ffffff" opacity="0.55" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-gold-sheen-a)" opacity="0.5" />',
+};
+
+function renderPixelCardFrame(palette: PixelFramePalette): string {
+  const { bgFill, surfaceFill, borderFill, hiFill, loFill, ditherFill, ditherStyle = '' } = palette;
   return `
     <g shape-rendering="crispEdges">
       <rect x="4" y="0" width="132" height="140" fill="${borderFill}" />
@@ -51,54 +61,46 @@ function renderRetroPixelCard(ctx: BadgeRenderContext): string {
     }).join('');
 
     return `
-      ${renderPixelCardFrame(
-        'var(--badge-locked-bg)',
-        'var(--badge-locked-bg)',
-        'var(--badge-locked-border)',
-        'var(--badge-locked-border)',
-        'var(--badge-locked-border)',
-        'var(--badge-locked-border)'
-      )}
+      ${renderPixelCardFrame({
+        bgFill: 'var(--badge-locked-bg)',
+        surfaceFill: 'var(--badge-locked-bg)',
+        borderFill: 'var(--badge-locked-border)',
+        hiFill: 'var(--badge-locked-border)',
+        loFill: 'var(--badge-locked-border)',
+        ditherFill: 'var(--badge-locked-border)',
+      })}
       <g transform="translate(36, 20)" style="color: var(--badge-locked-text);" opacity="0.5" shape-rendering="crispEdges">${sprite}</g>
       <g shape-rendering="crispEdges">${segments}</g>
       <text x="70" y="122" text-anchor="middle" class="pixel-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
   const sprite = renderPixelIcon(ctx.id, 4, false);
-  const activeTier =
-    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier = resolveActiveTier(ctx);
 
   if (activeTier) {
-    const extraDither =
-      activeTier === 'obsidian'
-        ? `<rect x="12" y="12" width="4" height="4" style="fill: var(--t-obsidian-sheen-a)" opacity="0.72" /><rect x="16" y="8" width="4" height="4" fill="#ffffff" opacity="0.52" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-obsidian-sheen-b)" opacity="0.68" /><rect x="12" y="124" width="4" height="4" style="fill: var(--t-obsidian-sheen-b)" opacity="0.68" /><rect x="124" y="124" width="4" height="4" style="fill: var(--t-obsidian-sheen-a)" opacity="0.72" /><rect x="120" y="128" width="4" height="4" style="fill: var(--t-obsidian-border)" opacity="0.6" />`
-        : activeTier === 'gold'
-          ? `<rect x="12" y="8" width="4" height="4" fill="#ffffff" opacity="0.55" /><rect x="8" y="12" width="4" height="4" fill="#ffffff" opacity="0.55" /><rect x="124" y="12" width="4" height="4" style="fill: var(--t-gold-sheen-a)" opacity="0.5" />`
-          : '';
-
     return `
-      ${renderPixelCardFrame(
-        `var(--t-${activeTier}-mid)`,
-        `var(--t-${activeTier}-hi)`,
-        `var(--t-${activeTier}-border)`,
-        `var(--t-${activeTier}-hi)`,
-        `var(--t-${activeTier}-lo)`,
-        `var(--t-${activeTier}-tex)`,
-        extraDither
-      )}
+      ${renderPixelCardFrame({
+        bgFill: `var(--t-${activeTier}-mid)`,
+        surfaceFill: `var(--t-${activeTier}-hi)`,
+        borderFill: `var(--t-${activeTier}-border)`,
+        hiFill: `var(--t-${activeTier}-hi)`,
+        loFill: `var(--t-${activeTier}-lo)`,
+        ditherFill: `var(--t-${activeTier}-tex)`,
+        ditherStyle: TIER_EXTRA_DITHER[activeTier] ?? '',
+      })}
       <g transform="translate(36, 20)" shape-rendering="crispEdges">${sprite}</g>
       <text x="70" y="118" text-anchor="middle" class="pixel-title" style="fill: var(--t-${activeTier}-text)">${safeTitle}</text>`;
   }
 
   return `
-    ${renderPixelCardFrame(
-      'var(--badge-bg)',
-      'var(--badge-surface)',
-      'var(--badge-border)',
-      'var(--tier-silver)',
-      'var(--tier-bronze)',
-      'var(--tier-obsidian)'
-    )}
+    ${renderPixelCardFrame({
+      bgFill: 'var(--badge-bg)',
+      surfaceFill: 'var(--badge-surface)',
+      borderFill: 'var(--badge-border)',
+      hiFill: 'var(--tier-silver)',
+      loFill: 'var(--tier-bronze)',
+      ditherFill: 'var(--tier-obsidian)',
+    })}
     <g transform="translate(36, 20)" shape-rendering="crispEdges">${sprite}</g>
     <text x="70" y="118" text-anchor="middle" class="pixel-title">${safeTitle}</text>`;
 }

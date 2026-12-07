@@ -22,6 +22,16 @@ export {
   type AppSessionPayload,
 } from './auth.js';
 export {
+  readSessionFromRequest,
+  requireSessionAuth,
+  mintInstallationToken,
+  redirectWithCookies,
+  redirectHome,
+  clearCookie,
+  clearPendingCookies,
+  type SessionAuthResult,
+} from './http.js';
+export {
   listAppInstallations,
   getAppInstallation,
   createInstallationToken,

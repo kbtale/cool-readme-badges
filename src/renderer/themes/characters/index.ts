@@ -1,14 +1,13 @@
 import { characterArtworks } from '../../icons/characterIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import {
-  isMetallicTier,
   renderTierMaterialDefs,
   renderTierTextureOverlay,
 } from '../tierMaterials.js';
-import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+import { escapeSvgText, getProgressRatio, lookupIcon, resolveActiveTier, truncateText } from '../utils.js';
 
 function renderCharacterCard(ctx: BadgeRenderContext): string {
-  const art = characterArtworks[ctx.id] ?? characterArtworks.starMagnet!;
+  const art = lookupIcon(characterArtworks, ctx.id);
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
   const p = `${ctx.scopeId}-${ctx.id}`;
   const [c1, c2, c3] = art.bgStops;
@@ -34,8 +33,7 @@ function renderCharacterCard(ctx: BadgeRenderContext): string {
       <text x="70" y="124" text-anchor="middle" class="char-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier =
-    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier = resolveActiveTier(ctx);
   const cardFill = activeTier ? `url(#${p}-tbg)` : 'var(--badge-bg)';
   const cardStroke = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
   const titleStyle = activeTier ? ` style="fill: var(--t-${activeTier}-text)"` : '';

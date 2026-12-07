@@ -19,6 +19,7 @@ export const themeRegistry: Record<string, BadgeTheme> = {
   sticker: stickerTheme,
 };
 
+export const DEFAULT_THEME: BadgeTheme = clayTheme;
 export const THEME_NAMES = Object.keys(themeRegistry);
 
 export type { BadgeRenderContext, BadgeTheme, ThemePalette } from './types.js';

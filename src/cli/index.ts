@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { parseArgs } from 'node:util';
 import { fetchUserData, parseGithubData } from '../fetcher/index.js';
 import { DEMO_PROFILES, type DemoProfileKey } from '../fetcher/demoProfiles.js';
 import {
@@ -8,24 +9,30 @@ import {
   type BadgeCurationOptions,
   type BadgeSortBy,
 } from '../calculators/index.js';
+import { THEME_NAMES } from '../renderer/index.js';
 import {
-  DEFAULT_GRID_CONFIG,
-  THEME_NAMES,
-  generateIndividualSVGs,
-  generateSVG,
-} from '../renderer/index.js';
+  VALID_COLOR_MODES,
+  VALID_OUTPUT_MODES,
+  VALID_SORT_BY,
+  parseEnumValue,
+  parsePositiveInt,
+  renderBadgeArtifacts,
+  splitBadgeIds,
+  type ColorMode,
+  type OutputMode,
+} from '../config.js';
 
 export interface CliOptions {
   demo?: DemoProfileKey;
   user?: string;
   token?: string;
   theme: string;
-  mode: 'dark' | 'light' | 'auto';
+  mode: ColorMode;
   columns: number;
   showLocked: boolean;
   showStats: boolean;
   showTiers: boolean;
-  outputMode: 'grid' | 'individual';
+  outputMode: OutputMode;
   include?: string[];
   exclude?: string[];
   max?: number;
@@ -55,175 +62,114 @@ Options:
   -h, --help              Show this help message
 `;
 
-function splitList(value: string): string[] {
-  return value
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
+function requireEnum<T extends string>(raw: string | undefined, valid: ReadonlySet<T>, fallback: T, label: string): T {
+  return parseEnumValue(raw, valid, fallback, (bad) => {
+    throw new Error(`Unknown ${label} "${bad}". Use: ${[...valid].join(', ')}`);
+  });
 }
 
-const VALUE_OPTIONS = new Set([
-  '--demo',
-  '--user',
-  '--token',
-  '--theme',
-  '--mode',
-  '--columns',
-  '--output-mode',
-  '--include',
-  '--exclude',
-  '--max',
-  '--sort',
-  '--out',
-]);
+function requirePositiveInt(raw: string | undefined, label: string): number | undefined {
+  if (raw === undefined) return undefined;
+  const parsed = parsePositiveInt(raw);
+  if (parsed === null) throw new Error(`Invalid ${label} value "${raw}"`);
+  return parsed;
+}
+
+function parseRawCliValues(argv: string[]): Record<string, string | boolean | undefined> {
+  const parsed = parseArgs({
+    args: argv,
+    strict: true,
+    allowPositionals: false,
+    options: {
+      demo: { type: 'string' },
+      user: { type: 'string' },
+      token: { type: 'string' },
+      theme: { type: 'string' },
+      mode: { type: 'string' },
+      columns: { type: 'string' },
+      'show-locked': { type: 'boolean' },
+      'hide-stats': { type: 'boolean' },
+      'hide-tiers': { type: 'boolean' },
+      'output-mode': { type: 'string' },
+      include: { type: 'string' },
+      exclude: { type: 'string' },
+      max: { type: 'string' },
+      sort: { type: 'string' },
+      out: { type: 'string' },
+      help: { type: 'boolean', short: 'h' },
+    },
+  });
+  return parsed.values;
+}
+
+function validateThemeAndDemo(theme: string, demoRaw: string | undefined): void {
+  if (demoRaw && !(demoRaw in DEMO_PROFILES)) {
+    throw new Error(`Unknown demo profile "${demoRaw}". Use: indie, maintainer, polyglot, all`);
+  }
+  if (!THEME_NAMES.includes(theme)) {
+    throw new Error(`Unknown theme "${theme}". Use: ${THEME_NAMES.join(', ')}`);
+  }
+}
 
 export function parseCliArgs(argv: string[]): CliOptions {
+  const values = parseRawCliValues(argv);
+  const str = (key: string) => (typeof values[key] === 'string' ? values[key] : undefined);
+  const flag = (key: string) => values[key] === true;
+
+  const demoRaw = str('demo');
+  const theme = str('theme') ?? 'clay';
+  validateThemeAndDemo(theme, demoRaw);
+
   const options: CliOptions = {
-    theme: 'clay',
-    mode: 'dark',
-    columns: 6,
-    showLocked: false,
-    showStats: true,
-    showTiers: true,
-    outputMode: 'grid',
-    sort: 'default',
-    help: false,
+    theme,
+    mode: requireEnum(str('mode'), VALID_COLOR_MODES, 'dark', 'color mode'),
+    columns: requirePositiveInt(str('columns'), 'columns') ?? 6,
+    showLocked: flag('show-locked'),
+    showStats: !flag('hide-stats'),
+    showTiers: !flag('hide-tiers'),
+    outputMode: requireEnum(str('output-mode'), VALID_OUTPUT_MODES, 'grid', 'output mode'),
+    sort: requireEnum(str('sort'), VALID_SORT_BY, 'default', 'sort order'),
+    help: flag('help'),
   };
 
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]!;
-    if (arg === '-h' || arg === '--help') {
-      options.help = true;
-      continue;
-    }
-    if (arg === '--show-locked') {
-      options.showLocked = true;
-      continue;
-    }
-    if (arg === '--hide-stats') {
-      options.showStats = false;
-      continue;
-    }
-    if (arg === '--hide-tiers') {
-      options.showTiers = false;
-      continue;
-    }
+  const user = str('user');
+  const token = str('token');
+  const out = str('out');
+  const includeRaw = str('include');
+  const excludeRaw = str('exclude');
+  const max = requirePositiveInt(str('max'), 'max');
 
-    if (!VALUE_OPTIONS.has(arg)) {
-      throw new Error(`Unknown option: ${arg}`);
-    }
-
-    const next = argv[i + 1];
-    if (!next || next.startsWith('-')) {
-      throw new Error(`Missing value for option ${arg}`);
-    }
-
-    switch (arg) {
-      case '--demo': {
-        if (!(next in DEMO_PROFILES)) {
-          throw new Error(`Unknown demo profile "${next}". Use: indie, maintainer, polyglot, all`);
-        }
-        options.demo = next as DemoProfileKey;
-        i++;
-        break;
-      }
-      case '--user':
-        options.user = next;
-        i++;
-        break;
-      case '--token':
-        options.token = next;
-        i++;
-        break;
-      case '--theme':
-        if (!THEME_NAMES.includes(next)) {
-          throw new Error(`Unknown theme "${next}". Use: ${THEME_NAMES.join(', ')}`);
-        }
-        options.theme = next;
-        i++;
-        break;
-      case '--mode':
-        if (next !== 'dark' && next !== 'light' && next !== 'auto') {
-          throw new Error(`Unknown color mode "${next}". Use: dark, light, auto`);
-        }
-        options.mode = next;
-        i++;
-        break;
-      case '--columns': {
-        const parsed = Number.parseInt(next, 10);
-        if (!Number.isFinite(parsed) || parsed <= 0) {
-          throw new Error(`Invalid columns value "${next}"`);
-        }
-        options.columns = parsed;
-        i++;
-        break;
-      }
-      case '--output-mode':
-        if (next !== 'grid' && next !== 'individual') {
-          throw new Error(`Unknown output mode "${next}". Use: grid, individual`);
-        }
-        options.outputMode = next;
-        i++;
-        break;
-      case '--include':
-        options.include = splitList(next);
-        i++;
-        break;
-      case '--exclude':
-        options.exclude = splitList(next);
-        i++;
-        break;
-      case '--max': {
-        const parsed = Number.parseInt(next, 10);
-        if (!Number.isFinite(parsed) || parsed <= 0) {
-          throw new Error(`Invalid max value "${next}"`);
-        }
-        options.max = parsed;
-        i++;
-        break;
-      }
-      case '--sort':
-        if (next !== 'default' && next !== 'tier' && next !== 'category') {
-          throw new Error(`Unknown sort order "${next}". Use: default, tier, category`);
-        }
-        options.sort = next;
-        i++;
-        break;
-      case '--out':
-        options.out = next;
-        i++;
-        break;
-      default:
-        throw new Error(`Unknown option: ${arg}`);
-    }
-  }
+  if (demoRaw) options.demo = demoRaw as DemoProfileKey;
+  if (user) options.user = user;
+  if (token) options.token = token;
+  if (includeRaw) options.include = splitBadgeIds(includeRaw);
+  if (excludeRaw) options.exclude = splitBadgeIds(excludeRaw);
+  if (max !== undefined) options.max = max;
+  if (out) options.out = out;
 
   return options;
 }
 
+async function resolveProfile(options: CliOptions) {
+  if (options.demo) return DEMO_PROFILES[options.demo].profile;
+  if (!options.user) {
+    throw new Error('Specify either --demo <indie|maintainer|polyglot|all> or --user <username>.');
+  }
+  const token = options.token || process.env.GITHUB_TOKEN;
+  if (!token) {
+    throw new Error('Provide --token <pat> or set GITHUB_TOKEN when using --user.');
+  }
+  return parseGithubData(options.user, await fetchUserData(token, options.user));
+}
+
 export async function runCli(argv: string[]): Promise<number> {
   const options = parseCliArgs(argv);
-
   if (options.help) {
     process.stdout.write(CLI_HELP_TEXT);
     return 0;
   }
 
-  let profile;
-  if (options.demo) {
-    profile = DEMO_PROFILES[options.demo].profile;
-  } else if (options.user) {
-    const token = options.token || process.env.GITHUB_TOKEN;
-    if (!token) {
-      throw new Error('Provide --token <pat> or set GITHUB_TOKEN when using --user.');
-    }
-    const raw = await fetchUserData(token, options.user);
-    profile = parseGithubData(options.user, raw);
-  } else {
-    throw new Error('Specify either --demo <indie|maintainer|polyglot|all> or --user <username>.');
-  }
-
-  const evaluations = evaluateAllBadges(profile);
+  const profile = await resolveProfile(options);
   const curation: BadgeCurationOptions = {
     sortBy: options.sort,
     showLocked: options.showLocked,
@@ -231,38 +177,30 @@ export async function runCli(argv: string[]): Promise<number> {
     ...(options.exclude ? { excludeBadges: options.exclude } : {}),
     ...(options.max !== undefined ? { maxBadges: options.max } : {}),
   };
-  const selected = filterAndSortBadges(evaluations, curation);
+  const selected = filterAndSortBadges(evaluateAllBadges(profile), curation);
+  const artifacts = renderBadgeArtifacts(selected, {
+    theme: options.theme,
+    colorMode: options.mode,
+    columns: options.columns,
+    showStats: options.showStats,
+    showTiers: options.showTiers,
+    outputMode: options.outputMode,
+  });
 
-  const defaultOut = options.outputMode === 'individual' ? 'badges' : 'badges.svg';
-  const targetPath = path.resolve(options.out || defaultOut);
+  const targetPath = path.resolve(
+    options.out || (artifacts.mode === 'individual' ? 'badges' : 'badges.svg')
+  );
 
-  if (options.outputMode === 'individual') {
-    if (!fs.existsSync(targetPath)) {
-      fs.mkdirSync(targetPath, { recursive: true });
-    }
-    const svgs = generateIndividualSVGs(selected, options.theme, options.mode, undefined, {
-      ...DEFAULT_GRID_CONFIG,
-      columns: 1,
-      showStats: options.showStats,
-      showTiers: options.showTiers,
-    });
-    const entries = Object.entries(svgs);
+  if (artifacts.mode === 'individual') {
+    fs.mkdirSync(targetPath, { recursive: true });
+    const entries = Object.entries(artifacts.files);
     for (const [filename, content] of entries) {
       fs.writeFileSync(path.join(targetPath, filename), content, 'utf-8');
     }
     process.stdout.write(`Generated ${entries.length} badge SVGs in ${targetPath}\n`);
   } else {
-    const dir = path.dirname(targetPath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    const svg = generateSVG(selected, options.theme, options.mode, undefined, {
-      ...DEFAULT_GRID_CONFIG,
-      columns: options.columns,
-      showStats: options.showStats,
-      showTiers: options.showTiers,
-    });
-    fs.writeFileSync(targetPath, svg, 'utf-8');
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, artifacts.svg, 'utf-8');
     process.stdout.write(`Generated ${selected.length} badges (${options.theme}/${options.mode}) at ${targetPath}\n`);
   }
 

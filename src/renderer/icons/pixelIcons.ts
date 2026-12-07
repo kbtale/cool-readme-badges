@@ -599,30 +599,27 @@ const PIXEL_SPRITES: Record<string, readonly string[]> = {
   ],
 };
 
-export function renderPixelIcon(badgeId: string, cellSize: number = 4, monochrome: boolean = false): string {
-  const matrix = PIXEL_SPRITES[badgeId] ?? PIXEL_SPRITES.starMagnet!;
+function scanPixelRow(line: string, row: number, cellSize: number, monochrome: boolean): string[] {
   const rects: string[] = [];
-
-  for (let row = 0; row < matrix.length; row++) {
-    const line = matrix[row] ?? '';
-    let col = 0;
-    while (col < line.length) {
-      const ch = line[col] ?? '.';
-      if (ch === '.') {
-        col++;
-        continue;
-      }
-      let runEnd = col + 1;
-      while (runEnd < line.length && line[runEnd] === ch) {
-        runEnd++;
-      }
-      const fill = monochrome ? 'currentColor' : (PALETTE[ch] ?? 'currentColor');
-      rects.push(
-        `<rect x="${col * cellSize}" y="${row * cellSize}" width="${(runEnd - col) * cellSize}" height="${cellSize}" fill="${fill}" />`
-      );
-      col = runEnd;
+  let col = 0;
+  while (col < line.length) {
+    const ch = line[col] ?? '.';
+    if (ch === '.') {
+      col++;
+      continue;
     }
+    let runEnd = col + 1;
+    while (runEnd < line.length && line[runEnd] === ch) runEnd++;
+    const fill = monochrome ? 'currentColor' : (PALETTE[ch] ?? 'currentColor');
+    rects.push(
+      `<rect x="${col * cellSize}" y="${row * cellSize}" width="${(runEnd - col) * cellSize}" height="${cellSize}" fill="${fill}" />`
+    );
+    col = runEnd;
   }
+  return rects;
+}
 
-  return rects.join('');
+export function renderPixelIcon(badgeId: string, cellSize: number = 4, monochrome: boolean = false): string {
+  const matrix = PIXEL_SPRITES[badgeId] ?? PIXEL_SPRITES.starMagnet ?? [];
+  return matrix.flatMap((line, row) => scanPixelRow(line, row, cellSize, monochrome)).join('');
 }

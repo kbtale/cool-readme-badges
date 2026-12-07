@@ -7,19 +7,29 @@ export type BadgeTier = 'base' | 'bronze' | 'silver' | 'gold' | 'obsidian';
 export type BadgeSortBy = 'default' | 'tier' | 'category';
 
 export interface BadgeProgress {
-  current: number;
-  target: number;
+  readonly current: number;
+  readonly target: number;
 }
 
-export interface BadgeEvaluation {
-  id: string;
-  category: BadgeCategory;
-  unlocked: boolean;
-  tier: BadgeTier | null;
-  statLabel: string;
-  progress: BadgeProgress;
-  score: number;
+interface BadgeEvaluationBase {
+  readonly id: string;
+  readonly category: BadgeCategory;
+  readonly statLabel: string;
+  readonly progress: BadgeProgress;
+  readonly score: number;
 }
+
+export type UnlockedBadgeEvaluation = BadgeEvaluationBase & {
+  readonly unlocked: true;
+  readonly tier: BadgeTier;
+};
+
+export type LockedBadgeEvaluation = BadgeEvaluationBase & {
+  readonly unlocked: false;
+  readonly tier: null;
+};
+
+export type BadgeEvaluation = UnlockedBadgeEvaluation | LockedBadgeEvaluation;
 
 export interface BadgeCurationOptions {
   includeBadges?: string[];

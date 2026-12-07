@@ -1,4 +1,6 @@
 import type { BadgeProgress, BadgeTier } from '../../calculators/types.js';
+import type { BadgeRenderContext } from './types.js';
+import { isMetallicTier, type MetallicTier } from './tierMaterials.js';
 
 export function escapeSvgText(value: string): string {
   return value
@@ -10,9 +12,7 @@ export function escapeSvgText(value: string): string {
 }
 
 export function truncateText(value: string, maxChars: number): string {
-  if (value.length <= maxChars) {
-    return value;
-  }
+  if (value.length <= maxChars) return value;
   return `${value.slice(0, Math.max(1, maxChars - 3))}...`;
 }
 
@@ -23,11 +23,22 @@ export function getTierColorVar(tier: BadgeTier | null): string {
 }
 
 export function formatTierLabel(tier: BadgeTier | null): string {
-  if (!tier) return 'LOCKED';
-  return tier.toUpperCase();
+  return tier ? tier.toUpperCase() : 'LOCKED';
 }
 
 export function getProgressRatio(progress: BadgeProgress): number {
   if (progress.target <= 0) return 0;
   return Math.max(0, Math.min(1, progress.current / progress.target));
+}
+
+export function lookupIcon<T>(icons: Record<string, T>, id: string): T {
+  const matched = icons[id] ?? icons.starMagnet;
+  if (matched !== undefined) return matched;
+  throw new Error(`Missing icon artwork for "${id}"`);
+}
+
+export function resolveActiveTier(ctx: BadgeRenderContext): MetallicTier | null {
+  return ctx.showTiers && ctx.unlocked && isMetallicTier(ctx.tier) && !ctx.hasCustomBg
+    ? ctx.tier
+    : null;
 }

@@ -1,18 +1,29 @@
 import { describe, it, expect } from 'vitest';
 import { generateSVG, badgeRegistry, THEME_NAMES } from '../index.js';
-import type { BadgeEvaluation } from '../../calculators/types.js';
+import type { BadgeEvaluation, BadgeTier } from '../../calculators/types.js';
 
 const ALL_BADGE_IDS = Object.keys(badgeRegistry);
 
-function makeEvaluation(id: string, unlocked: boolean): BadgeEvaluation {
+function makeEvaluation(id: string, unlocked: boolean, tier: BadgeTier = 'obsidian'): BadgeEvaluation {
+  if (unlocked) {
+    return {
+      id,
+      category: 'temporal',
+      unlocked: true,
+      tier,
+      statLabel: '42% peak',
+      progress: { current: 50, target: 50 },
+      score: 3500,
+    };
+  }
   return {
     id,
     category: 'temporal',
-    unlocked,
-    tier: unlocked ? 'obsidian' : null,
-    statLabel: unlocked ? '42% peak' : '12 / 50',
-    progress: { current: unlocked ? 50 : 12, target: 50 },
-    score: unlocked ? 3500 : 240,
+    unlocked: false,
+    tier: null,
+    statLabel: '12 / 50',
+    progress: { current: 12, target: 50 },
+    score: 240,
   };
 }
 
@@ -202,10 +213,7 @@ describe('SVG Theme Renderer', () => {
     expect(neither).not.toContain('42% peak');
     expect(neither).not.toContain('-obs-irid');
 
-    const baseEval: BadgeEvaluation = {
-      ...makeEvaluation('archivist', true),
-      tier: 'base',
-    };
+    const baseEval = makeEvaluation('archivist', true, 'base');
     const baseSvg = generateSVG([baseEval], 'clay', 'light');
     expect(baseSvg).not.toContain('-obs-irid');
     expect(baseSvg).not.toContain('-ttex');

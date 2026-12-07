@@ -1,60 +1,45 @@
 import type { BadgeSortBy } from '@engine/calculators/types.js';
-import { buildBadgesMarkdown, type ThemeConfig } from '@engine/renderer/index.js';
+import type { ColorMode, OutputMode } from '@engine/config.js';
+import type { ThemeConfig } from '@engine/renderer/index.js';
 
 export interface StudioExportConfig {
   username: string;
   theme: string;
-  colorMode: 'dark' | 'light' | 'auto';
+  colorMode: ColorMode;
   columns: number;
   sortBy: BadgeSortBy;
   showLocked: boolean;
   showStats: boolean;
   showTiers: boolean;
-  outputMode: 'grid' | 'individual';
+  outputMode: OutputMode;
   maxBadges: number | null;
   excludeBadges: string[];
   customTheme: ThemeConfig;
   injectReadme: boolean;
 }
 
+function collectOptionalEntries(pairs: ReadonlyArray<readonly [boolean, string]>): string[] {
+  return pairs.filter(([enabled]) => enabled).map(([, value]) => value);
+}
+
 export function generateWorkflowYaml(config: StudioExportConfig): string {
-  const withLines: string[] = [
+  const withLines = [
     `          github_token: \${{ secrets.GITHUB_TOKEN }}`,
     `          theme: '${config.theme}'`,
     `          color_mode: '${config.colorMode}'`,
+    ...collectOptionalEntries([
+      [config.columns !== 6, `          columns: '${config.columns}'`],
+      [config.sortBy !== 'default', `          sort_by: '${config.sortBy}'`],
+      [config.showLocked, `          show_locked: 'true'`],
+      [!config.showStats, `          show_stats: 'false'`],
+      [!config.showTiers, `          show_tiers: 'false'`],
+      [config.outputMode === 'individual', `          output_mode: 'individual'\n          output_path: 'badges'`],
+      [config.maxBadges !== null && config.maxBadges > 0, `          max_badges: '${config.maxBadges ?? ''}'`],
+      [config.excludeBadges.length > 0, `          exclude_badges: '${config.excludeBadges.join(',')}'`],
+      [Object.keys(config.customTheme).length > 0, `          theme_config: '${JSON.stringify(config.customTheme)}'`],
+      [config.injectReadme, `          readme_path: 'README.md'`],
+    ]),
   ];
-
-  if (config.columns !== 6) {
-    withLines.push(`          columns: '${config.columns}'`);
-  }
-  if (config.sortBy !== 'default') {
-    withLines.push(`          sort_by: '${config.sortBy}'`);
-  }
-  if (config.showLocked) {
-    withLines.push(`          show_locked: 'true'`);
-  }
-  if (!config.showStats) {
-    withLines.push(`          show_stats: 'false'`);
-  }
-  if (!config.showTiers) {
-    withLines.push(`          show_tiers: 'false'`);
-  }
-  if (config.outputMode === 'individual') {
-    withLines.push(`          output_mode: 'individual'`);
-    withLines.push(`          output_path: 'badges'`);
-  }
-  if (config.maxBadges !== null && config.maxBadges > 0) {
-    withLines.push(`          max_badges: '${config.maxBadges}'`);
-  }
-  if (config.excludeBadges.length > 0) {
-    withLines.push(`          exclude_badges: '${config.excludeBadges.join(',')}'`);
-  }
-  if (Object.keys(config.customTheme).length > 0) {
-    withLines.push(`          theme_config: '${JSON.stringify(config.customTheme)}'`);
-  }
-  if (config.injectReadme) {
-    withLines.push(`          readme_path: 'README.md'`);
-  }
 
   return `name: Update README Badges
 
@@ -82,11 +67,7 @@ jobs:
 ${withLines.join('\n')}`;
 }
 
-export function buildGithubNewWorkflowUrl(
-  username: string,
-  workflowYaml: string,
-  branch = 'main'
-): string {
+export function buildGithubNewWorkflowUrl(username: string, workflowYaml: string, branch = 'main'): string {
   const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
   const cleanBranch = branch.trim() || 'main';
   const params = new URLSearchParams({
@@ -99,69 +80,25 @@ export function buildGithubNewWorkflowUrl(
 
 export function buildGithubCreateProfileRepoUrl(username: string): string {
   const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
-  const params = new URLSearchParams({
-    name: cleanUser,
-    visibility: 'public',
-    readme: '1',
-  });
+  const params = new URLSearchParams({ name: cleanUser, visibility: 'public', readme: '1' });
   return `https://github.com/new?${params.toString()}`;
 }
 
-export function buildGithubEditReadmeUrl(username: string): string {
-  const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
-  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/edit/main/README.md`;
-}
-
-export function buildGithubActionsUrl(username: string): string {
-  const cleanUser = username.trim().replace(/^@/, '') || 'your-username';
-  return `https://github.com/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanUser)}/actions`;
-}
-
-export function generateReadmeSnippet(config: StudioExportConfig): string {
-  if (config.injectReadme) {
-    return `<!-- COOL-BADGES:START -->
-<!-- COOL-BADGES:END -->`;
-  }
-
-  if (config.outputMode === 'individual') {
-    return buildBadgesMarkdown('individual', 'badges', ['starMagnet', 'mergeMaster']);
-  }
-
-  return buildBadgesMarkdown('grid', 'badges.svg', []);
-}
-
 export function generateCliCommand(config: StudioExportConfig): string {
-  const args = [
+  return [
     'npx cool-readme-badges',
     `--user ${config.username || 'your-username'}`,
     `--theme ${config.theme}`,
     `--mode ${config.colorMode}`,
-  ];
-
-  if (config.columns !== 6) {
-    args.push(`--columns ${config.columns}`);
-  }
-  if (config.sortBy !== 'default') {
-    args.push(`--sort ${config.sortBy}`);
-  }
-  if (config.showLocked) {
-    args.push('--show-locked');
-  }
-  if (!config.showStats) {
-    args.push('--hide-stats');
-  }
-  if (!config.showTiers) {
-    args.push('--hide-tiers');
-  }
-  if (config.outputMode === 'individual') {
-    args.push('--output-mode individual --out badges');
-  }
-  if (config.maxBadges !== null && config.maxBadges > 0) {
-    args.push(`--max ${config.maxBadges}`);
-  }
-  if (config.excludeBadges.length > 0) {
-    args.push(`--exclude ${config.excludeBadges.join(',')}`);
-  }
-
-  return args.join(' ');
+    ...collectOptionalEntries([
+      [config.columns !== 6, `--columns ${config.columns}`],
+      [config.sortBy !== 'default', `--sort ${config.sortBy}`],
+      [config.showLocked, '--show-locked'],
+      [!config.showStats, '--hide-stats'],
+      [!config.showTiers, '--hide-tiers'],
+      [config.outputMode === 'individual', '--output-mode individual --out badges'],
+      [config.maxBadges !== null && config.maxBadges > 0, `--max ${config.maxBadges ?? ''}`],
+      [config.excludeBadges.length > 0, `--exclude ${config.excludeBadges.join(',')}`],
+    ]),
+  ].join(' ');
 }

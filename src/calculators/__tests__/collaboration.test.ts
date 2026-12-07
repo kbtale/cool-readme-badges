@@ -1,66 +1,54 @@
 import { describe, it, expect } from 'vitest';
-import { calculateCollaborationBadges } from '../collaboration.js';
+import { evaluateCollaborationBadges } from '../collaboration.js';
 import { emptyProfile, necromancerProfile } from '../../__tests__/mocks/profiles.js';
+import type { BadgeEvaluation } from '../types.js';
+
+function isUnlocked(badges: BadgeEvaluation[], id: string): boolean {
+  return badges.find((b) => b.id === id)?.unlocked ?? false;
+}
 
 describe('Collaboration Badges', () => {
   it('should award Merge Master for 50+ merged PRs', () => {
-    const mergeMasterProfile = {
-      ...emptyProfile,
-      totalMergedPRs: 50,
-    };
-    const result = calculateCollaborationBadges(mergeMasterProfile);
-    expect(result.mergeMaster).toBe(true);
+    const result = evaluateCollaborationBadges({ ...emptyProfile, totalMergedPRs: 50 });
+    expect(isUnlocked(result, 'mergeMaster')).toBe(true);
   });
 
   it('should award Hawk Eye for 50+ reviews', () => {
-    const hawkEyeProfile = {
-      ...emptyProfile,
-      totalReviews: 50,
-    };
-    const result = calculateCollaborationBadges(hawkEyeProfile);
-    expect(result.hawkEye).toBe(true);
+    const result = evaluateCollaborationBadges({ ...emptyProfile, totalReviews: 50 });
+    expect(isUnlocked(result, 'hawkEye')).toBe(true);
   });
 
   it('should award Bug Hunter for 50+ closed issues', () => {
-    const bugHunterProfile = {
-      ...emptyProfile,
-      totalClosedIssues: 50,
-    };
-    const result = calculateCollaborationBadges(bugHunterProfile);
-    expect(result.bugHunter).toBe(true);
+    const result = evaluateCollaborationBadges({ ...emptyProfile, totalClosedIssues: 50 });
+    expect(isUnlocked(result, 'bugHunter')).toBe(true);
   });
 
   it('should award Necromancer for long-resolved issues', () => {
-    const result = calculateCollaborationBadges(necromancerProfile);
-    expect(result.necromancer).toBe(true);
+    expect(isUnlocked(evaluateCollaborationBadges(necromancerProfile), 'necromancer')).toBe(true);
   });
 
   it('should award Team Player for contributions to large teams', () => {
-    const teamPlayerProfile = {
+    const result = evaluateCollaborationBadges({
       ...emptyProfile,
-      contributedRepos: [
-        { isFork: false, owner: 'org', collaboratorCount: 10 }
-      ]
-    };
-    const result = calculateCollaborationBadges(teamPlayerProfile);
-    expect(result.teamPlayer).toBe(true);
+      contributedRepos: [{ isFork: false, owner: 'org', collaboratorCount: 10 }],
+    });
+    expect(isUnlocked(result, 'teamPlayer')).toBe(true);
   });
 
   it('should award Explorer for 10 unique external repo contributions', () => {
-    const explorerProfile = {
+    const result = evaluateCollaborationBadges({
       ...emptyProfile,
       contributedRepos: Array.from({ length: 10 }, (_, i) => ({
         isFork: false,
         owner: `otheruser${i}`,
-        collaboratorCount: 1
-      }))
-    };
-    const result = calculateCollaborationBadges(explorerProfile);
-    expect(result.explorer).toBe(true);
+        collaboratorCount: 1,
+      })),
+    });
+    expect(isUnlocked(result, 'explorer')).toBe(true);
   });
 
   it('should count multiple distinct repos from the same external owner using nameWithOwner', () => {
-    const sameOrgProfile = {
+    const result = evaluateCollaborationBadges({
       ...emptyProfile,
       username: 'DevUser',
       contributedRepos: Array.from({ length: 10 }, (_, i) => ({
@@ -69,13 +57,12 @@ describe('Collaboration Badges', () => {
         owner: 'acme-org',
         collaboratorCount: 2,
       })),
-    };
-    const result = calculateCollaborationBadges(sameOrgProfile);
-    expect(result.explorer).toBe(true);
+    });
+    expect(isUnlocked(result, 'explorer')).toBe(true);
   });
 
   it('should exclude own non-fork repos case-insensitively when counting Explorer', () => {
-    const ownReposProfile = {
+    const result = evaluateCollaborationBadges({
       ...emptyProfile,
       username: 'DevUser',
       contributedRepos: Array.from({ length: 10 }, (_, i) => ({
@@ -84,17 +71,15 @@ describe('Collaboration Badges', () => {
         owner: 'devuser',
         collaboratorCount: 1,
       })),
-    };
-    const result = calculateCollaborationBadges(ownReposProfile);
-    expect(result.explorer).toBe(false);
+    });
+    expect(isUnlocked(result, 'explorer')).toBe(false);
   });
 
   it('should ignore invalid issue dates in Necromancer', () => {
-    const invalidIssueProfile = {
+    const result = evaluateCollaborationBadges({
       ...emptyProfile,
       latestIssues: [{ createdAt: 'invalid', closedAt: 'also-invalid' }],
-    };
-    const result = calculateCollaborationBadges(invalidIssueProfile);
-    expect(result.necromancer).toBe(false);
+    });
+    expect(isUnlocked(result, 'necromancer')).toBe(false);
   });
 });

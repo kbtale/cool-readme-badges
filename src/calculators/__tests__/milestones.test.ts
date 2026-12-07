@@ -1,30 +1,28 @@
 import { describe, it, expect } from 'vitest';
-import { calculateMilestoneBadges } from '../milestones.js';
+import { evaluateMilestoneBadges } from '../milestones.js';
 import { emptyProfile, starMagnetProfile, trendSetterProfile } from '../../__tests__/mocks/profiles.js';
+import type { BadgeEvaluation } from '../types.js';
+
+function isUnlocked(badges: BadgeEvaluation[], id: string): boolean {
+  return badges.find((b) => b.id === id)?.unlocked ?? false;
+}
 
 describe('Milestone Badges', () => {
   it('should award Star Magnet for > 100 stars', () => {
-    const result = calculateMilestoneBadges(starMagnetProfile);
-    expect(result.starMagnet).toBe(true);
+    expect(isUnlocked(evaluateMilestoneBadges(starMagnetProfile), 'starMagnet')).toBe(true);
   });
 
   it('should award Social Butterfly for 50+ followers and following', () => {
-    const butterflyProfile = {
-      ...emptyProfile,
-      followers: 50,
-      following: 50,
-    };
-    const result = calculateMilestoneBadges(butterflyProfile);
-    expect(result.socialButterfly).toBe(true);
+    const result = evaluateMilestoneBadges({ ...emptyProfile, followers: 50, following: 50 });
+    expect(isUnlocked(result, 'socialButterfly')).toBe(true);
   });
 
   it('should award Trend Setter for high velocity repos', () => {
-    const result = calculateMilestoneBadges(trendSetterProfile);
-    expect(result.trendSetter).toBe(true);
+    expect(isUnlocked(evaluateMilestoneBadges(trendSetterProfile), 'trendSetter')).toBe(true);
   });
 
   it('should award Solo Artist for 500+ commits in solo repos', () => {
-    const soloArtistProfile = {
+    const result = evaluateMilestoneBadges({
       ...emptyProfile,
       repositories: [
         {
@@ -38,15 +36,14 @@ describe('Milestone Badges', () => {
           totalCommits: 600,
           collaboratorCount: 1,
           languages: [],
-        }
-      ]
-    };
-    const result = calculateMilestoneBadges(soloArtistProfile);
-    expect(result.soloArtist).toBe(true);
+        },
+      ],
+    });
+    expect(isUnlocked(result, 'soloArtist')).toBe(true);
   });
 
   it('should award Archivist for 5+ archived repos', () => {
-    const archivistProfile = {
+    const result = evaluateMilestoneBadges({
       ...emptyProfile,
       repositories: Array.from({ length: 5 }, (_, i) => ({
         name: `archived-repo-${i}`,
@@ -59,9 +56,8 @@ describe('Milestone Badges', () => {
         totalCommits: 10,
         collaboratorCount: 1,
         languages: [],
-      }))
-    };
-    const result = calculateMilestoneBadges(archivistProfile);
-    expect(result.archivist).toBe(true);
+      })),
+    });
+    expect(isUnlocked(result, 'archivist')).toBe(true);
   });
 });

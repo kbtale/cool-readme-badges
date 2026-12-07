@@ -1,22 +1,27 @@
 import { describe, it, expect } from 'vitest';
-import { calculateLanguageBadges } from '../language.js';
+import { evaluateLanguageBadges } from '../language.js';
 import { emptyProfile, polyglotProfile } from '../../__tests__/mocks/profiles.js';
+import type { BadgeEvaluation } from '../types.js';
+
+function isUnlocked(badges: BadgeEvaluation[], id: string): boolean {
+  return badges.find((b) => b.id === id)?.unlocked ?? false;
+}
 
 describe('Language Badges', () => {
   it('should not award any badges for an empty profile', () => {
-    const result = calculateLanguageBadges(emptyProfile);
-    expect(result.polyglot).toBe(false);
-    expect(result.omniglot).toBe(false);
+    const result = evaluateLanguageBadges(emptyProfile);
+    expect(isUnlocked(result, 'polyglot')).toBe(false);
+    expect(isUnlocked(result, 'omniglot')).toBe(false);
   });
 
   it('should award Polyglot for 5 languages', () => {
-    const result = calculateLanguageBadges(polyglotProfile);
-    expect(result.polyglot).toBe(true);
-    expect(result.omniglot).toBe(false);
+    const result = evaluateLanguageBadges(polyglotProfile);
+    expect(isUnlocked(result, 'polyglot')).toBe(true);
+    expect(isUnlocked(result, 'omniglot')).toBe(false);
   });
 
   it('should award Omniglot for 10 languages', () => {
-    const omniglotProfile = {
+    const result = evaluateLanguageBadges({
       ...polyglotProfile,
       languages: {
         ...polyglotProfile.languages,
@@ -25,26 +30,24 @@ describe('Language Badges', () => {
         Java: { size: 1000, color: '#b07219' },
         PHP: { size: 1000, color: '#4F5D95' },
         Ruby: { size: 1000, color: '#701516' },
-      }
-    };
-    const result = calculateLanguageBadges(omniglotProfile);
-    expect(result.omniglot).toBe(true);
+      },
+    });
+    expect(isUnlocked(result, 'omniglot')).toBe(true);
   });
 
   it('should award Wordsmith for documentation focus', () => {
-    const wordsmithProfile = {
+    const result = evaluateLanguageBadges({
       ...emptyProfile,
       languages: {
         Markdown: { size: 9000, color: '#083fa1' },
         TypeScript: { size: 1000, color: '#3178c6' },
-      }
-    };
-    const result = calculateLanguageBadges(wordsmithProfile);
-    expect(result.wordsmith).toBe(true);
+      },
+    });
+    expect(isUnlocked(result, 'wordsmith')).toBe(true);
   });
 
-  it('should award Code Diet for a commit with large net deletion', () => {
-    const codeDietProfile = {
+  it('should award Code Diet for compact popular repos', () => {
+    const result = evaluateLanguageBadges({
       ...emptyProfile,
       repositories: [
         {
@@ -58,15 +61,14 @@ describe('Language Badges', () => {
           totalCommits: 0,
           collaboratorCount: 1,
           languages: [],
-        }
-      ]
-    };
-    const result = calculateLanguageBadges(codeDietProfile);
-    expect(result.codeDiet).toBe(true);
+        },
+      ],
+    });
+    expect(isUnlocked(result, 'codeDiet')).toBe(true);
   });
 
   it('should not award Polyglot when all language byte sizes are zero', () => {
-    const zeroSizeProfile = {
+    const result = evaluateLanguageBadges({
       ...emptyProfile,
       languages: {
         TypeScript: { size: 0, color: '#3178c6' },
@@ -75,9 +77,8 @@ describe('Language Badges', () => {
         CSS: { size: 0, color: '#563d7c' },
         Python: { size: 0, color: '#3572A5' },
       },
-    };
-    const result = calculateLanguageBadges(zeroSizeProfile);
-    expect(result.polyglot).toBe(false);
-    expect(result.omniglot).toBe(false);
+    });
+    expect(isUnlocked(result, 'polyglot')).toBe(false);
+    expect(isUnlocked(result, 'omniglot')).toBe(false);
   });
 });

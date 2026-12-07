@@ -1,6 +1,6 @@
 import { calculateGrid, DEFAULT_GRID_CONFIG, type GridConfig } from './calculateGrid.js';
 import { badgeRegistry } from './badgeInfo.js';
-import { themeRegistry, type BadgeRenderContext, type ThemePalette } from './themes/index.js';
+import { DEFAULT_THEME, themeRegistry, type BadgeRenderContext, type ThemePalette } from './themes/index.js';
 import {
   TIER_MATERIALS_DARK,
   TIER_MATERIALS_LIGHT,
@@ -37,28 +37,24 @@ export function isValidHexColor(value: unknown): value is string {
   return typeof value === 'string' && HEX_COLOR_REGEX.test(value.trim());
 }
 
+const THEME_CONFIG_KEYS: ReadonlyArray<keyof ThemeConfig> = [
+  'bgColor',
+  'textColor',
+  'accentColor',
+  'borderColor',
+  'mutedColor',
+];
+
 export function sanitizeThemeConfig(customTheme?: ThemeConfig): ThemeConfig {
-  if (!customTheme || typeof customTheme !== 'object') {
-    return {};
-  }
+  if (!customTheme || typeof customTheme !== 'object') return {};
 
   const sanitized: ThemeConfig = {};
-  if (isValidHexColor(customTheme.bgColor)) {
-    sanitized.bgColor = customTheme.bgColor.trim();
+  for (const key of THEME_CONFIG_KEYS) {
+    const value = customTheme[key];
+    if (isValidHexColor(value)) {
+      sanitized[key] = value.trim();
+    }
   }
-  if (isValidHexColor(customTheme.textColor)) {
-    sanitized.textColor = customTheme.textColor.trim();
-  }
-  if (isValidHexColor(customTheme.accentColor)) {
-    sanitized.accentColor = customTheme.accentColor.trim();
-  }
-  if (isValidHexColor(customTheme.borderColor)) {
-    sanitized.borderColor = customTheme.borderColor.trim();
-  }
-  if (isValidHexColor(customTheme.mutedColor)) {
-    sanitized.mutedColor = customTheme.mutedColor.trim();
-  }
-
   return sanitized;
 }
 
@@ -112,20 +108,103 @@ function normalizeBadgeInputs(inputs: BadgeInput[]): {
   return { ids, evaluationsById };
 }
 
-function computeScopeId(
-  themeName: string,
-  colorMode: string,
-  overrides: ThemeConfig,
-  idsKey: string,
-  showStats: boolean,
-  showTiers: boolean
-): string {
+function computeScopeId(params: {
+  themeName: string;
+  colorMode: string;
+  overrides: ThemeConfig;
+  idsKey: string;
+  showStats: boolean;
+  showTiers: boolean;
+}): string {
+  const { themeName, colorMode, overrides, idsKey, showStats, showTiers } = params;
   const raw = `${themeName}-${colorMode}-${showStats ? 's' : 'n'}-${showTiers ? 't' : 'x'}-${idsKey}-${overrides.bgColor ?? ''}-${overrides.textColor ?? ''}-${overrides.accentColor ?? ''}-${overrides.borderColor ?? ''}-${overrides.mutedColor ?? ''}`;
   let hash = 5381;
   for (let i = 0; i < raw.length; i++) {
     hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
   }
   return `crb-${hash.toString(36)}`;
+}
+
+function buildCssVariablesBlock(
+  scopeClass: string,
+  colorMode: string,
+  lightPalette: ThemePalette,
+  darkPalette: ThemePalette
+): string {
+  const fontVar = '--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;';
+  if (colorMode === 'auto') {
+    return `
+    .${scopeClass} {${buildPaletteVars(lightPalette, 'light')}
+      ${fontVar}
+    }
+    @media (prefers-color-scheme: dark) {
+      .${scopeClass} {${buildPaletteVars(darkPalette, 'dark')}
+      }
+    }`;
+  }
+  const activeMode = colorMode === 'light' ? 'light' : 'dark';
+  const activePalette = activeMode === 'light' ? lightPalette : darkPalette;
+  return `
+    .${scopeClass} {${buildPaletteVars(activePalette, activeMode)}
+      ${fontVar}
+    }`;
+}
+
+function renderEmptySvg(scopeClass: string, styleBlock: string, customEmpty?: string): string {
+  const emptyContent =
+    customEmpty ??
+    `<rect x="0.5" y="0.5" width="239" height="99" rx="10" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
+  <text x="120" y="45" text-anchor="middle" class="badge-label">No badges unlocked yet</text>
+  <text x="120" y="65" text-anchor="middle" class="badge-empty-sub">Push commits or enable show_locked</text>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 240 100" width="240" height="100" role="img" aria-label="No badges unlocked yet">
+  ${styleBlock}
+  ${emptyContent}
+</svg>`;
+}
+
+function renderBadgeGroup(params: {
+  id: string;
+  x: number;
+  y: number;
+  scopeClass: string;
+  theme: typeof DEFAULT_THEME;
+  evaluation: BadgeEvaluation | undefined;
+  showStats: boolean;
+  showTiers: boolean;
+  hasCustomBg: boolean;
+}): string {
+  const meta = badgeRegistry[params.id];
+  if (!meta) return '';
+
+  const { evaluation, scopeClass, theme } = params;
+  const ctx: BadgeRenderContext = {
+    id: meta.id,
+    scopeId: scopeClass,
+    title: meta.title,
+    description: meta.description,
+    tier: evaluation ? evaluation.tier : 'base',
+    unlocked: evaluation ? evaluation.unlocked : true,
+    statLabel: evaluation ? evaluation.statLabel : meta.description,
+    progress: evaluation ? evaluation.progress : { current: 1, target: 1 },
+    showTiers: params.showTiers,
+    hasCustomBg: params.hasCustomBg,
+  };
+
+  const isMonospace = theme.name === 'retro-pixel' || theme.name === 'blueprint';
+  const rawStat = isMonospace ? ctx.statLabel.toUpperCase() : ctx.statLabel;
+  const safeStat = escapeXml(truncateText(rawStat, 20));
+  const statFillAttr = ctx.unlocked ? '' : ' fill="var(--badge-locked-text)"';
+  const statFooter = params.showStats
+    ? `\n      <text x="70" y="158" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
+    : '';
+
+  return `
+    <g transform="translate(${params.x}, ${params.y})" role="img" aria-labelledby="title-${meta.id} desc-${meta.id}">
+      <title id="title-${meta.id}">${escapeXml(meta.title)}</title>
+      <desc id="desc-${meta.id}">${escapeXml(meta.description)}</desc>
+      ${theme.renderCard(ctx)}${statFooter}
+    </g>`;
 }
 
 function buildStatStyleRule(scopeClass: string, themeName: string): string {
@@ -138,6 +217,36 @@ function buildStatStyleRule(scopeClass: string, themeName: string): string {
   return `.${scopeClass} .badge-stat { fill: var(--badge-muted); font-family: var(--font-family); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }`;
 }
 
+function resolveDisplayDimensions(width: number, height: number, rawScale: number | undefined) {
+  const scale = rawScale !== undefined && Number.isFinite(rawScale) && rawScale > 0
+    ? rawScale
+    : DEFAULT_SVG_SCALE;
+  return {
+    displayWidth: Math.max(1, Math.round(width * scale)),
+    displayHeight: Math.max(1, Math.round(height * scale)),
+  };
+}
+
+function buildSvgStyleBlock(
+  scopeClass: string,
+  colorMode: string,
+  theme: typeof DEFAULT_THEME,
+  safeCustom: ThemeConfig
+): string {
+  const cssVariablesBlock = buildCssVariablesBlock(
+    scopeClass,
+    colorMode,
+    applyOverrides(theme.palettes.light, safeCustom),
+    applyOverrides(theme.palettes.dark, safeCustom)
+  );
+  return `
+  <style>${cssVariablesBlock}
+    .${scopeClass} .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
+    .${scopeClass} .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
+    ${buildStatStyleRule(scopeClass, theme.name)}${theme.extraStyles ?? ''}
+  </style>`;
+}
+
 export function generateSVG(
   earnedBadges: BadgeInput[],
   themeName: string = 'clay',
@@ -146,115 +255,50 @@ export function generateSVG(
   gridConfig?: GridConfig
 ): string {
   const { ids, evaluationsById } = normalizeBadgeInputs(earnedBadges);
-  const shouldShowStats = gridConfig?.showStats ?? evaluationsById.size > 0;
-  const shouldShowTiers = gridConfig?.showTiers ?? evaluationsById.size > 0;
   const baseGrid = gridConfig ?? DEFAULT_GRID_CONFIG;
+  const shouldShowStats = baseGrid.showStats ?? evaluationsById.size > 0;
+  const shouldShowTiers = baseGrid.showTiers ?? evaluationsById.size > 0;
   const effectiveGrid: GridConfig = shouldShowStats
-    ? {
-        ...baseGrid,
-        badgeHeight: baseGrid.badgeHeight + STAT_FOOTER_HEIGHT,
-      }
+    ? { ...baseGrid, badgeHeight: baseGrid.badgeHeight + STAT_FOOTER_HEIGHT }
     : baseGrid;
 
   const matrix = calculateGrid(ids, effectiveGrid);
-  const theme = themeRegistry[themeName] || themeRegistry['clay']!;
+  const theme = themeRegistry[themeName] ?? DEFAULT_THEME;
   const safeCustom = sanitizeThemeConfig(customTheme);
-  const hasCustomBg = Boolean(safeCustom.bgColor);
-  const scopeClass = computeScopeId(
-    theme.name,
+  const scopeClass = computeScopeId({
+    themeName: theme.name,
     colorMode,
-    safeCustom,
-    ids.join(','),
-    shouldShowStats,
-    shouldShowTiers
-  );
-
-  const lightPalette = applyOverrides(theme.palettes.light, safeCustom);
-  const darkPalette = applyOverrides(theme.palettes.dark, safeCustom);
-
-  let cssVariablesBlock: string;
-  if (colorMode === 'auto') {
-    cssVariablesBlock = `
-    .${scopeClass} {${buildPaletteVars(lightPalette, 'light')}
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      .${scopeClass} {${buildPaletteVars(darkPalette, 'dark')}
-      }
-    }`;
-  } else {
-    const activeMode = colorMode === 'light' ? 'light' : 'dark';
-    const activePalette = activeMode === 'light' ? lightPalette : darkPalette;
-    cssVariablesBlock = `
-    .${scopeClass} {${buildPaletteVars(activePalette, activeMode)}
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    }`;
-  }
-
-  const statRule = buildStatStyleRule(scopeClass, theme.name);
-
-  const styleBlock = `
-  <style>${cssVariablesBlock}
-    .${scopeClass} .badge-label { fill: var(--badge-text); font-family: var(--font-family); font-size: 13px; font-weight: 600; }
-    .${scopeClass} .badge-empty-sub { fill: var(--badge-muted); font-family: var(--font-family); font-size: 11px; font-weight: 400; }
-    ${statRule}${theme.extraStyles ?? ''}
-  </style>`;
+    overrides: safeCustom,
+    idsKey: ids.join(','),
+    showStats: shouldShowStats,
+    showTiers: shouldShowTiers,
+  });
+  const styleBlock = buildSvgStyleBlock(scopeClass, colorMode, theme, safeCustom);
 
   if (matrix.badges.length === 0) {
-    const emptyContent =
-      theme.renderEmptyState?.() ??
-      `<rect x="0.5" y="0.5" width="239" height="99" rx="10" fill="var(--badge-bg)" stroke="var(--badge-border)" stroke-width="1" />
-  <text x="120" y="45" text-anchor="middle" class="badge-label">No badges unlocked yet</text>
-  <text x="120" y="65" text-anchor="middle" class="badge-empty-sub">Push commits or enable show_locked</text>`;
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 240 100" width="240" height="100" role="img" aria-label="No badges unlocked yet">
-  ${styleBlock}
-  ${emptyContent}
-</svg>`;
+    return renderEmptySvg(scopeClass, styleBlock, theme.renderEmptyState?.());
   }
 
-  const isMonospaceTheme = theme.name === 'retro-pixel' || theme.name === 'blueprint';
-
-  const groupStrings = matrix.badges.map((b) => {
-    const meta = badgeRegistry[b.id];
-    if (!meta) return '';
-
-    const evaluation = evaluationsById.get(b.id);
-    const ctx: BadgeRenderContext = {
-      id: meta.id,
-      scopeId: scopeClass,
-      title: meta.title,
-      description: meta.description,
-      tier: evaluation ? evaluation.tier : 'base',
-      unlocked: evaluation ? evaluation.unlocked : true,
-      statLabel: evaluation ? evaluation.statLabel : meta.description,
-      progress: evaluation ? evaluation.progress : { current: 1, target: 1 },
+  const hasCustomBg = Boolean(safeCustom.bgColor);
+  const groupStrings = matrix.badges.map((b) =>
+    renderBadgeGroup({
+      id: b.id,
+      x: b.x,
+      y: b.y,
+      scopeClass,
+      theme,
+      evaluation: evaluationsById.get(b.id),
+      showStats: shouldShowStats,
       showTiers: shouldShowTiers,
       hasCustomBg,
-    };
+    })
+  );
 
-    const safeTitle = escapeXml(meta.title);
-    const safeDesc = escapeXml(meta.description);
-    const ariaLabels = `title-${meta.id} desc-${meta.id}`;
-    const rawStat = isMonospaceTheme ? ctx.statLabel.toUpperCase() : ctx.statLabel;
-    const safeStat = escapeXml(truncateText(rawStat, 20));
-    const statFillAttr = ctx.unlocked ? '' : ' fill="var(--badge-locked-text)"';
-    const statFooter = shouldShowStats
-      ? `\n      <text x="70" y="158" text-anchor="middle" class="badge-stat"${statFillAttr}>${safeStat}</text>`
-      : '';
-
-    return `
-    <g transform="translate(${b.x}, ${b.y})" role="img" aria-labelledby="${ariaLabels}">
-      <title id="title-${meta.id}">${safeTitle}</title>
-      <desc id="desc-${meta.id}">${safeDesc}</desc>
-      ${theme.renderCard(ctx)}${statFooter}
-    </g>`;
-  });
-
-  const rawScale = gridConfig?.scale ?? DEFAULT_SVG_SCALE;
-  const effectiveScale = Number.isFinite(rawScale) && rawScale > 0 ? rawScale : DEFAULT_SVG_SCALE;
-  const displayWidth = Math.max(1, Math.round(matrix.width * effectiveScale));
-  const displayHeight = Math.max(1, Math.round(matrix.height * effectiveScale));
+  const { displayWidth, displayHeight } = resolveDisplayDimensions(
+    matrix.width,
+    matrix.height,
+    baseGrid.scale
+  );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" class="${scopeClass}" viewBox="0 0 ${matrix.width} ${matrix.height}" width="${displayWidth}" height="${displayHeight}">
   ${styleBlock}

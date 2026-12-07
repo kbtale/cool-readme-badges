@@ -57,11 +57,11 @@ export function parseReadmeBadgeConfig(readmeContent: string): SavedBadgeConfig 
   }
 
   try {
-    const parsed = JSON.parse(match[1]) as unknown;
+    const parsed: unknown = JSON.parse(match[1]);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return null;
     }
-    return parsed as SavedBadgeConfig;
+    return parsed;
   } catch {
     return null;
   }
@@ -103,50 +103,36 @@ function insertBlockAtPlacement(
   return `${readmeContent.trimEnd()}\n\n${block}\n`;
 }
 
+function findMarkerSpan(readmeContent: string): { startIndex: number; endOffset: number } | null {
+  const startMatch = START_MARKER_REGEX.exec(readmeContent);
+  const endMatch = END_MARKER_REGEX.exec(readmeContent);
+  if (!startMatch || !endMatch || endMatch.index < startMatch.index) return null;
+  return { startIndex: startMatch.index, endOffset: endMatch.index + endMatch[0].length };
+}
+
 export function injectReadmeBadges(
   readmeContent: string,
   markdownSnippet: string,
   options: ReadmeInjectionOptions = {}
 ): ReadmeInjectionResult {
-  const startMatch = START_MARKER_REGEX.exec(readmeContent);
-  const endMatch = END_MARKER_REGEX.exec(readmeContent);
-
-  const existingConfig = parseReadmeBadgeConfig(readmeContent);
-  const effectiveConfig = options.config ?? existingConfig ?? undefined;
+  const span = findMarkerSpan(readmeContent);
+  const effectiveConfig = options.config ?? parseReadmeBadgeConfig(readmeContent) ?? undefined;
   const startMarker = formatStartMarker(effectiveConfig);
 
-  if (!startMatch || !endMatch || endMatch.index < startMatch.index) {
+  if (!span) {
     if (options.replaceOnly) {
-      return {
-        updated: false,
-        foundMarkers: false,
-        appended: false,
-        content: readmeContent,
-      };
+      return { updated: false, foundMarkers: false, appended: false, content: readmeContent };
     }
-
     const block = `${startMarker}\n${markdownSnippet}\n${BADGES_END_MARKER}`;
     const placement = options.placement ?? effectiveConfig?.placement ?? 'bottom';
     const nextContent = insertBlockAtPlacement(readmeContent, block, placement);
-
-    return {
-      updated: nextContent !== readmeContent,
-      foundMarkers: false,
-      appended: true,
-      content: nextContent,
-    };
+    return { updated: nextContent !== readmeContent, foundMarkers: false, appended: true, content: nextContent };
   }
 
-  const before = readmeContent.slice(0, startMatch.index);
-  const after = readmeContent.slice(endMatch.index + endMatch[0].length);
+  const before = readmeContent.slice(0, span.startIndex);
+  const after = readmeContent.slice(span.endOffset);
   const nextContent = `${before}${startMarker}\n${markdownSnippet}\n${BADGES_END_MARKER}${after}`;
-
-  return {
-    updated: nextContent !== readmeContent,
-    foundMarkers: true,
-    appended: false,
-    content: nextContent,
-  };
+  return { updated: nextContent !== readmeContent, foundMarkers: true, appended: false, content: nextContent };
 }
 
 export function removeReadmeBadges(readmeContent: string): ReadmeRemovalResult {
