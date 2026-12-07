@@ -18,7 +18,7 @@ export interface StudioExportConfig {
   injectReadme: boolean;
 }
 
-function collectOptionalEntries(pairs: ReadonlyArray<readonly [boolean, string]>): string[] {
+function collectOptionalEntries(pairs: readonly (readonly [boolean, string])[]): string[] {
   return pairs.filter(([enabled]) => enabled).map(([, value]) => value);
 }
 

@@ -67,7 +67,7 @@ describe('REST-Native Craft and Milestone Badges', () => {
         pushedAt: recentIso,
         homepage: null,
         licenseSpdxId: 'MIT',
-        topics: idx === 0 ? Array.from({ length: 18 }, (_, t) => `tag-${t}`) : [],
+        topics: idx === 0 ? Array.from({ length: 18 }, (_unused, t) => `tag-${t}`) : [],
         isArchived: false,
         totalCommits: 0,
         collaboratorCount: 1,

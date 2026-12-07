@@ -193,6 +193,76 @@ function resolveCardInput(
 
 const VALID_GUIDE_FILTERS = new Set<BadgeGuideFilter>(BADGE_GUIDE_FILTERS.map((f) => f.value));
 
+function CatalogHeader({
+  query,
+  filter,
+  onQueryChange,
+  onFilterChange,
+}: {
+  query: string;
+  filter: BadgeGuideFilter;
+  onQueryChange: (value: string) => void;
+  onFilterChange: (next: BadgeGuideFilter) => void;
+}) {
+  return (
+    <div className="mb-6 space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110] sm:text-[28px]">
+            All 30 badges
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm text-[#5c5b57]">
+            Every badge unlocks in clean Base and levels up through Bronze, Silver, Gold, and volcanic Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
+          </p>
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#7b7971]" aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="Filter badges by name or rule"
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
+            placeholder="Search badges..."
+            className="h-9 w-full rounded-xl border border-[#dcdad2] bg-white pr-8 pl-8.5 text-xs text-[#111110] placeholder:text-[#8c8a82] transition-[border-color,box-shadow] duration-150 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/15 focus:outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => onQueryChange('')}
+              aria-label="Clear badge search"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-[#7b7971] hover:text-[#111110]"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="max-w-full overflow-x-auto pb-1">
+        <SegmentedControl
+          aria-label="Filter badges by category"
+          value={filter}
+          onValueChange={(next) => {
+            if (next && VALID_GUIDE_FILTERS.has(next)) onFilterChange(next);
+          }}
+        >
+          <SegmentedControlIndicator />
+          {BADGE_GUIDE_FILTERS.map((item) => (
+            <SegmentedControlItem
+              key={item.value}
+              value={item.value}
+              className="inline-flex h-8 cursor-pointer items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
+            >
+              {item.label}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      </div>
+    </div>
+  );
+}
+
 export function BadgeCatalog({
   profileState,
   evaluationsById,
@@ -221,7 +291,7 @@ export function BadgeCatalog({
         ...DEFAULT_GRID_CONFIG,
         columns: 1,
         showStats: false,
-        showTiers: Boolean(overrideTier || (liveEval?.unlocked && showTiers)),
+        showTiers: Boolean(overrideTier) || Boolean(liveEval?.unlocked && showTiers),
         scale: 1,
       });
     }
@@ -240,63 +310,7 @@ export function BadgeCatalog({
 
   return (
     <section id="badge-guide" aria-label="All 30 badges" className="mt-16 scroll-mt-24 border-t border-[#e4e2dc] pt-12">
-      <div className="mb-6 space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#111110] sm:text-[28px]">
-              All 30 badges
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm text-[#5c5b57]">
-              Every badge unlocks in clean Base and levels up through Bronze, Silver, Gold, and volcanic Obsidian. 18 work in instant preview, 9 get full 365-day accuracy with the GitHub App, and 3 require the GitHub App.
-            </p>
-          </div>
-
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#7b7971]" aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Filter badges by name or rule"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search badges..."
-              className="h-9 w-full rounded-xl border border-[#dcdad2] bg-white pr-8 pl-8.5 text-xs text-[#111110] placeholder:text-[#8c8a82] transition-[border-color,box-shadow] duration-150 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/15 focus:outline-none"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear badge search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-[#7b7971] hover:text-[#111110]"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="max-w-full overflow-x-auto pb-1">
-          <SegmentedControl
-            aria-label="Filter badges by category"
-            value={filter}
-            onValueChange={(next) => {
-              if (next && VALID_GUIDE_FILTERS.has(next)) {
-                setFilter(next);
-              }
-            }}
-          >
-            <SegmentedControlIndicator />
-            {BADGE_GUIDE_FILTERS.map((item) => (
-              <SegmentedControlItem
-                key={item.value}
-                value={item.value}
-                className="inline-flex h-8 cursor-pointer items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold text-[#5c5b57] transition-colors duration-150 hover:text-[#111110] data-checked:text-[#065f46]"
-              >
-                {item.label}
-              </SegmentedControlItem>
-            ))}
-          </SegmentedControl>
-        </div>
-      </div>
+      <CatalogHeader query={query} filter={filter} onQueryChange={setQuery} onFilterChange={setFilter} />
 
       {visibleEntries.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d6d3cb] bg-white/70 px-6 py-12 text-center">

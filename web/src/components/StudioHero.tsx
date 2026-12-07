@@ -76,6 +76,129 @@ function HeroBanner({
   );
 }
 
+function MaterialFinishesCard({
+  previewTierOverride,
+  materialSwatches,
+  onSelectTierOverride,
+}: {
+  previewTierOverride: BadgeTier | null;
+  materialSwatches: Record<BadgeTier, string>;
+  onSelectTierOverride: (tier: BadgeTier | null) => void;
+}) {
+  const activeMaterialSpec = previewTierOverride
+    ? (TIER_STYLES.find((t) => t.key === previewTierOverride) ?? null)
+    : null;
+
+  return (
+    <div className="hero-enter-delay-1 mt-6 rounded-2xl border border-[#e4e2dc] bg-white/90 p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03),0_12px_28px_-14px_rgba(17,17,16,0.08)]">
+      <div className="flex h-6 items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c5b57]">
+          Material Finishes
+        </span>
+        {previewTierOverride ? (
+          <button
+            type="button"
+            onClick={() => onSelectTierOverride(null)}
+            className="pressable inline-flex h-6 items-center rounded-md bg-[#e7f5f1] px-2 text-[11px] font-semibold text-[#065f46] hover:bg-[#d6efe7]"
+          >
+            Reset to live ranks
+          </button>
+        ) : (
+          <span className="inline-flex h-6 items-center text-[11px] text-[#7b7971]">
+            Click a finish to inspect
+          </span>
+        )}
+      </div>
+
+      <div className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2">
+        {TIER_STYLES.map((tierStyle) => {
+          const isSelected = previewTierOverride === tierStyle.key;
+          return (
+            <button
+              key={tierStyle.key}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onSelectTierOverride(isSelected ? null : tierStyle.key)}
+              className={`material-specimen pressable flex flex-col items-center rounded-xl border p-1.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
+                isSelected
+                  ? 'border-[#0e7c66] bg-[#f8fdfb] ring-1 ring-[#0e7c66]'
+                  : 'border-[#eceae3] bg-[#faf9f6] hover:border-[#d6d3cb] hover:bg-white'
+              }`}
+            >
+              <span
+                className="swatch-svg block aspect-square w-full max-w-[46px] overflow-hidden rounded-[9px]"
+                dangerouslySetInnerHTML={{ __html: materialSwatches[tierStyle.key] }}
+              />
+              <span className="mt-1.5 text-[10px] font-semibold tracking-tight text-[#111110]">
+                {tierStyle.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 flex min-h-[36px] items-center">
+        <p className="text-[11px] leading-[17px] text-[#5c5b57]">
+          {activeMaterialSpec ? (
+            <span>
+              <strong className="font-semibold text-[#111110]">{activeMaterialSpec.label}:</strong>{' '}
+              {activeMaterialSpec.finish}
+            </span>
+          ) : (
+            'Badges unlock in clean Base and forge into metallic and volcanic finishes as your stats climb.'
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function HeroHintRow({
+  fetchError,
+  profileState,
+  isLoading,
+  onSelectSampleUser,
+}: {
+  fetchError: string | null;
+  profileState: ProfileState;
+  isLoading: boolean;
+  onSelectSampleUser: (handle: string) => void;
+}) {
+  return (
+    <div className="mt-3 min-h-[26px]">
+      {fetchError ? (
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800">
+          {fetchError}
+        </p>
+      ) : (
+        <div className="flex flex-wrap items-center gap-1.5 text-xs leading-6 text-[#6e6c65]">
+          {profileState.kind === 'demo' ? (
+            <>
+              <span>Try a live profile:</span>
+              {QUICK_SAMPLE_USERS.map((handle) => (
+                <button
+                  key={handle}
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => onSelectSampleUser(handle)}
+                  className="pressable rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#454440] hover:border-[#0e7c66]/50 hover:text-[#065f46] disabled:opacity-50"
+                >
+                  @{handle}
+                </button>
+              ))}
+            </>
+          ) : (
+            <span>
+              Showing live achievements for{' '}
+              <strong className="font-mono text-[#111110]">@{profileState.profile.username}</strong>.
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function StudioHero({
   isConfigured,
   usernameInput,
@@ -92,10 +215,6 @@ export function StudioHero({
   onSelectTierOverride,
   onDismissBanner,
 }: StudioHeroProps) {
-  const activeMaterialSpec = previewTierOverride
-    ? (TIER_STYLES.find((t) => t.key === previewTierOverride) ?? null)
-    : null;
-
   return (
     <div className="hero-enter min-w-0 lg:pt-4">
       <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#111110] sm:text-[50px] sm:leading-[1.06]">
@@ -138,98 +257,18 @@ export function StudioHero({
         </Button>
       </form>
 
-      <div className="mt-3 min-h-[26px]">
-        {fetchError ? (
-          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800">
-            {fetchError}
-          </p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs leading-6 text-[#6e6c65]">
-            {profileState.kind === 'demo' ? (
-              <>
-                <span>Try a live profile:</span>
-                {QUICK_SAMPLE_USERS.map((handle) => (
-                  <button
-                    key={handle}
-                    type="button"
-                    disabled={isLoading}
-                    onClick={() => onSelectSampleUser(handle)}
-                    className="pressable rounded-md border border-[#e4e2dc] bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#454440] hover:border-[#0e7c66]/50 hover:text-[#065f46] disabled:opacity-50"
-                  >
-                    @{handle}
-                  </button>
-                ))}
-              </>
-            ) : (
-              <span>
-                Showing live achievements for{' '}
-                <strong className="font-mono text-[#111110]">@{profileState.profile.username}</strong>.
-              </span>
-            )}
-          </div>
-        )}
-      </div>
+      <HeroHintRow
+        fetchError={fetchError}
+        profileState={profileState}
+        isLoading={isLoading}
+        onSelectSampleUser={onSelectSampleUser}
+      />
 
-      <div className="hero-enter-delay-1 mt-6 rounded-2xl border border-[#e4e2dc] bg-white/90 p-4 shadow-[0_1px_2px_rgba(17,17,16,0.03),0_12px_28px_-14px_rgba(17,17,16,0.08)]">
-        <div className="flex h-6 items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c5b57]">
-            Material Finishes
-          </span>
-          {previewTierOverride ? (
-            <button
-              type="button"
-              onClick={() => onSelectTierOverride(null)}
-              className="pressable inline-flex h-6 items-center rounded-md bg-[#e7f5f1] px-2 text-[11px] font-semibold text-[#065f46] hover:bg-[#d6efe7]"
-            >
-              Reset to live ranks
-            </button>
-          ) : (
-            <span className="inline-flex h-6 items-center text-[11px] text-[#7b7971]">
-              Click a finish to inspect
-            </span>
-          )}
-        </div>
-
-        <div className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2">
-          {TIER_STYLES.map((tierStyle) => {
-            const isSelected = previewTierOverride === tierStyle.key;
-            return (
-              <button
-                key={tierStyle.key}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => onSelectTierOverride(isSelected ? null : tierStyle.key)}
-                className={`material-specimen pressable flex flex-col items-center rounded-xl border p-1.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7c66] ${
-                  isSelected
-                    ? 'border-[#0e7c66] bg-[#f8fdfb] ring-1 ring-[#0e7c66]'
-                    : 'border-[#eceae3] bg-[#faf9f6] hover:border-[#d6d3cb] hover:bg-white'
-                }`}
-              >
-                <span
-                  className="swatch-svg block aspect-square w-full max-w-[46px] overflow-hidden rounded-[9px]"
-                  dangerouslySetInnerHTML={{ __html: materialSwatches[tierStyle.key] }}
-                />
-                <span className="mt-1.5 text-[10px] font-semibold tracking-tight text-[#111110]">
-                  {tierStyle.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-3 flex min-h-[36px] items-center">
-          <p className="text-[11px] leading-[17px] text-[#5c5b57]">
-            {activeMaterialSpec ? (
-              <span>
-                <strong className="font-semibold text-[#111110]">{activeMaterialSpec.label}:</strong>{' '}
-                {activeMaterialSpec.finish}
-              </span>
-            ) : (
-              'Badges unlock in clean Base and forge into metallic and volcanic finishes as your stats climb.'
-            )}
-          </p>
-        </div>
-      </div>
+      <MaterialFinishesCard
+        previewTierOverride={previewTierOverride}
+        materialSwatches={materialSwatches}
+        onSelectTierOverride={onSelectTierOverride}
+      />
 
       {appBanner && (
         <HeroBanner banner={appBanner} repoStars={repoStars} onDismiss={onDismissBanner} />

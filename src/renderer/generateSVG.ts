@@ -37,7 +37,7 @@ export function isValidHexColor(value: unknown): value is string {
   return typeof value === 'string' && HEX_COLOR_REGEX.test(value.trim());
 }
 
-const THEME_CONFIG_KEYS: ReadonlyArray<keyof ThemeConfig> = [
+const THEME_CONFIG_KEYS: readonly (keyof ThemeConfig)[] = [
   'bgColor',
   'textColor',
   'accentColor',
@@ -249,8 +249,8 @@ function buildSvgStyleBlock(
 
 export function generateSVG(
   earnedBadges: BadgeInput[],
-  themeName: string = 'clay',
-  colorMode: string = 'dark',
+  themeName = 'clay',
+  colorMode = 'dark',
   customTheme?: ThemeConfig,
   gridConfig?: GridConfig
 ): string {
@@ -308,8 +308,8 @@ export function generateSVG(
 
 export function generateIndividualSVGs(
   badges: BadgeInput[],
-  themeName: string = 'clay',
-  colorMode: string = 'dark',
+  themeName = 'clay',
+  colorMode = 'dark',
   customTheme?: ThemeConfig,
   gridConfig: GridConfig = DEFAULT_GRID_CONFIG
 ): Record<string, string> {
