@@ -31,8 +31,16 @@ export function getProgressRatio(progress: BadgeProgress): number {
   return Math.max(0, Math.min(1, progress.current / progress.target));
 }
 
+export function hasOwnKey(record: object, key: string): boolean {
+  return Object.hasOwn(record, key);
+}
+
+export function getOwn<T>(record: Record<string, T>, key: string): T | undefined {
+  return Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
 export function lookupIcon<T>(icons: Record<string, T>, id: string): T {
-  const matched = icons[id] ?? icons.starMagnet;
+  const matched = getOwn(icons, id) ?? getOwn(icons, 'starMagnet');
   if (matched !== undefined) return matched;
   throw new Error(`Missing icon artwork for "${id}"`);
 }

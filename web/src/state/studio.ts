@@ -1,6 +1,7 @@
 import type { BadgeCategory, BadgeSortBy, BadgeTier } from '@engine/calculators/index.js';
 import type { DeveloperProfile } from '@engine/fetcher/types.js';
 import {
+  hasOwnKey,
   isValidHexColor,
   renderMaterialSwatchSvg,
   themeRegistry,
@@ -227,7 +228,7 @@ export function mergeSavedConfig(prev: StudioConfig, saved: SavedBadgeConfig): S
   return {
     ...prev,
     ...mergeCustomColors(prev, saved.customTheme),
-    theme: saved.theme && themeRegistry[saved.theme] ? saved.theme : prev.theme,
+    theme: saved.theme && hasOwnKey(themeRegistry, saved.theme) ? saved.theme : prev.theme,
     colorMode,
     canvasBackdrop: colorMode === 'auto' ? prev.canvasBackdrop : colorMode,
     placement: pickOneOf(saved.placement, ['top', 'after-heading', 'bottom'] as const, prev.placement),

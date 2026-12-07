@@ -99,6 +99,14 @@ export function verifyWebhookSignature(
   return timingSafeEqual(providedBuf, expectedBuf);
 }
 
+function safeDecodeCookieValue(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export function parseCookies(cookieHeader: string | null): Record<string, string> {
   if (!cookieHeader) {
     return {};
@@ -113,7 +121,7 @@ export function parseCookies(cookieHeader: string | null): Record<string, string
     const name = part.slice(0, eqIndex).trim();
     const value = part.slice(eqIndex + 1).trim();
     if (name) {
-      result[name] = decodeURIComponent(value);
+      result[name] = safeDecodeCookieValue(value);
     }
   }
   return result;

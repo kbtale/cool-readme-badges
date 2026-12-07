@@ -6,7 +6,7 @@ import {
   TIER_MATERIALS_LIGHT,
   buildTierMaterialVars,
 } from './themes/tierMaterials.js';
-import { truncateText } from './themes/utils.js';
+import { getOwn, hasOwnKey, truncateText } from './themes/utils.js';
 import type { BadgeEvaluation } from '../calculators/types.js';
 
 const STAT_FOOTER_HEIGHT = 24;
@@ -174,7 +174,7 @@ function renderBadgeGroup(params: {
   showTiers: boolean;
   hasCustomBg: boolean;
 }): string {
-  const meta = badgeRegistry[params.id];
+  const meta = getOwn(badgeRegistry, params.id);
   if (!meta) return '';
 
   const { evaluation, scopeClass, theme } = params;
@@ -263,7 +263,7 @@ export function generateSVG(
     : baseGrid;
 
   const matrix = calculateGrid(ids, effectiveGrid);
-  const theme = themeRegistry[themeName] ?? DEFAULT_THEME;
+  const theme = getOwn(themeRegistry, themeName) ?? DEFAULT_THEME;
   const safeCustom = sanitizeThemeConfig(customTheme);
   const scopeClass = computeScopeId({
     themeName: theme.name,
@@ -318,7 +318,7 @@ export function generateIndividualSVGs(
 
   for (const badge of badges) {
     const id = typeof badge === 'string' ? badge : badge.id;
-    if (badgeRegistry[id] === undefined || seen.has(id)) {
+    if (!hasOwnKey(badgeRegistry, id) || seen.has(id)) {
       continue;
     }
     seen.add(id);
@@ -375,7 +375,7 @@ export function buildBadgesMarkdown(
 
   const imgs = badgeIds
     .map((id) => {
-      const title = badgeRegistry[id]?.title ?? id;
+      const title = getOwn(badgeRegistry, id)?.title ?? id;
       return `  <img src="./${cleanDir}/${id}.svg" alt="${escapeXml(title)}" />`;
     })
     .join('\n');

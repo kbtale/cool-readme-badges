@@ -1,3 +1,5 @@
+import { fetchWithTimeout } from '../fetcher/http.js';
+
 const GITHUB_API_BASE = 'https://api.github.com';
 
 export interface GithubInstallationSummary {
@@ -42,7 +44,7 @@ function encodeRepoPath(filePath: string): string {
 }
 
 async function githubFetchJson<T>(url: string, token: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     ...init,
     headers: {
       ...githubHeaders(token, Boolean(init.body)),
@@ -57,7 +59,7 @@ async function githubFetchJson<T>(url: string, token: string, init: RequestInit 
 }
 
 async function githubFetchOrNull<T>(url: string, token: string, errorLabel: string): Promise<T | null> {
-  const response = await fetch(url, { headers: githubHeaders(token) });
+  const response = await fetchWithTimeout(url, { headers: githubHeaders(token) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Failed to ${errorLabel} (${response.status})`);
   return (await response.json()) as T;
@@ -101,7 +103,7 @@ export async function exchangeOAuthCode(
   clientSecret: string,
   code: string
 ): Promise<string> {
-  const response = await fetch('https://github.com/login/oauth/access_token', {
+  const response = await fetchWithTimeout('https://github.com/login/oauth/access_token', {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, code }),
@@ -183,7 +185,7 @@ export async function listRepoDirectoryFiles(
   dirPath: string,
   branch: string
 ): Promise<string[]> {
-  const response = await fetch(
+  const response = await fetchWithTimeout(
     `${repoBaseUrl(owner, repo)}/contents/${encodeRepoPath(dirPath)}?ref=${encodeURIComponent(branch)}`,
     { headers: githubHeaders(token) }
   );
@@ -239,7 +241,7 @@ export async function commitRepoChanges(
   if (changes.length === 0) return { commitSha: null };
 
   const repoBase = repoBaseUrl(owner, repo);
-  const refRes = await fetch(`${repoBase}/git/ref/heads/${encodeURIComponent(branch)}`, {
+  const refRes = await fetchWithTimeout(`${repoBase}/git/ref/heads/${encodeURIComponent(branch)}`, {
     headers: githubHeaders(token),
   });
 

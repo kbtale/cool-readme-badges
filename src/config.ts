@@ -3,6 +3,7 @@ import {
   DEFAULT_GRID_CONFIG,
   generateIndividualSVGs,
   generateSVG,
+  hasOwnKey,
   isValidHexColor,
   type ThemeConfig,
 } from './renderer/index.js';
@@ -55,7 +56,7 @@ export function resolveThemeName(
   onInvalid?: (value: string) => void
 ): string {
   if (!raw) return fallback;
-  if (themeRegistry[raw]) return raw;
+  if (hasOwnKey(themeRegistry, raw)) return raw;
   onInvalid?.(raw);
   return fallback;
 }

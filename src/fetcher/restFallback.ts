@@ -1,5 +1,5 @@
 import type { DeveloperProfile, RepositoryStats } from './types.js';
-import { fetchUserData, parseGithubData } from './index.js';
+import { fetchUserData, fetchWithTimeout, parseGithubData } from './index.js';
 
 export interface RestUserPayload {
   login: string;
@@ -248,7 +248,7 @@ export function mapRestDataToProfile(
 
 async function fetchSearchCount(query: string, headers: Record<string, string>): Promise<number | null> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&per_page=1`,
       { headers }
     );
@@ -262,7 +262,7 @@ async function fetchSearchCount(query: string, headers: Record<string, string>):
 
 async function fetchStarredCount(encodedUser: string, headers: Record<string, string>): Promise<number> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://api.github.com/users/${encodedUser}/starred?per_page=1`,
       { headers }
     );
@@ -277,7 +277,7 @@ async function fetchStarredCount(encodedUser: string, headers: Record<string, st
 }
 
 async function fetchRestUser(cleanUser: string, headers: Record<string, string>): Promise<RestUserPayload> {
-  const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`, { headers });
+  const userRes = await fetchWithTimeout(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`, { headers });
   if (userRes.status === 404) throw new Error(`User "${cleanUser}" not found on GitHub.`);
   if (userRes.status === 403) {
     throw new Error('GitHub public REST rate limit reached (60 req/hr). Connect the GitHub App or add an in-memory token.');
@@ -303,8 +303,8 @@ export async function fetchPublicGithubProfile(
   const userPayload = await fetchRestUser(cleanUser, headers);
   const [reposRes, eventsRes, starredCount, searchMergedPRs, searchClosedIssues, searchReviewedPRs] =
     await Promise.all([
-      fetch(`https://api.github.com/users/${encoded}/repos?per_page=100&type=owner&sort=updated`, { headers }),
-      fetch(`https://api.github.com/users/${encoded}/events/public?per_page=100`, { headers }),
+      fetchWithTimeout(`https://api.github.com/users/${encoded}/repos?per_page=100&type=owner&sort=updated`, { headers }),
+      fetchWithTimeout(`https://api.github.com/users/${encoded}/events/public?per_page=100`, { headers }),
       fetchStarredCount(encoded, headers),
       fetchSearchCount(`author:${cleanUser} type:pr is:merged`, headers),
       fetchSearchCount(`author:${cleanUser} type:issue is:closed`, headers),
