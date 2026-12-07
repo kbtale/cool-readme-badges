@@ -1,14 +1,13 @@
 import { basicIcons } from '../../icons/basicIcons.js';
 import type { BadgeRenderContext, BadgeTheme } from '../types.js';
 import {
-  isMetallicTier,
   renderTierMaterialDefs,
   renderTierTextureOverlay,
 } from '../tierMaterials.js';
-import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+import { escapeSvgText, getProgressRatio, lookupIcon, resolveActiveTier, truncateText } from '../utils.js';
 
 function renderBasicCard(ctx: BadgeRenderContext): string {
-  const artwork = basicIcons[ctx.id] ?? basicIcons.starMagnet!;
+  const artwork = lookupIcon(basicIcons, ctx.id);
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
   const p = `${ctx.scopeId}-${ctx.id}`;
 
@@ -28,8 +27,7 @@ function renderBasicCard(ctx: BadgeRenderContext): string {
       <text x="70" y="123" text-anchor="middle" class="badge-title" fill="var(--badge-locked-text)">${safeTitle}</text>`;
   }
 
-  const activeTier =
-    ctx.showTiers && isMetallicTier(ctx.tier) && !ctx.hasCustomBg ? ctx.tier : null;
+  const activeTier = resolveActiveTier(ctx);
   const cardFill = activeTier ? `url(#${p}-tbg)` : `url(#${p}-card)`;
   const borderStyle = activeTier ? `style="stroke: var(--t-${activeTier}-border)"` : 'stroke="var(--badge-border)"';
   const wellFill = activeTier ? `style="fill: var(--t-${activeTier}-hi); stroke: var(--t-${activeTier}-border)" fill-opacity="0.55" stroke-opacity="0.35"` : 'fill="var(--badge-bg)" stroke="var(--badge-border)"';

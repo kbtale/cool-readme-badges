@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   evaluateAllBadges,
-  calculateAllBadges,
   filterAndSortBadges,
   resolveTier,
   buildProgress,
@@ -31,7 +30,7 @@ describe('Tiered Badge Evaluation & Curation', () => {
     expect(buildProgress(1800, thresholds)).toEqual({ current: 1800, target: 1500 });
   });
 
-  it('evaluates all 30 badges with stat labels and preserves calculateAllBadges', () => {
+  it('evaluates all 30 badges with stat labels and tiers', () => {
     const richProfile = {
       ...nightOwlProfile,
       languages: polyglotProfile.languages,
@@ -64,7 +63,7 @@ describe('Tiered Badge Evaluation & Curation', () => {
     expect(bugHunter?.tier).toBe('base');
     expect(bugHunter?.statLabel).toBe('60 closed issues');
 
-    const unlockedIds = calculateAllBadges(richProfile);
+    const unlockedIds = evaluations.filter((b) => b.unlocked).map((b) => b.id);
     expect(unlockedIds).toContain('mergeMaster');
     expect(unlockedIds).toContain('starMagnet');
     expect(unlockedIds).toContain('nightOwl');

@@ -33,16 +33,16 @@ export function createAppJwt(appId: string, privateKeyPem: string, nowSeconds?: 
   return `${signingInput}.${signature}`;
 }
 
-export function signToken<T extends object>(payload: T, secret: string): string {
+export function signToken(payload: object, secret: string): string {
   const encoded = toBase64Url(JSON.stringify(payload));
   const signature = createHmac('sha256', secret).update(encoded).digest('base64url');
   return `${encoded}.${signature}`;
 }
 
-export function verifyToken<T extends { exp?: number }>(
+export function verifyToken(
   token: string | undefined,
   secret: string
-): T | null {
+): Record<string, unknown> | null {
   if (!token) {
     return null;
   }
@@ -65,7 +65,10 @@ export function verifyToken<T extends { exp?: number }>(
   }
 
   try {
-    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf-8')) as T;
+    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf-8')) as Record<
+      string,
+      unknown
+    >;
     if (typeof parsed.exp === 'number' && parsed.exp < Math.floor(Date.now() / 1000)) {
       return null;
     }

@@ -45,11 +45,11 @@ describe('Action Git Automation', () => {
   });
 
   it('commits and pushes when cached diff detects changes', async () => {
-    vi.mocked(exec.exec).mockImplementation(async (_cmd, args) => {
+    vi.mocked(exec.exec).mockImplementation((_cmd, args) => {
       if (args?.[0] === 'diff') {
-        return 1;
+        return Promise.resolve(1);
       }
-      return 0;
+      return Promise.resolve(0);
     });
 
     await commitAndPush('badges.svg', 'chore(badges): update badges');
@@ -101,7 +101,8 @@ describe('Action Runner', () => {
       commit_changes: 'false',
     };
     vi.mocked(core.getInput).mockImplementation((name) => inputs[name] ?? '');
-    vi.spyOn(fetcher, 'fetchUserData').mockResolvedValue({} as fetcher.RawGithubResponse);
+    const emptyRaw: fetcher.RawGithubResponse = { user: null };
+    vi.spyOn(fetcher, 'fetchUserData').mockResolvedValue(emptyRaw);
     vi.spyOn(fetcher, 'parseGithubData').mockReturnValue(emptyProfile);
 
     try {

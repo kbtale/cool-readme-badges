@@ -151,8 +151,9 @@ export function renderTierMaterialDefs(prefix: string, tier: MetallicTier): stri
       <stop offset="100%" style="stop-color: var(--t-${tier}-deep)" stop-opacity="0.18" />
     </linearGradient>`;
 
-  if (tier === 'bronze') {
-    return `${baseGrads}
+  switch (tier) {
+    case 'bronze':
+      return `${baseGrads}
     <linearGradient id="${prefix}-tforge" x1="0%" y1="12%" x2="100%" y2="88%">
       <stop offset="0%" style="stop-color: var(--t-bronze-sheen-a)" stop-opacity="0.28" />
       <stop offset="34%" style="stop-color: var(--t-bronze-sheen-b)" stop-opacity="0.08" />
@@ -169,10 +170,8 @@ export function renderTierMaterialDefs(prefix: string, tier: MetallicTier): stri
       <path d="M0 3 Q11 1.5 22 3" fill="none" style="stroke: var(--t-bronze-tex)" stroke-width="0.6" opacity="0.13" />
       <path d="M0 7.5 Q11 9 22 7.5" fill="none" stroke="#ffffff" stroke-width="0.45" opacity="0.16" />
     </pattern>`;
-  }
-
-  if (tier === 'silver') {
-    return `${baseGrads}
+    case 'silver':
+      return `${baseGrads}
     <linearGradient id="${prefix}-tluster" x1="0%" y1="14%" x2="100%" y2="86%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
       <stop offset="24%" stop-color="#ffffff" stop-opacity="0.38" />
@@ -185,10 +184,8 @@ export function renderTierMaterialDefs(prefix: string, tier: MetallicTier): stri
       <line x1="0" y1="1" x2="20" y2="1" style="stroke: var(--t-silver-tex)" stroke-width="0.5" opacity="0.14" />
       <line x1="0" y1="2.8" x2="20" y2="2.8" stroke="#ffffff" stroke-width="0.45" opacity="0.22" />
     </pattern>`;
-  }
-
-  if (tier === 'gold') {
-    return `${baseGrads}
+    case 'gold':
+      return `${baseGrads}
     <linearGradient id="${prefix}-tbullion" x1="0%" y1="6%" x2="100%" y2="94%">
       <stop offset="0%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.1" />
       <stop offset="22%" style="stop-color: var(--t-gold-sheen-a)" stop-opacity="0.42" />
@@ -205,9 +202,8 @@ export function renderTierMaterialDefs(prefix: string, tier: MetallicTier): stri
       <line x1="0" y1="1.8" x2="16" y2="1.8" style="stroke: var(--t-gold-tex)" stroke-width="0.5" opacity="0.12" />
       <line x1="0" y1="4.4" x2="16" y2="4.4" stroke="#ffffff" stroke-width="0.45" opacity="0.18" />
     </pattern>`;
-  }
-
-  return `${baseGrads}
+    case 'obsidian':
+      return `${baseGrads}
     <radialGradient id="${prefix}-obs-aura" cx="20%" cy="16%" r="76%">
       <stop offset="0%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.26" />
       <stop offset="46%" style="stop-color: var(--t-obsidian-tex)" stop-opacity="0.14" />
@@ -250,6 +246,7 @@ export function renderTierMaterialDefs(prefix: string, tier: MetallicTier): stri
       <stop offset="55%" style="stop-color: var(--t-obsidian-sheen-a)" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>`;
+  }
 }
 
 export function renderTierTextureOverlay(
@@ -257,8 +254,9 @@ export function renderTierTextureOverlay(
   tier: MetallicTier,
   clipId: string
 ): string {
-  if (tier === 'obsidian') {
-    return `
+  switch (tier) {
+    case 'obsidian':
+      return `
     <g clip-path="url(#${clipId})">
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-obs-aura)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-obs-indigo)" />
@@ -279,10 +277,8 @@ export function renderTierTextureOverlay(
       <path d="M12,3.5 L94,3.5" fill="none" stroke="url(#${prefix}-obs-rim)" stroke-width="1.2" />
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-tsheen)" opacity="0.46" />
     </g>`;
-  }
-
-  if (tier === 'gold') {
-    return `
+    case 'gold':
+      return `
     <g clip-path="url(#${clipId})">
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-tcore)" />
@@ -291,10 +287,8 @@ export function renderTierTextureOverlay(
       <path d="M36,144 L144,36 L156,36 L48,144 Z" fill="#ffffff" opacity="0.11" />
       <path d="M10,4 C44,1.5 84,1.5 126,5" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.34" />
     </g>`;
-  }
-
-  if (tier === 'silver') {
-    return `
+    case 'silver':
+      return `
     <g clip-path="url(#${clipId})">
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-tluster)" />
@@ -302,9 +296,8 @@ export function renderTierTextureOverlay(
       <path d="M46,144 L144,46 L156,46 L58,144 Z" fill="#ffffff" opacity="0.12" />
       <path d="M8,16 C40,6 82,4 132,12" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.32" />
     </g>`;
-  }
-
-  return `
+    case 'bronze':
+      return `
     <g clip-path="url(#${clipId})">
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-ttex)" />
       <rect x="0" y="0" width="140" height="140" fill="url(#${prefix}-tpatina)" />
@@ -312,6 +305,7 @@ export function renderTierTextureOverlay(
       <path d="M-4,40 C34,20 74,10 128,4" fill="none" stroke="#ffffff" stroke-width="0.85" opacity="0.28" />
       <path d="M14,136 C56,126 98,112 142,92" fill="none" style="stroke: var(--t-bronze-deep)" stroke-width="1.1" opacity="0.2" />
     </g>`;
+  }
 }
 
 export function renderMaterialSwatchSvg(tier: BadgeTier, mode: 'light' | 'dark'): string {

@@ -1,34 +1,20 @@
 import type { SavedBadgeConfig } from '../../src/renderer/index.js';
 import {
-  SESSION_COOKIE_NAME,
-  createAppJwt,
-  createInstallationToken,
-  getGithubAppEnv,
-  parseCookies,
+  mintInstallationToken,
+  requireSessionAuth,
   syncUserBadges,
-  verifyToken,
-  type AppSessionPayload,
 } from '../../src/github-app/index.js';
 
 export async function POST(request: Request): Promise<Response> {
-  const env = getGithubAppEnv();
-  if (!env) {
-    return Response.json({ error: 'GitHub App is not configured.' }, { status: 503 });
-  }
-
-  const cookies = parseCookies(request.headers.get('cookie'));
-  const session = verifyToken<AppSessionPayload>(cookies[SESSION_COOKIE_NAME], env.sessionSecret);
-  if (!session) {
-    return Response.json({ error: 'Not connected. Sign in with GitHub first.' }, { status: 401 });
-  }
+  const auth = requireSessionAuth(request);
+  if (!auth.ok) return auth.response;
 
   try {
     const body = (await request.json().catch(() => ({}))) as SavedBadgeConfig;
-    const appJwt = createAppJwt(env.appId, env.privateKey);
-    const installationToken = await createInstallationToken(appJwt, session.installationId);
+    const token = await mintInstallationToken(auth.env, auth.session.installationId);
     const result = await syncUserBadges({
-      token: installationToken,
-      username: session.login,
+      token,
+      username: auth.session.login,
       config: body,
       mode: 'update',
     });
@@ -36,7 +22,7 @@ export async function POST(request: Request): Promise<Response> {
     if (result.status === 'skipped_no_repo') {
       return Response.json(
         {
-          error: `Profile repository ${session.login}/${session.login} was not found or is not accessible to the app.`,
+          error: `Profile repository ${auth.session.login}/${auth.session.login} was not found or is not accessible to the app.`,
           needsProfileRepo: true,
         },
         { status: 404 }

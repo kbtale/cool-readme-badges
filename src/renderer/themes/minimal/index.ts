@@ -5,10 +5,10 @@ import {
   renderTierMaterialDefs,
   renderTierTextureOverlay,
 } from '../tierMaterials.js';
-import { escapeSvgText, getProgressRatio, truncateText } from '../utils.js';
+import { escapeSvgText, getProgressRatio, lookupIcon, truncateText } from '../utils.js';
 
 function renderMinimalCard(ctx: BadgeRenderContext): string {
-  const artwork = minimalIcons[ctx.id] ?? minimalIcons.starMagnet!;
+  const artwork = lookupIcon(minimalIcons, ctx.id);
   const safeTitle = escapeSvgText(truncateText(ctx.title, 16));
   const p = `${ctx.scopeId}-${ctx.id}`;
 

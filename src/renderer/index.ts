@@ -34,6 +34,7 @@ export {
   type ReadmeRemovalResult,
 } from './readmeMarkers.js';
 export {
+  DEFAULT_THEME,
   themeRegistry,
   THEME_NAMES,
   type BadgeTheme,

@@ -53,9 +53,9 @@ describe('GitHub App Auth & Config', () => {
       secret
     );
 
-    expect(
-      verifyToken<{ login: string; installationId: number; exp?: number }>(valid, secret)
-    ).toEqual(expect.objectContaining({ login: 'kbtale', installationId: 42 }));
+    expect(verifyToken(valid, secret)).toEqual(
+      expect.objectContaining({ login: 'kbtale', installationId: 42 })
+    );
     expect(verifyToken(valid, 'wrong-secret')).toBeNull();
     expect(verifyToken(`${valid}tampered`, secret)).toBeNull();
 
@@ -129,7 +129,7 @@ describe('GitHub App Auth & Config', () => {
     } finally {
       for (const [key, val] of Object.entries(prev)) {
         if (val === undefined) {
-          delete process.env[key];
+          Reflect.deleteProperty(process.env, key);
         } else {
           process.env[key] = val;
         }
@@ -167,7 +167,7 @@ describe('GitHub App Auth & Config', () => {
     } finally {
       for (const [key, val] of Object.entries(prev)) {
         if (val === undefined) {
-          delete process.env[key];
+          Reflect.deleteProperty(process.env, key);
         } else {
           process.env[key] = val;
         }

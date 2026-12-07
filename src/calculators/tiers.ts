@@ -3,12 +3,15 @@ import type {
   BadgeCurationOptions,
   BadgeEvaluation,
   BadgeProgress,
+  BadgeSortBy,
   BadgeTier,
 } from './types.js';
 
 export type TierThresholds = readonly [number, number, number, number, number];
 
-export const TIER_ORDER: Record<BadgeTier, number> = {
+const ORDERED_TIERS: readonly BadgeTier[] = ['base', 'bronze', 'silver', 'gold', 'obsidian'];
+
+export const TIER_ORDER: Readonly<Record<BadgeTier, number>> = {
   base: 1,
   bronze: 2,
   silver: 3,
@@ -16,7 +19,7 @@ export const TIER_ORDER: Record<BadgeTier, number> = {
   obsidian: 5,
 };
 
-export const CATEGORY_ORDER: Record<BadgeCategory, number> = {
+export const CATEGORY_ORDER: Readonly<Record<BadgeCategory, number>> = {
   temporal: 1,
   language: 2,
   collaboration: 3,
@@ -27,42 +30,30 @@ export const CATEGORY_ORDER: Record<BadgeCategory, number> = {
 export function resolveTier(
   value: number,
   thresholds: TierThresholds,
-  strictBase: boolean = false
+  strictBase = false
 ): BadgeTier | null {
-  const [base, bronze, silver, gold, obsidian] = thresholds;
-  if (value >= obsidian) return 'obsidian';
-  if (value >= gold) return 'gold';
-  if (value >= silver) return 'silver';
-  if (value >= bronze) return 'bronze';
-  if (strictBase ? value > base : value >= base) return 'base';
+  for (let i = ORDERED_TIERS.length - 1; i >= 0; i--) {
+    const threshold = thresholds[i];
+    const tier = ORDERED_TIERS[i];
+    if (threshold === undefined || tier === undefined) continue;
+    const qualified = i === 0 && strictBase ? value > threshold : value >= threshold;
+    if (qualified) return tier;
+  }
   return null;
 }
 
 export function buildProgress(
   value: number,
   thresholds: TierThresholds,
-  strictBase: boolean = false
+  strictBase = false
 ): BadgeProgress {
-  const [base, bronze, silver, gold, obsidian] = thresholds;
-  const clampedCurrent = Math.max(0, Math.round(value));
+  const current = Math.max(0, Math.round(value));
   const tier = resolveTier(value, thresholds, strictBase);
-
   if (!tier) {
-    return { current: clampedCurrent, target: strictBase ? base + 1 : base };
+    return { current, target: strictBase ? thresholds[0] + 1 : thresholds[0] };
   }
-  if (tier === 'base') {
-    return { current: clampedCurrent, target: bronze };
-  }
-  if (tier === 'bronze') {
-    return { current: clampedCurrent, target: silver };
-  }
-  if (tier === 'silver') {
-    return { current: clampedCurrent, target: gold };
-  }
-  if (tier === 'gold') {
-    return { current: clampedCurrent, target: obsidian };
-  }
-  return { current: clampedCurrent, target: obsidian };
+  const nextIndex = Math.min(ORDERED_TIERS.length - 1, TIER_ORDER[tier]);
+  return { current, target: thresholds[nextIndex] ?? thresholds[4] };
 }
 
 export function computeTierScore(tier: BadgeTier | null, progress: BadgeProgress): number {
@@ -81,70 +72,68 @@ export function formatCompactNumber(value: number): string {
   return String(Math.round(value));
 }
 
+export interface MetricBadgeInput {
+  readonly id: string;
+  readonly category: BadgeCategory;
+  readonly value: number;
+  readonly thresholds: TierThresholds;
+  readonly statLabel: string | ((tier: BadgeTier | null) => string);
+  readonly strictBase?: boolean;
+}
+
+export function evaluateMetric(input: MetricBadgeInput): BadgeEvaluation {
+  const strict = input.strictBase === true;
+  const tier = resolveTier(input.value, input.thresholds, strict);
+  const progress = buildProgress(input.value, input.thresholds, strict);
+  const score = computeTierScore(tier, progress);
+  const statLabel = typeof input.statLabel === 'function' ? input.statLabel(tier) : input.statLabel;
+
+  if (tier === null) {
+    return { id: input.id, category: input.category, unlocked: false, tier: null, statLabel, progress, score };
+  }
+  return { id: input.id, category: input.category, unlocked: true, tier, statLabel, progress, score };
+}
+
+function toIdSet(ids?: string[]): Set<string> | null {
+  if (!ids || ids.length === 0) return null;
+  const trimmed = ids.map((id) => id.trim()).filter(Boolean);
+  return trimmed.length > 0 ? new Set(trimmed) : null;
+}
+
+function compareUnlocked(a: BadgeEvaluation, b: BadgeEvaluation): number {
+  return Number(b.unlocked) - Number(a.unlocked);
+}
+
+const SORT_COMPARATORS: Readonly<Record<BadgeSortBy, (a: BadgeEvaluation, b: BadgeEvaluation) => number>> = {
+  tier: (a, b) => compareUnlocked(a, b) || b.score - a.score || a.id.localeCompare(b.id),
+  category: (a, b) =>
+    CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category] ||
+    compareUnlocked(a, b) ||
+    b.score - a.score,
+  default: (a, b) => compareUnlocked(a, b),
+};
+
 export function filterAndSortBadges(
   evaluations: BadgeEvaluation[],
   options: BadgeCurationOptions = {}
 ): BadgeEvaluation[] {
-  const includeSet =
-    options.includeBadges && options.includeBadges.length > 0
-      ? new Set(options.includeBadges.map((id) => id.trim()).filter(Boolean))
-      : null;
-
-  const excludeSet =
-    options.excludeBadges && options.excludeBadges.length > 0
-      ? new Set(options.excludeBadges.map((id) => id.trim()).filter(Boolean))
-      : null;
-
+  const includeSet = toIdSet(options.includeBadges);
+  const excludeSet = toIdSet(options.excludeBadges);
   const showLocked = options.showLocked === true;
-
-  let filtered = evaluations.filter((badge) => {
-    if (!showLocked && !badge.unlocked) {
-      return false;
-    }
-    if (includeSet && !includeSet.has(badge.id)) {
-      return false;
-    }
-    if (excludeSet && excludeSet.has(badge.id)) {
-      return false;
-    }
-    return true;
-  });
-
   const sortBy = options.sortBy ?? 'default';
 
-  if (sortBy === 'tier') {
-    filtered = [...filtered].sort((a, b) => {
-      if (a.unlocked !== b.unlocked) {
-        return a.unlocked ? -1 : 1;
-      }
-      if (b.score !== a.score) {
-        return b.score - a.score;
-      }
-      return a.id.localeCompare(b.id);
-    });
-  } else if (sortBy === 'category') {
-    filtered = [...filtered].sort((a, b) => {
-      const catDiff = CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category];
-      if (catDiff !== 0) {
-        return catDiff;
-      }
-      if (a.unlocked !== b.unlocked) {
-        return a.unlocked ? -1 : 1;
-      }
-      return b.score - a.score;
-    });
-  } else if (showLocked) {
-    filtered = [...filtered].sort((a, b) => {
-      if (a.unlocked !== b.unlocked) {
-        return a.unlocked ? -1 : 1;
-      }
-      return 0;
-    });
+  let result = evaluations.filter(
+    (badge) =>
+      (showLocked || badge.unlocked) &&
+      (!includeSet || includeSet.has(badge.id)) &&
+      (!excludeSet || !excludeSet.has(badge.id))
+  );
+
+  if (sortBy !== 'default' || showLocked) {
+    result = [...result].sort(SORT_COMPARATORS[sortBy]);
   }
 
-  if (options.maxBadges !== undefined && options.maxBadges > 0) {
-    filtered = filtered.slice(0, Math.floor(options.maxBadges));
-  }
-
-  return filtered;
+  return options.maxBadges !== undefined && options.maxBadges > 0
+    ? result.slice(0, Math.floor(options.maxBadges))
+    : result;
 }

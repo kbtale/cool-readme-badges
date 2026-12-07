@@ -3,6 +3,7 @@ import {
   PENDING_CONFIG_COOKIE_NAME,
   PENDING_INSTALL_COOKIE_NAME,
   SESSION_COOKIE_NAME,
+  clearPendingCookies,
   createAppJwt,
   createInstallationToken,
   exchangeOAuthCode,
@@ -12,11 +13,15 @@ import {
   isHttpsRequest,
   listUserInstallations,
   parseCookies,
+  redirectHome,
+  redirectWithCookies,
   serializeCookie,
   signToken,
   syncUserBadges,
   verifyToken,
   type AppSessionPayload,
+  type GithubAppEnv,
+  type GithubInstallationSummary,
 } from '../../src/github-app/index.js';
 
 interface PendingConfigPayload {
@@ -30,176 +35,222 @@ interface PendingInstallPayload {
   exp: number;
 }
 
-function redirectHome(origin: string, params: Record<string, string>, cookies: string[] = []): Response {
-  const query = new URLSearchParams(params);
-  const headers = new Headers({
-    Location: `${origin}/?${query.toString()}`,
-    'Cache-Control': 'no-store',
-  });
-  for (const cookie of cookies) {
-    headers.append('Set-Cookie', cookie);
+function startOAuthForPendingInstall(
+  env: GithubAppEnv,
+  origin: string,
+  installationId: number,
+  setupAction: string,
+  secure: boolean
+): Response {
+  const cookie = serializeCookie(
+    PENDING_INSTALL_COOKIE_NAME,
+    signToken(
+      { installationId, setupAction, exp: Math.floor(Date.now() / 1000) + 900 },
+      env.sessionSecret
+    ),
+    { maxAge: 900, secure }
+  );
+  const oauthUrl = new URL('https://github.com/login/oauth/authorize');
+  oauthUrl.searchParams.set('client_id', env.clientId);
+  oauthUrl.searchParams.set('redirect_uri', `${origin}/api/github/callback`);
+  return redirectWithCookies(oauthUrl.toString(), [cookie]);
+}
+
+async function resolveMatchedInstallation(
+  env: GithubAppEnv,
+  userToken: string,
+  requestedId: number
+): Promise<{ installation: GithubInstallationSummary; appJwt: string } | null> {
+  const [user, installations] = await Promise.all([
+    getAuthenticatedUser(userToken),
+    listUserInstallations(userToken),
+  ]);
+  const appJwt = createAppJwt(env.appId, env.privateKey);
+
+  const byId = Number.isFinite(requestedId)
+    ? installations.find((item) => item.id === requestedId)
+    : undefined;
+  const byLogin = !Number.isFinite(requestedId)
+    ? (installations.find((item) => item.account.login.toLowerCase() === user.login.toLowerCase()) ??
+        installations[0])
+    : undefined;
+
+  let matched = byId ?? byLogin;
+  if (!matched && Number.isFinite(requestedId)) {
+    const direct = await getAppInstallation(appJwt, requestedId).catch(() => null);
+    if (direct && direct.account.login.toLowerCase() === user.login.toLowerCase()) {
+      matched = direct;
+    }
   }
-  return new Response(null, { status: 302, headers });
+  return matched ? { installation: matched, appJwt } : null;
+}
+
+async function syncAfterInstall(params: {
+  origin: string;
+  appJwt: string;
+  userToken: string;
+  installation: GithubInstallationSummary;
+  pendingConfig: SavedBadgeConfig | null;
+  cookies: string[];
+}): Promise<Response> {
+  const login = params.installation.account.login;
+  try {
+    const installationToken = await createInstallationToken(params.appJwt, params.installation.id);
+    const result = await syncUserBadges({
+      token: installationToken,
+      dataToken: params.userToken,
+      username: login,
+      config: params.pendingConfig,
+      mode: 'install',
+    });
+
+    if (result.status === 'skipped_no_repo') {
+      return redirectHome(params.origin, { app_status: 'needs_profile_repo', user: login }, params.cookies);
+    }
+    return redirectHome(
+      params.origin,
+      { app_status: 'installed', user: login, badges: String(result.badgeCount) },
+      params.cookies
+    );
+  } catch (error) {
+    console.error('GitHub App initial badge sync failed', error);
+    return redirectHome(params.origin, { app_error: 'sync_failed', user: login }, params.cookies);
+  }
+}
+
+function parsePendingInstall(raw: Record<string, unknown> | null): PendingInstallPayload | null {
+  if (
+    !raw ||
+    typeof raw.installationId !== 'number' ||
+    typeof raw.setupAction !== 'string' ||
+    typeof raw.exp !== 'number'
+  ) {
+    return null;
+  }
+  return { installationId: raw.installationId, setupAction: raw.setupAction, exp: raw.exp };
+}
+
+function parsePendingConfig(raw: Record<string, unknown> | null): PendingConfigPayload | null {
+  if (!raw || !raw.config || typeof raw.config !== 'object' || typeof raw.exp !== 'number') {
+    return null;
+  }
+  return { config: raw.config, exp: raw.exp };
+}
+
+function buildSessionCookies(
+  installation: GithubInstallationSummary,
+  sessionSecret: string,
+  secure: boolean
+): string[] {
+  const sessionPayload: AppSessionPayload = {
+    login: installation.account.login,
+    installationId: installation.id,
+    exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 14,
+  };
+  return [
+    serializeCookie(SESSION_COOKIE_NAME, signToken(sessionPayload, sessionSecret), {
+      maxAge: 60 * 60 * 24 * 14,
+      secure,
+    }),
+    ...clearPendingCookies(secure),
+  ];
+}
+
+function resolveRequestedInstallId(
+  installationIdParam: string | null,
+  pendingInstall: PendingInstallPayload | null
+): number {
+  if (installationIdParam) return Number.parseInt(installationIdParam, 10);
+  return pendingInstall?.installationId ?? Number.NaN;
+}
+
+function shouldRunInitialSync(
+  setupAction: string | null,
+  pending: PendingConfigPayload | null
+): boolean {
+  return setupAction === 'install' || setupAction === 'update' || pending !== null;
+}
+
+async function handleOAuthExchange(params: {
+  request: Request;
+  env: GithubAppEnv;
+  origin: string;
+  code: string;
+  installationIdParam: string | null;
+  setupActionParam: string | null;
+  secure: boolean;
+}): Promise<Response> {
+  const { request, env, origin, code, installationIdParam, setupActionParam, secure } = params;
+  const cookies = parseCookies(request.headers.get('cookie'));
+  const pendingInstall = parsePendingInstall(
+    verifyToken(cookies[PENDING_INSTALL_COOKIE_NAME], env.sessionSecret)
+  );
+  const requestedId = resolveRequestedInstallId(installationIdParam, pendingInstall);
+
+  const userToken = await exchangeOAuthCode(env.clientId, env.clientSecret, code);
+  const resolved = await resolveMatchedInstallation(env, userToken, requestedId);
+  if (!resolved) return redirectHome(origin, { app_error: 'installation_not_found' });
+
+  const sessionCookies = buildSessionCookies(resolved.installation, env.sessionSecret, secure);
+  const pending = parsePendingConfig(
+    verifyToken(cookies[PENDING_CONFIG_COOKIE_NAME], env.sessionSecret)
+  );
+  const setupAction = setupActionParam ?? pendingInstall?.setupAction ?? null;
+
+  if (shouldRunInitialSync(setupAction, pending)) {
+    return syncAfterInstall({
+      origin,
+      appJwt: resolved.appJwt,
+      userToken,
+      installation: resolved.installation,
+      pendingConfig: pending?.config ?? null,
+      cookies: sessionCookies,
+    });
+  }
+
+  return redirectHome(
+    origin,
+    { app_status: 'connected', user: resolved.installation.account.login },
+    sessionCookies
+  );
 }
 
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const origin = url.origin;
   const env = getGithubAppEnv();
+  if (!env) return redirectHome(url.origin, { app_error: 'not_configured' });
 
-  if (!env) {
-    return redirectHome(origin, { app_error: 'not_configured' });
+  const oauthError = url.searchParams.get('error');
+  if (oauthError) {
+    return redirectHome(url.origin, {
+      app_error: oauthError === 'access_denied' ? 'access_denied' : 'oauth_failed',
+    });
   }
 
   const secure = isHttpsRequest(request);
   const code = url.searchParams.get('code');
   const installationIdParam = url.searchParams.get('installation_id');
   const setupActionParam = url.searchParams.get('setup_action');
-  const oauthError = url.searchParams.get('error');
-
-  if (oauthError) {
-    return redirectHome(origin, { app_error: oauthError === 'access_denied' ? 'access_denied' : 'oauth_failed' });
-  }
 
   if (!code) {
-    const parsedInstallId = installationIdParam ? Number.parseInt(installationIdParam, 10) : NaN;
-    if (Number.isFinite(parsedInstallId)) {
-      const pendingInstallCookie = serializeCookie(
-        PENDING_INSTALL_COOKIE_NAME,
-        signToken<PendingInstallPayload>(
-          {
-            installationId: parsedInstallId,
-            setupAction: setupActionParam || 'install',
-            exp: Math.floor(Date.now() / 1000) + 900,
-          },
-          env.sessionSecret
-        ),
-        { maxAge: 900, secure }
-      );
-      const oauthUrl = new URL('https://github.com/login/oauth/authorize');
-      oauthUrl.searchParams.set('client_id', env.clientId);
-      oauthUrl.searchParams.set('redirect_uri', `${origin}/api/github/callback`);
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: oauthUrl.toString(),
-          'Set-Cookie': pendingInstallCookie,
-          'Cache-Control': 'no-store',
-        },
-      });
-    }
-
-    return redirectHome(origin, { app_error: 'missing_oauth_code' });
+    const parsedId = installationIdParam ? Number.parseInt(installationIdParam, 10) : Number.NaN;
+    return Number.isFinite(parsedId)
+      ? startOAuthForPendingInstall(env, url.origin, parsedId, setupActionParam || 'install', secure)
+      : redirectHome(url.origin, { app_error: 'missing_oauth_code' });
   }
 
   try {
-    const cookies = parseCookies(request.headers.get('cookie'));
-    const pendingInstall = verifyToken<PendingInstallPayload>(
-      cookies[PENDING_INSTALL_COOKIE_NAME],
-      env.sessionSecret
-    );
-    const setupAction = setupActionParam ?? pendingInstall?.setupAction ?? null;
-
-    const userToken = await exchangeOAuthCode(env.clientId, env.clientSecret, code);
-    const [user, installations] = await Promise.all([
-      getAuthenticatedUser(userToken),
-      listUserInstallations(userToken),
-    ]);
-
-    const parsedId = installationIdParam
-      ? Number.parseInt(installationIdParam, 10)
-      : (pendingInstall?.installationId ?? NaN);
-    let matchedInstallation = Number.isFinite(parsedId)
-      ? installations.find((item) => item.id === parsedId)
-      : (installations.find(
-          (item) => item.account.login.toLowerCase() === user.login.toLowerCase()
-        ) ?? installations[0]);
-
-    const appJwt = createAppJwt(env.appId, env.privateKey);
-    if (!matchedInstallation && Number.isFinite(parsedId)) {
-      const directInstall = await getAppInstallation(appJwt, parsedId).catch(() => null);
-      if (
-        directInstall &&
-        directInstall.account.login.toLowerCase() === user.login.toLowerCase()
-      ) {
-        matchedInstallation = directInstall;
-      }
-    }
-
-    if (!matchedInstallation) {
-      return redirectHome(origin, { app_error: 'installation_not_found' });
-    }
-
-    const sessionPayload: AppSessionPayload = {
-      login: matchedInstallation.account.login,
-      installationId: matchedInstallation.id,
-      exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 14,
-    };
-    const sessionCookie = serializeCookie(
-      SESSION_COOKIE_NAME,
-      signToken(sessionPayload, env.sessionSecret),
-      { maxAge: 60 * 60 * 24 * 14, secure }
-    );
-    const clearPendingCookie = serializeCookie(PENDING_CONFIG_COOKIE_NAME, '', {
-      maxAge: 0,
+    return await handleOAuthExchange({
+      request,
+      env,
+      origin: url.origin,
+      code,
+      installationIdParam,
+      setupActionParam,
       secure,
     });
-    const clearPendingInstallCookie = serializeCookie(PENDING_INSTALL_COOKIE_NAME, '', {
-      maxAge: 0,
-      secure,
-    });
-    const sessionCookies = [sessionCookie, clearPendingCookie, clearPendingInstallCookie];
-
-    const pending = verifyToken<PendingConfigPayload>(
-      cookies[PENDING_CONFIG_COOKIE_NAME],
-      env.sessionSecret
-    );
-
-    if (setupAction === 'install' || setupAction === 'update' || pending) {
-      try {
-        const installationToken = await createInstallationToken(appJwt, matchedInstallation.id);
-        const syncResult = await syncUserBadges({
-          token: installationToken,
-          dataToken: userToken,
-          username: matchedInstallation.account.login,
-          config: pending?.config ?? null,
-          mode: 'install',
-        });
-
-        if (syncResult.status === 'skipped_no_repo') {
-          return redirectHome(
-            origin,
-            { app_status: 'needs_profile_repo', user: matchedInstallation.account.login },
-            sessionCookies
-          );
-        }
-
-        return redirectHome(
-          origin,
-          {
-            app_status: 'installed',
-            user: matchedInstallation.account.login,
-            badges: String(syncResult.badgeCount),
-          },
-          sessionCookies
-        );
-      } catch (syncError) {
-        console.error('GitHub App initial badge sync failed', syncError);
-        return redirectHome(
-          origin,
-          { app_error: 'sync_failed', user: matchedInstallation.account.login },
-          sessionCookies
-        );
-      }
-    }
-
-    return redirectHome(
-      origin,
-      { app_status: 'connected', user: matchedInstallation.account.login },
-      sessionCookies
-    );
   } catch (error) {
     console.error('GitHub App callback failed', error);
-    return redirectHome(origin, { app_error: 'callback_failed' });
+    return redirectHome(url.origin, { app_error: 'callback_failed' });
   }
 }

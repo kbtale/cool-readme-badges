@@ -7,16 +7,14 @@ import {
   type BadgeCurationOptions,
 } from '../calculators/index.js';
 import {
-  DEFAULT_GRID_CONFIG,
   buildBadgesMarkdown,
-  generateIndividualSVGs,
-  generateSVG,
   hasReadmeBadgeMarkers,
   injectReadmeBadges,
   parseReadmeBadgeConfig,
   removeReadmeBadges,
   type SavedBadgeConfig,
 } from '../renderer/index.js';
+import { renderBadgeArtifacts } from '../config.js';
 import {
   commitRepoChanges,
   getRepoFile,
@@ -57,12 +55,7 @@ export async function inspectUserInstallation(
 ): Promise<InspectInstallationResult> {
   const repo = await getRepoMetadata(token, username, username);
   if (!repo) {
-    return {
-      hasProfileRepo: false,
-      defaultBranch: 'main',
-      badgesInstalled: false,
-      savedConfig: null,
-    };
+    return { hasProfileRepo: false, defaultBranch: 'main', badgesInstalled: false, savedConfig: null };
   }
 
   const readme = await getRepoFile(token, username, username, 'README.md', repo.defaultBranch);
@@ -87,16 +80,115 @@ async function loadProfileForSync(
   for (const candidateToken of candidates) {
     try {
       const rawData = await fetchUserData(candidateToken, username);
-      if (rawData.user) {
-        return parseGithubData(username, rawData);
-      }
+      if (rawData.user) return parseGithubData(username, rawData);
     } catch {
       continue;
     }
   }
 
-  const fallback = await fetchPublicGithubProfile(username);
-  return fallback.profile;
+  return (await fetchPublicGithubProfile(username)).profile;
+}
+
+async function diffRepoFiles(
+  token: string,
+  username: string,
+  branch: string,
+  desiredFiles: ReadonlyArray<[string, string]>
+): Promise<RepoFileChange[]> {
+  const changes: RepoFileChange[] = [];
+  for (const [filePath, content] of desiredFiles) {
+    const existing = await getRepoFile(token, username, username, filePath, branch);
+    if (existing?.content !== content) {
+      changes.push({ path: filePath, content });
+    }
+  }
+  return changes;
+}
+
+function buildNextReadmeContent(params: {
+  currentReadme: string;
+  storedConfig: SavedBadgeConfig | null;
+  requestedPlacement?: SavedBadgeConfig['placement'];
+  config: NormalizedBadgeSyncConfig;
+  badgeIds: string[];
+  mode: SyncMode;
+}): string {
+  const relativeOutputPath = params.config.outputMode === 'individual' ? 'badges' : 'badges.svg';
+  const markdownSnippet = buildBadgesMarkdown(
+    params.config.outputMode,
+    relativeOutputPath,
+    params.badgeIds
+  );
+  const shouldReposition =
+    params.mode !== 'cron' &&
+    Boolean(params.requestedPlacement) &&
+    params.storedConfig?.placement !== params.config.placement &&
+    hasReadmeBadgeMarkers(params.currentReadme);
+
+  const readmeBase = shouldReposition
+    ? removeReadmeBadges(params.currentReadme).content
+    : params.currentReadme;
+
+  return injectReadmeBadges(readmeBase, markdownSnippet, {
+    placement: params.config.placement,
+    config: toCompactSavedConfig(params.config),
+    replaceOnly: params.mode === 'cron',
+  }).content;
+}
+
+function selectBadgesForSync(profile: DeveloperProfile, config: NormalizedBadgeSyncConfig) {
+  const curation: BadgeCurationOptions = {
+    sortBy: config.sortBy,
+    showLocked: config.showLocked,
+    ...(config.excludeBadges.length > 0 ? { excludeBadges: config.excludeBadges } : {}),
+    ...(config.maxBadges !== null ? { maxBadges: config.maxBadges } : {}),
+  };
+  return filterAndSortBadges(evaluateAllBadges(profile), curation);
+}
+
+function artifactsToDesiredFiles(artifacts: ReturnType<typeof renderBadgeArtifacts>): Array<[string, string]> {
+  return artifacts.mode === 'individual'
+    ? Object.entries(artifacts.files).map(([name, svg]) => [`badges/${name}`, svg])
+    : [['badges.svg', artifacts.svg]];
+}
+
+async function computeSyncChanges(params: {
+  token: string;
+  username: string;
+  branch: string;
+  currentReadme: string;
+  storedConfig: SavedBadgeConfig | null;
+  requestedPlacement?: SavedBadgeConfig['placement'];
+  config: NormalizedBadgeSyncConfig;
+  artifacts: ReturnType<typeof renderBadgeArtifacts>;
+  mode: SyncMode;
+}): Promise<RepoFileChange[]> {
+  const changes = await diffRepoFiles(
+    params.token,
+    params.username,
+    params.branch,
+    artifactsToDesiredFiles(params.artifacts)
+  );
+  const nextReadme = buildNextReadmeContent({
+    currentReadme: params.currentReadme,
+    storedConfig: params.storedConfig,
+    ...(params.requestedPlacement ? { requestedPlacement: params.requestedPlacement } : {}),
+    config: params.config,
+    badgeIds: params.artifacts.badgeIds,
+    mode: params.mode,
+  });
+  if (nextReadme !== params.currentReadme) {
+    changes.push({ path: 'README.md', content: nextReadme });
+  }
+  return changes;
+}
+
+function resolveEffectiveSyncConfig(
+  mode: SyncMode,
+  requested: SavedBadgeConfig | null | undefined,
+  stored: SavedBadgeConfig | null
+): NormalizedBadgeSyncConfig {
+  return normalizeSyncConfig(mode === 'cron' ? stored : (requested ?? stored));
 }
 
 export async function syncUserBadges(options: {
@@ -108,146 +200,46 @@ export async function syncUserBadges(options: {
 }): Promise<SyncUserBadgesResult> {
   const { token, dataToken, username, mode } = options;
   const repoUrl = `https://github.com/${username}/${username}`;
-
   const repo = await getRepoMetadata(token, username, username);
   if (!repo) {
-    return {
-      status: 'skipped_no_repo',
-      repoUrl,
-      badgeCount: 0,
-      config: normalizeSyncConfig(options.config),
-    };
+    return { status: 'skipped_no_repo', repoUrl, badgeCount: 0, config: normalizeSyncConfig(options.config) };
   }
 
   const branch = repo.defaultBranch;
-  const readmeFile = await getRepoFile(token, username, username, 'README.md', branch);
-  const currentReadme = readmeFile?.content ?? '';
-
+  const currentReadme = (await getRepoFile(token, username, username, 'README.md', branch))?.content ?? '';
   if (mode === 'cron' && !hasReadmeBadgeMarkers(currentReadme)) {
-    return {
-      status: 'skipped_no_markers',
-      repoUrl,
-      badgeCount: 0,
-      config: normalizeSyncConfig(options.config),
-    };
+    return { status: 'skipped_no_markers', repoUrl, badgeCount: 0, config: normalizeSyncConfig(options.config) };
   }
 
   const storedConfig = parseReadmeBadgeConfig(currentReadme);
-  const effectiveConfig = normalizeSyncConfig(
-    mode === 'cron' ? storedConfig : (options.config ?? storedConfig)
-  );
+  const config = resolveEffectiveSyncConfig(mode, options.config, storedConfig);
+  const selectedBadges = selectBadgesForSync(await loadProfileForSync(username, token, dataToken), config);
+  const artifacts = renderBadgeArtifacts(selectedBadges, config);
 
-  const profile = await loadProfileForSync(username, token, dataToken);
-  const allEvaluations = evaluateAllBadges(profile);
-
-  const curationOptions: BadgeCurationOptions = {
-    sortBy: effectiveConfig.sortBy,
-    showLocked: effectiveConfig.showLocked,
-    ...(effectiveConfig.excludeBadges.length > 0
-      ? { excludeBadges: effectiveConfig.excludeBadges }
-      : {}),
-    ...(effectiveConfig.maxBadges !== null ? { maxBadges: effectiveConfig.maxBadges } : {}),
-  };
-  const selectedBadges = filterAndSortBadges(allEvaluations, curationOptions);
-  const customTheme =
-    Object.keys(effectiveConfig.customTheme).length > 0 ? effectiveConfig.customTheme : undefined;
-
-  const changes: RepoFileChange[] = [];
-
-  if (effectiveConfig.outputMode === 'individual') {
-    const individualSvgs = generateIndividualSVGs(
-      selectedBadges,
-      effectiveConfig.theme,
-      effectiveConfig.colorMode,
-      customTheme,
-      {
-        ...DEFAULT_GRID_CONFIG,
-        columns: 1,
-        showStats: effectiveConfig.showStats,
-        showTiers: effectiveConfig.showTiers,
-      }
-    );
-    const entries = Object.entries(individualSvgs);
-    if (entries.length === 0) {
-      const emptySvg = generateSVG([], effectiveConfig.theme, effectiveConfig.colorMode, customTheme);
-      const existingEmpty = await getRepoFile(token, username, username, 'badges/empty.svg', branch);
-      if (existingEmpty?.content !== emptySvg) {
-        changes.push({ path: 'badges/empty.svg', content: emptySvg });
-      }
-    } else {
-      for (const [filename, svgContent] of entries) {
-        const filePath = `badges/${filename}`;
-        const existing = await getRepoFile(token, username, username, filePath, branch);
-        if (existing?.content !== svgContent) {
-          changes.push({ path: filePath, content: svgContent });
-        }
-      }
-    }
-  } else {
-    const svgContent = generateSVG(
-      selectedBadges,
-      effectiveConfig.theme,
-      effectiveConfig.colorMode,
-      customTheme,
-      {
-        ...DEFAULT_GRID_CONFIG,
-        columns: effectiveConfig.columns,
-        showStats: effectiveConfig.showStats,
-        showTiers: effectiveConfig.showTiers,
-      }
-    );
-    const existingSvg = await getRepoFile(token, username, username, 'badges.svg', branch);
-    if (existingSvg?.content !== svgContent) {
-      changes.push({ path: 'badges.svg', content: svgContent });
-    }
-  }
-
-  const relativeOutputPath = effectiveConfig.outputMode === 'individual' ? 'badges' : 'badges.svg';
-  const markdownSnippet = buildBadgesMarkdown(
-    effectiveConfig.outputMode,
-    relativeOutputPath,
-    selectedBadges.map((b) => b.id)
-  );
-
-  const shouldReposition =
-    mode !== 'cron' &&
-    Boolean(options.config?.placement) &&
-    storedConfig?.placement !== effectiveConfig.placement &&
-    hasReadmeBadgeMarkers(currentReadme);
-
-  const readmeBase = shouldReposition ? removeReadmeBadges(currentReadme).content : currentReadme;
-  const readmeResult = injectReadmeBadges(readmeBase, markdownSnippet, {
-    placement: effectiveConfig.placement,
-    config: toCompactSavedConfig(effectiveConfig),
-    replaceOnly: mode === 'cron',
+  const requestedPlacement = options.config?.placement;
+  const changes = await computeSyncChanges({
+    token,
+    username,
+    branch,
+    currentReadme,
+    storedConfig,
+    ...(requestedPlacement ? { requestedPlacement } : {}),
+    config,
+    artifacts,
+    mode,
   });
 
-  if (readmeResult.content !== currentReadme) {
-    changes.push({ path: 'README.md', content: readmeResult.content });
-  }
-
   if (changes.length === 0) {
-    return {
-      status: 'unchanged',
-      repoUrl,
-      badgeCount: selectedBadges.length,
-      config: effectiveConfig,
-    };
+    return { status: 'unchanged', repoUrl, badgeCount: selectedBadges.length, config };
   }
 
-  const commitMessage =
+  const message =
     mode === 'install'
       ? 'chore(badges): install Cool Readme Badges'
       : 'chore(badges): update Cool Readme Badges';
+  await commitRepoChanges({ token, owner: username, repo: username, branch, message, changes });
 
-  await commitRepoChanges(token, username, username, branch, commitMessage, changes);
-
-  return {
-    status: 'updated',
-    repoUrl,
-    badgeCount: selectedBadges.length,
-    config: effectiveConfig,
-  };
+  return { status: 'updated', repoUrl, badgeCount: selectedBadges.length, config };
 }
 
 export async function removeUserBadges(options: {
@@ -256,11 +248,8 @@ export async function removeUserBadges(options: {
 }): Promise<RemoveUserBadgesResult> {
   const { token, username } = options;
   const repoUrl = `https://github.com/${username}/${username}`;
-
   const repo = await getRepoMetadata(token, username, username);
-  if (!repo) {
-    return { status: 'skipped_no_repo', repoUrl };
-  }
+  if (!repo) return { status: 'skipped_no_repo', repoUrl };
 
   const branch = repo.defaultBranch;
   const changes: RepoFileChange[] = [];
@@ -268,35 +257,27 @@ export async function removeUserBadges(options: {
   const readmeFile = await getRepoFile(token, username, username, 'README.md', branch);
   if (readmeFile) {
     const removal = removeReadmeBadges(readmeFile.content);
-    if (removal.removed) {
-      changes.push({ path: 'README.md', content: removal.content });
-    }
+    if (removal.removed) changes.push({ path: 'README.md', content: removal.content });
   }
 
-  const gridSvg = await getRepoFile(token, username, username, 'badges.svg', branch);
-  if (gridSvg) {
+  if (await getRepoFile(token, username, username, 'badges.svg', branch)) {
     changes.push({ path: 'badges.svg', content: null });
   }
 
   const individualFiles = await listRepoDirectoryFiles(token, username, username, 'badges', branch);
   for (const filePath of individualFiles) {
-    if (filePath.endsWith('.svg')) {
-      changes.push({ path: filePath, content: null });
-    }
+    if (filePath.endsWith('.svg')) changes.push({ path: filePath, content: null });
   }
 
-  if (changes.length === 0) {
-    return { status: 'unchanged', repoUrl };
-  }
+  if (changes.length === 0) return { status: 'unchanged', repoUrl };
 
-  await commitRepoChanges(
+  await commitRepoChanges({
     token,
-    username,
-    username,
+    owner: username,
+    repo: username,
     branch,
-    'chore(badges): remove Cool Readme Badges',
-    changes
-  );
-
+    message: 'chore(badges): remove Cool Readme Badges',
+    changes,
+  });
   return { status: 'removed', repoUrl };
 }

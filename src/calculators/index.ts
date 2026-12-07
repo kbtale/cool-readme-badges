@@ -23,9 +23,3 @@ export function evaluateAllBadges(profile: DeveloperProfile): BadgeEvaluation[] 
     ...evaluateCraftBadges(profile),
   ];
 }
-
-export function calculateAllBadges(profile: DeveloperProfile): string[] {
-  return evaluateAllBadges(profile)
-    .filter((badge) => badge.unlocked)
-    .map((badge) => badge.id);
-}

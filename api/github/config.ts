@@ -1,40 +1,24 @@
 import {
-  SESSION_COOKIE_NAME,
-  createAppJwt,
-  createInstallationToken,
   getGithubAppEnv,
   inspectUserInstallation,
-  parseCookies,
-  verifyToken,
-  type AppSessionPayload,
+  mintInstallationToken,
+  readSessionFromRequest,
 } from '../../src/github-app/index.js';
 
 export async function GET(request: Request): Promise<Response> {
   const env = getGithubAppEnv();
   if (!env) {
-    return Response.json({
-      configured: false,
-      appSlug: null,
-      connected: false,
-    });
+    return Response.json({ configured: false, appSlug: null, connected: false });
   }
 
-  const cookies = parseCookies(request.headers.get('cookie'));
-  const session = verifyToken<AppSessionPayload>(cookies[SESSION_COOKIE_NAME], env.sessionSecret);
-
+  const session = readSessionFromRequest(request, env);
   if (!session) {
-    return Response.json({
-      configured: true,
-      appSlug: env.appSlug,
-      connected: false,
-    });
+    return Response.json({ configured: true, appSlug: env.appSlug, connected: false });
   }
 
   try {
-    const appJwt = createAppJwt(env.appId, env.privateKey);
-    const installationToken = await createInstallationToken(appJwt, session.installationId);
-    const status = await inspectUserInstallation(installationToken, session.login);
-
+    const token = await mintInstallationToken(env, session.installationId);
+    const status = await inspectUserInstallation(token, session.login);
     return Response.json({
       configured: true,
       appSlug: env.appSlug,
@@ -48,10 +32,6 @@ export async function GET(request: Request): Promise<Response> {
     });
   } catch (error) {
     console.error('Failed to inspect GitHub App installation', error);
-    return Response.json({
-      configured: true,
-      appSlug: env.appSlug,
-      connected: false,
-    });
+    return Response.json({ configured: true, appSlug: env.appSlug, connected: false });
   }
 }
