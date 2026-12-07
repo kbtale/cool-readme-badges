@@ -126,7 +126,7 @@ export function filterAndSortBadges(
     (badge) =>
       (showLocked || badge.unlocked) &&
       (!includeSet || includeSet.has(badge.id)) &&
-      (!excludeSet || !excludeSet.has(badge.id))
+      (!excludeSet?.has(badge.id))
   );
 
   if (sortBy !== 'default' || showLocked) {

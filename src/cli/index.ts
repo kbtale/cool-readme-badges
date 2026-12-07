@@ -155,7 +155,7 @@ async function resolveProfile(options: CliOptions) {
   if (!options.user) {
     throw new Error('Specify either --demo <indie|maintainer|polyglot|all> or --user <username>.');
   }
-  const token = options.token || process.env.GITHUB_TOKEN;
+  const token = options.token ?? process.env.GITHUB_TOKEN;
   if (!token) {
     throw new Error('Provide --token <pat> or set GITHUB_TOKEN when using --user.');
   }
@@ -188,7 +188,7 @@ export async function runCli(argv: string[]): Promise<number> {
   });
 
   const targetPath = path.resolve(
-    options.out || (artifacts.mode === 'individual' ? 'badges' : 'badges.svg')
+    options.out ?? (artifacts.mode === 'individual' ? 'badges' : 'badges.svg')
   );
 
   if (artifacts.mode === 'individual') {

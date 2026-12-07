@@ -93,7 +93,7 @@ async function diffRepoFiles(
   token: string,
   username: string,
   branch: string,
-  desiredFiles: ReadonlyArray<[string, string]>
+  desiredFiles: readonly [string, string][]
 ): Promise<RepoFileChange[]> {
   const changes: RepoFileChange[] = [];
   for (const [filePath, content] of desiredFiles) {
@@ -146,7 +146,7 @@ function selectBadgesForSync(profile: DeveloperProfile, config: NormalizedBadgeS
   return filterAndSortBadges(evaluateAllBadges(profile), curation);
 }
 
-function artifactsToDesiredFiles(artifacts: ReturnType<typeof renderBadgeArtifacts>): Array<[string, string]> {
+function artifactsToDesiredFiles(artifacts: ReturnType<typeof renderBadgeArtifacts>): [string, string][] {
   return artifacts.mode === 'individual'
     ? Object.entries(artifacts.files).map(([name, svg]) => [`badges/${name}`, svg])
     : [['badges.svg', artifacts.svg]];

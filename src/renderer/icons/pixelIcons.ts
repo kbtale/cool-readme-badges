@@ -619,7 +619,7 @@ function scanPixelRow(line: string, row: number, cellSize: number, monochrome: b
   return rects;
 }
 
-export function renderPixelIcon(badgeId: string, cellSize: number = 4, monochrome: boolean = false): string {
+export function renderPixelIcon(badgeId: string, cellSize = 4, monochrome = false): string {
   const matrix =
     (Object.hasOwn(PIXEL_SPRITES, badgeId) ? PIXEL_SPRITES[badgeId] : undefined) ??
     PIXEL_SPRITES.starMagnet ??

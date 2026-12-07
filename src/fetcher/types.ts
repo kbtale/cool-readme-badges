@@ -84,21 +84,21 @@ export interface RawGithubResponse {
       totalPullRequestReviewContributions: number;
       contributionCalendar: {
         totalContributions: number;
-        weeks: Array<{
-          contributionDays: Array<{
+        weeks: {
+          contributionDays: {
             contributionCount: number;
             weekday: number;
             date: string;
-          }>;
-        }>;
+          }[];
+        }[];
       };
-      commitContributionsByRepository: Array<{
+      commitContributionsByRepository: ({
         contributions: {
-          nodes: Array<{
+          nodes: ({
             occurredAt: string;
-          } | null>;
+          } | null)[];
         };
-      } | null>;
+      } | null)[];
     };
     pullRequests: {
       totalCount: number;
@@ -113,13 +113,13 @@ export interface RawGithubResponse {
       totalCount: number;
     };
     latestIssues: {
-      nodes: Array<{
+      nodes: ({
         createdAt: string;
         closedAt: string | null;
-      } | null>;
+      } | null)[];
     };
     repositoriesContributedTo: {
-      nodes: Array<{
+      nodes: ({
         nameWithOwner: string;
         isFork: boolean;
         owner: {
@@ -128,11 +128,11 @@ export interface RawGithubResponse {
         mentionableUsers: {
           totalCount: number;
         } | null;
-      } | null>;
+      } | null)[];
     };
     repositories: {
       totalCount: number;
-      nodes: Array<{
+      nodes: ({
         name: string;
         stargazerCount: number;
         forkCount: number;
@@ -147,11 +147,11 @@ export interface RawGithubResponse {
           spdxId?: string | null;
         } | null;
         repositoryTopics?: {
-          nodes: Array<{
+          nodes: ({
             topic: {
               name: string;
             };
-          } | null>;
+          } | null)[];
         } | null;
         isTemplate?: boolean;
         hasDiscussionsEnabled?: boolean;
@@ -167,12 +167,12 @@ export interface RawGithubResponse {
           } | null;
         } | null;
         languages: {
-          edges: Array<{
+          edges: ({
             size: number;
             node: GithubLanguage;
-          } | null>;
+          } | null)[];
         } | null;
-      } | null>;
+      } | null)[];
     };
   } | null;
 }

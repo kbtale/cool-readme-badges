@@ -115,7 +115,7 @@ export async function fetchUserData(token: string, username: string): Promise<Ra
 
   const payload = (await response.json()) as {
     data?: RawGithubResponse;
-    errors?: Array<{ message?: string }>;
+    errors?: { message?: string }[];
   };
 
   if (payload.data?.user) {

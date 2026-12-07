@@ -52,7 +52,7 @@ function formatStartMarker(config?: SavedBadgeConfig): string {
 
 export function parseReadmeBadgeConfig(readmeContent: string): SavedBadgeConfig | null {
   const match = START_MARKER_REGEX.exec(readmeContent);
-  if (!match || !match[1]) {
+  if (!match?.[1]) {
     return null;
   }
 

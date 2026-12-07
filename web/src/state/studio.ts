@@ -23,13 +23,13 @@ export const THEME_GALLERY = [
   { id: 'high-contrast', name: 'High Contrast', sampleBadge: 'mergeMaster' },
 ] as const;
 
-export const SORT_OPTIONS: ReadonlyArray<{ value: BadgeSortBy; label: string }> = [
+export const SORT_OPTIONS: readonly { value: BadgeSortBy; label: string }[] = [
   { value: 'tier', label: 'Top activity first' },
   { value: 'default', label: 'Default order' },
   { value: 'category', label: 'Group by category' },
 ];
 
-export const PLACEMENT_OPTIONS: ReadonlyArray<{ value: ReadmePlacement; label: string }> = [
+export const PLACEMENT_OPTIONS: readonly { value: ReadmePlacement; label: string }[] = [
   { value: 'top', label: 'Top' },
   { value: 'after-heading', label: 'After heading' },
   { value: 'bottom', label: 'Bottom' },
@@ -45,7 +45,7 @@ export const BADGE_CATEGORY_LABELS: Record<BadgeCategory, string> = {
   craft: 'Craft',
 };
 
-export const BADGE_GUIDE_FILTERS: ReadonlyArray<{ value: BadgeGuideFilter; label: string }> = [
+export const BADGE_GUIDE_FILTERS: readonly { value: BadgeGuideFilter; label: string }[] = [
   { value: 'all', label: 'All (30)' },
   { value: 'rest', label: 'Instant preview (18)' },
   { value: 'craft', label: 'Craft' },
@@ -346,5 +346,5 @@ export function parseCallbackFeedback(params: URLSearchParams): {
       },
     };
   }
-  return { hadCallbackParams: Boolean(statusParam || errorParam), toastMessage: null, banner: null };
+  return { hadCallbackParams: Boolean(statusParam ?? errorParam), toastMessage: null, banner: null };
 }

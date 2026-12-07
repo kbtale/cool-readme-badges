@@ -38,7 +38,7 @@ export interface RestEventPayload {
   created_at: string;
   repo?: { name: string };
   payload?: {
-    commits?: Array<{ sha?: string }>;
+    commits?: { sha?: string }[];
     action?: string;
     pull_request?: { merged?: boolean };
   };
@@ -91,7 +91,7 @@ function addLanguageBytes(
   languageMap: Record<string, { size: number; color: string }>,
   language: string | null,
   langSize: number
-): Array<{ name: string; color: string; size: number }> {
+): { name: string; color: string; size: number }[] {
   if (!language) return [];
   const color = LANGUAGE_COLORS[language] ?? '#6e7681';
   const existing = languageMap[language];
@@ -101,8 +101,13 @@ function addLanguageBytes(
   return [{ name: language, color, size: langSize }];
 }
 
+function nonEmptyOrNull(value: string | null | undefined): string | null {
+  const trimmed = value?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed : null;
+}
+
 function cleanLicense(spdx: string | null | undefined): string | null {
-  const trimmed = spdx?.trim() || null;
+  const trimmed = nonEmptyOrNull(spdx);
   return trimmed && trimmed !== 'NOASSERTION' ? trimmed : null;
 }
 
@@ -119,7 +124,7 @@ function mapOwnedRepo(
     primaryLanguage: repo.language,
     createdAt: repo.created_at,
     pushedAt: repo.pushed_at ?? null,
-    homepage: repo.homepage?.trim() || null,
+    homepage: nonEmptyOrNull(repo.homepage),
     licenseSpdxId: cleanLicense(repo.license?.spdx_id),
     topics: (repo.topics ?? []).map((topic) => topic.toLowerCase()).filter(Boolean),
     hasPages: Boolean(repo.has_pages),
@@ -327,7 +332,7 @@ export async function fetchPublicGithubProfile(
     source: 'rest',
     via: 'public-rest',
     hasProfileRepo: Boolean(profileRepo),
-    profileRepoBranch: profileRepo?.default_branch || 'main',
+    profileRepoBranch: nonEmptyOrNull(profileRepo?.default_branch) ?? 'main',
     limitedDataNote:
       'Quick preview checks 18 of 30 badges right away (plus 9 from recent public activity). Necromancer, Team Player, and Solo Artist require the GitHub App or a personal token.',
   };

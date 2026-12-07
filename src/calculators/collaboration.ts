@@ -24,7 +24,8 @@ function measureContributedRepos(profile: DeveloperProfile) {
   for (const repo of profile.contributedRepos) {
     maxTeamSize = Math.max(maxTeamSize, repo.collaboratorCount);
     if (repo.isFork || repo.owner.toLowerCase() !== ownerSelf) {
-      const key = (repo.nameWithOwner || repo.owner).toLowerCase();
+      const rawKey = repo.nameWithOwner && repo.nameWithOwner.length > 0 ? repo.nameWithOwner : repo.owner;
+      const key = rawKey.toLowerCase();
       if (key) externalRepos.add(key);
     }
   }

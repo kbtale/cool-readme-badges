@@ -78,7 +78,7 @@ async function resolveMatchedInstallation(
   let matched = byId ?? byLogin;
   if (!matched && Number.isFinite(requestedId)) {
     const direct = await getAppInstallation(appJwt, requestedId).catch(() => null);
-    if (direct && direct.account.login.toLowerCase() === user.login.toLowerCase()) {
+    if (direct?.account.login.toLowerCase() === user.login.toLowerCase()) {
       matched = direct;
     }
   }
@@ -131,7 +131,7 @@ function parsePendingInstall(raw: Record<string, unknown> | null): PendingInstal
 }
 
 function parsePendingConfig(raw: Record<string, unknown> | null): PendingConfigPayload | null {
-  if (!raw || !raw.config || typeof raw.config !== 'object' || typeof raw.exp !== 'number') {
+  if (!raw?.config || typeof raw.config !== 'object' || typeof raw.exp !== 'number') {
     return null;
   }
   return { config: raw.config, exp: raw.exp };
@@ -241,7 +241,7 @@ export async function GET(request: Request): Promise<Response> {
   if (!code) {
     const parsedId = parsePositiveInstallId(installationIdParam);
     return Number.isFinite(parsedId)
-      ? startOAuthForPendingInstall(env, url.origin, parsedId, setupActionParam || 'install', secure)
+      ? startOAuthForPendingInstall(env, url.origin, parsedId, setupActionParam ?? 'install', secure)
       : redirectHome(url.origin, { app_error: 'missing_oauth_code' });
   }
 

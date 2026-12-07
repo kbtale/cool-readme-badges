@@ -20,11 +20,16 @@ function extractRepoCounts(repo: RawRepoNode) {
   };
 }
 
+function nonEmptyOrNull(value: string | null | undefined): string | null {
+  const trimmed = value?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed : null;
+}
+
 function extractRepoOptionalMeta(repo: RawRepoNode) {
   return {
     primaryLanguage: repo.primaryLanguage?.name ?? null,
     pushedAt: repo.pushedAt ?? null,
-    homepage: repo.homepageUrl?.trim() || null,
+    homepage: nonEmptyOrNull(repo.homepageUrl),
     licenseSpdxId: repo.licenseInfo?.spdxId ?? null,
     ...extractRepoCounts(repo),
   };
@@ -127,7 +132,7 @@ export function parseGithubData(username: string, rawData: RawGithubResponse): D
     totalForks,
     followers: user.followers.totalCount,
     following: user.following.totalCount,
-    location: user.location || null,
+    location: nonEmptyOrNull(user.location),
     ...activity,
     languages,
     repositories,

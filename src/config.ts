@@ -16,7 +16,7 @@ export const VALID_COLOR_MODES: ReadonlySet<ColorMode> = new Set(['dark', 'light
 export const VALID_SORT_BY: ReadonlySet<BadgeSortBy> = new Set(['default', 'tier', 'category']);
 export const VALID_OUTPUT_MODES: ReadonlySet<OutputMode> = new Set(['grid', 'individual']);
 
-export const THEME_COLOR_KEYS: ReadonlyArray<keyof ThemeConfig> = [
+export const THEME_COLOR_KEYS: readonly (keyof ThemeConfig)[] = [
   'bgColor',
   'textColor',
   'accentColor',

@@ -144,9 +144,9 @@ describe('SVG Theme Renderer', () => {
     expect(darkSvg).toContain('<clipPath');
     expect(lightSvg).toContain('--badge-bg: #f2ede4');
 
-    const darkClass = darkSvg.match(/class="(crb-[a-z0-9]+)"/)?.[1];
-    const lightClass = lightSvg.match(/class="(crb-[a-z0-9]+)"/)?.[1];
-    const singleClass = singleSvg.match(/class="(crb-[a-z0-9]+)"/)?.[1];
+    const darkClass = (/class="(crb-[a-z0-9]+)"/.exec(darkSvg))?.[1];
+    const lightClass = (/class="(crb-[a-z0-9]+)"/.exec(lightSvg))?.[1];
+    const singleClass = (/class="(crb-[a-z0-9]+)"/.exec(singleSvg))?.[1];
     expect(darkClass).toBeDefined();
     expect(lightClass).toBeDefined();
     expect(singleClass).toBeDefined();

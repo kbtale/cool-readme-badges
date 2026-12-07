@@ -2,7 +2,7 @@ import { getGithubAppEnv, verifyWebhookSignature } from '../../src/github-app/in
 
 export async function POST(request: Request): Promise<Response> {
   const env = getGithubAppEnv();
-  if (!env || !env.webhookSecret) {
+  if (!env?.webhookSecret) {
     return Response.json({ error: 'Webhook secret not configured.' }, { status: 503 });
   }
 
