@@ -1,7 +1,9 @@
 import type { RawGithubResponse } from './types.js';
+import { fetchWithTimeout } from './http.js';
 
 export * from './types.js';
 export * from './parseGithubData.js';
+export { fetchWithTimeout, readJsonOrNull, DEFAULT_FETCH_TIMEOUT_MS } from './http.js';
 
 const GRAPHQL_ENDPOINT = 'https://api.github.com/graphql';
 
@@ -89,7 +91,7 @@ export const USER_DATA_QUERY = `
 `;
 
 export async function fetchUserData(token: string, username: string): Promise<RawGithubResponse> {
-  const response = await fetch(GRAPHQL_ENDPOINT, {
+  const response = await fetchWithTimeout(GRAPHQL_ENDPOINT, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,

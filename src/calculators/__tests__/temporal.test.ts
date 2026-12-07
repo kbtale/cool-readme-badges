@@ -95,4 +95,13 @@ describe('Temporal Badges', () => {
     expect(resolveTimezone(location)).toBe('UTC');
     expect(isUnlocked(result, 'nightOwl')).toBe(true);
   });
+
+  it('resolves direct IANA zones, accented cities, abbreviations, and rejects prototype keys', () => {
+    expect(resolveTimezone('Europe/Berlin')).toBe('Europe/Berlin');
+    expect(resolveTimezone('São Paulo, Brasil')).toBe('America/Sao_Paulo');
+    expect(resolveTimezone('Zürich, Switzerland')).toBe('Europe/Zurich');
+    expect(resolveTimezone('PST')).toBe('America/Los_Angeles');
+    expect(resolveTimezone('constructor')).toBe('UTC');
+    expect(resolveTimezone('toString')).toBe('UTC');
+  });
 });

@@ -156,11 +156,17 @@ function buildSessionCookies(
   ];
 }
 
+function parsePositiveInstallId(raw: string | null): number {
+  if (!raw || !/^\d+$/.test(raw.trim())) return Number.NaN;
+  const parsed = Number.parseInt(raw.trim(), 10);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : Number.NaN;
+}
+
 function resolveRequestedInstallId(
   installationIdParam: string | null,
   pendingInstall: PendingInstallPayload | null
 ): number {
-  if (installationIdParam) return Number.parseInt(installationIdParam, 10);
+  if (installationIdParam) return parsePositiveInstallId(installationIdParam);
   return pendingInstall?.installationId ?? Number.NaN;
 }
 
@@ -233,7 +239,7 @@ export async function GET(request: Request): Promise<Response> {
   const setupActionParam = url.searchParams.get('setup_action');
 
   if (!code) {
-    const parsedId = installationIdParam ? Number.parseInt(installationIdParam, 10) : Number.NaN;
+    const parsedId = parsePositiveInstallId(installationIdParam);
     return Number.isFinite(parsedId)
       ? startOAuthForPendingInstall(env, url.origin, parsedId, setupActionParam || 'install', secure)
       : redirectHome(url.origin, { app_error: 'missing_oauth_code' });

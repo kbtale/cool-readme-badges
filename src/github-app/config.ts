@@ -1,6 +1,7 @@
 import type { BadgeSortBy } from '../calculators/types.js';
 import {
   badgeRegistry,
+  hasOwnKey,
   type ReadmePlacement,
   type SavedBadgeConfig,
   type ThemeConfig,
@@ -101,7 +102,7 @@ export function getGithubAppEnv(): GithubAppEnv | null {
 
 function sanitizeExcludeList(raw: unknown): string[] {
   if (!Array.isArray(raw)) return [];
-  return [...new Set(raw.filter((id): id is string => typeof id === 'string' && Boolean(badgeRegistry[id])))];
+  return [...new Set(raw.filter((id): id is string => typeof id === 'string' && hasOwnKey(badgeRegistry, id)))];
 }
 
 export function normalizeSyncConfig(input?: SavedBadgeConfig | null): NormalizedBadgeSyncConfig {

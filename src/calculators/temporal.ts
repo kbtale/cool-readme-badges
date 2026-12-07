@@ -1,36 +1,9 @@
-import { findFromCityStateProvince } from 'city-timezones';
-import { formatInTimeZone } from 'date-fns-tz';
 import type { DeveloperProfile } from '../fetcher/types.js';
 import type { BadgeEvaluation } from './types.js';
 import { evaluateMetric } from './tiers.js';
+import { getZonedHourAndIsoDay, resolveTimezone } from './timezone.js';
 
-function isValidTimezone(tz: string): boolean {
-  try {
-    formatInTimeZone(new Date(0), tz, 'HH');
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function resolveTimezone(location: string | null): string {
-  if (!location || location.trim().toUpperCase() === 'UTC') return 'UTC';
-
-  const parts = location
-    .split(/[,/|]/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-
-  for (const part of parts) {
-    const matches = findFromCityStateProvince(part);
-    if (matches.length === 0) continue;
-    const top = [...matches].sort((a, b) => b.pop - a.pop)[0];
-    if (top?.timezone && isValidTimezone(top.timezone)) {
-      return top.timezone;
-    }
-  }
-  return 'UTC';
-}
+export { resolveTimezone } from './timezone.js';
 
 function measureCommitWindows(commitTimes: string[], timezone: string) {
   let valid = 0;
@@ -42,11 +15,10 @@ function measureCommitWindows(commitTimes: string[], timezone: string) {
     const date = new Date(raw);
     if (Number.isNaN(date.getTime())) continue;
     valid++;
-    const hour = Number.parseInt(formatInTimeZone(date, timezone, 'HH'), 10);
-    const isoDay = formatInTimeZone(date, timezone, 'i');
+    const { hour, isoDay } = getZonedHourAndIsoDay(date, timezone);
     if (hour >= 0 && hour < 5) night++;
     if (hour >= 5 && hour < 8) early++;
-    if (isoDay === '6' || isoDay === '7') weekend++;
+    if (isoDay === 6 || isoDay === 7) weekend++;
   }
 
   const pct = (count: number) => (valid > 0 ? (count / valid) * 100 : 0);

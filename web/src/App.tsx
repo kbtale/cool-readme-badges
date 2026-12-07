@@ -10,12 +10,14 @@ import {
 } from '@engine/calculators/index.js';
 import { DEMO_PROFILES } from '@engine/fetcher/demoProfiles.js';
 import { fetchPublicGithubProfile } from '@engine/fetcher/restFallback.js';
+import { readJsonOrNull } from '@engine/fetcher/http.js';
 import type { DeveloperProfile } from '@engine/fetcher/types.js';
 import {
   DEFAULT_GRID_CONFIG,
   DEFAULT_THEME,
   badgeRegistry,
   generateSVG,
+  getOwn,
   themeRegistry,
 } from '@engine/renderer/index.js';
 
@@ -56,8 +58,8 @@ async function tryServerPreview(username: string): Promise<DeveloperProfile | nu
     credentials: 'same-origin',
   }).catch(() => null);
   if (!res?.ok) return null;
-  const data = (await res.json()) as { profile?: DeveloperProfile };
-  return data.profile ?? null;
+  const data = await readJsonOrNull<{ profile?: DeveloperProfile }>(res);
+  return data?.profile ?? null;
 }
 
 function resolveHasProfileRepo(app: AppConnection, profileState: ProfileState): boolean | null {
@@ -108,6 +110,18 @@ async function loadProfileForStudio(
           profileRepoBranch: result.profileRepoBranch ?? 'main',
         };
   return { nextState, toastText: `Loaded badges for @${result.profile.username}` };
+}
+
+function buildSyncSuccessBanner(login: string, status?: string, badgeCount?: number): AppBanner {
+  return {
+    tone: 'success',
+    text:
+      status === 'unchanged'
+        ? 'Your README badges are already up to date.'
+        : `Updated ${badgeCount ?? ''} badges in ${login}/${login}.`,
+    linkHref: `https://github.com/${encodeURIComponent(login)}`,
+    linkLabel: 'View on GitHub',
+  };
 }
 
 export function App() {
@@ -191,7 +205,7 @@ export function App() {
   }, [previewModeKey]);
 
   const effectivePalette = useMemo(() => {
-    const base = (themeRegistry[config.theme] ?? DEFAULT_THEME).palettes[previewModeKey];
+    const base = (getOwn(themeRegistry, config.theme) ?? DEFAULT_THEME).palettes[previewModeKey];
     return {
       bg: customTheme.bgColor ?? base.bg,
       text: customTheme.textColor ?? base.text,
@@ -358,27 +372,19 @@ export function App() {
           customTheme,
         }),
       });
-      const payload = (await response.json()) as {
+      const payload = await readJsonOrNull<{
         ok?: boolean;
         status?: string;
         badgeCount?: number;
         repoUrl?: string;
         error?: string;
-      };
-      if (!response.ok || !payload.ok) {
-        toast(payload.error ?? 'Failed to update README');
+      }>(response);
+      if (!response.ok || !payload?.ok) {
+        toast(payload?.error ?? `Failed to update README (${response.status})`);
         return;
       }
       setApp((prev) => (prev.status === 'connected' ? { ...prev, badgesInstalled: true, hasProfileRepo: true } : prev));
-      setAppBanner({
-        tone: 'success',
-        text:
-          payload.status === 'unchanged'
-            ? 'Your README badges are already up to date.'
-            : `Updated ${payload.badgeCount ?? ''} badges in ${app.login}/${app.login}.`,
-        linkHref: `https://github.com/${encodeURIComponent(app.login)}`,
-        linkLabel: 'View on GitHub',
-      });
+      setAppBanner(buildSyncSuccessBanner(app.login, payload.status, payload.badgeCount));
       toast(payload.status === 'unchanged' ? 'Already up to date' : 'README badges updated');
     } catch {
       toast('Network error while updating README');
@@ -392,9 +398,11 @@ export function App() {
     setIsRemovingApp(true);
     try {
       const response = await fetch('/api/github/remove', { method: 'POST', credentials: 'same-origin' });
-      const payload = (await response.json()) as { ok?: boolean; uninstallUrl?: string; error?: string };
-      if (!response.ok || !payload.ok) {
-        toast(payload.error ?? 'Failed to remove badges');
+      const payload = await readJsonOrNull<{ ok?: boolean; uninstallUrl?: string; error?: string }>(
+        response
+      );
+      if (!response.ok || !payload?.ok) {
+        toast(payload?.error ?? `Failed to remove badges (${response.status})`);
         return;
       }
       setApp((prev) => (prev.status === 'connected' ? { ...prev, badgesInstalled: false } : prev));

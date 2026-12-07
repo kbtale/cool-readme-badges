@@ -229,4 +229,15 @@ describe('SVG Theme Renderer', () => {
     expect(restCount).toBe(18);
     expect(graphqlOnly.sort()).toEqual(['necromancer', 'soloArtist', 'teamPlayer']);
   });
+
+  it('ignores Object.prototype keys like constructor and toString for theme and badge IDs', () => {
+    const svgWithProtoTheme = generateSVG(['starMagnet'], 'constructor', 'dark');
+    expect(svgWithProtoTheme).toContain('<svg');
+    expect(svgWithProtoTheme).toContain('Star Magnet');
+
+    const svgWithProtoBadge = generateSVG(['toString', 'constructor', 'starMagnet'], 'clay', 'dark');
+    expect(svgWithProtoBadge).toContain('Star Magnet');
+    expect(svgWithProtoBadge).not.toContain('title-toString');
+    expect(svgWithProtoBadge).not.toContain('title-constructor');
+  });
 });

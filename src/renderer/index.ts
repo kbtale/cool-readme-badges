@@ -42,3 +42,4 @@ export {
   type ThemePalette,
 } from './themes/index.js';
 export { renderMaterialSwatchSvg } from './themes/tierMaterials.js';
+export { hasOwnKey, getOwn } from './themes/utils.js';
